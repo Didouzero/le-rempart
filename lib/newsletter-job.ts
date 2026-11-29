@@ -11,7 +11,7 @@
  */
 
 import { isHeartbeatFresh, sendToClaude } from "@/lib/claude-job";
-import { sendEmail } from "@/lib/email";
+import { sendEmailBatch } from "@/lib/email";
 import {
   briefFromClaude,
   buildNewsletterCandidates,
@@ -40,7 +40,7 @@ export type NewsletterJob = {
   createdAt: string;
   mode?: "claude" | "fallback";
   sentAt?: string;
-  result?: { sent: number; sentPlus: number; failed: number };
+  result?: { sent: number; sentPlus: number; failed: number; error?: string };
   /** Essai : aucun e-mail, la version gratuite part à l'éditeur sur Telegram. */
   testOnly?: boolean;
 };
@@ -156,9 +156,15 @@ export async function startNewsletterJob(): Promise<Record<string, unknown>> {
   }
   const result = await sendNewsletterJob(date, "fallback");
   await notifyEditor(
-    "📰 Newsletter : la session Claude du VPS ne répondait pas, elle est partie avec les chapôs des articles du site, sans la veille.",
+    "📰 Newsletter : la session Claude du VPS ne répondait pas, elle est partie avec les chapôs des articles du site, sans la veille." + failureNote(result),
   );
   return { ok: true, date, fallback: true, ...result };
+}
+
+function failureNote(result: { sent: number; failed: number; error?: string }): string {
+  return result.failed
+    ? ` ${result.sent} envoyés, ${result.failed} échecs (${result.error || "cause inconnue"}).`
+    : ` ${result.sent} envoyés.`;
 }
 
 /** Cron suivant : si Claude n'a rien rendu, la newsletter part quand même. */
@@ -169,7 +175,7 @@ export async function sendLateNewsletter(): Promise<Record<string, unknown> | nu
   if (Date.now() - Date.parse(job.createdAt) < LATE_AFTER_MS) return null;
   const result = await sendNewsletterJob(date, "fallback");
   await notifyEditor(
-    "📰 Newsletter : Claude n'a pas rendu le brief à temps. Elle est partie avec les chapôs des articles du site, sans la veille.",
+    "📰 Newsletter : Claude n'a pas rendu le brief à temps. Elle est partie avec les chapôs des articles du site, sans la veille." + failureNote(result),
   );
   return { date, fallback: true, ...result };
 }
@@ -198,7 +204,7 @@ export async function sendNewsletterJob(
   date: string,
   mode: "claude" | "fallback",
   points?: ClaudeBriefPoint[],
-): Promise<{ sent: number; sentPlus: number; failed: number; skipped?: string }> {
+): Promise<{ sent: number; sentPlus: number; failed: number; error?: string; skipped?: string }> {
   const job = await getNewsletterJob(date);
   if (!job) throw new Error(`Aucune newsletter préparée pour le ${date}.`);
   // Contrôlé avant de réserver l'envoi : un texte refusé laisse la tâche ouverte.
@@ -243,23 +249,23 @@ export async function sendNewsletterJob(
       .map((m) => ({ email: m.email, plus: true })),
   ];
 
-  let sent = 0;
-  let sentPlus = 0;
-  let failed = 0;
-  for (const r of recipients) {
-    const result = await sendEmail({
-      to: r.email,
-      subject: r.plus ? subjectPlus : subjectFree,
-      html: r.plus ? htmlPlus : htmlFree,
-      text: r.plus ? textPlus : textFree,
-    });
-    if (result.ok) {
-      sent += 1;
-      if (r.plus) sentPlus += 1;
-    } else failed += 1;
-  }
+  // Un lot par version : un échec ne touche que les lecteurs de cette version.
+  const toEmail = (plus: boolean) => (r: { email: string }) => ({
+    to: r.email,
+    subject: plus ? subjectPlus : subjectFree,
+    html: plus ? htmlPlus : htmlFree,
+    text: plus ? textPlus : textFree,
+  });
+  const free = await sendEmailBatch(recipients.filter((r) => !r.plus).map(toEmail(false)));
+  const plus = await sendEmailBatch(recipients.filter((r) => r.plus).map(toEmail(true)));
 
-  const result = { sent, sentPlus, failed };
+  const error = free.error || plus.error;
+  const result = {
+    sent: free.sent + plus.sent,
+    sentPlus: plus.sent,
+    failed: free.failed + plus.failed,
+    ...(error && free.failed + plus.failed > 0 ? { error } : {}),
+  };
   await saveJob({ ...job, state: "sent", mode, sentAt: new Date().toISOString(), result });
   return result;
 }

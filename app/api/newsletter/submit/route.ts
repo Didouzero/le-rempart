@@ -43,7 +43,7 @@ export async function POST(req: NextRequest) {
       if (chat) {
         await telegramSendMessage(
           chat,
-          `📰 Newsletter envoyée par Claude : ${result.sent} lecteurs, dont ${result.sentPlus} Rempart+${result.failed ? `, ${result.failed} échecs` : ""}.`,
+          `📰 Newsletter envoyée par Claude : ${result.sent} lecteurs, dont ${result.sentPlus} Rempart+${result.failed ? `, ${result.failed} échecs (${result.error || "cause inconnue"})` : ""}.`,
         ).catch((err) => console.error("newsletter: Telegram", err));
       }
     }

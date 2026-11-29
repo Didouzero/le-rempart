@@ -61,6 +61,70 @@ export async function sendEmail(
   return { ok: true };
 }
 
+const BATCH_MAX = 100;
+const BATCH_TRIES = 4;
+
+/**
+ * Envoi groupé (POST /emails/batch) : un e-mail distinct par destinataire, jusqu'à 100 par
+ * requête. Envoyés un par un sans pause, les 62 e-mails de la newsletter dépassaient la
+ * limite de requêtes par seconde de Resend : 20 partaient, les autres échouaient
+ * (25-29/11/2026). Un refus pour excès de requêtes (429) ou une panne (5xx) est réessayé.
+ */
+export async function sendEmailBatch(
+  emails: SendEmailInput[],
+): Promise<{ sent: number; failed: number; error?: string }> {
+  const key = process.env.RESEND_API_KEY?.trim();
+  if (!key) return { sent: 0, failed: emails.length, error: "RESEND_API_KEY manquant" };
+  const from =
+    process.env.NEWSLETTER_FROM?.trim() ||
+    `${SITE_NAME} <contact@le-rempart.org>`;
+
+  let sent = 0;
+  let failed = 0;
+  let error: string | undefined;
+  for (let i = 0; i < emails.length; i += BATCH_MAX) {
+    const slice = emails.slice(i, i + BATCH_MAX);
+    const body = JSON.stringify(
+      slice.map((e) => ({
+        from,
+        to: Array.isArray(e.to) ? e.to : [e.to],
+        subject: e.subject,
+        html: e.html,
+        text: e.text,
+      })),
+    );
+    let done = false;
+    for (let attempt = 1; attempt <= BATCH_TRIES && !done; attempt++) {
+      const res = await fetch("https://api.resend.com/emails/batch", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+        body,
+      }).catch((err: unknown) => err as Error);
+      if (!(res instanceof Error) && res.ok) {
+        sent += slice.length;
+        done = true;
+        break;
+      }
+      const status = res instanceof Error ? 0 : res.status;
+      const detail = res instanceof Error ? res.message : await res.text().catch(() => "");
+      error = `Resend batch HTTP ${status}: ${detail.slice(0, 240)}`;
+      console.error("resend batch error", error);
+      const retryable = status === 0 || status === 429 || status >= 500;
+      if (!retryable || attempt === BATCH_TRIES) break;
+      const retryAfter =
+        res instanceof Error ? NaN : Number(res.headers.get("retry-after"));
+      const waitMs = Number.isFinite(retryAfter) && retryAfter > 0
+        ? retryAfter * 1000
+        : 1000 * 2 ** attempt;
+      await new Promise((r) => setTimeout(r, Math.min(waitMs, 20_000)));
+    }
+    if (!done) failed += slice.length;
+    // Deux requêtes par seconde au plus, même entre deux lots.
+    if (i + BATCH_MAX < emails.length) await new Promise((r) => setTimeout(r, 600));
+  }
+  return { sent, failed, error };
+}
+
 /**
  * Charte des e-mails, reprise du site en mode jour : titres en Source Serif, libellés en
  * Barlow Condensed, texte en Source Sans, doré en bronze sur fond clair, tuiles carrées à
