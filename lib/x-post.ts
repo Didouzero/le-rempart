@@ -1,33 +1,26 @@
-import { prepareStoryImage } from "@/lib/creative/story";
-
 const UPLOAD_POST_URL ="https://api.upload-post.com/api/upload_photos";
 
 type Image = { buffer: Buffer; mime: string };
 type Notify = (text: string) => Promise<void>;
 
 // UPLOAD_POST_USER désigne le profil de @spittinbot : le Rempart a le sien.
-// X et Instagram sont reliés au même profil upload-post, sauf réglage contraire.
-function getConfig(): { apiKey: string; xUser: string; igUser: string } | null {
+// Instagram n'est plus alimenté automatiquement depuis le 30/11/2026, sur demande de l'éditeur.
+function getConfig(): { apiKey: string; xUser: string } | null {
   const apiKey = process.env.UPLOAD_POST_API_KEY?.trim();
   const xUser = process.env.UPLOAD_POST_X_USER?.trim() || "Le_Rempart";
-  const igUser = process.env.UPLOAD_POST_INSTAGRAM_USER?.trim() || xUser;
   if (!apiKey) return null;
-  return { apiKey, xUser, igUser };
+  return { apiKey, xUser };
 }
 
 export function isXConfigured(): boolean {
   return getConfig() !== null;
 }
 
-function isInstagramEnabled(): boolean {
-  return process.env.UPLOAD_POST_INSTAGRAM_DISABLED?.trim() !== "1";
-}
-
 type PlatformResult = { success?: boolean; url?: string; error?: string };
 
 /** Envoie une image à upload-post pour une plateforme ; renvoie l'URL du post si connue. */
 async function uploadPhoto(input: {
-  platform: "x" | "instagram";
+  platform: "x";
   user: string;
   apiKey: string;
   image: Image;
@@ -81,27 +74,6 @@ async function publishX(text: string, image: Image): Promise<string | undefined>
   });
 }
 
-/** Instagram : post du fil (légende = flash) ou story (image seule). */
-async function publishInstagram(
-  kind: "IMAGE" | "STORIES",
-  text: string,
-  image: Image,
-): Promise<string | undefined> {
-  const config = getConfig();
-  if (!config) throw new Error("Instagram non configuré (UPLOAD_POST_API_KEY)");
-  const fields: Record<string, string> =
-    kind === "IMAGE"
-      ? { title: text.slice(0, 2200), instagram_title: text.slice(0, 2200), media_type: "IMAGE" }
-      : { title: text.slice(0, 2200), media_type: "STORIES" };
-  return uploadPhoto({
-    platform: "instagram",
-    user: config.igUser,
-    apiKey: config.apiKey,
-    image,
-    fields,
-  });
-}
-
 async function attempt(
   label: string,
   notify: Notify,
@@ -117,8 +89,7 @@ async function attempt(
 }
 
 /**
- * Réseaux via upload-post, best effort : post X, post Instagram et story Instagram,
- * avec le même flash que Facebook. Un échec est signalé sur Telegram sans bloquer le reste.
+ * X via upload-post, best effort, avec le même flash que Facebook. Un échec est signalé sur Telegram sans bloquer le reste.
  */
 export async function publishXForPost(input: {
   text: string;
@@ -127,15 +98,6 @@ export async function publishXForPost(input: {
 }): Promise<void> {
   if (!isXConfigured() || !input.image?.buffer.length) return;
   const image = input.image;
-  await input.notify(
-    isInstagramEnabled()
-      ? "X + Instagram : publication du post et de la story…"
-      : "X : publication du post…",
-  );
+  await input.notify("X : publication du post…");
   await attempt("Post X", input.notify, () => publishX(input.text, image));
-  if (!isInstagramEnabled()) return;
-  await attempt("Post Instagram", input.notify, () => publishInstagram("IMAGE", input.text, image));
-  await attempt("Story Instagram", input.notify, async () =>
-    publishInstagram("STORIES", input.text, await prepareStoryImage(image)),
-  );
 }

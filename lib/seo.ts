@@ -145,7 +145,6 @@ export function organizationJsonLd() {
     image: absoluteUrl(SITE_LOGO_WORDMARK),
     sameAs: [
       FACEBOOK_PAGE,
-      "https://www.instagram.com/le_rempart_media/",
       "https://x.com/rempart_media",
     ].filter(Boolean),
     foundingDate: "2025",
