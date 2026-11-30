@@ -100,6 +100,8 @@ export const metadata: Metadata = {
   other: {
     "msapplication-TileColor": "#0c0a09",
     "msapplication-TileImage": SITE_LOGO_SQUARE,
+    // Vérification du domaine dans le portefeuille business Meta (Brand safety > Domaines).
+    "facebook-domain-verification": "zafnd5e43l3bchr655hoitns4r8nef",
   },
 };
 
