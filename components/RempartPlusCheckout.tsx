@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { FormEvent, useState } from "react";
+import { readVisit } from "@/components/VisitTracker";
 
 type Props = {
   configured: boolean;
@@ -22,7 +23,7 @@ export function RempartPlusCheckout({ configured, status }: Props) {
       const res = await fetch("/api/subscribe/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email, visit: readVisit() }),
       });
       const data = (await res.json().catch(() => ({}))) as {
         url?: string;

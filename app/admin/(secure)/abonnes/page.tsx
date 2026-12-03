@@ -111,6 +111,8 @@ export default async function AdminAbonnesPage() {
                 <th className="px-4 py-3 font-semibold">E-mail</th>
                 <th className="px-4 py-3 font-semibold">Statut</th>
                 <th className="px-4 py-3 font-semibold">Fin de période</th>
+                <th className="px-4 py-3 font-semibold">Depuis</th>
+                <th className="px-4 py-3 font-semibold">Origine</th>
               </tr>
             </thead>
             <tbody>
@@ -120,6 +122,20 @@ export default async function AdminAbonnesPage() {
                   <td className="px-4 py-2 capitalize text-muted">{row.status}</td>
                   <td className="px-4 py-2 text-muted">
                     {formatDate(row.currentPeriodEnd)}
+                  </td>
+                  <td className="px-4 py-2 text-muted">{formatDate(row.createdAt)}</td>
+                  <td className="px-4 py-2 text-muted">
+                    {row.originSource ? (
+                      <>
+                        {row.originSource}
+                        {row.originPage ? ` · depuis ${row.originPage}` : ""}
+                        {row.originLanding && row.originLanding !== row.originPage
+                          ? ` · arrivé sur ${row.originLanding}`
+                          : ""}
+                      </>
+                    ) : (
+                      "inconnue"
+                    )}
                   </td>
                 </tr>
               ))}

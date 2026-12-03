@@ -3,11 +3,20 @@ import { z } from "zod";
 import { absoluteUrl } from "@/lib/seo";
 import { getStripe } from "@/lib/stripe";
 import { REMPART_PLUS_PRICE_CENTS } from "@/lib/membership";
+import { originMetadata, visitOrigin } from "@/lib/visit-origin";
 
 export const runtime = "nodejs";
 
 const bodySchema = z.object({
   email: z.string().email().max(200),
+  visit: z
+    .object({
+      previousPath: z.string().max(300).nullish(),
+      landing: z.string().max(300).nullish(),
+      referrer: z.string().max(500).nullish(),
+      utmSource: z.string().max(60).nullish(),
+    })
+    .nullish(),
 });
 
 export async function POST(req: Request) {
@@ -24,6 +33,7 @@ export async function POST(req: Request) {
 
   const email = parsed.data.email.trim().toLowerCase();
   const priceId = process.env.STRIPE_REMPART_PLUS_PRICE_ID?.trim();
+  const origin = originMetadata(visitOrigin(parsed.data.visit));
 
   try {
     const stripe = getStripe();
@@ -53,9 +63,10 @@ export async function POST(req: Request) {
       metadata: {
         product: "rempart_plus",
         email,
+        ...origin,
       },
       subscription_data: {
-        metadata: { product: "rempart_plus", email },
+        metadata: { product: "rempart_plus", email, ...origin },
       },
     });
 

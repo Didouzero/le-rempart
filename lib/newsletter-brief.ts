@@ -94,7 +94,7 @@ export async function buildNewsletterCandidates(): Promise<BriefCandidate[]> {
     kind: "site",
     title: a.title,
     excerpt: a.excerpt.trim(),
-    href: absoluteUrl(articlePublicPath(a.publicId)),
+    href: `${absoluteUrl(articlePublicPath(a.publicId))}?utm_source=newsletter`,
     section: categoryLabel(a.category),
   }));
 
@@ -267,7 +267,7 @@ export function renderBriefHtml(opts: {
       <td style="background:${C.paper};border:1px solid ${C.rule};border-left:3px solid ${C.accent};border-radius:8px;padding:18px 20px;">
         <p style="margin:0;font-family:${F.serif};font-size:18px;font-weight:700;line-height:1.3;color:${C.ink};">Allez plus loin avec Rempart+</p>
         <p style="margin:6px 0 14px;font-family:${F.sans};font-size:14px;line-height:1.5;color:${C.muted};">Chaque point de ce brief plus détaillé, et nos enquêtes exclusives chaque mercredi et samedi.</p>
-        <a href="${absoluteUrl("/s-abonner")}" style="display:inline-block;background:${C.accent};color:${C.ink};border-radius:8px;padding:11px 18px;font-family:${F.label};font-size:14px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;">S'abonner</a>
+        <a href="${absoluteUrl("/s-abonner")}?utm_source=newsletter" style="display:inline-block;background:${C.accent};color:${C.ink};border-radius:8px;padding:11px 18px;font-family:${F.label};font-size:14px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;">S'abonner</a>
       </td>
     </tr>
   </table>`;

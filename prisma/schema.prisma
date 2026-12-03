@@ -143,6 +143,12 @@ model Membership {
   stripeCustomerId     String?          @unique
   stripeSubscriptionId String?          @unique
   currentPeriodEnd     DateTime?
+  /// Page du site d'où part l'abonnement (ex. /articles/549).
+  originPage           String?
+  /// Provenance de la visite : newsletter, facebook, x, google, direct…
+  originSource         String?
+  /// Première page vue pendant cette visite.
+  originLanding        String?
   createdAt            DateTime         @default(now())
   updatedAt            DateTime         @updatedAt
 

@@ -1,52 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import type Stripe from "stripe";
-import { prisma } from "@/lib/prisma";
-import { getStripe, subscriptionPeriodEnd } from "@/lib/stripe";
+import { upsertMembershipFromSubscription } from "@/lib/membership-sync";
+import { getStripe } from "@/lib/stripe";
 
 export const runtime = "nodejs";
-
-async function upsertFromSubscription(
-  sub: Stripe.Subscription,
-  emailHint?: string | null,
-) {
-  const email =
-    emailHint?.trim().toLowerCase() ||
-    (typeof sub.metadata?.email === "string"
-      ? sub.metadata.email.trim().toLowerCase()
-      : "");
-  if (!email) return;
-
-  const statusRaw = sub.status;
-  const status =
-    statusRaw === "active"
-      ? "active"
-      : statusRaw === "past_due"
-        ? "past_due"
-        : statusRaw === "canceled"
-          ? "canceled"
-          : "incomplete";
-
-  const currentPeriodEnd = subscriptionPeriodEnd(sub);
-
-  await prisma.membership.upsert({
-    where: { email },
-    create: {
-      email,
-      status,
-      stripeCustomerId:
-        typeof sub.customer === "string" ? sub.customer : sub.customer?.id,
-      stripeSubscriptionId: sub.id,
-      currentPeriodEnd,
-    },
-    update: {
-      status,
-      stripeCustomerId:
-        typeof sub.customer === "string" ? sub.customer : sub.customer?.id,
-      stripeSubscriptionId: sub.id,
-      currentPeriodEnd,
-    },
-  });
-}
 
 export async function POST(req: NextRequest) {
   const secret = process.env.STRIPE_WEBHOOK_SECRET?.trim();
@@ -80,9 +37,10 @@ export async function POST(req: NextRequest) {
             ? session.subscription
             : session.subscription.id;
         const sub = await getStripe().subscriptions.retrieve(subId);
-        await upsertFromSubscription(
+        await upsertMembershipFromSubscription(
           sub,
           session.customer_email || session.metadata?.email,
+          session.metadata,
         );
       }
     }
@@ -93,7 +51,7 @@ export async function POST(req: NextRequest) {
       event.type === "customer.subscription.deleted"
     ) {
       const sub = event.data.object as Stripe.Subscription;
-      await upsertFromSubscription(sub, sub.metadata?.email);
+      await upsertMembershipFromSubscription(sub, sub.metadata?.email);
     }
   } catch (err) {
     console.error("stripe webhook handler", err);

@@ -27,6 +27,15 @@ async function handle(request: NextRequest) {
     console.error("veille cron: newsletter de repli", err);
   }
 
+  // Rempart+ : statut et fin de période relus chez Stripe, même si un webhook s'est perdu.
+  try {
+    const { syncAllMemberships } = await import("@/lib/membership-sync");
+    const sync = await syncAllMemberships();
+    if (sync.changed || sync.errors) console.info("veille cron: abonnements Rempart+", sync);
+  } catch (err) {
+    console.error("veille cron: abonnements Rempart+", err);
+  }
+
   try {
     const { maybeRemindInvestigation } = await import(
       "@/lib/investigation-reminder"

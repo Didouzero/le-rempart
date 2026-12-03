@@ -1,6 +1,7 @@
 import { Barlow_Condensed, Source_Sans_3, Source_Serif_4 } from "next/font/google";
 import type { Metadata } from "next";
 import Script from "next/script";
+import { VisitTracker } from "@/components/VisitTracker";
 import {
   SITE_DEFAULT_TITLE,
   SITE_DESCRIPTION,
@@ -137,6 +138,7 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', '${GA_MEASUREMENT_ID}');
 `}</Script>
+        <VisitTracker />
         {children}
       </body>
     </html>

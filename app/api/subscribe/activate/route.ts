@@ -1,9 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { sendEmail } from "@/lib/email";
 import { applyPlusCookie } from "@/lib/membership";
+import { upsertMembershipFromSubscription } from "@/lib/membership-sync";
 import { prisma } from "@/lib/prisma";
 import { getStripe } from "@/lib/stripe";
 import { absoluteUrl } from "@/lib/seo";
+import { originFromMetadata } from "@/lib/visit-origin";
 
 export const runtime = "nodejs";
 
@@ -35,18 +37,32 @@ export async function GET(req: NextRequest) {
         typeof session.subscription === "string"
           ? session.subscription
           : session.subscription?.id;
-      await prisma.membership.upsert({
-        where: { email },
-        create: {
-          email,
-          status: "active",
-          stripeSubscriptionId: subId || undefined,
-        },
-        update: {
-          status: "active",
-          stripeSubscriptionId: subId || undefined,
-        },
-      });
+      // Fiche complète tout de suite (client, fin de période, origine), sans attendre le webhook.
+      let saved = false;
+      if (subId) {
+        try {
+          const sub = await getStripe().subscriptions.retrieve(subId);
+          await upsertMembershipFromSubscription(sub, email, session.metadata);
+          saved = true;
+        } catch (err) {
+          console.error("subscribe activate: subscription", err);
+        }
+      }
+      if (!saved) {
+        await prisma.membership.upsert({
+          where: { email },
+          create: {
+            email,
+            status: "active",
+            stripeSubscriptionId: subId || undefined,
+            ...originFromMetadata(session.metadata),
+          },
+          update: {
+            status: "active",
+            stripeSubscriptionId: subId || undefined,
+          },
+        });
+      }
     }
 
     const enquetes = absoluteUrl("/rubriques/enquetes");
