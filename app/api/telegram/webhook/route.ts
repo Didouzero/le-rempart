@@ -409,7 +409,8 @@ async function handleClaudeJob(
       await telegramSendMessage(chatId, "Le texte vient de changer : relis la dernière version.");
       return;
     }
-    await telegramSendMessage(chatId, "Validé. Je publie ce flash sur Facebook uniquement.");
+    // Le travail vient d'être retiré : un échec de Telegram ici ne doit pas le perdre.
+    await notifyQuietly(chatId, "Validé. Je publie ce flash sur Facebook uniquement.");
     await deletePublishDraft(chatId);
     try {
       await publishFacebookOnlyPipeline({
@@ -434,7 +435,8 @@ async function handleClaudeJob(
       );
       return;
     }
-    await telegramSendMessage(
+    // Le travail vient d'être retiré : un échec de Telegram ici ne doit pas le perdre.
+    await notifyQuietly(
       chatId,
       isSiteOnlyDraft(draft)
         ? "Validé. Je publie ce texte sur le site uniquement."
@@ -1337,6 +1339,13 @@ async function processUpdate(update: TelegramUpdate): Promise<void> {
       // ignore
     }
   }
+}
+
+/** Message d'avancement facultatif : une coupure réseau vers Telegram n'arrête pas la publication. */
+async function notifyQuietly(chatId: number, text: string): Promise<void> {
+  await telegramSendMessage(chatId, text).catch((err) =>
+    console.error("message Telegram non envoyé", err),
+  );
 }
 
 function sameToken(received: string | null, expected: string): boolean {
