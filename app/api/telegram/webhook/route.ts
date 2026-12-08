@@ -166,6 +166,7 @@ function commandsHelpText(): string {
     "VPS indisponible : renvoie le sujet quand la session est relancée",
     "Texte déjà prêt : envoie le fichier .txt à la place du sujet",
     "/cancel — annuler la créative ou l’article en cours",
+    "seo … — écrire à l’agent SEO (ex. « seo annule le titre de l’article 512 »)",
     "",
     "── Site seul, rien sur Facebook ──",
     "/site — illustration en fichier, son titre, rubrique, puis sujet",
@@ -609,6 +610,35 @@ async function processUpdate(update: TelegramUpdate): Promise<void> {
 
     if (cmd === "/help" || cmd === "/commandes" || cmd === "/cmds") {
       await telegramSendMessage(chatId, commandsHelpText());
+      return;
+    }
+
+    // « seo … » : message pour l'agent SEO du VPS (méthode analyser-seo), quel que soit le travail en cours.
+    if (/^\/?seo\b/i.test(text)) {
+      if (!isTelegramUserAllowed(userId)) {
+        await telegramSendMessage(chatId, `Accès non autorisé.\nTon id : ${userId}`);
+        return;
+      }
+      const note = text.replace(/^\/?seo\b[\s:,-]*/i, "").trim();
+      if (!note) {
+        await telegramSendMessage(
+          chatId,
+          "Écris ton message à l’agent SEO après « seo », par exemple « seo annule le titre de l’article 512 ».",
+        );
+        return;
+      }
+      if (!(await isMacOnline(chatId))) {
+        await telegramSendMessage(
+          chatId,
+          "La session Claude du VPS ne répond pas : ton message à l’agent SEO n’a pas été transmis. Renvoie-le quand elle est relancée.",
+        );
+        return;
+      }
+      const day = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" });
+      await sendToClaude(
+        [`[REMPART seo-message ${day}]`, "Message de l'éditeur à l'agent SEO :", note, "", "Applique la méthode analyser-seo (partie Messages de l'éditeur)."].join("\n"),
+      );
+      await telegramSendMessage(chatId, "Transmis à l’agent SEO.");
       return;
     }
 
