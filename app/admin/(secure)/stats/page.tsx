@@ -11,7 +11,8 @@ import {
   type AudienceSource,
 } from "@/lib/audience";
 import { articleIdFromPath, readGa4Kpi, readGscKpi, type GscRow } from "@/lib/kpi";
-import { AutoRefresh, CHART, ColumnChart, LineChart } from "@/components/admin/StatsCharts";
+import { AutoRefresh, ColumnChart, LineChart } from "@/components/admin/StatsCharts";
+import { CHART } from "@/lib/chart-colors";
 
 export const dynamic = "force-dynamic";
 
