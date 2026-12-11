@@ -45,12 +45,6 @@
           "url": "https://www.fabienroussel2027.fr/pages/4d34JHC5hVtVk7qm5rShwk/doublement-de-la-production-industrielle"
         },
         {
-          "title": "Un million de voitures électriques françaises",
-          "text": "Produire en France un million de voitures électriques vendues moins de 10 000 euros ou moins de 100 euros par mois, et réserver 100 % des aides de l'État aux véhicules fabriqués en France.",
-          "source": "Site de campagne, mesure « Un million de véhicules électriques »",
-          "url": "https://www.fabienroussel2027.fr/pages/5QZdgWF4QsPVbUoUlYAAls/production-d-un-million-de-vehicules-electriques-en-france-accessibles-a-100-euros-par-mois"
-        },
-        {
           "title": "Point d'indice et emploi public",
           "text": "Hausse de 10 % du point d'indice des fonctionnaires « tout de suite », puis de 20 à 30 % en cinq ans, et objectif de « se rapprocher » de 500 000 postes de fonctionnaires supplémentaires.",
           "source": "franceinfo, 12 novembre 2026",
@@ -58,38 +52,104 @@
         },
         {
           "title": "Deux millions de logements en cinq ans",
-          "text": "Construire deux millions de logements en cinq ans, dont 200 000 logements sociaux par an, remettre sur le marché un million de logements vacants par la réquisition, encadrer les meublés touristiques et rétablir 15 milliards d'euros par an d'aides de l'État à la construction.",
+          "text": "Produire deux millions de logements en cinq ans, un million dans le parc social et un million dans le privé, avec 200 000 logements sociaux par an, le retour de 15 milliards d'euros par an d'aides de l'État à la construction et une « loi SRU 2 » pour mieux répartir le logement social.",
+          "source": "Site de campagne, mesure « Logements » ; Grand Oral de la FNAIM, 8 décembre 2026",
+          "url": "https://www.fabienroussel2027.fr/pages/3p7Axd7jSoaeJVDVY72OdW/remettre-1-million-de-logements-inoccupes-sur-le-marche-des-residences-principales-et-produire-2-millions-de-logements-en-5-ans"
+        },
+        {
+          "title": "Un million de logements vides remis en location",
+          "text": "Remettre sur le marché un million de logements inoccupés en appliquant la loi de réquisition des logements vides et en encadrant les locations touristiques : dans les villes concernées, il faudrait créer autant de surface de logement que celle louée aux touristes.",
           "source": "Site de campagne, mesure « Logements »",
           "url": "https://www.fabienroussel2027.fr/pages/3p7Axd7jSoaeJVDVY72OdW/remettre-1-million-de-logements-inoccupes-sur-le-marche-des-residences-principales-et-produire-2-millions-de-logements-en-5-ans"
         },
         {
+          "title": "Un million de voitures électriques françaises",
+          "text": "Produire en France un million de voitures électriques vendues moins de 10 000 euros ou moins de 100 euros par mois, et réserver 100 % des aides de l'État aux véhicules fabriqués en France ; il exige que la future 2CV électrique de Stellantis soit construite à Poissy.",
+          "source": "Site de campagne, mesure « Un million de véhicules électriques »",
+          "url": "https://www.fabienroussel2027.fr/pages/5QZdgWF4QsPVbUoUlYAAls/production-d-un-million-de-vehicules-electriques-en-france-accessibles-a-100-euros-par-mois"
+        },
+        {
+          "title": "Commande publique : 60 % made in France",
+          "text": "Réserver 60 % de la commande publique aux produits fabriqués en France, présenté au salon du Made in France le 12 novembre 2026.",
+          "source": "Site de campagne, actualités, 12 novembre 2026",
+          "url": "https://www.fabienroussel2027.fr/posts?page=2"
+        },
+        {
+          "title": "Salariés à parité dans les conseils d'administration",
+          "text": "Donner aux représentants des salariés autant de sièges que ceux des actionnaires dans les conseils d'administration ; sur LCI le 24 novembre 2026, il a parlé de « la moitié des droits de vote » dans les grandes entreprises, sans fixer de seuil de taille.",
+          "source": "Discours de la Fête de l'Humanité, PCF, 15 septembre 2026 ; LCI, 24 novembre 2026",
+          "url": "https://www.pcf.fr/fete_de_lhumanite_2026_discours_de_fabien_roussel"
+        },
+        {
+          "title": "Un pôle public bancaire",
+          "text": "Nationaliser une grande banque pour bâtir un pôle public bancaire qui prêterait « à taux bonifiés, à taux zéro, voire négatifs » selon des critères sociaux et écologiques.",
+          "source": "Discours de la Fête de l'Humanité, PCF, 15 septembre 2026",
+          "url": "https://www.pcf.fr/fete_de_lhumanite_2026_discours_de_fabien_roussel"
+        },
+        {
+          "title": "Rénover un million de logements par an",
+          "text": "Construire 400 000 à 500 000 logements et en rénover un million chaque année, avec 5 milliards d'euros supplémentaires pour que les collectivités rénovent les bâtiments publics et 5 milliards pour les bailleurs sociaux.",
+          "source": "Site de campagne, actualités, Grand Oral de la Fédération française du bâtiment, 19 novembre 2026",
+          "url": "https://www.fabienroussel2027.fr/posts?page=2"
+        },
+        {
+          "title": "Loyers encadrés en zones tendues",
+          "text": "Encadrer les loyers dans les zones tendues et faciliter l'accession à la propriété des ouvriers par des prêts à taux zéro.",
+          "source": "Site de campagne, actualités, Grand Oral de la FNAIM, 8 décembre 2026",
+          "url": "https://www.fabienroussel2027.fr/posts"
+        },
+        {
+          "title": "Marges de la grande distribution régulées",
+          "text": "Faire intervenir l'État pour réguler les marges, notamment celles de la grande distribution, contre l'inflation alimentaire.",
+          "source": "Site de campagne, actualités, Grand Oral BFMTV-Le Figaro, novembre 2026",
+          "url": "https://www.fabienroussel2027.fr/posts"
+        },
+        {
           "title": "Abrogation de la loi Travail",
-          "text": "Abroger la loi Travail, rétablir les CHSCT et les délégués du personnel, et instaurer autant de représentants des salariés que des actionnaires dans les conseils d'administration.",
+          "text": "Abroger la loi Travail et rétablir les comités d'hygiène, de sécurité et des conditions de travail (CHSCT) ainsi que les délégués du personnel.",
           "source": "Discours de la Fête de l'Humanité, PCF, 15 septembre 2026",
           "url": "https://www.pcf.fr/fete_de_lhumanite_2026_discours_de_fabien_roussel"
         },
         {
           "title": "Égalité salariale en un an",
-          "text": "Obliger les entreprises à supprimer en un an les écarts de salaire entre femmes et hommes, l'État montrant l'exemple dans la fonction publique.",
-          "source": "Site de campagne, page « Nos propositions »",
-          "url": "https://www.fabienroussel2027.fr/pages/1rwsiNi7SAI0XvTGq0MO4N/nos-propositions"
+          "text": "Contraindre les entreprises à payer les femmes autant que les hommes en un an, alors que l'écart de revenu salarial atteint 22,2 % dans le privé ; l'État montrerait l'exemple dans la fonction publique.",
+          "source": "Site de campagne, mesure « Égalité professionnelle femmes-hommes »",
+          "url": "https://www.fabienroussel2027.fr/pages/4fJ0O6i62ca35JNkayAoXD/egalite-professionnelle-femmes-hommes"
+        },
+        {
+          "title": "Un ministère du Tourisme de plein exercice",
+          "text": "Créer un ministère du Tourisme de plein exercice, renforcer le budget d'Atout France et les moyens des offices de tourisme, et baisser les factures d'énergie des petites entreprises du secteur.",
+          "source": "Site de campagne, actualités, Grand Oral du tourisme, 1er décembre 2026",
+          "url": "https://www.fabienroussel2027.fr/posts"
         }
       ],
-      "reading": "Le Smic passe de 1 500 euros net promis en 2022 à 2 200 euros brut, soit 18 % de hausse immédiate, sans aucun chiffrage du coût pour les entreprises ni aide prévue pour les petites. Le fonds industriel de 500 milliards repose sur des « prêts à taux zéro » dont le prêteur n'est pas désigné, et la campagne avance deux montants incompatibles pour le logement : 15 milliards par an sur son site, 200 millions par an dans un entretien du 12 novembre 2026."
+      "reading": "Le Smic passe de 1 500 euros net promis en 2022 à 2 200 euros brut, soit 18 % de hausse immédiate, sans aucun chiffrage du coût pour les entreprises ni aide prévue pour les petites. Le fonds industriel de 500 milliards repose sur des « prêts à taux zéro » d'un pôle bancaire encore à nationaliser, et réserver 60 % de la commande publique au made in France se heurte aux règles européennes des marchés publics, que le programme ne propose pas de changer. Sur le logement, la campagne avance deux montants incompatibles : 15 milliards par an sur son site, 200 millions par an dans un entretien du 12 novembre 2026."
     },
     "fiscalite": {
       "measures": [
         {
           "title": "80 milliards de recettes nouvelles par an",
-          "text": "Récolter 80 milliards d'euros de recettes supplémentaires par an en mettant fin aux « cadeaux au grand capital » : rétablissement de l'ISF, suppression de la flat tax, hausse de l'impôt sur les grandes sociétés et lutte contre la fraude et l'évasion fiscales.",
+          "text": "Récolter 80 milliards d'euros de recettes supplémentaires par an en mettant fin aux « cadeaux au grand capital », chiffrés par le candidat à 900 milliards en dix ans.",
+          "source": "franceinfo, 12 novembre 2026 ; meeting d'Avion, 6 décembre 2026",
+          "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-fabien-roussel-propose-la-mise-en-place-de-60-000-policiers-gendarmes-et-douaniers-de-proximite_8279156.html"
+        },
+        {
+          "title": "Rétablissement de l'ISF",
+          "text": "Rétablir l'impôt de solidarité sur la fortune, supprimé en 2018.",
           "source": "franceinfo, 12 novembre 2026",
           "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-fabien-roussel-propose-la-mise-en-place-de-60-000-policiers-gendarmes-et-douaniers-de-proximite_8279156.html"
         },
         {
-          "title": "Héritages : exonération sous 200 000 euros",
-          "text": "Exonérer de droits de succession les héritages inférieurs à 200 000 euros et alourdir l'imposition des plus gros.",
-          "source": "Discours de la Fête de l'Humanité, PCF, 15 septembre 2026",
-          "url": "https://www.pcf.fr/fete_de_lhumanite_2026_discours_de_fabien_roussel"
+          "title": "Fin de la flat tax",
+          "text": "Supprimer le prélèvement forfaitaire unique de 30 % sur les revenus du capital.",
+          "source": "franceinfo, 12 novembre 2026",
+          "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-fabien-roussel-propose-la-mise-en-place-de-60-000-policiers-gendarmes-et-douaniers-de-proximite_8279156.html"
+        },
+        {
+          "title": "Impôt sur les sociétés relevé",
+          "text": "Augmenter l'impôt sur les grandes sociétés.",
+          "source": "franceinfo, 12 novembre 2026",
+          "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-fabien-roussel-propose-la-mise-en-place-de-60-000-policiers-gendarmes-et-douaniers-de-proximite_8279156.html"
         },
         {
           "title": "Cotisations sur les dividendes",
@@ -98,13 +158,25 @@
           "url": "https://www.pcf.fr/fete_de_lhumanite_2026_discours_de_fabien_roussel"
         },
         {
-          "title": "Baisse de la TVA sur l'énergie",
-          "text": "Ramener à 5,5 % la TVA sur le gaz et les carburants, et sur l'électricité en cas de flambée, selon la proposition de loi des députés communistes du 14 avril 2026 ; le site de campagne reprend une baisse de la TVA sur l'énergie sans fixer de taux.",
-          "source": "Proposition de loi n° 2670, Assemblée nationale, 14 avril 2026",
-          "url": "https://www.assemblee-nationale.fr/dyn/opendata/PIONANR5L17B2670.html"
+          "title": "Héritages : exonération sous 200 000 euros",
+          "text": "Exonérer de droits de succession les héritages inférieurs à 200 000 euros et alourdir l'imposition des plus gros.",
+          "source": "Discours de la Fête de l'Humanité, PCF, 15 septembre 2026",
+          "url": "https://www.pcf.fr/fete_de_lhumanite_2026_discours_de_fabien_roussel"
+        },
+        {
+          "title": "TVA à 5,5 % sur gaz et électricité",
+          "text": "Ramener de 20 % à 5,5 % la TVA sur le gaz et l'électricité, l'un des leviers de la baisse de 30 % des factures. La proposition de loi des députés communistes du 14 avril 2026 l'étend aux carburants.",
+          "source": "Site de campagne, actualités, matinale BFMTV-RMC, 7 décembre 2026 ; proposition de loi n° 2670",
+          "url": "https://www.fabienroussel2027.fr/posts"
+        },
+        {
+          "title": "Taxes sur l'essence réduites",
+          "text": "Baisser les taxes sur l'essence, en plus du plafonnement du litre à 1,60 euro.",
+          "source": "Site de campagne, actualités, matinale BFMTV-RMC, 7 décembre 2026",
+          "url": "https://www.fabienroussel2027.fr/posts"
         }
       ],
-      "reading": "Les 80 milliards annoncés ne sont pas ventilés par mesure. En 2022, le candidat promettait un ISF « triplé » et un impôt sur le revenu à 15 tranches ; en 2026, il parle seulement de « rétablir » l'ISF. La baisse de TVA sur l'énergie retire des recettes au moment même où le programme en réclame 80 milliards de plus."
+      "reading": "Les 80 milliards annoncés ne sont pas ventilés entre ISF, flat tax, impôt sur les sociétés et fraude. En 2022, le candidat promettait un ISF « triplé » et un impôt sur le revenu à 15 tranches ; en 2026, il parle seulement de « rétablir » l'ISF. La TVA à 5,5 % sur le gaz et l'électricité et la baisse des taxes sur l'essence retirent des recettes au moment même où le programme en réclame 80 milliards de plus."
     },
     "retraites": {
       "measures": [
@@ -115,8 +187,8 @@
           "url": "https://www.fabienroussel2027.fr/pages/6PvrviL8flP14wf1fPJglI/retraite-a-60-ans"
         },
         {
-          "title": "Financement par les revenus financiers",
-          "text": "Financer les pensions par davantage d'emplois et de salaires, une contribution des revenus financiers des entreprises alignée sur celle des salaires et la fin des exonérations de cotisations.",
+          "title": "Revenus financiers cotisant comme les salaires",
+          "text": "Faire cotiser les revenus financiers des entreprises au même niveau que les salaires, et compter sur plus d'emplois et de meilleurs salaires pour accroître les cotisations.",
           "source": "Site de campagne, mesure « Retraite à 60 ans »",
           "url": "https://www.fabienroussel2027.fr/pages/6PvrviL8flP14wf1fPJglI/retraite-a-60-ans"
         },
@@ -125,16 +197,22 @@
           "text": "Aucun gel des pensions : elles évolueraient au même rythme que l'inflation.",
           "source": "Site de campagne, mesure « Indexation des salaires et des retraites »",
           "url": "https://www.fabienroussel2027.fr/pages/3y5HsW7NY2yUhNpYEyb1xa/indexation-des-salaires-et-des-retraites-sur-l-inflation"
+        },
+        {
+          "title": "Fin des exonérations de cotisations",
+          "text": "Supprimer les exonérations de cotisations sociales pour financer la retraite à 60 ans.",
+          "source": "Site de campagne, mesure « Retraite à 60 ans »",
+          "url": "https://www.fabienroussel2027.fr/pages/6PvrviL8flP14wf1fPJglI/retraite-a-60-ans"
         }
       ],
-      "reading": "La retraite à 60 ans figurait déjà dans « Les Jours heureux » en 2022 ; quatre ans plus tard, ni son coût ni la durée de cotisation exigée ne sont publiés. Le financement repose sur des recettes futures (plus d'emplois, plus de salaires) et sur des cotisations nouvelles des entreprises, qui sont aussi mises à contribution pour l'ISF, l'impôt sur les sociétés et la Sécurité sociale."
+      "reading": "La retraite à 60 ans figurait déjà dans « Les Jours heureux » en 2022 ; quatre ans plus tard, ni son coût ni la durée de cotisation exigée ne sont publiés. Le financement repose sur des recettes futures (plus d'emplois, plus de salaires) et sur la fin des exonérations de cotisations, qui renchérirait d'un coup le travail peu qualifié au moment où le Smic grimpe de 18 %."
     },
     "energie": {
       "measures": [
         {
           "title": "Nationalisation de TotalEnergies",
-          "text": "Nationaliser TotalEnergies et la regrouper avec EDF et Engie dans un pôle public de l'énergie, « Énergie de France », chargé de fixer les prix selon les besoins et non le profit. Le coût du rachat n'est pas chiffré.",
-          "source": "Site de campagne, mesure « Nationalisation de TotalEnergies »",
+          "text": "Nationaliser TotalEnergies et la regrouper avec EDF et Engie dans un pôle public, « Énergie de France ». Les actionnaires détenant jusqu'à 20 000 euros d'actions seraient remboursés à la valeur de leurs titres, les autres recevraient des obligations d'État indexées sur le taux du Livret A.",
+          "source": "Site de campagne, mesure « Nationalisation de TotalEnergies » ; Grand Oral BFMTV-Le Figaro, 28 novembre 2026",
           "url": "https://www.fabienroussel2027.fr/pages/JgoLaLrCL6n086RbfUetD/nationalisation-de-totalenergies"
         },
         {
@@ -156,6 +234,12 @@
           "url": "https://www.fabienroussel2027.fr/pages/3TcFZTwh09md7Y2CNQEMj2/doublement-de-la-production-d-electricite-decarbonee-d-ici-2050"
         },
         {
+          "title": "Deux millions de pompes à chaleur par an",
+          "text": "Sortir du fioul et du gaz pour le chauffage en installant deux millions de pompes à chaleur par an, mesure phare du plan climat du PCF « Empreinte 2050 ».",
+          "source": "Site de campagne, actualités, salon du Made in France, 12 novembre 2026",
+          "url": "https://www.fabienroussel2027.fr/posts?page=2"
+        },
+        {
           "title": "Sortie des énergies fossiles en quinze ans",
           "text": "Planifier la sortie des énergies fossiles dans les quinze prochaines années.",
           "source": "Discours de la Fête de l'Humanité, PCF, 15 septembre 2026",
@@ -166,9 +250,15 @@
           "text": "Plafonner pendant six mois les prix du gaz et des carburants, et les marges des opérateurs, au niveau moyen des douze mois précédant le 1er mars 2026, sous peine d'amendes allant jusqu'à 10 % du chiffre d'affaires mondial.",
           "source": "Proposition de loi n° 2670, Assemblée nationale, 14 avril 2026",
           "url": "https://www.assemblee-nationale.fr/dyn/opendata/PIONANR5L17B2670.html"
+        },
+        {
+          "title": "Profits de guerre rendus illicites",
+          "text": "Rendre illicites les « profits faits sur la guerre » et confisquer ceux de TotalEnergies, au titre d'une « nationalisation sanction ».",
+          "source": "Discours de la Fête de l'Humanité, PCF, 15 septembre 2026",
+          "url": "https://www.pcf.fr/fete_de_lhumanite_2026_discours_de_fabien_roussel"
         }
       ],
-      "reading": "Le nucléaire est le point où Fabien Roussel s'écarte le plus du reste de la gauche, et il a monté d'un cran : six EPR « au minimum » en 2022, 20 EPR2 et 12 petits réacteurs aujourd'hui. Mais le programme promet à la fois la sortie des fossiles en quinze ans et un carburant plafonné à 1,60 euro, et veut racheter un pétrolier coté sans dire combien coûterait l'indemnisation des actionnaires. La baisse de 30 % des factures suppose de quitter le marché européen de l'électricité, ce qu'aucun calendrier ne précise."
+      "reading": "Le nucléaire est le point où Fabien Roussel s'écarte le plus du reste de la gauche, et il a monté d'un cran : six EPR « au minimum » en 2022, 20 EPR2 et 12 petits réacteurs aujourd'hui. Pour TotalEnergies, l'échange des titres des gros actionnaires contre des obligations d'État revient à financer le rachat par la dette publique, sans montant publié, et le programme promet à la fois la sortie des fossiles en quinze ans et un carburant plafonné à 1,60 euro. La baisse de 30 % des factures suppose de quitter le marché européen de l'électricité, ce qu'aucun calendrier ne précise."
     },
     "securite": {
       "measures": [
@@ -200,6 +290,12 @@
           "text": "Adopter une loi intégrale contre les violences sexuelles.",
           "source": "Discours de la Fête de l'Humanité, PCF, 15 septembre 2026",
           "url": "https://www.pcf.fr/fete_de_lhumanite_2026_discours_de_fabien_roussel"
+        },
+        {
+          "title": "Refus de la GPA et de la prostitution",
+          "text": "S'opposer à la gestation pour autrui et à la prostitution.",
+          "source": "Discours de la Fête de l'Humanité, PCF, 15 septembre 2026",
+          "url": "https://www.pcf.fr/fete_de_lhumanite_2026_discours_de_fabien_roussel"
         }
       ],
       "reading": "La sévérité annoncée vise la seule délinquance financière : prison et déchéance civique pour les fraudeurs fiscaux, sans proposition équivalente pour les autres délits. La fin des transactions pénales supprimerait aussi un outil qui permet aujourd'hui à l'État de récupérer rapidement des sommes, alors que la lutte contre la fraude doit financer une partie des 80 milliards."
@@ -219,13 +315,25 @@
           "url": "https://www.fabienroussel2027.fr/pages/1Ni5oujyvBwkMrkTRjSRVv/gel-des-budgets-militaires"
         },
         {
+          "title": "Aucun soldat français en Ukraine",
+          "text": "Refuser l'envoi de militaires français en Ukraine et mettre le poids diplomatique de la France au service d'un accord de paix rapide.",
+          "source": "Site de campagne, actualités, Grand Oral BFMTV-Le Figaro, novembre 2026",
+          "url": "https://www.fabienroussel2027.fr/posts"
+        },
+        {
           "title": "Sortie du marché européen de l'électricité",
           "text": "Quitter le marché européen de l'électricité pour que la France fixe ses prix selon ses propres coûts de production.",
           "source": "Site de campagne, mesure « Baisse de 30 % des prix du gaz et de l'électricité »",
           "url": "https://www.fabienroussel2027.fr/pages/6xDKxBBXCBTEznQxPJm2CE/diminution-de-30-des-prix-du-gaz-et-de-l-electricite"
+        },
+        {
+          "title": "Sanctions contre le gouvernement israélien",
+          "text": "Prendre des sanctions contre le gouvernement israélien, soutenir un État de Palestine aux côtés d'Israël et réclamer la libération de Marwan Barghouti.",
+          "source": "Discours de la Fête de l'Humanité, PCF, 15 septembre 2026",
+          "url": "https://www.pcf.fr/fete_de_lhumanite_2026_discours_de_fabien_roussel"
         }
       ],
-      "reading": "Le candidat qui défend le nucléaire et la réindustrialisation propose de geler la défense et de quitter l'Otan, pendant qu'il appelle à un cessez-le-feu en Ukraine. Sur l'Union européenne elle-même, hors marché de l'électricité, le site de campagne ne dit rien des traités."
+      "reading": "Le candidat qui défend le nucléaire et la réindustrialisation propose de geler la défense et de quitter l'Otan, et refuse tout soldat français en Ukraine, y compris pour garantir un accord de paix qu'il appelle de ses vœux. Sur l'Union européenne elle-même, hors marché de l'électricité, le site de campagne ne dit rien des traités, alors que plusieurs de ses mesures, de la préférence nationale dans la commande publique au prix plafonné de l'électricité, les contredisent."
     },
     "education": {
       "measures": [
@@ -249,7 +357,13 @@
         },
         {
           "title": "Bac sans contrôle continu",
-          "text": "Abroger la réforme du baccalauréat de Jean-Michel Blanquer et supprimer le contrôle continu, et demander davantage de mixité sociale aux écoles privées.",
+          "text": "Abroger la réforme du baccalauréat de Jean-Michel Blanquer et supprimer le contrôle continu.",
+          "source": "franceinfo, 12 novembre 2026",
+          "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-fabien-roussel-propose-la-mise-en-place-de-60-000-policiers-gendarmes-et-douaniers-de-proximite_8279156.html"
+        },
+        {
+          "title": "Plus de mixité sociale dans le privé",
+          "text": "Exiger des écoles privées davantage de mixité sociale, et profiter de la baisse de la natalité pour réduire les effectifs par classe.",
           "source": "franceinfo, 12 novembre 2026",
           "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-fabien-roussel-propose-la-mise-en-place-de-60-000-policiers-gendarmes-et-douaniers-de-proximite_8279156.html"
         }
@@ -335,6 +449,22 @@
     {
       "label": "Public Sénat, programme 2022 « Les Jours heureux »",
       "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-fabien-roussel-presente-180-propositions-pour-une-france-des-jours"
+    },
+    {
+      "label": "Site de campagne, actualités",
+      "url": "https://www.fabienroussel2027.fr/posts"
+    },
+    {
+      "label": "BFMTV, Grand Oral BFMTV-Le Figaro, 28 novembre 2026 (reprise Yahoo)",
+      "url": "https://fr.news.yahoo.com/pays-devenu-d%C3%A9pendant-%C3%A0-cause-210115202.html"
+    },
+    {
+      "label": "Économie Matin, LCI 24 novembre 2026, droits de vote des salariés",
+      "url": "https://www.economiematin.fr/fabien-roussel-droits-vote-salaries-conseils-administration"
+    },
+    {
+      "label": "L'Humanité, 18 novembre 2026 (reprise section PCF de Morlaix)",
+      "url": "https://www.le-chiffon-rouge-morlaix.fr/2026/11/nationalisations-hausse-des-salaires-services-publics-fabien-roussel-en-campagne-le-poing-leve-anthony-cortes-l-humanite-18-novembre-2026.html"
     }
   ],
   "updatedAt": "2026-12-11"
