@@ -425,7 +425,7 @@ export default async function AdminStatsPage() {
                 }))}
               />
             </Card>
-            <div className="grid gap-4 lg:grid-cols-2">
+            <div className="grid gap-4">
               <Card title="Recherches qui amènent des lecteurs" note="7 derniers jours. Google masque une partie des recherches.">
                 <Table
                   head={["Recherche", "Clics", "Impr.", "Pos."]}
@@ -440,13 +440,14 @@ export default async function AdminStatsPage() {
               </Card>
               <Card title="Pages les plus cliquées sur Google" note="7 derniers jours.">
                 <Table
-                  head={["Page", "Clics", "Pos."]}
-                  align={["l", "r", "r"]}
+                  head={["Page", "Clics", "Impr.", "Pos."]}
+                  align={["l", "r", "r", "r"]}
                   rows={gsc.pages.slice(0, 15).map((p) => [
                     <span key="p" className="line-clamp-1">
                       <ArticleLink id={articleIdFromPath(p.page)} titles={titles} fallback={p.page.replace(/^https?:\/\/[^/]+/, "") || "/"} />
                     </span>,
                     n(p.clicks),
+                    n(p.impressions),
                     (p.position ?? 0).toLocaleString("fr-FR", { maximumFractionDigits: 1 }),
                   ])}
                 />
