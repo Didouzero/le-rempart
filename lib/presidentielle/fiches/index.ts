@@ -3,6 +3,7 @@
  * « A. veille/presidentielle/FORMAT.md », plus "updatedAt"), puis l'importer ci-dessous.
  */
 import type { CandidateFiche } from "@/lib/presidentielle/types";
+import fabienRoussel from "./fabien-roussel.json";
 import dominiqueDeVillepin from "./dominique-de-villepin.json";
 import edouardPhilippe from "./edouard-philippe.json";
 import gabrielAttal from "./gabriel-attal.json";
@@ -14,6 +15,7 @@ import jeanLucMelenchon from "./jean-luc-melenchon.json";
 import marineLePen from "./marine-le-pen.json";
 
 const fiches: Record<string, CandidateFiche> = {
+  "fabien-roussel": fabienRoussel as CandidateFiche,
   "dominique-de-villepin": dominiqueDeVillepin as CandidateFiche,
   "edouard-philippe": edouardPhilippe as CandidateFiche,
   "gabriel-attal": gabrielAttal as CandidateFiche,
