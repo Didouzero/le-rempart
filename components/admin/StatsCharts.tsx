@@ -11,7 +11,8 @@ const W = 800;
 const PAD = { top: 12, right: 12, bottom: 26, left: 44 };
 
 function niceMax(v: number): number {
-  if (v <= 0) return 1;
+  // Au moins 2 : avec des petits nombres entiers, la graduation du milieu reste un entier.
+  if (v <= 2) return 2;
   const p = 10 ** Math.floor(Math.log10(v));
   const n = v / p;
   return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10) * p;
@@ -44,7 +45,7 @@ function Frame({
           <g key={t}>
             <line x1={PAD.left} x2={W - PAD.right} y1={y} y2={y} stroke={t === 0 ? CHART.axis : CHART.grid} />
             <text x={PAD.left - 8} y={y + 4} textAnchor="end" fontSize="11" fill={CHART.muted}>
-              {fmt(t)}
+              {t.toLocaleString("fr-FR", { maximumFractionDigits: 1 })}
             </text>
           </g>
         );
