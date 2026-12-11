@@ -23,20 +23,8 @@
     "fiscalite": {
       "measures": [
         {
-          "title": "Déficit à 2,9 % en 2031, gravé dans une loi organique",
-          "text": "Une loi organique fixe la trajectoire des déficits sur la législature, sous le contrôle du Conseil constitutionnel, pour passer à 2,9 % du PIB en 2031. Hypothèse de croissance retenue : 0,8 % les premières années.",
-          "source": "Programme « Réussir à nouveau », propositions 1 et 2",
-          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html"
-        },
-        {
-          "title": "Extinction de toutes les niches en cinq ans",
-          "text": "Une loi « Nuit du Quatre Août » supprime par paliers toutes les niches fiscales et sociales, soit environ 35 milliards d'euros par an, répartis par tiers entre compensation, politiques publiques et réduction du déficit.",
-          "source": "Programme « Réussir à nouveau », proposition 47",
-          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-5.html"
-        },
-        {
           "title": "Neuf impôts au lieu de plus de 400",
-          "text": "Un « big bang fiscal » ramène le système à neuf impôts, dont un impôt sur le revenu progressif, une CSG élargie aux tokens d'IA, une taxe environnementale et une taxe de prévention regroupant les taxes comportementales.",
+          "text": "Un « big bang fiscal » ramène le système à neuf impôts : revenu progressif, impôt unique sur le patrimoine, successions, sociétés, foncier non bâti, TVA, CSG élargie aux tokens d'IA, taxe environnementale et taxe de prévention regroupant les taxes comportementales.",
           "source": "Programme « Réussir à nouveau », proposition 48",
           "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-5.html"
         },
@@ -47,22 +35,40 @@
           "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html"
         },
         {
-          "title": "Héritage : exonéré jusqu'à 1 million, taxé jusqu'à 60 % au-delà",
-          "text": "Successions en ligne directe exonérées jusqu'à un million d'euros, puis taux de 50 à 60 % au-delà d'un et de cinq millions. Le surplus de recettes alimente des comptes bloqués ouverts à chaque naissance.",
+          "title": "Extinction de toutes les niches en cinq ans",
+          "text": "Une loi « Nuit du Quatre Août » supprime par paliers toutes les niches fiscales et sociales, soit environ 35 milliards d'euros par an, répartis par tiers entre compensation, politiques publiques et réduction du déficit.",
+          "source": "Programme « Réussir à nouveau », proposition 47",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-5.html"
+        },
+        {
+          "title": "200 milliards de cotisations transférés sur la CSG",
+          "text": "Plus de 200 milliards d'euros de cotisations sociales non contributives basculent sur la CSG en dix ans : +200 euros nets par mois pour le salaire moyen, plus de 100 euros au salaire minimum, et un gain de compétitivité de 3 % de la masse salariale.",
+          "source": "Programme « Réussir à nouveau », proposition 106",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-12.html"
+        },
+        {
+          "title": "Héritage : jusqu'à 60 % au-delà d'un million",
+          "text": "Successions en ligne directe exonérées jusqu'à un million d'euros, puis taux de 50 à 60 % au-delà d'un et de cinq millions. Le surplus de recettes alimente, à parts égales, des comptes bloqués ouverts à chaque naissance.",
           "source": "Programme « Réussir à nouveau », proposition 9",
           "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html"
         },
         {
-          "title": "200 milliards de cotisations transférés sur la CSG",
-          "text": "Plus de 200 milliards d'euros de cotisations sociales non contributives basculent sur la CSG en dix ans : +200 euros nets par mois pour le salaire moyen, plus de 100 euros au salaire minimum.",
-          "source": "Programme « Réussir à nouveau », proposition 106",
-          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-12.html"
+          "title": "Déficit à 2,9 % en 2031, loi organique",
+          "text": "Une loi organique fixe la trajectoire des déficits sur la législature, sous le contrôle du Conseil constitutionnel, avec des stabilisateurs automatiques, pour passer à 2,9 % du PIB en 2031. Hypothèse de croissance retenue : 0,8 % les premières années.",
+          "source": "Programme « Réussir à nouveau », propositions 1 et 2",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html"
         },
         {
           "title": "Fin des impôts de production",
           "text": "Les impôts de production sont supprimés et intégrés à l'impôt sur les sociétés.",
           "source": "Programme « Réussir à nouveau », proposition 237",
           "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-23.html"
+        },
+        {
+          "title": "Taxe foncière transformée en taxe sur le terrain",
+          "text": "La taxe foncière devient une taxe sur le foncier non bâti, entièrement affectée aux collectivités, qui pourront en moduler le taux, avec une forte péréquation entre communes pour encourager la densification.",
+          "source": "Programme « Réussir à nouveau », propositions 77 et 109",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-8.html"
         },
         {
           "title": "La CSG prélevée sur l'IA",
@@ -77,10 +83,58 @@
           "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-23.html"
         },
         {
-          "title": "100 000 euros transmis sans droits hors de la famille",
-          "text": "Successions et donations à des personnes extérieures à la famille exonérées jusqu'à 100 000 euros par bénéficiaire, contre une taxation actuelle de 60 %.",
+          "title": "100 000 euros transmis sans droits hors famille",
+          "text": "Successions et donations à des personnes extérieures à la famille, hors lien de subordination professionnelle, exonérées jusqu'à 100 000 euros par bénéficiaire, contre une taxation actuelle de 60 %.",
           "source": "Programme « Réussir à nouveau », proposition 172",
           "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-17.html"
+        },
+        {
+          "title": "Crédit d'impôt recherche à deux options",
+          "text": "Le CIR est recentré sur la deeptech : au choix de l'entreprise, un taux nettement plus élevé avec un contrôle approfondi, ou un abattement semi-automatique plus faible qu'aujourd'hui.",
+          "source": "Programme « Réussir à nouveau », proposition 213",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-21.html"
+        },
+        {
+          "title": "Audiovisuel public financé par l'impôt sur le revenu",
+          "text": "Une fraction constante de 4 % du produit de l'impôt sur le revenu est affectée au financement de l'audiovisuel public.",
+          "source": "Programme « Réussir à nouveau », proposition 33",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-3.html"
+        },
+        {
+          "title": "Bailleurs privés : un statut fiscal unique",
+          "text": "Un statut unique du bailleur privé permet l'amortissement fiscal des travaux de construction et de rénovation ; une partie des aides à la pierre supprimées devient participation publique à la production de logements.",
+          "source": "Programme « Réussir à nouveau », proposition 109",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-12.html"
+        },
+        {
+          "title": "Chèque fiscal associatif de 30 euros",
+          "text": "Financé par le redéploiement des niches, il permet à chaque contribuable de diriger 30 euros vers les associations de son choix ou un fonds général citoyen.",
+          "source": "Programme « Réussir à nouveau », proposition 168",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-17.html"
+        },
+        {
+          "title": "Impact des budgets publié décile par décile",
+          "text": "Le Haut Conseil des finances publiques, réformé, mesure l'effet social de chaque loi de finances sur chaque décile de la population.",
+          "source": "Programme « Réussir à nouveau », proposition 11",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html"
+        },
+        {
+          "title": "Commission d'enquête sur la dérive des comptes",
+          "text": "Une commission d'enquête exceptionnelle établit les responsabilités politiques dans la dégradation des comptes publics des dix dernières années et dans les erreurs de prévision des recettes.",
+          "source": "Programme « Réussir à nouveau », proposition 3",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html"
+        },
+        {
+          "title": "Taxe sur les contenus culturels générés par IA",
+          "text": "Une taxation à l'acte des contenus culturels et de divertissement générés par IA alimente un fonds pour la création humaine, à porter à l'échelle européenne.",
+          "source": "Programme « Réussir à nouveau », proposition 245",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-24.html"
+        },
+        {
+          "title": "Taxe sur les billets des grandes salles",
+          "text": "Une taxe sur les billets des grandes salles, festivals lucratifs compris, finance la diffusion des œuvres dans les petites salles de spectacle vivant.",
+          "source": "Programme « Réussir à nouveau », proposition 248",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-24.html"
         }
       ],
       "reading": "Le candidat qui veut rétablir l'ISF est le Premier ministre dont la loi de finances pour 2006 a créé le « bouclier fiscal » : aucun contribuable ne devait payer plus de 60 % de ses revenus en impôts directs, ISF compris. Son programme présente 2005-2007 comme la preuve qu'il sait réduire le déficit, mais sa propre trajectoire n'y revient sous 3 % qu'en 2031. Le transfert de 200 milliards sur la CSG est présenté comme une hausse de salaire, sans le taux de CSG qu'il suppose."
@@ -89,9 +143,15 @@
       "measures": [
         {
           "title": "Un fonds souverain, le « Fonds France »",
-          "text": "Les gestionnaires d'actifs publics sont fusionnés dans un fonds réunissant 1 200 à 1 600 milliards d'euros d'actifs de l'État, chargé de mobiliser 100 milliards supplémentaires pour l'économie réelle.",
-          "source": "Programme « Réussir à nouveau », proposition 186",
+          "text": "Les gestionnaires d'actifs publics sont fusionnés dans un fonds réunissant 1 200 à 1 600 milliards d'euros d'actifs de l'État, chargé de mobiliser 100 milliards supplémentaires pour l'économie réelle, en priorité la réindustrialisation.",
+          "source": "Programme « Réussir à nouveau », propositions 186 et 233",
           "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-19.html"
+        },
+        {
+          "title": "Un euro de participation pour deux de dividendes",
+          "text": "Participation obligatoire dans toutes les entreprises de plus de 50 salariés ; chaque fois que deux euros de dividendes sont versés, un euro va à la participation, dont la moitié aux salaires les plus bas.",
+          "source": "Programme « Réussir à nouveau », proposition 105",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-12.html"
         },
         {
           "title": "Nationaliser les autoroutes",
@@ -100,27 +160,15 @@
           "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-23.html"
         },
         {
-          "title": "Un euro de participation pour deux euros de dividendes",
-          "text": "Participation obligatoire dans toutes les entreprises de plus de 50 salariés ; chaque fois que deux euros de dividendes sont versés, un euro va à la participation, dont la moitié aux salaires les plus bas.",
-          "source": "Programme « Réussir à nouveau », proposition 105",
-          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-12.html"
-        },
-        {
-          "title": "30 % de salariés dans les conseils d'administration",
-          "text": "Les salariés occupent 30 % des sièges des conseils d'administration des entreprises de plus de 1 000 salariés.",
-          "source": "Programme « Réussir à nouveau », proposition 155",
+          "title": "Salaires et SMIC confiés aux partenaires sociaux",
+          "text": "Une Charte des droits sociaux inscrite dans la Constitution réserve aux syndicats et au patronat la durée du travail et la fixation des salaires, y compris la revalorisation annuelle du SMIC.",
+          "source": "Programme « Réussir à nouveau », proposition 153",
           "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-16.html"
         },
         {
           "title": "Aides aux grandes entreprises sous contrat",
-          "text": "Toutes les aides aux entreprises de plus de 1 000 salariés sont conditionnées à des engagements : emploi des seniors et des jeunes, R&D, baisse des émissions, limites aux cessions de titres hors d'Europe.",
+          "text": "Toutes les aides aux entreprises de plus de 1 000 salariés sont conditionnées à des engagements : emploi des seniors, des jeunes et des handicapés, R&D, baisse des émissions, limites aux cessions de titres hors d'Europe.",
           "source": "Programme « Réussir à nouveau », proposition 240",
-          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-23.html"
-        },
-        {
-          "title": "10 milliards de terrains pour l'industrie",
-          "text": "Des foncières publiques régionales, adossées au Fonds France, achètent pour 10 milliards d'euros de terrains industriels pré-autorisés, loués aux industriels par bail emphytéotique.",
-          "source": "Programme « Réussir à nouveau », proposition 232",
           "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-23.html"
         },
         {
@@ -130,39 +178,141 @@
           "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-12.html"
         },
         {
+          "title": "Fonctionnaires : effectifs gelés, point d'indice indexé",
+          "text": "Nombre de fonctionnaires strictement stabilisé dans les trois fonctions publiques, point d'indice réindexé sur l'inflation ; les gains de l'IA et de la simplification sont redéployés vers les agents de terrain.",
+          "source": "Programme « Réussir à nouveau », proposition 63",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-6.html"
+        },
+        {
+          "title": "30 % de salariés dans les conseils d'administration",
+          "text": "Les salariés occupent 30 % des sièges des conseils d'administration des entreprises de plus de 1 000 salariés.",
+          "source": "Programme « Réussir à nouveau », proposition 155",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-16.html"
+        },
+        {
           "title": "Des codes divisés par quatre",
           "text": "Réécriture des codes de l'environnement, de l'urbanisme et du travail selon la « méthode Code Napoléon », pour en diviser le volume par quatre.",
           "source": "Programme « Réussir à nouveau », proposition 49",
           "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-5.html"
         },
         {
-          "title": "Fonctionnaires : effectifs gelés, point d'indice indexé",
-          "text": "Nombre de fonctionnaires strictement stabilisé dans les trois fonctions publiques, point d'indice réindexé sur l'inflation ; les gains de l'IA et de la simplification sont redéployés vers les agents de terrain. L'ENA est rétablie.",
-          "source": "Programme « Réussir à nouveau », propositions 60 et 63",
+          "title": "10 milliards de terrains pour l'industrie",
+          "text": "Des foncières publiques régionales, adossées au Fonds France, achètent pour 10 milliards d'euros de terrains industriels pré-autorisés, loués aux industriels par bail emphytéotique.",
+          "source": "Programme « Réussir à nouveau », proposition 232",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-23.html"
+        },
+        {
+          "title": "Une sécurité sociale professionnelle",
+          "text": "Assurance chômage et service public de l'emploi sont fondus dans une sécurité sociale professionnelle offrant un revenu de transition et un droit à la requalification adossé au CPF.",
+          "source": "Programme « Réussir à nouveau », proposition 158",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-16.html"
+        },
+        {
+          "title": "Adhésion syndicale proposée à chaque embauche",
+          "text": "Tout nouveau salarié se voit proposer l'adhésion à un syndicat représentatif, qu'il peut refuser ; en cas d'adhésion, l'État verse un chèque syndical forfaitaire à l'organisation choisie.",
+          "source": "Programme « Réussir à nouveau », proposition 154",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-16.html"
+        },
+        {
+          "title": "400 000 exploitations familiales maintenues",
+          "text": "Un statut d'exploitation familiale, avec revenu minimum annuel, avantages successoraux, foncière publique et accès à la commande publique en circuit court, vise 400 000 fermes familiales en fin de quinquennat.",
+          "source": "Programme « Réussir à nouveau », proposition 223",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-22.html"
+        },
+        {
+          "title": "Agriculture : 1,5 milliard par an, 20 % bio",
+          "text": "Une stratégie de transformation agricole dotée de 1,5 milliard d'euros supplémentaires par an, et un fonds de transition alimenté par le Fonds France pour atteindre 20 % d'exploitations en bio à la fin du quinquennat.",
+          "source": "Programme « Réussir à nouveau », propositions 222 et 225",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-22.html"
+        },
+        {
+          "title": "Garantie locative universelle obligatoire",
+          "text": "Tout assureur habitation doit couvrir les bailleurs contre les impayés, quel que soit le locataire, par un dispositif assurantiel obligatoire.",
+          "source": "Programme « Réussir à nouveau », proposition 111",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-12.html"
+        },
+        {
+          "title": "150 000 emplois associatifs payés au SMIC",
+          "text": "Une partie des exonérations de charges supprimées finance 150 000 emplois associatifs à temps plein, en contrats de trois ans rémunérés au SMIC.",
+          "source": "Programme « Réussir à nouveau », proposition 170",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-17.html"
+        },
+        {
+          "title": "Réindustrialisation dans 100 territoires pilotes",
+          "text": "Des contrats par bassin engagent les entreprises à embaucher sous 18 mois et les lycées professionnels, CFA et universités à former, avec des financements conditionnés aux résultats.",
+          "source": "Programme « Réussir à nouveau », proposition 234",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-23.html"
+        },
+        {
+          "title": "40 % de femmes parmi les cadres dirigeants",
+          "text": "Au moins 40 % de chaque sexe parmi les cadres dirigeants dès 2028, obligation étendue aux entreprises de 250 salariés et aux établissements publics.",
+          "source": "Programme « Réussir à nouveau », proposition 185",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-18.html"
+        },
+        {
+          "title": "CV anonyme obligatoire dès 50 salariés",
+          "text": "Le CV anonyme devient obligatoire dans les recrutements des entreprises de plus de 50 salariés.",
+          "source": "Programme « Réussir à nouveau », proposition 37",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-3.html"
+        },
+        {
+          "title": "Rétablissement de l'ENA",
+          "text": "L'École nationale d'administration est rétablie, avec une formation permanente commune des hauts fonctionnaires et une épreuve d'écologie scientifique dans les concours.",
+          "source": "Programme « Réussir à nouveau », proposition 60",
           "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-6.html"
         }
       ],
-      "reading": "Aucune baisse du nombre de fonctionnaires : les effectifs sont gelés et le point d'indice réindexé sur l'inflation, sans coût affiché. L'économie dessinée repose sur l'État actionnaire (fonds souverain, autoroutes reprises en régie, foncières publiques) et sur de nouvelles obligations pour les entreprises. En 2006, son contrat première embauche, censé assouplir l'embauche des jeunes, avait été adopté par le 49.3 puis abandonné le 10 avril face à la rue."
+      "reading": "L'économie dessinée repose sur l'État actionnaire (fonds souverain, autoroutes reprises en régie, foncières publiques) et sur de nouvelles obligations pour les entreprises, de la participation imposée aux sièges réservés aux salariés. Le SMIC et la durée du travail seraient confiés aux syndicats et au patronat, et les effectifs de fonctionnaires gelés sans baisse, point d'indice réindexé, sans coût affiché. En 2006, son contrat première embauche, censé assouplir l'embauche des jeunes, avait été adopté par le 49.3 puis abandonné le 10 avril face à la rue."
     },
     "retraites": {
       "measures": [
         {
-          "title": "Un an de concertation, puis référendum en avril 2028",
+          "title": "Un an de concertation, puis référendum en 2028",
           "text": "Pas de réforme imposée : commission d'experts et de citoyens, conférence sociale tripartite, convention citoyenne tirée au sort, débat parlementaire jusqu'en avril 2028, puis référendum.",
           "source": "Programme « Réussir à nouveau », proposition 161",
           "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-16.html"
         },
         {
           "title": "Retraite à points, sans âge légal",
-          "text": "Un étage principal par points, géré par les partenaires sociaux, regroupe le régime général et l'Agirc-Arrco ; chacun part à l'âge qu'il souhaite, la pension dépendant des points, de la valeur du point et de l'espérance de vie selon le métier.",
+          "text": "Chacun part à l'âge qu'il souhaite ; la pension dépend des points acquis, de la valeur du point au départ et de l'espérance de vie à cet âge selon le métier exercé.",
+          "source": "Programme « Réussir à nouveau », proposition 162",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-16.html"
+        },
+        {
+          "title": "Régime général et Agirc-Arrco fusionnés",
+          "text": "L'étage principal, par répartition et financé par cotisations, regroupe le régime général et l'Agirc-Arrco pour les salariés du privé, sous la gestion des partenaires sociaux.",
+          "source": "Programme « Réussir à nouveau », proposition 162",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-16.html"
+        },
+        {
+          "title": "Valeur du point ajustée chaque année",
+          "text": "Les partenaires sociaux fixent chaque année la valeur du point dans une bande prédéterminée, pour équilibrer cotisations et pensions selon l'espérance de vie.",
           "source": "Programme « Réussir à nouveau », proposition 162",
           "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-16.html"
         },
         {
           "title": "Une capitalisation publique de 15 milliards par an",
-          "text": "Un troisième étage par capitalisation publique à rendement fixe verse 15 milliards d'euros par an sur des comptes individuels ouverts auprès du Fonds France, en plus d'un minimum de retraite garanti par l'État.",
+          "text": "Un troisième étage par capitalisation publique à rendement fixe verse 15 milliards d'euros par an sur des comptes individuels ouverts auprès du Fonds France.",
           "source": "Programme « Réussir à nouveau », proposition 162",
           "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-16.html"
+        },
+        {
+          "title": "Un minimum de retraite garanti par l'État",
+          "text": "Un premier étage de solidarité d'État garantit une retraite minimum à chacun.",
+          "source": "Programme « Réussir à nouveau », proposition 162",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-16.html"
+        },
+        {
+          "title": "Pénibilité compensée par des points en plus",
+          "text": "La pénibilité et les écarts d'espérance de vie selon les métiers donnent des points additionnels, financés par un fonds dédié aux avantages non contributifs.",
+          "source": "Programme « Réussir à nouveau », proposition 162",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-16.html"
+        },
+        {
+          "title": "Dividendes des autoroutes versés aux livrets retraite",
+          "text": "Une fois les autoroutes reprises en régie, entre 2031 et 2036, leurs dividendes abondent les livrets personnels de retraite par capitalisation.",
+          "source": "Programme « Réussir à nouveau », proposition 231",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-23.html"
         },
         {
           "title": "Des trimestres pour les bénévoles",
@@ -196,19 +346,13 @@
         {
           "title": "Polices municipales renforcées",
           "text": "Contrats locaux de sécurité rendus obligatoires sous la responsabilité du maire et du préfet, financement pluriannuel, écoles régionales de formation, et compétences de police judiciaire pour les polices municipales quand les maires le demandent.",
-          "source": "Programme « Réussir à nouveau », propositions 38 et 70",
+          "source": "Programme « Réussir à nouveau », propositions 70 et 38",
           "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-7.html"
         },
         {
-          "title": "3 milliards par an contre les violences faites aux femmes",
-          "text": "Une loi de programmation prévoit 3 milliards d'euros par an jusqu'en 2032, avec protection sous 24 heures et logement sous 72 heures pour les victimes en danger.",
+          "title": "3 milliards par an contre les violences sexistes",
+          "text": "Une loi de programmation prévoit 3 milliards d'euros par an jusqu'en 2032 contre les violences faites aux femmes et aux enfants, avec protection sous 24 heures et logement sous 72 heures pour les victimes en danger.",
           "source": "Programme « Réussir à nouveau », proposition 68",
-          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-7.html"
-        },
-        {
-          "title": "Prévention : EPIDE et médiateurs",
-          "text": "5 000 places supplémentaires en EPIDE pour les jeunes décrocheurs et doublement du nombre de médiateurs sociaux dans les quartiers prioritaires.",
-          "source": "Programme « Réussir à nouveau », propositions 71 et 73",
           "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-7.html"
         },
         {
@@ -218,10 +362,82 @@
           "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-6.html"
         },
         {
+          "title": "Prévention : EPIDE et médiateurs",
+          "text": "5 000 places supplémentaires en EPIDE pour les jeunes décrocheurs et doublement du nombre de médiateurs sociaux dans les quartiers prioritaires.",
+          "source": "Programme « Réussir à nouveau », propositions 71 et 73",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-7.html"
+        },
+        {
           "title": "Service militaire volontaire triplé",
-          "text": "Les places en service militaire volontaire passent de 1 600 à 5 000, avec une réserve citoyenne nationale pour renforcer le lien armée-nation.",
+          "text": "Les places en service militaire volontaire passent de 1 600 à 5 000, avec le développement des réserves opérationnelles.",
           "source": "Programme « Réussir à nouveau », proposition 52",
           "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-6.html"
+        },
+        {
+          "title": "Un conseil de sécurité nationale à l'Élysée",
+          "text": "Un Conseil de sécurité nationale régulier, doté d'un conseiller pour la sécurité nationale et de sa propre équipe, analyse en continu les menaces géopolitiques.",
+          "source": "Programme « Réussir à nouveau », proposition 12",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-2.html"
+        },
+        {
+          "title": "Une réserve citoyenne nationale",
+          "text": "Les volontaires, recensés dans un registre communal de compétences et formés aux secours, sont mobilisables en cas de catastrophe, d'accident majeur ou d'attaque extérieure.",
+          "source": "Programme « Réussir à nouveau », proposition 163",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-17.html"
+        },
+        {
+          "title": "Une filière de drones financée par la DGA",
+          "text": "Un instrument de financement discrétionnaire de l'innovation de rupture, géré par la Direction générale de l'armement, soutient notamment l'émergence d'une filière française des drones.",
+          "source": "Programme « Réussir à nouveau », proposition 51",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-6.html"
+        },
+        {
+          "title": "Une direction contre l'espionnage économique",
+          "text": "Création d'une Direction générale de la protection des entreprises contre l'espionnage économique et industriel.",
+          "source": "Programme « Réussir à nouveau », proposition 239",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-23.html"
+        },
+        {
+          "title": "Jamais un adulte seul avec un enfant",
+          "text": "Taux d'encadrement plancher dans le périscolaire interdisant qu'un adulte soit seul avec un enfant de moins de 12 ans, et vérification systématique des antécédents judiciaires des intervenants.",
+          "source": "Programme « Réussir à nouveau », proposition 144",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-15.html"
+        },
+        {
+          "title": "Interdire les armes létales autonomes",
+          "text": "La France porterait à l'ONU un projet d'interdiction de l'usage et du commerce des systèmes d'armes létales autonomes.",
+          "source": "Programme « Réussir à nouveau », proposition 99",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-11.html"
+        },
+        {
+          "title": "Une autorité de sûreté de l'IA",
+          "text": "Créée à partir de l'INESIA, elle évalue les IA de pointe avant et après leur déploiement, avec signalement obligatoire des incidents graves et règles de responsabilité en cas de dommage.",
+          "source": "Programme « Réussir à nouveau », proposition 41",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-4.html"
+        },
+        {
+          "title": "Trois journées de réserve pour les jeunes",
+          "text": "Les jeunes découvrent les réserves opérationnelles trois jours par an, sont invités à s'inscrire dans l'une d'elles et formés aux premiers secours.",
+          "source": "Programme « Réussir à nouveau », proposition 146",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-15.html"
+        },
+        {
+          "title": "Chaîne alimentaire protégée des cyberattaques",
+          "text": "Les infrastructures agroalimentaires stratégiques sont classées opérateurs d'importance vitale, avec l'appui de l'Intérieur et des Armées.",
+          "source": "Programme « Réussir à nouveau », proposition 227",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-22.html"
+        },
+        {
+          "title": "Un référent protection dans chaque établissement",
+          "text": "Chaque école ou collège désigne un coordinateur de bien-être et de protection, indépendant, avec contrôle judiciaire régulier des personnels.",
+          "source": "Programme « Réussir à nouveau », proposition 204",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-20.html"
+        },
+        {
+          "title": "Enregistrements dissimulés interdits",
+          "text": "Les dispositifs d'enregistrement cachés sont interdits et tout enregistrement en cours doit être signalé de manière visible.",
+          "source": "Programme « Réussir à nouveau », proposition 179",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-17.html"
         }
       ],
       "reading": "Le volet sécurité mise sur l'organisation, avec des brigades et une agence antidrogue, et sur la prévention, sans recrutement chiffré de policiers ou de gendarmes. Rien n'y figure sur la justice des mineurs, l'excuse de minorité ou les peines planchers. Les 3,5 % du PIB pour la défense restent conditionnés à la croissance."
@@ -241,14 +457,14 @@
           "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-6.html"
         },
         {
-          "title": "La moitié des centres de rétention pour les étrangers dangereux",
-          "text": "La moitié des centres de rétention administrative est réservée aux étrangers sous OQTF considérés comme un trouble à l'ordre public, avec une sécurité renforcée.",
+          "title": "Centres de rétention réservés aux étrangers dangereux",
+          "text": "La moitié des centres de rétention administrative est réservée aux étrangers sous OQTF considérés comme un trouble à l'ordre public, avec sécurité renforcée et suivi psychologique.",
           "source": "Programme « Réussir à nouveau », proposition 54",
           "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-6.html"
         },
         {
           "title": "Enregistrement biométrique des clandestins",
-          "text": "Un statut d'enregistrement biométrique obligatoire pour les étrangers sans titre de séjour, dont la moitié échapperait aujourd'hui à toute connaissance de l'administration, selon le programme.",
+          "text": "Un statut d'enregistrement biométrique obligatoire pour les étrangers sans titre de séjour, dont la moitié échapperait aujourd'hui à toute connaissance de l'administration, l'autre étant connue par l'AME.",
           "source": "Programme « Réussir à nouveau », proposition 55",
           "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-6.html"
         },
@@ -259,9 +475,21 @@
           "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-6.html"
         },
         {
-          "title": "Intégration pilotée par Matignon et les départements",
-          "text": "Un secrétariat général à l'intégration, placé auprès du Premier ministre, coordonne tous les ministères ; la politique d'intégration et l'apprentissage du français sont décentralisés aux départements.",
-          "source": "Programme « Réussir à nouveau », propositions 58 et 59",
+          "title": "Un secrétariat général à l'intégration à Matignon",
+          "text": "Placé auprès du Premier ministre, il coordonne de manière contraignante tous les ministères chargés de l'accueil, des titres de séjour et de l'intégration.",
+          "source": "Programme « Réussir à nouveau », proposition 58",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-6.html"
+        },
+        {
+          "title": "L'intégration confiée aux départements",
+          "text": "La politique d'intégration et l'apprentissage du français sont décentralisés aux départements, qui reprennent une partie de la mission Immigration, asile et intégration.",
+          "source": "Programme « Réussir à nouveau », proposition 59",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-6.html"
+        },
+        {
+          "title": "Aide au retour par l'investissement local",
+          "text": "Les retours volontaires sont financés sous forme d'aides à l'investissement local de ceux qui rentrent, en lien avec les pays d'origine.",
+          "source": "Programme « Réussir à nouveau », proposition 53",
           "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-6.html"
         },
         {
@@ -277,15 +505,33 @@
       "measures": [
         {
           "title": "Carburant entre 1,75 et 2,50 euros le litre",
-          "text": "Les accises baissent quand le litre dépasse 2,50 euros et montent quand il passe sous 1,75 euro. Le prix du gaz est encadré entre celui de l'électricité et le double.",
+          "text": "Les accises baissent quand le litre dépasse 2,50 euros et montent quand il passe sous 1,75 euro, pour donner un prix durable au carbone.",
           "source": "Programme « Réussir à nouveau », proposition 4",
           "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html"
         },
         {
           "title": "L'électricité au prix de production français",
-          "text": "Des contrats pour différence garantissent aux ménages et aux entreprises, sur 95 % de leur facture, un prix proche du coût de production du parc nucléaire et renouvelable, au lieu du prix de marché européen.",
-          "source": "Programme « Réussir à nouveau », propositions 116 et 236",
+          "text": "Des contrats pour différence garantissent aux ménages, sur 95 % de leur facture, un prix proche du coût de production du parc nucléaire et renouvelable, au lieu du prix de marché européen.",
+          "source": "Programme « Réussir à nouveau », proposition 116",
           "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-12.html"
+        },
+        {
+          "title": "Même prix garanti pour l'industrie",
+          "text": "Les entreprises industrielles accèdent au prix de production du parc français pour 95 % de leur facture d'électricité, par des contrats pour différence de long terme.",
+          "source": "Programme « Réussir à nouveau », proposition 236",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-23.html"
+        },
+        {
+          "title": "Six EPR2, la suite sous condition",
+          "text": "Le programme des six EPR2 est poursuivi, mais les tranches suivantes ne seraient lancées qu'après examen de l'ensemble des coûts et options : « nucléaire et renouvelable contre les énergies fossiles ».",
+          "source": "Programme « Réussir à nouveau », proposition 6",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html"
+        },
+        {
+          "title": "Prix du gaz indexé sur l'électricité",
+          "text": "Le prix du gaz est encadré entre un plancher égal au prix de l'électricité et un plafond égal au double.",
+          "source": "Programme « Réussir à nouveau », proposition 4",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html"
         },
         {
           "title": "Taxes allégées sur la facture d'électricité",
@@ -294,9 +540,15 @@
           "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-12.html"
         },
         {
-          "title": "Six EPR2, la suite sous condition",
-          "text": "Le programme des six EPR2 est poursuivi, mais les tranches suivantes ne seraient lancées qu'après examen de l'ensemble des coûts et options : « nucléaire et renouvelable contre les énergies fossiles ».",
-          "source": "Programme « Réussir à nouveau », proposition 6",
+          "title": "4,5 milliards de plus chaque année pour décarboner",
+          "text": "Le budget d'atténuation et d'adaptation augmente d'environ 4,5 milliards d'euros par an, en finançant les tonnes de CO2 évitées à moins de 200 euros, financé par la taxe carbone et le Fonds France.",
+          "source": "Programme « Réussir à nouveau », proposition 8",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html"
+        },
+        {
+          "title": "Neutralité carbone dans la Constitution",
+          "text": "Neutralité carbone en 2050 et empreinte limitée à 2 tonnes équivalent CO2 par habitant, inscrites dans la Charte de l'environnement.",
+          "source": "Programme « Réussir à nouveau », proposition 5",
           "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html"
         },
         {
@@ -306,16 +558,52 @@
           "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-12.html"
         },
         {
-          "title": "Neutralité carbone dans la Constitution",
-          "text": "Neutralité carbone en 2050 et empreinte limitée à 2 tonnes équivalent CO2 par habitant, inscrites dans la Charte de l'environnement.",
-          "source": "Programme « Réussir à nouveau », proposition 5",
-          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html"
-        },
-        {
           "title": "Un million de voitures électriques en leasing social",
           "text": "Un million de véhicules électriques compacts en leasing social sur le quinquennat, avec une tranche ouverte aux revenus intermédiaires.",
           "source": "Programme « Réussir à nouveau », proposition 114",
           "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-12.html"
+        },
+        {
+          "title": "Carte mobilité de 100 euros à la campagne",
+          "text": "Distribuée par les maires des communes de moins de 3 500 habitants, sous conditions de ressources, elle vaut un plein d'essence dans les stations du bassin de vie.",
+          "source": "Programme « Réussir à nouveau », proposition 112",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-12.html"
+        },
+        {
+          "title": "Loi de programmation énergie liée au budget",
+          "text": "Une loi de programmation de l'énergie et une trajectoire carbone sont adossées à la loi de finances pluriannuelle, contrôlées par le Haut Conseil des finances publiques.",
+          "source": "Programme « Réussir à nouveau », proposition 7",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html"
+        },
+        {
+          "title": "Réseaux modernisés, gaz démantelé",
+          "text": "Une stratégie « Grands réseaux » financée par le Fonds France et l'Europe modernise électricité, bornes de recharge et eau, et planifie le démantèlement ou la reconversion du réseau de gaz.",
+          "source": "Programme « Réussir à nouveau », proposition 250",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-25.html"
+        },
+        {
+          "title": "Factures allégées près des grands équipements",
+          "text": "Un versement territorial rémunère les riverains des grands équipements énergétiques ou de calcul par une baisse de facture ou des services gratuits.",
+          "source": "Programme « Réussir à nouveau », proposition 256",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-25.html"
+        },
+        {
+          "title": "Des « voitures communales » électriques",
+          "text": "Aide à l'achat de véhicules électriques par les communes pour des trajets partagés avec conducteurs bénévoles, et taxis collectifs en zone rurale.",
+          "source": "Programme « Réussir à nouveau », proposition 115",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-12.html"
+        },
+        {
+          "title": "Quotas mondiaux de production d'énergies fossiles",
+          "text": "La France soutiendrait une organisation internationale réunissant producteurs et consommateurs, qui fixerait des niveaux de production annuels en baisse.",
+          "source": "Programme « Réussir à nouveau », proposition 95",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-11.html"
+        },
+        {
+          "title": "Coût énergétique de l'IA affiché",
+          "text": "Les fournisseurs d'IA doivent communiquer au consommateur le coût énergétique des tokens consommés.",
+          "source": "Programme « Réussir à nouveau », proposition 42",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-4.html"
         }
       ],
       "reading": "Le plafond à 2,50 euros a sa contrepartie : sous 1,75 euro, la taxe monte pour maintenir le prix, et l'automobiliste ne profite plus des baisses du pétrole. Au-delà des six EPR2 déjà prévus, la relance du nucléaire est suspendue à une nouvelle évaluation. Le coût des contrats pour différence et des suppressions de taxes n'est pas chiffré."
@@ -335,6 +623,18 @@
           "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-10.html"
         },
         {
+          "title": "Ukraine : soutien durable, adhésion graduelle",
+          "text": "Pérennisation du soutien financier et militaire à l'Ukraine et cadre de rapprochement avec l'UE fondé sur une adhésion « à droits graduels ».",
+          "source": "Programme « Réussir à nouveau », proposition 98",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-11.html"
+        },
+        {
+          "title": "Une IA européenne à 400 milliards",
+          "text": "Un consortium européen d'IA souveraine, doté d'un milliard d'euros par État membre puis d'emprunts européens, viserait une capacité d'au moins 400 milliards en cinq ans.",
+          "source": "Programme « Réussir à nouveau », proposition 39",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-4.html"
+        },
+        {
           "title": "« Buy European Act »",
           "text": "La commande publique est orientée selon des critères de souveraineté et de durabilité.",
           "source": "Programme « Réussir à nouveau », proposition 91",
@@ -343,25 +643,61 @@
         {
           "title": "Taxe carbone aux frontières étendue",
           "text": "Extension et relèvement progressifs du mécanisme d'ajustement carbone aux frontières de l'UE, à proposer aussi pour les modèles d'IA étrangers.",
-          "source": "Programme « Réussir à nouveau », propositions 43 et 90",
+          "source": "Programme « Réussir à nouveau », propositions 90 et 43",
           "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-10.html"
-        },
-        {
-          "title": "Une DARPA et une IA européennes",
-          "text": "Une agence européenne d'innovation de défense (IA, drones, quantique, spatial) et un consortium européen d'IA souveraine doté d'un milliard d'euros par État membre.",
-          "source": "Programme « Réussir à nouveau », propositions 39 et 89",
-          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-4.html"
-        },
-        {
-          "title": "Ukraine : soutien durable, adhésion graduelle",
-          "text": "Pérennisation du soutien financier et militaire à l'Ukraine et cadre de rapprochement avec l'UE fondé sur une adhésion « à droits graduels ».",
-          "source": "Programme « Réussir à nouveau », proposition 98",
-          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-11.html"
         },
         {
           "title": "Israël : l'accord d'association sous condition",
           "text": "Une conférence pour la paix en Palestine dès 2027, et le maintien de l'accord d'association UE-Israël conditionné à des avancées concrètes.",
           "source": "Programme « Réussir à nouveau », proposition 97",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-11.html"
+        },
+        {
+          "title": "Une DARPA européenne",
+          "text": "Une agence européenne d'innovation de défense, à pilotage pluriannuel autonome, couvrant IA, drones, quantique, spatial et biotechnologies.",
+          "source": "Programme « Réussir à nouveau », proposition 89",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-10.html"
+        },
+        {
+          "title": "Une agence mondiale de l'IA",
+          "text": "Un traité soumis à l'ONU créerait une agence internationale de l'IA, sur le modèle de l'AIEA, avec pouvoirs d'inspection, à acter au sommet de Genève en juin 2027.",
+          "source": "Programme « Réussir à nouveau », proposition 93",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-11.html"
+        },
+        {
+          "title": "Aide au développement à 0,7 % du PIB",
+          "text": "L'aide publique au développement serait portée durablement à 0,7 % du PIB.",
+          "source": "Programme « Réussir à nouveau », proposition 101",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-11.html"
+        },
+        {
+          "title": "Un marché européen du quantique",
+          "text": "Achats mutualisés de semi-conducteurs quantiques et marché européen du quantique avec les partenaires de l'Union.",
+          "source": "Programme « Réussir à nouveau », proposition 40",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-4.html"
+        },
+        {
+          "title": "Un « Erasmus mondial de la culture »",
+          "text": "10 000 mobilités par an d'ici 2030 et un fonds européen de la création alimenté par des prélèvements sur les plateformes, les maisons de ventes et les moteurs d'IA.",
+          "source": "Programme « Réussir à nouveau », proposition 103",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-11.html"
+        },
+        {
+          "title": "Un statut européen de l'artiste",
+          "text": "Portabilité intégrale des droits sociaux des artistes entre pays de l'Union et temps de création reconnu comme temps de travail.",
+          "source": "Programme « Réussir à nouveau », proposition 92",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-10.html"
+        },
+        {
+          "title": "Un nouveau traité de l'Espace",
+          "text": "Prolonger le traité de 1967 : non-militarisation de l'espace et corps célestes définis comme biens communs de l'humanité.",
+          "source": "Programme « Réussir à nouveau », proposition 96",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-11.html"
+        },
+        {
+          "title": "Déclaration des droits cognitifs en 2028",
+          "text": "Une déclaration universelle des droits cognitifs serait signée au Palais de Chaillot le 10 décembre 2028, sous l'égide de l'ONU et de l'Unesco.",
+          "source": "Programme « Réussir à nouveau », proposition 94",
           "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-11.html"
         }
       ],
@@ -376,15 +712,15 @@
           "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-3.html"
         },
         {
-          "title": "Rattraper la moyenne européenne de magistrats",
-          "text": "Recrutement accéléré pour atteindre en dix ans la moyenne européenne de magistrats par habitant, et juges de paix bénévoles pour les litiges de proximité.",
-          "source": "Programme « Réussir à nouveau », proposition 18",
-          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-3.html"
-        },
-        {
           "title": "Plus de peine sans exécution",
           "text": "Incarcérations courtes systématisées dans des centres pénitentiaires à sécurité réduite, places de semi-liberté et bracelet électronique en complément.",
           "source": "Programme « Réussir à nouveau », proposition 28",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-3.html"
+        },
+        {
+          "title": "Rattraper la moyenne européenne de magistrats",
+          "text": "Recrutement accéléré pour atteindre en dix ans la moyenne européenne de magistrats par habitant, et juges de paix bénévoles pour les litiges de proximité.",
+          "source": "Programme « Réussir à nouveau », proposition 18",
           "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-3.html"
         },
         {
@@ -394,9 +730,15 @@
           "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-3.html"
         },
         {
-          "title": "Un parquet national des violences faites aux femmes et aux enfants",
+          "title": "Un parquet national des violences intrafamiliales",
           "text": "Politique pénale concentrée sur les violences sexuelles, le narcotrafic, la délinquance des mineurs et la corruption, avec un parquet national dédié aux violences faites aux femmes et aux enfants.",
           "source": "Programme « Réussir à nouveau », propositions 25 et 69",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-3.html"
+        },
+        {
+          "title": "Les plateformes responsables comme des éditeurs",
+          "text": "L'Arcom pourrait suspendre la diffusion de contenus, et les réseaux sociaux deviendraient responsables en tant qu'éditeurs de leurs contenus publics.",
+          "source": "Programme « Réussir à nouveau », proposition 29",
           "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-3.html"
         },
         {
@@ -418,10 +760,70 @@
           "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-3.html"
         },
         {
-          "title": "Les plateformes responsables comme des éditeurs",
-          "text": "L'Arcom pourrait suspendre la diffusion de contenus, et les réseaux sociaux deviendraient responsables en tant qu'éditeurs de leurs contenus publics.",
-          "source": "Programme « Réussir à nouveau », proposition 29",
+          "title": "Le Défenseur des droits pourra sanctionner",
+          "text": "Il infligerait des sanctions financières aux auteurs de discriminations à l'emploi, au logement, aux services ou aux soins.",
+          "source": "Programme « Réussir à nouveau », proposition 36",
           "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-3.html"
+        },
+        {
+          "title": "Un juge professionnel aux prud'hommes",
+          "text": "Chaque formation prud'homale comprendrait un juge professionnel aux côtés de deux conseillers syndicaux et patronaux.",
+          "source": "Programme « Réussir à nouveau », proposition 22",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-3.html"
+        },
+        {
+          "title": "Aide juridictionnelle élargie",
+          "text": "Les plafonds de ressources et le barème de l'aide juridictionnelle sont relevés.",
+          "source": "Programme « Réussir à nouveau », proposition 20",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-3.html"
+        },
+        {
+          "title": "Une commission Stasi sur l'antisémitisme et le racisme",
+          "text": "Une commission des sages travaille sur le cadre juridique de la lutte contre l'antisémitisme, le racisme et l'islamophobie, avec des lignes directrices pour l'Éducation nationale.",
+          "source": "Programme « Réussir à nouveau », proposition 35",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-3.html"
+        },
+        {
+          "title": "Le juge aux affaires familiales averti",
+          "text": "Toute mise en cause ou condamnation d'un parent pour violences sur son enfant est notifiée automatiquement au juge aux affaires familiales.",
+          "source": "Programme « Réussir à nouveau », proposition 143",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-15.html"
+        },
+        {
+          "title": "HATVP : sanctions sur le pantouflage",
+          "text": "La Haute Autorité pour la transparence de la vie publique pourra sanctionner seule certaines mobilités irrégulières, et l'entreprise qui recrute illégalement un agent public commettra un délit.",
+          "source": "Programme « Réussir à nouveau », propositions 64 et 65",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-6.html"
+        },
+        {
+          "title": "Une juridiction pour l'eau, l'air et le sol",
+          "text": "Une juridiction spécialisée traite les contentieux des biens communs, en réunissant chambres administratives, civiles et pénales.",
+          "source": "Programme « Réussir à nouveau », proposition 23",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-3.html"
+        },
+        {
+          "title": "Audit citoyen de l'audiovisuel public",
+          "text": "Une commission citoyenne permanente, représentative de la population, audite les politiques éditoriales de Radio France, France Télévisions et de l'audiovisuel extérieur.",
+          "source": "Programme « Réussir à nouveau », proposition 34",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-3.html"
+        },
+        {
+          "title": "Concentration des médias plafonnée",
+          "text": "Les seuils de concentration sectoriels des entreprises multimédias sont refondus.",
+          "source": "Programme « Réussir à nouveau », proposition 32",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-3.html"
+        },
+        {
+          "title": "Défilement infini interdit",
+          "text": "Les algorithmes de défilement infini qui captent l'attention, notamment des jeunes, sont interdits.",
+          "source": "Programme « Réussir à nouveau », proposition 243",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-24.html"
+        },
+        {
+          "title": "Enquête indépendante sur l'adoption internationale",
+          "text": "Reconnaissance des dérives de l'adoption internationale, enquête indépendante sur les pratiques illicites et interlocuteur public unique pour les adoptés en quête de leurs origines.",
+          "source": "Programme « Réussir à nouveau », proposition 137",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-14.html"
         }
       ],
       "reading": "Le procureur général élu retirerait au gouvernement la conduite de la politique pénale, sans que soit précisé qui l'élit ni devant qui il répond. Contre l'inexécution des peines, le programme mise sur des centres à sécurité réduite et le bracelet électronique, sans nombre de places de prison. Le rattrapage des effectifs de magistrats est étalé sur dix ans, sans chiffre de recrutement."
@@ -435,21 +837,15 @@
           "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-20.html"
         },
         {
-          "title": "Enseignants revalorisés d'au moins 10 %",
-          "text": "Revalorisation des métiers pédagogiques d'au moins 10 % et conférence sociale sur leur transformation.",
-          "source": "Programme « Réussir à nouveau », proposition 189",
-          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-20.html"
-        },
-        {
           "title": "+20 points en maths et en lecture",
           "text": "Chantier présidentiel pour remonter de 20 points, l'équivalent d'une année de scolarité, les résultats en mathématiques et en compréhension de l'écrit d'ici la fin du quinquennat.",
           "source": "Programme « Réussir à nouveau », proposition 200",
           "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-20.html"
         },
         {
-          "title": "Téléphones interdits, IA dosée",
-          "text": "Interdiction effective des portables dans les établissements et exposition des enfants à l'IA graduée selon l'âge.",
-          "source": "Programme « Réussir à nouveau », proposition 193",
+          "title": "Enseignants revalorisés d'au moins 10 %",
+          "text": "Revalorisation des métiers pédagogiques d'au moins 10 % et conférence sociale sur leur transformation.",
+          "source": "Programme « Réussir à nouveau », proposition 189",
           "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-20.html"
         },
         {
@@ -459,15 +855,57 @@
           "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-20.html"
         },
         {
+          "title": "Téléphones interdits, IA dosée",
+          "text": "Interdiction effective des portables dans les établissements et exposition des enfants à l'IA graduée selon l'âge.",
+          "source": "Programme « Réussir à nouveau », proposition 193",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-20.html"
+        },
+        {
           "title": "Moyens selon l'indice social des élèves",
           "text": "Les moyens de l'éducation prioritaire suivent l'indice de position sociale des élèves plutôt que des zonages, et la taille des classes en dépend.",
           "source": "Programme « Réussir à nouveau », proposition 195",
           "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-20.html"
         },
         {
+          "title": "Frais d'inscription universitaires relevés, paiement différé",
+          "text": "Sur projet d'établissement, les universités pourront relever leurs frais d'inscription, payés plus tard par l'étudiant sur ses impôts, de façon échelonnée et conditionnelle.",
+          "source": "Programme « Réussir à nouveau », proposition 206",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-21.html"
+        },
+        {
+          "title": "400 euros par mois pour les 18-25 ans",
+          "text": "Des bourses d'autonomie pluriannuelles de 400 euros mensuels, sur projet d'études ou d'entreprise, remboursables à taux zéro via l'impôt selon les revenus futurs.",
+          "source": "Programme « Réussir à nouveau », proposition 147",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-15.html"
+        },
+        {
+          "title": "Des auxiliaires d'enseignement",
+          "text": "Des auxiliaires formés, sous l'autorité d'un enseignant, assurent tutorat et remédiation, avec la perspective de devenir enseignants après dix à quinze ans.",
+          "source": "Programme « Réussir à nouveau », proposition 191",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-20.html"
+        },
+        {
+          "title": "Chefs d'établissement élus, à titre d'essai",
+          "text": "Expérimentation dans le secondaire : le rectorat propose une liste, le conseil pédagogique de l'établissement élit le chef d'établissement.",
+          "source": "Programme « Réussir à nouveau », proposition 192",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-20.html"
+        },
+        {
           "title": "Internats d'excellence pour l'artisanat et l'industrie",
-          "text": "Des internats d'excellence dédiés aux métiers artisanaux et industriels, et des filières d'excellence réservées aux bacheliers professionnels.",
-          "source": "Programme « Réussir à nouveau », propositions 198 et 202",
+          "text": "Des internats d'excellence dédiés aux métiers artisanaux et industriels.",
+          "source": "Programme « Réussir à nouveau », proposition 198",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-20.html"
+        },
+        {
+          "title": "Filières d'excellence réservées aux bacheliers professionnels",
+          "text": "Des filières techniques d'excellence (cuisine, artisanat d'art, chaudronnerie) sont réservées aux titulaires d'un bac professionnel.",
+          "source": "Programme « Réussir à nouveau », proposition 202",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-20.html"
+        },
+        {
+          "title": "Futurs enseignants recrutés dès le bac",
+          "text": "Des cursus de présélection des enseignants dès le bac, réservés aux boursiers, avec recrutement à bac+3 et validation d'un niveau master.",
+          "source": "Programme « Réussir à nouveau », proposition 197",
           "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-20.html"
         },
         {
@@ -475,9 +913,45 @@
           "text": "100 heures de pratique artistique par an, 30 minutes quotidiennes d'activité physique effectives et 5 000 artistes en résidence, d'abord en zone rurale et dans les quartiers prioritaires.",
           "source": "Programme « Réussir à nouveau », proposition 199",
           "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-20.html"
+        },
+        {
+          "title": "Parcoursup réduit à une aide à la décision",
+          "text": "La plateforme devient un outil au service des conseillers d'orientation, avec un accompagnement personnalisé.",
+          "source": "Programme « Réussir à nouveau », proposition 196",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-20.html"
+        },
+        {
+          "title": "Emploi ou formation garantis aux 18-25 ans",
+          "text": "Tout jeune ni en emploi, ni en études, ni en formation se voit garantir un emploi ou une formation, avec les collectivités, les associations et les missions locales.",
+          "source": "Programme « Réussir à nouveau », proposition 148",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-15.html"
+        },
+        {
+          "title": "Recherche : 5 milliards de plus par an",
+          "text": "Un plan centré sur les universités mobilise 5 milliards d'euros de crédits annuels en fin de quinquennat pour atteindre 3 % du PIB de dépense de R&D.",
+          "source": "Programme « Réussir à nouveau », proposition 206",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-21.html"
+        },
+        {
+          "title": "Un enseignant référent pour l'inclusion",
+          "text": "Dans chaque établissement, un enseignant référent formé pilote l'inclusion et le déploiement des AESH, avec des personnels pérennes.",
+          "source": "Programme « Réussir à nouveau », propositions 140 et 205",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-14.html"
+        },
+        {
+          "title": "2 500 doctorants en entreprise",
+          "text": "Jusqu'à 2 500 contrats CIFRE, notamment dans les secteurs de la réindustrialisation.",
+          "source": "Programme « Réussir à nouveau », proposition 211",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-21.html"
+        },
+        {
+          "title": "Un « Parcours humaniste » jusqu'à la majorité",
+          "text": "Éducation aux émotions, au corps, à la coopération et à la responsabilité, portée par l'école, les familles, les associations et les clubs.",
+          "source": "Programme « Réussir à nouveau », proposition 203",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-20.html"
         }
       ],
-      "reading": "Le privé sous contrat verrait son financement public modulé selon le profil social de ses élèves, une contrainte nouvelle pour l'école libre. Les 10 % de revalorisation et le budget maintenu malgré la baisse des effectifs ne sont pas chiffrés en milliards. L'objectif de 20 points en maths et en lecture n'est assorti d'aucune mesure sur la discipline ni sur l'autorité des enseignants."
+      "reading": "Le privé sous contrat verrait son financement public modulé selon le profil social de ses élèves, une contrainte nouvelle pour l'école libre. Les 10 % de revalorisation, le budget maintenu malgré la baisse des effectifs et les 5 milliards de plus pour la recherche ne sont pas compensés par des économies identifiées. L'objectif de 20 points en maths et en lecture n'est assorti d'aucune mesure sur la discipline ni sur l'autorité des enseignants."
     },
     "sante": {
       "measures": [
@@ -489,7 +963,7 @@
         },
         {
           "title": "+50 % pour la prévention",
-          "text": "Les dépenses de prévention augmentent de 50 % sur le quinquennat, avec des rendez-vous de prévention par âge et des interdictions de publicité renforcées.",
+          "text": "Les dépenses de prévention augmentent de 50 % sur le quinquennat, avec des rendez-vous de prévention par âge et des interdictions de publicité renforcées, notamment sur l'alimentation.",
           "source": "Programme « Réussir à nouveau », proposition 124",
           "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-13.html"
         },
@@ -526,13 +1000,79 @@
         {
           "title": "Santé mentale des jeunes",
           "text": "Rendez-vous annuel chez un psychologue aux âges clés, et prise en charge intégrale de 20 à 33 séances par an pour les enfants victimes de violences.",
-          "source": "Programme « Réussir à nouveau », propositions 143 et 145",
+          "source": "Programme « Réussir à nouveau », propositions 145 et 143",
           "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-15.html"
         },
         {
           "title": "Handicap : fin de la barrière des 60 ans",
           "text": "La prestation de compensation du handicap est refondue, sans limite d'âge à 60 ans et avec une prestation propre aux enfants.",
           "source": "Programme « Réussir à nouveau », proposition 138",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-14.html"
+        },
+        {
+          "title": "Un statut pour les 11 millions d'aidants",
+          "text": "Définition de l'aidant dans le code du travail, reconnaissance de « travailleur aidant » sur le modèle du travailleur handicapé, et dispositif pour le demi-million de jeunes aidants.",
+          "source": "Programme « Réussir à nouveau », proposition 131",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-14.html"
+        },
+        {
+          "title": "Un référent pour chaque malade chronique",
+          "text": "Parcours de soins coordonnés pour les principales maladies chroniques et référent personnel pour les patients en affection de longue durée.",
+          "source": "Programme « Réussir à nouveau », proposition 123",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-13.html"
+        },
+        {
+          "title": "Sport sur ordonnance remboursé",
+          "text": "L'activité physique adaptée prescrite aux malades et aux personnes en perte d'autonomie est remboursée.",
+          "source": "Programme « Réussir à nouveau », proposition 175",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-17.html"
+        },
+        {
+          "title": "Trois rendez-vous autour de la naissance",
+          "text": "La PMI est relancée avec trois rendez-vous (grossesse, naissance, 6 mois) pour repérer la dépression post-partum et les violences conjugales.",
+          "source": "Programme « Réussir à nouveau », proposition 141",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-15.html"
+        },
+        {
+          "title": "Santé des femmes : une plateforme nationale",
+          "text": "Plateforme numérique et téléphonique et campagne nationale sur la santé cardiaque des femmes, la ménopause, l'endométriose et les troubles hormonaux.",
+          "source": "Programme « Réussir à nouveau », proposition 127",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-13.html"
+        },
+        {
+          "title": "Un institut de santé environnementale",
+          "text": "Il étudie l'effet des pollutions et des pesticides sur la santé, en libre accès, avec publication obligatoire des liens entre laboratoires publics et entreprises.",
+          "source": "Programme « Réussir à nouveau », proposition 218",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-22.html"
+        },
+        {
+          "title": "Allocation d'autonomie pour les jeunes de l'ASE",
+          "text": "Les jeunes placés de 18 à 25 ans reçoivent une allocation fléchée vers le logement et la formation, avec un référent durable.",
+          "source": "Programme « Réussir à nouveau », proposition 136",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-14.html"
+        },
+        {
+          "title": "Bâtiments publics accessibles d'ici 2035",
+          "text": "Accessibilité des services publics essentiels d'ici 2029 et de tous les bâtiments publics d'ici 2035.",
+          "source": "Programme « Réussir à nouveau », proposition 139",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-14.html"
+        },
+        {
+          "title": "30 000 places d'hébergement",
+          "text": "30 000 places d'hébergement pour une stratégie « logement d'abord » en faveur des plus pauvres.",
+          "source": "Programme « Réussir à nouveau », proposition 133",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-14.html"
+        },
+        {
+          "title": "Un référent pour les plus de 75 ans",
+          "text": "Un référent personnel permanent pour toute personne à besoins spécifiques : plus de 75 ans, handicap, affection de longue durée, jeunes vulnérables.",
+          "source": "Programme « Réussir à nouveau », proposition 130",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-14.html"
+        },
+        {
+          "title": "Familles d'accueil formées et certifiées",
+          "text": "Le recrutement des familles d'accueil de l'aide sociale à l'enfance est rénové, avec formation et certification obligatoires.",
+          "source": "Programme « Réussir à nouveau », proposition 135",
           "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-14.html"
         }
       ],
@@ -547,7 +1087,7 @@
     },
     {
       "theme": "retraites",
-      "label": "Âge libre, référendum en 2028",
+      "label": "Âge libre, référendum 2028",
       "tone": "flou"
     },
     {
