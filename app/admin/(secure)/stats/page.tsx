@@ -8,25 +8,16 @@ import {
   liveCounts,
   parisDay,
   parisHour,
-  type AudienceSource,
+  AUDIENCE_SOURCES,
+  SOURCE_LABEL,
 } from "@/lib/audience";
 import { articleIdFromPath, readGa4Kpi, readGscKpi, type GscRow } from "@/lib/kpi";
-import { AutoRefresh, ColumnChart, LineChart } from "@/components/admin/StatsCharts";
-import { CHART } from "@/lib/chart-colors";
+import { AutoRefresh, ColumnChart, LineChart, StackedColumnChart } from "@/components/admin/StatsCharts";
+import { CHART, SOURCE_COLOR, UNKNOWN_SOURCE_COLOR } from "@/lib/chart-colors";
 
 export const dynamic = "force-dynamic";
 
-/* Couleur de chaque provenance, fixe (jamais selon le rang). */
-const SOURCE_COLOR: Record<AudienceSource, string> = {
-  google: "#257de0",
-  facebook: "#f47230",
-  x: "#00b894",
-  telegram: "#f2a600",
-  ia: "#ee7fac",
-  "autres-moteurs": "#008a17",
-  "autres-sites": "#6a4ce2",
-  direct: "#9a9a9a",
-};
+
 
 const nf = new Intl.NumberFormat("fr-FR");
 const n = (v: number) => nf.format(Math.round(v));
@@ -286,16 +277,22 @@ export default async function AdminStatsPage() {
           />
           <Tile label="Pages vues aujourd'hui" value={n(todaySum.pageViews)} />
         </div>
-        <Card title="Aujourd'hui, heure par heure" note="Visites commencées dans l'heure. Survoler une colonne pour le détail.">
-          <ColumnChart
-            title="Visites par heure aujourd'hui"
-            color={CHART.audience}
+        <Card title="Aujourd'hui, heure par heure" note="Visites commencées dans l'heure, par provenance. Survoler une colonne pour le détail.">
+          <StackedColumnChart
+            title="Visites par heure et par provenance aujourd'hui"
             every={2}
-            points={hoursToday.map((h) => ({
-              label: `${h.hour}h`,
-              value: h.visits,
-              tip: `${h.hour}h–${h.hour + 1}h : ${n(h.visits)} visites, ${n(h.pageViews)} pages vues`,
-            }))}
+            series={[
+              ...AUDIENCE_SOURCES.map((key) => ({ key, label: SOURCE_LABEL[key], color: SOURCE_COLOR[key] })),
+              { key: "inconnue", label: "Provenance non enregistrée", color: UNKNOWN_SOURCE_COLOR },
+            ]}
+            columns={hoursToday.map((h) => {
+              const known = Object.values(h.bySource).reduce((a, v) => a + (v ?? 0), 0);
+              return {
+                label: `${h.hour}h`,
+                values: { ...h.bySource, inconnue: Math.max(h.visits - known, 0) },
+                tip: `${h.hour}h–${h.hour + 1}h : ${n(h.visits)} visites, ${n(h.pageViews)} pages vues`,
+              };
+            })}
           />
         </Card>
         {todaySum.bySource.length > 0 && (

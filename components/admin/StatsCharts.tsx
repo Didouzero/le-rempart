@@ -211,3 +211,102 @@ export function AutoRefresh({ seconds = 30, renderedAt }: { seconds?: number; re
     </span>
   );
 }
+
+export type StackSeries = { key: string; label: string; color: string };
+export type StackColumn = { label: string; values: Record<string, number>; tip?: string };
+
+/** Colonnes empilées (une couleur par série), légende et infobulle détaillée au survol. */
+export function StackedColumnChart({
+  columns,
+  series,
+  height = 220,
+  every = 1,
+  title,
+}: {
+  columns: StackColumn[];
+  series: StackSeries[];
+  height?: number;
+  every?: number;
+  title: string;
+}) {
+  const [hover, setHover] = useState<number | null>(null);
+  const totals = columns.map((c) => series.reduce((a, s) => a + (c.values[s.key] ?? 0), 0));
+  const max = niceMax(Math.max(...totals, 0));
+  const plotH = height - PAD.top - PAD.bottom;
+  const step = (W - PAD.left - PAD.right) / Math.max(columns.length, 1);
+  const barW = Math.max(step - 2, 1);
+  const used = series.filter((s) => columns.some((c) => (c.values[s.key] ?? 0) > 0));
+  return (
+    <div>
+      {used.length > 0 && (
+        <ul className="mb-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
+          {used.map((s) => (
+            <li key={s.key} className="flex items-center gap-1.5">
+              <span className="inline-block h-2.5 w-2.5 rounded-sm" style={{ background: s.color }} />
+              {s.label}
+            </li>
+          ))}
+        </ul>
+      )}
+      <div className="relative">
+        <svg viewBox={`0 0 ${W} ${height}`} className="h-auto w-full" role="img" aria-label={title}>
+          <Frame height={height} max={max} labels={columns.map((c) => c.label)} every={every}>
+            {columns.map((c, i) => {
+              const x = PAD.left + step * i + 1;
+              let y = PAD.top + plotH;
+              const segs = used
+                .map((s) => ({ s, v: c.values[s.key] ?? 0 }))
+                .filter((seg) => seg.v > 0);
+              return (
+                <g key={i} onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)}>
+                  <rect x={PAD.left + step * i} y={PAD.top} width={step} height={plotH} fill="transparent" />
+                  {segs.map(({ s, v }, j) => {
+                    const h = (v / max) * plotH;
+                    y -= h;
+                    const top = j === segs.length - 1;
+                    const r = top ? Math.min(4, barW / 2, h) : 0;
+                    // 2 px d'écart entre segments, pris sur le segment du dessous.
+                    const gap = top ? 0 : Math.min(2, h / 2);
+                    const yy = y + gap;
+                    const hh = h - gap;
+                    return (
+                      <path
+                        key={s.key}
+                        d={`M${x},${yy + hh} V${yy + r} Q${x},${yy} ${x + r},${yy} H${x + barW - r} Q${x + barW},${yy} ${x + barW},${yy + r} V${yy + hh} Z`}
+                        fill={s.color}
+                        opacity={hover === null || hover === i ? 1 : 0.45}
+                      />
+                    );
+                  })}
+                </g>
+              );
+            })}
+          </Frame>
+        </svg>
+        {hover !== null && columns[hover] && totals[hover] > 0 && (
+          <div
+            className="pointer-events-none absolute top-0 -translate-x-1/2 rounded-md border border-rule bg-white px-3 py-2 text-xs shadow-sm"
+            style={{
+              left: `${Math.min(Math.max(((PAD.left + step * hover + step / 2) / W) * 100, 12), 88)}%`,
+              color: CHART.ink,
+            }}
+          >
+            <p className="mb-1 font-semibold">{columns[hover].tip ?? columns[hover].label}</p>
+            {used
+              .filter((s) => (columns[hover].values[s.key] ?? 0) > 0)
+              .sort((a, b) => (columns[hover].values[b.key] ?? 0) - (columns[hover].values[a.key] ?? 0))
+              .map((s) => (
+                <p key={s.key} className="flex items-center justify-between gap-4 whitespace-nowrap">
+                  <span className="flex items-center gap-1.5">
+                    <span className="inline-block h-2 w-2 rounded-sm" style={{ background: s.color }} />
+                    {s.label}
+                  </span>
+                  <span className="tabular-nums">{fmt(columns[hover].values[s.key] ?? 0)}</span>
+                </p>
+              ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

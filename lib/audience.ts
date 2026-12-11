@@ -7,6 +7,7 @@
  *   aud:JOUR:visit:SOURCE    visites (première page d'une session), par provenance
  *   aud:JOUR:a:NUMÉRO        lectures d'un article (une par session)
  *   aud:JOUR:h:HH:pv|v       pages vues et visites par heure (graphique du jour)
+ *   aud:JOUR:h:HH:vs:SOURCE  visites par heure et par provenance
  *   aud:live:MINUTE:pv|v     pages vues et visites par minute (direct), effacées après 2 h
  */
 import { Prisma } from "@prisma/client";
@@ -106,7 +107,7 @@ export async function recordPageView(source: AudienceSource | null): Promise<voi
   const hour = `${PREFIX}${day}:h:${parisHour(now)}`;
   const live = `${PREFIX}live:${minuteOf(now.getTime())}`;
   const keys = [`${PREFIX}${day}:pv`, `${hour}:pv`, `${live}:pv`];
-  if (source) keys.push(`${PREFIX}${day}:visit:${source}`, `${hour}:v`, `${live}:v`);
+  if (source) keys.push(`${PREFIX}${day}:visit:${source}`, `${hour}:v`, `${hour}:vs:${source}`, `${live}:v`);
   await bump(keys);
 }
 
@@ -184,19 +185,31 @@ export async function liveCounts(minutes: number): Promise<{ pageViews: number; 
   return { pageViews, visits };
 }
 
-/** Pages vues et visites heure par heure pour un jour (24 entrées). */
-export async function hourlyCounts(day: string): Promise<Array<{ hour: number; pageViews: number; visits: number }>> {
+/** Pages vues et visites heure par heure pour un jour (24 entrées), avec la provenance. */
+export async function hourlyCounts(
+  day: string,
+): Promise<Array<{ hour: number; pageViews: number; visits: number; bySource: Partial<Record<AudienceSource, number>> }>> {
   const rows = await prisma.appSetting.findMany({
     where: { key: { startsWith: `${PREFIX}${day}:h:` } },
     select: { key: true, value: true },
   });
-  const out = Array.from({ length: 24 }, (_, hour) => ({ hour, pageViews: 0, visits: 0 }));
+  const out = Array.from({ length: 24 }, (_, hour) => ({
+    hour,
+    pageViews: 0,
+    visits: 0,
+    bySource: {} as Partial<Record<AudienceSource, number>>,
+  }));
   for (const { key, value } of rows) {
-    const [, , , hh, kind] = key.split(":");
+    const [, , , hh, kind, source] = key.split(":");
     const slot = out[Number(hh)];
     if (!slot) continue;
-    if (kind === "pv") slot.pageViews += Number(value) || 0;
-    else if (kind === "v") slot.visits += Number(value) || 0;
+    const v = Number(value) || 0;
+    if (kind === "pv") slot.pageViews += v;
+    else if (kind === "v") slot.visits += v;
+    else if (kind === "vs" && (AUDIENCE_SOURCES as readonly string[]).includes(source)) {
+      const src = source as AudienceSource;
+      slot.bySource[src] = (slot.bySource[src] ?? 0) + v;
+    }
   }
   return out;
 }
