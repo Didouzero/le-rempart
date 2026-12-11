@@ -85,7 +85,12 @@ export default async function ThemePage({ params }: Props) {
                     </h2>
                     <p className="text-sm text-muted">{f!.party}</p>
                   </div>
-                  {stance ? <span className={`pres-pill pres-pill-${stance.tone}`}>{stance.label}</span> : null}
+                  {stance ? (
+                    <span className="ml-auto text-right">
+                      <span className="pres-stance-theme">Sa position</span>
+                      <span className="pres-stance-label">{stance.label}</span>
+                    </span>
+                  ) : null}
                 </div>
                 <MeasureList measures={block.measures} />
                 {block.reading ? (

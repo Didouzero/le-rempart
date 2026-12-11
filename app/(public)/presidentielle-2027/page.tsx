@@ -42,10 +42,8 @@ export default async function ElectionPage() {
   const main = ROSTER.filter((r) => r.main);
   const others = ROSTER.filter((r) => !r.main);
   const themes = comparableThemes();
-  const articles = await articlesForTags(
-    ROSTER.map((r) => r.slug),
-    6,
-  );
+  // Articles d'un candidat, ou du sujet « Présidentielle 2027 » lui-même.
+  const articles = await articlesForTags([...ROSTER.map((r) => r.slug), "presidentielle-2027"], 6);
   const days = daysUntil(ELECTION.firstRound);
 
   return (

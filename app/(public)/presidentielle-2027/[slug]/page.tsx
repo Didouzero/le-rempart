@@ -161,15 +161,31 @@ export default async function CandidatePage({ params }: Props) {
 
       <div className="grid gap-9 pb-10 lg:grid-cols-[1fr_18rem]">
         <div className="min-w-0">
-          <section className="pres-brief mb-7" aria-label="Son programme en quatre points">
-            <p className="pres-brief-label">Son programme en {f.brief.length} points</p>
-            <ul>
-              {f.brief.map((b) => (
-                <li key={b}>
-                  <ReactMarkdown components={inline}>{b}</ReactMarkdown>
-                </li>
-              ))}
-            </ul>
+          <section className="pres-essentials mb-7" aria-label="L'essentiel de son programme">
+            <p className="pres-essentials-label">L&apos;essentiel de son programme</p>
+            <ol>
+              {f.brief.map((b, i) => {
+                // « **Titre** suite » : le titre en gras passe sur sa propre ligne.
+                const m = b.match(/^\*\*(.+?)\*\*\s*[:,]?\s*(.*)$/);
+                return (
+                  <li key={b}>
+                    <span className="pres-essentials-n" aria-hidden>
+                      {i + 1}
+                    </span>
+                    <p>
+                      {m ? (
+                        <>
+                          <strong>{m[1]}</strong>
+                          {m[2].charAt(0).toUpperCase() + m[2].slice(1)}
+                        </>
+                      ) : (
+                        <ReactMarkdown components={inline}>{b}</ReactMarkdown>
+                      )}
+                    </p>
+                  </li>
+                );
+              })}
+            </ol>
           </section>
 
           {themes.map((t) => {
@@ -206,16 +222,18 @@ export default async function CandidatePage({ params }: Props) {
           {f.stances.length ? (
             <div className="pres-card px-5 py-4">
               <h2 className="font-display mb-2 text-[0.85rem] tracking-[0.16em] text-accent uppercase">
-                Ses positions en un coup d&apos;œil
+                Ses positions
               </h2>
               {f.stances.map((s) => {
                 const meta = themeMeta(s.theme);
                 return (
-                  <div key={s.theme} className="flex items-center gap-2.5 border-t border-rule py-2 first-of-type:border-t-0">
-                    <ThemeIcon theme={s.theme as ThemeKey} size={30} />
-                    <span className="text-[0.95rem]">{meta?.label ?? s.theme}</span>
-                    <span className={`pres-pill pres-pill-${s.tone}`}>{s.label}</span>
-                  </div>
+                  <a key={s.theme} href={`#${s.theme}`} className="pres-stance">
+                    <ThemeIcon theme={s.theme as ThemeKey} size={34} />
+                    <span>
+                      <span className="pres-stance-theme">{meta?.label ?? s.theme}</span>
+                      <span className="pres-stance-label">{s.label}</span>
+                    </span>
+                  </a>
                 );
               })}
             </div>

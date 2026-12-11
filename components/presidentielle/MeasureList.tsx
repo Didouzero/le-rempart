@@ -1,30 +1,41 @@
+import { Expandable } from "@/components/presidentielle/Expandable";
 import type { Measure } from "@/lib/presidentielle/types";
 
-const VISIBLE = 5;
+const VISIBLE = 10;
+const MAX = 20;
 
-/** Les 5 premières mesures, puis les autres repliées (sans JavaScript : <details>). */
-export function MeasureList({ measures }: { measures: Measure[] }) {
-  const item = (m: Measure) => (
-    <li key={m.title} className="border-t border-rule py-3 first:border-t-0">
-      <p className="leading-relaxed">
+function Item({ m, n }: { m: Measure; n: number }) {
+  return (
+    <li className="pres-measure">
+      <span className="pres-measure-n" aria-hidden>
+        {n}
+      </span>
+      <p>
         <strong className="font-bold">{m.title}.</strong> {m.text}
       </p>
     </li>
   );
-  const rest = measures.slice(VISIBLE);
+}
+
+/** Mesures classées par importance : les 10 premières, puis jusqu'à 10 de plus en dépliant. */
+export function MeasureList({ measures }: { measures: Measure[] }) {
+  const shown = measures.slice(0, VISIBLE);
+  const rest = measures.slice(VISIBLE, MAX);
   return (
     <>
-      <ul className="mt-3">{measures.slice(0, VISIBLE).map(item)}</ul>
+      <ol className="mt-3">
+        {shown.map((m, i) => (
+          <Item key={m.title} m={m} n={i + 1} />
+        ))}
+      </ol>
       {rest.length ? (
-        <details className="pres-more group">
-          <summary className="pres-more-summary">
-            <span className="group-open:hidden">
-              Voir {rest.length === 1 ? "l'autre mesure" : `les ${rest.length} autres mesures`}
-            </span>
-            <span className="hidden group-open:inline">Replier</span>
-          </summary>
-          <ul className="border-t border-rule">{rest.map(item)}</ul>
-        </details>
+        <Expandable label={rest.length === 1 ? "Voir l'autre mesure" : `Voir les ${rest.length} autres mesures`}>
+          <ol>
+            {rest.map((m, i) => (
+              <Item key={m.title} m={m} n={VISIBLE + i + 1} />
+            ))}
+          </ol>
+        </Expandable>
       ) : null}
     </>
   );

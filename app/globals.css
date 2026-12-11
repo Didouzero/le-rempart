@@ -1343,3 +1343,120 @@ a:hover .media-frame::after {
 .pres-more-summary:hover {
   border-color: var(--accent);
 }
+
+/* Mesure numérotée : le rang dit l'importance. */
+.pres-measure {
+  display: grid;
+  grid-template-columns: 1.9rem 1fr;
+  gap: 0.75rem;
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--rule);
+  line-height: 1.6;
+}
+.pres-measure:first-child {
+  border-top: 0;
+}
+.pres-measure-n {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--accent);
+  text-align: right;
+}
+
+/* « L'essentiel de son programme » : carte claire en mode jour comme en mode nuit. */
+.pres-essentials {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--card);
+  padding: 1.4rem 1.5rem 1.2rem;
+}
+.pres-essentials::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg, #ffbd59, color-mix(in srgb, #ffbd59 30%, transparent));
+}
+.pres-essentials-label {
+  margin: 0 0 1rem;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.pres-essentials ol {
+  display: grid;
+  gap: 1.1rem 1.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 640px) {
+  .pres-essentials ol {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.pres-essentials li {
+  display: grid;
+  grid-template-columns: 2.4rem 1fr;
+  gap: 0.6rem;
+  align-items: start;
+  line-height: 1.5;
+}
+.pres-essentials-n {
+  font-family: var(--font-headline);
+  font-size: 2.1rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #ffbd59;
+}
+.pres-essentials strong {
+  display: block;
+  margin-bottom: 0.15rem;
+  font-family: var(--font-headline);
+  font-size: 1.08rem;
+  color: var(--ink);
+}
+
+/* « Ses positions » : une ligne par thème, sans pastille. */
+.pres-stance {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.7rem;
+  align-items: center;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--rule);
+  color: var(--ink);
+  text-decoration: none;
+}
+.pres-stance:first-of-type {
+  border-top: 0;
+}
+.pres-stance:hover {
+  text-decoration: none;
+}
+.pres-stance:hover .pres-stance-label {
+  color: var(--accent);
+}
+.pres-stance-theme {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.pres-stance-label {
+  display: block;
+  font-family: var(--font-headline);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  transition: color 0.2s;
+}
