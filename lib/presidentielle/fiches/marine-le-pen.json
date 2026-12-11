@@ -27,149 +27,323 @@
     "immigration": {
       "measures": [
         {
-          "title": "Référendum sur l'immigration",
-          "text": "Un référendum constitutionnel sur son programme migratoire, fondé sur l'article 11, organisé avant les autres réformes ; elle a annoncé le 5 décembre 2026 qu'elle en rendrait le texte public au début de 2027.",
-          "source": "Boulevard Voltaire, 6 décembre 2026",
-          "url": "https://www.bvoltaire.fr/future-majorite-referendum-a-rome-une-marine-le-pen-plus-presidentielle-que-jamais/"
+          "title": "Référendum constitutionnel sur l'immigration",
+          "text": "Premier référendum du quinquennat, fondé sur l'article 11, pour réécrire la Constitution sur l'immigration, la nationalité et la primauté du droit national ; il reprend sa proposition de loi constitutionnelle de janvier 2024 (18 articles modifiés, 7 ajoutés).",
+          "source": "Euronews, 31 août 2026",
+          "url": "https://fr.euronews.com/2026/08/31/port-du-voile-dans-lespace-public-jordan-bardella-propose-un-referendum-sur-lideologie-isl"
         },
         {
           "title": "Priorité nationale dans la Constitution",
-          "text": "Inscrire dans la Constitution une « priorité d'accès » des Français à un certain nombre d'aides, ainsi que le droit des étrangers, pour le soustraire aux interprétations des juges.",
+          "text": "Inscrire dans la Constitution une « priorité d'accès » des Français à l'emploi, public comme privé, au logement social et à certaines aides, invocable devant les juges.",
           "source": "Le Grand Continent, entretien du 9 décembre 2026",
           "url": "https://legrandcontinent.eu/fr/2026/12/09/comment-marine-le-pen-veut-presider-la-france-entretien-exclusif/"
         },
         {
+          "title": "Fin du droit du sol",
+          "text": "Nationalité transmise uniquement par filiation ; les acquisitions de plein droit disparaissent, la naturalisation devient possible sur demande « dans des conditions très strictes ».",
+          "source": "Proposition de loi constitutionnelle n° 2120 « Citoyenneté-Identité-Immigration », Marine Le Pen, 25 janvier 2024",
+          "url": "https://www.assemblee-nationale.fr/dyn/16/textes/l16b2120_proposition-loi.pdf"
+        },
+        {
           "title": "Expulsion des étrangers délinquants",
-          "text": "Expulsion « automatique et définitive » des étrangers condamnés, annoncée au meeting d'Orléans du 25 octobre 2026.",
+          "text": "Expulsion « automatique et définitive » des étrangers condamnés ; le Parlement fixerait les cas d'expulsion sans contrôle de « nécessité » ou de « proportionnalité » par le juge.",
           "source": "Discours d'Orléans, 25 octobre 2026",
           "url": "https://www.marinelepen.com/index.php/actualites/discours-de-marine-le-pen-a-orleans"
         },
         {
-          "title": "Double frontière",
-          "text": "Rétablir une « double frontière française et européenne » et faire de la nationalité un privilège assorti de la priorité nationale.",
+          "title": "Logement social et APL réservés",
+          "text": "Priorité d'accès des Français au logement social et aides personnalisées au logement réservées aux nationaux, annoncées à Hénin-Beaumont le 13 septembre 2026.",
+          "source": "LCP, discours d'Hénin-Beaumont, 13 septembre 2026",
+          "url": "https://lcp.fr/actualites/reserver-les-logements-hlm-aux-francais-la-proposition-de-marine-le-pen-provoque-une"
+        },
+        {
+          "title": "15 milliards d'économies sur l'immigration",
+          "text": "Le contre-budget attend 15 milliards d'euros d'économies liées à l'immigration en 2027, puis 29 milliards en année pleine, soit environ 20 % du plan.",
+          "source": "Public Sénat, contre-budget, 6 octobre 2026",
+          "url": "https://www.publicsenat.fr/actualites/politique/140-milliards-deuros-deconomies-dici-2032-leffort-radical-propose-par-marine-le-pen-pour-redresser-les-f"
+        },
+        {
+          "title": "Prestations et regroupement familial restreints",
+          "text": "La loi pourrait interdire ou limiter le regroupement familial et réserver aux Français les prestations non contributives, comme les allocations familiales, ou les conditionner à une durée de travail.",
+          "source": "Proposition de loi constitutionnelle n° 2120 « Citoyenneté-Identité-Immigration », Marine Le Pen, 25 janvier 2024",
+          "url": "https://www.assemblee-nationale.fr/dyn/16/textes/l16b2120_proposition-loi.pdf"
+        },
+        {
+          "title": "Asile demandé depuis l'étranger",
+          "text": "Fin du droit d'entrer sur le territoire pour demander l'asile : demandes déposées dans les ambassades et consulats, ou instruites dans des pays tiers liés par accord, statut réexaminé périodiquement.",
+          "source": "Proposition de loi constitutionnelle n° 2120 « Citoyenneté-Identité-Immigration », Marine Le Pen, 25 janvier 2024",
+          "url": "https://www.assemblee-nationale.fr/dyn/16/textes/l16b2120_proposition-loi.pdf"
+        },
+        {
+          "title": "Régularisations interdites",
+          "text": "Régularisation des clandestins interdite par principe, sauf décision individuelle exceptionnelle prise en Conseil des ministres.",
+          "source": "Proposition de loi constitutionnelle n° 2120 « Citoyenneté-Identité-Immigration », Marine Le Pen, 25 janvier 2024",
+          "url": "https://www.assemblee-nationale.fr/dyn/16/textes/l16b2120_proposition-loi.pdf"
+        },
+        {
+          "title": "Double frontière et Schengen refondé",
+          "text": "Rétablir une « double frontière française et européenne » ; le groupe RN a défendu le 8 octobre 2026 une résolution pour refonder Schengen et rétablir les contrôles aux frontières intérieures, rejetée.",
+          "source": "LCP, niche du groupe RN du 8 octobre 2026",
+          "url": "https://lcp.fr/actualites/info-lcp-les-textes-que-le-rassemblement-national-defendra-a-l-assemblee-lors-de-sa"
+        },
+        {
+          "title": "Aide aux clandestins pénalisée",
+          "text": "Fin de l'exemption au nom de la « fraternité » : toute aide à l'entrée, au séjour ou au travail irréguliers pourrait être réprimée.",
+          "source": "Proposition de loi constitutionnelle n° 2120 « Citoyenneté-Identité-Immigration », Marine Le Pen, 25 janvier 2024",
+          "url": "https://www.assemblee-nationale.fr/dyn/16/textes/l16b2120_proposition-loi.pdf"
+        },
+        {
+          "title": "Traités écartés en matière migratoire",
+          "text": "Une loi organique déciderait de l'autorité des traités, pour qu'ils ne puissent plus être invoqués devant les tribunaux sur l'immigration, l'asile et le statut des étrangers.",
+          "source": "Proposition de loi constitutionnelle n° 2120 « Citoyenneté-Identité-Immigration », Marine Le Pen, 25 janvier 2024",
+          "url": "https://www.assemblee-nationale.fr/dyn/16/textes/l16b2120_proposition-loi.pdf"
+        },
+        {
+          "title": "Communautarisme interdit",
+          "text": "Inscrire dans la Constitution qu'il n'existe d'autre communauté reconnue que la communauté nationale, et interdire le communautarisme.",
           "source": "Discours d'Orléans, 25 octobre 2026",
           "url": "https://www.marinelepen.com/index.php/actualites/discours-de-marine-le-pen-a-orleans"
+        },
+        {
+          "title": "Emplois publics fermés aux binationaux",
+          "text": "La loi pourrait interdire aux binationaux certains emplois de l'administration, des entreprises publiques et des organismes chargés d'un service public.",
+          "source": "Proposition de loi constitutionnelle n° 2120 « Citoyenneté-Identité-Immigration », Marine Le Pen, 25 janvier 2024",
+          "url": "https://www.assemblee-nationale.fr/dyn/16/textes/l16b2120_proposition-loi.pdf"
         }
       ],
-      "reading": "Notre lecture : c'est le cœur du projet et le plus constant de ses engagements. Le point faible est juridique : le JDD rappelle que le Conseil constitutionnel pourrait refuser une révision de la Constitution par référendum sans le Parlement, et l'Institut de l'Entreprise juge les 18,1 milliards d'économies attendus des prestations réservées exposés au principe d'égalité et au droit européen. Le contenu exact du référendum n'est pas encore publié."
+      "reading": "Notre lecture : c'est le cœur du projet et son engagement le plus constant, adossé à un texte constitutionnel déposé dès janvier 2024. Le point faible reste la voie choisie : réviser la Constitution par l'article 11, sans le Parlement, est contesté par la plupart des constitutionnalistes depuis 1962, et le gain de 15 milliards dès 2027 suppose des restrictions de prestations exposées au principe d'égalité et au droit européen. Elle n'a pas encore publié la question précise qu'elle soumettrait aux Français."
     },
     "securite": {
       "measures": [
         {
+          "title": "Référendum contre l'islamisme",
+          "text": "Un second référendum sur la lutte contre les idéologies islamistes : financements, mosquées radicales, imams tenant des propos « inadmissibles » et interdiction des Frères musulmans.",
+          "source": "Le JDD, 17 septembre 2026 (entretien LCI du 16 septembre)",
+          "url": "https://www.lejdd.fr/politique/voile-mosquees-freres-musulmans-marine-le-pen-promet-un-referendum-sur-la-lutte-contre-lislamisme-183690"
+        },
+        {
+          "title": "Voile interdit par étapes",
+          "text": "Objectif d'interdire le voile ; première étape par décret après le référendum, dans les universités, les sorties scolaires, les fédérations sportives et les bâtiments publics.",
+          "source": "Le JDD, 17 septembre 2026 (entretien LCI du 16 septembre)",
+          "url": "https://www.lejdd.fr/politique/voile-mosquees-freres-musulmans-marine-le-pen-promet-un-referendum-sur-la-lutte-contre-lislamisme-183690"
+        },
+        {
+          "title": "Peines planchers",
+          "text": "Rétablir des peines minimales pour la récidive, le trafic de stupéfiants et les violences sur policiers, gendarmes ou élus : de 5 à 15 ans pour les crimes, de 18 mois à 5 ans pour les délits, sauf décision spécialement motivée.",
+          "source": "Proposition de loi n° 262 sur les peines planchers, Pascale Bordes et Marine Le Pen, 17 septembre 2024",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/textes/l17b0262_proposition-loi.pdf"
+        },
+        {
           "title": "Trois certitudes pénales",
-          "text": "Garantir la certitude des poursuites, de la peine et de son exécution, avec une « tolérance zéro » et des sanctions plus lourdes pour les atteintes aux policiers, pompiers et professeurs.",
+          "text": "Garantir la certitude des poursuites, de la peine et de son exécution, avec une « tolérance zéro » et des sanctions alourdies pour les atteintes aux policiers, pompiers et professeurs.",
           "source": "Discours d'Orléans, 25 octobre 2026",
           "url": "https://www.marinelepen.com/index.php/actualites/discours-de-marine-le-pen-a-orleans"
         },
         {
           "title": "Cartels traités comme terroristes",
-          "text": "Considérer les cartels de la drogue comme des organisations terroristes et appliquer le principe du « casseur-payeur ».",
+          "text": "Considérer les cartels de la drogue comme des organisations terroristes à éradiquer et appliquer le principe du « casseur-payeur ».",
           "source": "Discours d'Orléans, 25 octobre 2026",
           "url": "https://www.marinelepen.com/index.php/actualites/discours-de-marine-le-pen-a-orleans"
         },
         {
-          "title": "Référendum contre l'islamisme",
-          "text": "Un référendum sur la lutte contre les idéologies islamistes (financements, mosquées radicales, imams, interdiction des Frères musulmans), suivi d'un décret interdisant le voile dans les universités, les sorties scolaires, les fédérations sportives et les bâtiments publics.",
-          "source": "Le JDD, 17 septembre 2026 (entretien LCI du 16 septembre)",
-          "url": "https://www.lejdd.fr/politique/voile-mosquees-freres-musulmans-marine-le-pen-promet-un-referendum-sur-la-lutte-contre-lislamisme-183690"
+          "title": "Familles délinquantes expulsées des HLM",
+          "text": "Expulser du logement social les « familles délinquantes », annoncé à Hénin-Beaumont le 13 septembre 2026.",
+          "source": "LCP, discours d'Hénin-Beaumont, 13 septembre 2026",
+          "url": "https://lcp.fr/actualites/reserver-les-logements-hlm-aux-francais-la-proposition-de-marine-le-pen-provoque-une"
+        },
+        {
+          "title": "Logement social refusé aux condamnés",
+          "text": "Texte du groupe RN : pas de logement social pour une personne condamnée définitivement depuis moins de cinq ans pour un délit puni d'au moins deux ans de prison, et pouvoirs du préfet renforcés pour résilier les baux.",
+          "source": "LCP, niche du groupe RN du 8 octobre 2026",
+          "url": "https://lcp.fr/actualites/info-lcp-les-textes-que-le-rassemblement-national-defendra-a-l-assemblee-lors-de-sa"
         }
       ],
-      "reading": "Notre lecture : la ligne est ferme et lisible, mais les annonces d'Orléans restent des principes sans moyens chiffrés : ni effectifs, ni places de prison, ni budget de la justice. Le référendum contre l'islamisme passe après celui sur l'immigration et n'a pas de calendrier, de son propre aveu au JDD."
+      "reading": "Notre lecture : la ligne est ferme et lisible, et les peines planchers qu'elle a cosignées en 2024 donnent un contenu concret à la « certitude de la peine ». Mais aucune annonce ne chiffre les effectifs, les places de prison ni le budget de la justice, alors que les prisons sont déjà au-delà de leur capacité. Le référendum contre l'islamisme passe après celui sur l'immigration et n'a pas de calendrier, de son propre aveu."
     },
     "retraites": {
       "measures": [
         {
           "title": "Départ entre 60 et 62 ans",
-          "text": "Âge légal de 60 ans avec 40 annuités pour ceux qui ont commencé avant 20 ans, puis par paliers de six mois jusqu'à 62 ans et 42 annuités pour une entrée après 23 ans.",
+          "text": "Âge légal de 60 ans avec 40 annuités pour un premier emploi stable avant 20 ans, puis paliers de six mois jusqu'à 62 ans et 42 annuités pour une entrée après 23 ans.",
           "source": "France 24, 17 novembre 2026",
           "url": "https://www.france24.com/fr/france/20261117-france-presidentielle-2027-reforme-des-retraites-marine-le-pen-depart-a-60-ou-62-ans-capitalisation-conditions-durcies"
         },
         {
           "title": "Abrogation de la réforme Borne",
-          "text": "Réforme de 2023 abrogée au 1er janvier 2028, déploiement progressif jusqu'en 2032 ; un référendum est envisagé faute de majorité absolue.",
+          "text": "Réforme de 2023 abrogée au 1er janvier 2028, déploiement progressif jusqu'en 2032 ; référendum si le RN n'a pas la majorité absolue à l'Assemblée.",
           "source": "Public Sénat, 17 novembre 2026",
           "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-que-contient-la-reforme-des-retraites-presentee-par-marine-le-pen"
         },
         {
           "title": "Capitalisation obligatoire",
-          "text": "Un second pilier par capitalisation pour les actifs de 52 ans au plus, environ 500 euros par an par salarié, financé par le Fonds de réserve des retraites et 12 milliards par an pris sur le 1 % logement et la formation professionnelle.",
+          "text": "Second pilier par capitalisation pour les actifs de 52 ans au plus, environ 12 milliards par an pris sur le Fonds de réserve des retraites, le 1 % logement et la formation professionnelle ; près de 900 milliards visés « en une génération ».",
           "source": "LCP, 17 novembre 2026",
           "url": "https://lcp.fr/actualites/reforme-des-retraites-c-est-quoi-la-capitalisation-obligatoire-que-le-rn-veut-mettre-en"
         },
         {
-          "title": "Conditions durcies",
-          "text": "Un trimestre validé seulement par un mi-temps sur la période, droits liés au chômage limités, décote alourdie et majoration de 10 % des pères de trois enfants supprimée, celle des mères portée à 12 %.",
+          "title": "Validation des trimestres durcie",
+          "text": "Un trimestre validé seulement par un mi-temps sur la période, sans critère de salaire, au lieu de 150 heures au Smic ; au plus quatre trimestres validés au titre du chômage sur toute la carrière.",
+          "source": "France 24, 17 novembre 2026",
+          "url": "https://www.france24.com/fr/france/20261117-france-presidentielle-2027-reforme-des-retraites-marine-le-pen-depart-a-60-ou-62-ans-capitalisation-conditions-durcies"
+        },
+        {
+          "title": "Décote alourdie",
+          "text": "Décote relevée par trimestre manquant, dans la limite de 50 %, avec un rendement attendu de 2,7 milliards d'euros ; taux plein maintenu à 67 ans.",
+          "source": "Public Sénat, 17 novembre 2026",
+          "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-que-contient-la-reforme-des-retraites-presentee-par-marine-le-pen"
+        },
+        {
+          "title": "Majorations pour enfants revues",
+          "text": "Majoration de 10 % des pères de trois enfants supprimée progressivement, celle des mères portée à 12 % ; les huit trimestres accordés aux mères par enfant sont conservés.",
+          "source": "Public Sénat, 17 novembre 2026",
+          "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-que-contient-la-reforme-des-retraites-presentee-par-marine-le-pen"
+        },
+        {
+          "title": "Pénibilité remplacée par l'âge d'entrée",
+          "text": "Les critères de pénibilité actuels (travail de nuit, bruit, températures extrêmes) seraient remplacés par la règle du premier emploi précoce ; les carrières longues restent si elles sont plus favorables.",
+          "source": "France 24, 17 novembre 2026",
+          "url": "https://www.france24.com/fr/france/20261117-france-presidentielle-2027-reforme-des-retraites-marine-le-pen-depart-a-60-ou-62-ans-capitalisation-conditions-durcies"
+        },
+        {
+          "title": "Pensions indexées sur l'inflation",
+          "text": "Niveau des pensions inchangé et indexation sur l'inflation maintenue.",
+          "source": "France 24, 17 novembre 2026",
+          "url": "https://www.france24.com/fr/france/20261117-france-presidentielle-2027-reforme-des-retraites-marine-le-pen-depart-a-60-ou-62-ans-capitalisation-conditions-durcies"
+        },
+        {
+          "title": "Excédents de l'Unédic mobilisés",
+          "text": "La moitié des excédents de l'assurance chômage affectée au financement des retraites.",
+          "source": "Public Sénat, 17 novembre 2026",
+          "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-que-contient-la-reforme-des-retraites-presentee-par-marine-le-pen"
+        },
+        {
+          "title": "Exonérations au lieu de la surcote",
+          "text": "Pour les fins de carrière, des exonérations de cotisations remplaceraient la surcote actuelle.",
           "source": "France 24, 17 novembre 2026",
           "url": "https://www.france24.com/fr/france/20261117-france-presidentielle-2027-reforme-des-retraites-marine-le-pen-depart-a-60-ou-62-ans-capitalisation-conditions-durcies"
         }
       ],
-      "reading": "Notre lecture : le RN chiffre lui-même le coût brut à 18,6 milliards d'euros en 2032 et affiche un solde positif de 4,7 milliards, sans garantir l'équilibre du système, selon Public Sénat. Le recul est net par rapport à sa « retraite pour tous à taux plein à partir de 60 ans » d'avant 2022, déjà corrigée en février 2022 ; la capitalisation, absente de ses programmes précédents selon LCP, est la vraie nouveauté."
+      "reading": "Notre lecture : le RN chiffre lui-même le coût brut à 18,6 milliards d'euros en 2032 et affiche un solde positif de 4,7 milliards, sans garantir l'équilibre du système et sans compter les gains de croissance. Le recul est net par rapport à sa « retraite à 60 ans pour tous » d'avant 2022, déjà corrigée en février 2022 : 62 ans et 42 annuités deviennent la règle pour qui commence après 23 ans, et le financement repose sur un durcissement des règles (décote, trimestres, chômage) que la candidate met peu en avant. La capitalisation obligatoire, absente de ses programmes précédents, est la vraie nouveauté."
     },
     "economie": {
       "measures": [
         {
-          "title": "140 milliards d'économies",
-          "text": "Contre-budget présenté le 6 octobre 2026 : 140 milliards d'euros d'économies nettes en 2032 par rapport à 2026, pris surtout sur la Sécurité sociale, l'énergie, l'immigration, l'État et l'Union européenne.",
-          "source": "Planète Grandes Écoles, 8 octobre 2026",
-          "url": "https://www.planetegrandesecoles.com/budget-marine-le-pen-2027-mesures-contre-budget-rn"
+          "title": "140 milliards d'économies nettes",
+          "text": "Contre-budget du 6 octobre 2026 : 140 milliards d'euros d'économies nettes en 2032 par rapport à 2026, soit 15 milliards de plus qu'à la fin août.",
+          "source": "Public Sénat, contre-budget, 6 octobre 2026",
+          "url": "https://www.publicsenat.fr/actualites/politique/140-milliards-deuros-deconomies-dici-2032-leffort-radical-propose-par-marine-le-pen-pour-redresser-les-f"
         },
         {
           "title": "Déficit sous 3 % en 2030",
-          "text": "Retour à l'équilibre primaire dans les 18 mois, déficit sous 3 % du PIB en 2030 et dette ramenée à 112 % du PIB en 2032.",
-          "source": "Planète Grandes Écoles, 8 octobre 2026",
-          "url": "https://www.planetegrandesecoles.com/budget-marine-le-pen-2027-mesures-contre-budget-rn"
+          "text": "Déficit public sous 3 % du PIB en 2030 et dette ramenée de 121 % du PIB en 2027 à 112 % en 2032, sur une hypothèse de croissance de 1,8 % par an.",
+          "source": "Euronews, contre-budget, 7 octobre 2026",
+          "url": "https://fr.euronews.com/2026/10/07/france-le-gouvernement-tire-a-boulets-rouges-sur-le-contre-budget-de-marine-le-pen"
         },
         {
-          "title": "Fin des agences",
-          "text": "3,4 milliards d'euros d'économies sur les opérateurs de l'État, dont l'OFB, l'Anses, les agences de l'eau et l'Ademe, et 3,7 milliards sur les associations jugées hors intérêt général à partir de 2028.",
-          "source": "Vert, 7 octobre 2026",
+          "title": "Règle d'or par référendum",
+          "text": "Inscrire dans la Constitution, par référendum dans les douze mois suivant l'élection, une règle d'or plafonnant le déficit au niveau qui stabilise la dette.",
+          "source": "Public Sénat, contre-budget, 6 octobre 2026",
+          "url": "https://www.publicsenat.fr/actualites/politique/140-milliards-deuros-deconomies-dici-2032-leffort-radical-propose-par-marine-le-pen-pour-redresser-les-f"
+        },
+        {
+          "title": "Réorganisation de l'État : 20,7 milliards",
+          "text": "20,7 milliards d'économies dès 2027, avec centralisation de toute la TVA au niveau de l'État et fin de la reconduction automatique des dépenses sans visa du ministre des Comptes publics.",
+          "source": "Public Sénat, contre-budget, 6 octobre 2026",
+          "url": "https://www.publicsenat.fr/actualites/politique/140-milliards-deuros-deconomies-dici-2032-leffort-radical-propose-par-marine-le-pen-pour-redresser-les-f"
+        },
+        {
+          "title": "Suppression de la plupart des agences",
+          "text": "Suppression de la « quasi-totalité des agences » (Ademe, Anah, ANR menacées) : 3,4 milliards d'économies en 2027, plus de 10 milliards en 2031.",
+          "source": "Acteurs publics, contre-budget, octobre 2026",
+          "url": "https://acteurspublics.fr/articles/la-reforme-de-letat-et-des-collectivites-au-coeur-des-economies-programmees-par-le-rn/"
+        },
+        {
+          "title": "Intercommunalités et métropoles supprimées",
+          "text": "Suppression des intercommunalités et des métropoles (1,25 milliard en 2031), effectifs territoriaux ajustés (3,75 milliards) et retour strict aux 35 heures dans la fonction publique territoriale (1,3 milliard).",
+          "source": "Acteurs publics, contre-budget, octobre 2026",
+          "url": "https://acteurspublics.fr/articles/la-reforme-de-letat-et-des-collectivites-au-coeur-des-economies-programmees-par-le-rn/"
+        },
+        {
+          "title": "Fusion de l'Urssaf et des impôts",
+          "text": "Fusion de l'Urssaf et de la direction générale des Finances publiques, pour 1,72 milliard d'économies en 2031.",
+          "source": "Acteurs publics, contre-budget, octobre 2026",
+          "url": "https://acteurspublics.fr/articles/la-reforme-de-letat-et-des-collectivites-au-coeur-des-economies-programmees-par-le-rn/"
+        },
+        {
+          "title": "Fin des subventions aux associations « politisées »",
+          "text": "Fin des subventions aux associations jugées hors intérêt général, 3,7 milliards attendus à partir de 2028, et interdiction aux associations subventionnées de combattre un parti ou un candidat.",
+          "source": "Vert, contre-budget, 7 octobre 2026",
           "url": "https://vert.eco/chaleurs-actuelles/marine-le-pen-presente-le-contre-budget-du-rn-pour-2027-une-attaque-contre-les-renouvelables-et-les-agences-environnementales/"
+        },
+        {
+          "title": "Abrogation de la loi SRU",
+          "text": "Supprimer l'obligation pour les communes de compter 20 % ou 25 % de logements sociaux.",
+          "source": "LCP, discours d'Hénin-Beaumont, 13 septembre 2026",
+          "url": "https://lcp.fr/actualites/reserver-les-logements-hlm-aux-francais-la-proposition-de-marine-le-pen-provoque-une"
         },
         {
           "title": "Fonds souverain",
           "text": "Créer un fonds souverain au service des entreprises françaises et réduire « drastiquement » les normes.",
           "source": "Discours d'Orléans, 25 octobre 2026",
           "url": "https://www.marinelepen.com/index.php/actualites/discours-de-marine-le-pen-a-orleans"
+        },
+        {
+          "title": "Permis et trains gratuits pour les jeunes",
+          "text": "Gratuité du permis de conduire et des trains en heures creuses pour les jeunes.",
+          "source": "AFP via Connaissance des énergies, débat TF1-LCI du 16 novembre 2026",
+          "url": "https://www.connaissancedesenergies.org/afp/impots-logement-smic-ce-quil-faut-retenir-du-debat-entre-candidats-a-la-presidentielle-261116"
         }
       ],
-      "reading": "Notre lecture : le RN est passé de 125 à 140 milliards d'économies annoncées. L'Institut de l'Entreprise, cercle de chefs d'entreprise, juge environ 80 % du total non documenté, juridiquement fragile ou sans effet sur le déficit, et estime le gain crédible à 7,5 milliards en 2031 ; il relève aussi que la baisse de la contribution européenne exigerait l'unanimité des États."
+      "reading": "Notre lecture : le RN est passé de 125 à 140 milliards d'économies annoncées en six semaines. L'Institut de l'Entreprise, cercle de chefs d'entreprise, juge environ 80 % du total non documenté, juridiquement fragile ou sans effet sur le déficit et estime le gain crédible à 7,5 milliards en 2031 ; une commission d'enquête du Sénat chiffrait à quelque 540 millions les économies possibles sur le fonctionnement des agences. Les dépenses nouvelles promises ailleurs, comme le prêt rénovation à 20 milliards par an, pèsent dans l'autre sens."
     },
     "fiscalite": {
       "measures": [
         {
+          "title": "30 milliards de baisses d'impôts",
+          "text": "Baisse nette de 30 milliards d'euros des prélèvements obligatoires sur le quinquennat.",
+          "source": "Euronews, contre-budget, 7 octobre 2026",
+          "url": "https://fr.euronews.com/2026/10/07/france-le-gouvernement-tire-a-boulets-rouges-sur-le-contre-budget-de-marine-le-pen"
+        },
+        {
           "title": "TVA à 5,5 % sur l'énergie",
           "text": "TVA ramenée de 20 % à 5,5 % sur l'électricité, le gaz, le fioul et les carburants, pour les ménages comme pour les entreprises.",
-          "source": "PolitiqueMatin, LCI, 25 novembre 2026",
-          "url": "https://www.politiquematin.fr/marine-le-pen-lci-salaires-cotisations-petits-patrons-25-novembre-2026"
+          "source": "Selectra, 17 novembre 2026 (débat du Medef, 27 août 2026)",
+          "url": "https://selectra.info/energie/actualites/marche/presidentielle-2027-facture-electricite-candidats"
         },
         {
-          "title": "TVA nulle sur cent produits",
-          "text": "Taux de TVA à zéro sur un panier de cent produits de première nécessité, alimentation et hygiène.",
-          "source": "PolitiqueMatin, LCI, 25 novembre 2026",
-          "url": "https://www.politiquematin.fr/marine-le-pen-lci-salaires-cotisations-petits-patrons-25-novembre-2026"
+          "title": "TVA nulle sur les produits essentiels",
+          "text": "Taux de TVA à 0 % sur les produits de première nécessité, défendu au débat des Restos du cœur du 16 novembre 2026.",
+          "source": "AFP via Connaissance des énergies, débat TF1-LCI du 16 novembre 2026",
+          "url": "https://www.connaissancedesenergies.org/afp/impots-logement-smic-ce-quil-faut-retenir-du-debat-entre-candidats-a-la-presidentielle-261116"
         },
         {
-          "title": "Suppression de la CFE",
-          "text": "Suppression de la cotisation foncière des entreprises, évaluée à 3 milliards d'euros pour les petites entreprises, et gel pendant cinq ans des cotisations sur une hausse volontaire de 10 % des salaires jusqu'à trois Smic.",
-          "source": "PolitiqueMatin, LCI, 25 novembre 2026",
-          "url": "https://www.politiquematin.fr/marine-le-pen-lci-salaires-cotisations-petits-patrons-25-novembre-2026"
+          "title": "Suppression de plus de 120 taxes",
+          "text": "Supprimer plus de 120 petites taxes jugées inutiles et reprendre en main les taxes affectées.",
+          "source": "Acteurs publics, contre-budget, octobre 2026",
+          "url": "https://acteurspublics.fr/articles/la-reforme-de-letat-et-des-collectivites-au-coeur-des-economies-programmees-par-le-rn/"
         },
         {
-          "title": "30 milliards de baisses d'impôts",
-          "text": "Baisse nette de 30 milliards d'euros sur le quinquennat, suppression de plus de 120 taxes et remplacement de l'IFI par un impôt sur la fortune financière.",
-          "source": "Planète Grandes Écoles, 8 octobre 2026",
-          "url": "https://www.planetegrandesecoles.com/budget-marine-le-pen-2027-mesures-contre-budget-rn"
+          "title": "Part fiscale pleine dès deux enfants",
+          "text": "Accorder une part entière de quotient familial dès le deuxième enfant.",
+          "source": "Discours d'Orléans, 25 octobre 2026",
+          "url": "https://www.marinelepen.com/index.php/actualites/discours-de-marine-le-pen-a-orleans"
+        },
+        {
+          "title": "Jeunes créateurs exonérés d'impôt sur le revenu",
+          "text": "Dispenser d'impôt sur le revenu les jeunes entrepreneurs.",
+          "source": "Discours d'Orléans, 25 octobre 2026",
+          "url": "https://www.marinelepen.com/index.php/actualites/discours-de-marine-le-pen-a-orleans"
         }
       ],
-      "reading": "Notre lecture : la baisse d'impôts est réelle mais peu détaillée. Ni le coût de la TVA à 5,5 %, ni la compensation de la CFE, ni celle du gel des cotisations ne sont chiffrés : pour la CFE, elle renvoie à sa « trajectoire budgétaire ». Le remplacement de l'IFI par un impôt sur la fortune financière taxerait des placements que l'IFI épargne aujourd'hui, ce qui cadre mal avec sa promesse de soutenir les entreprises."
+      "reading": "Notre lecture : la baisse d'impôts est réelle mais à peine chiffrée. Le coût des TVA réduites, de la suppression de la CFE, de la C3S et de la CVAE (la seule CFE était évaluée à près de 10 milliards par an en 2022) et du gel de cotisations n'est pas isolé dans le contre-budget, et la compensation aux collectivités et à la Sécurité sociale n'est pas décrite. Le remplacement de l'IFI par un impôt sur la fortune financière taxerait les placements que l'IFI épargne, ce qui cadre mal avec la promesse de soutenir l'investissement."
     },
     "energie": {
       "measures": [
         {
           "title": "Fin des subventions aux renouvelables",
-          "text": "Suppression des subventions aux énergies renouvelables, plus de 5 milliards d'euros attendus dès la première année, et moratoire sur les nouveaux projets.",
-          "source": "Planète Grandes Écoles, 8 octobre 2026",
-          "url": "https://www.planetegrandesecoles.com/budget-marine-le-pen-2027-mesures-contre-budget-rn"
+          "text": "Suppression des subventions aux énergies renouvelables, plus de 5 milliards attendus dès la première année, moratoire sur les nouveaux projets et surtaxe des parcs éoliens terrestres et en mer.",
+          "source": "Vert, contre-budget, 7 octobre 2026",
+          "url": "https://vert.eco/chaleurs-actuelles/marine-le-pen-presente-le-contre-budget-du-rn-pour-2027-une-attaque-contre-les-renouvelables-et-les-agences-environnementales/"
         },
         {
           "title": "Prix français de l'électricité",
@@ -178,48 +352,226 @@
           "url": "https://selectra.info/energie/actualites/marche/presidentielle-2027-facture-electricite-candidats"
         },
         {
+          "title": "Arrêt du Pacte vert européen",
+          "text": "Mettre fin au Pacte vert pour l'Europe, jugé néfaste pour la croissance.",
+          "source": "Euronews, 17 octobre 2026",
+          "url": "https://fr.euronews.com/2026/10/17/moins-de-fonds-pour-lukraine-et-budget-de-lue-en-baisse-que-changerait-une-victoire-de-le-"
+        },
+        {
           "title": "Abrogation de la loi Hulot",
-          "text": "Abroger la loi Hulot qui interdit la recherche et l'exploitation d'hydrocarbures en France.",
+          "text": "Abroger la loi qui interdit la recherche et l'exploitation d'hydrocarbures en France.",
           "source": "Discours d'Orléans, 25 octobre 2026",
           "url": "https://www.marinelepen.com/index.php/actualites/discours-de-marine-le-pen-a-orleans"
+        },
+        {
+          "title": "Contraintes du DPE levées",
+          "text": "Supprimer les contraintes liées au diagnostic de performance énergétique pour les logements.",
+          "source": "LCP, discours d'Hénin-Beaumont, 13 septembre 2026",
+          "url": "https://lcp.fr/actualites/reserver-les-logements-hlm-aux-francais-la-proposition-de-marine-le-pen-provoque-une"
+        },
+        {
+          "title": "Abrogation des zones à faibles émissions",
+          "text": "Proposition de loi du groupe RN, examinée le 8 octobre 2026, pour supprimer les ZFE après la censure de leur suppression en mai ; elle n'a pas été votée.",
+          "source": "LCP, niche du groupe RN du 8 octobre 2026",
+          "url": "https://lcp.fr/actualites/info-lcp-les-textes-que-le-rassemblement-national-defendra-a-l-assemblee-lors-de-sa"
+        },
+        {
+          "title": "Fonds vert tourné vers les risques climatiques",
+          "text": "Le Fonds vert deviendrait un fonds de lutte contre les risques climatiques, doté de 100 millions de plus.",
+          "source": "Vert, contre-budget, 7 octobre 2026",
+          "url": "https://vert.eco/chaleurs-actuelles/marine-le-pen-presente-le-contre-budget-du-rn-pour-2027-une-attaque-contre-les-renouvelables-et-les-agences-environnementales/"
+        },
+        {
+          "title": "Malus favorable aux voitures françaises",
+          "text": "Malus automobile conservé mais modulé pour favoriser les voitures fabriquées en France ; prêt à taux zéro étudié pour les voitures propres.",
+          "source": "Vert, contre-budget, 7 octobre 2026",
+          "url": "https://vert.eco/chaleurs-actuelles/marine-le-pen-presente-le-contre-budget-du-rn-pour-2027-une-attaque-contre-les-renouvelables-et-les-agences-environnementales/"
+        },
+        {
+          "title": "Fin des agences environnementales",
+          "text": "3,4 milliards d'économies sur l'OFB, l'Anses, les agences de l'eau et l'Ademe, dont les missions reviendraient aux ministères.",
+          "source": "Vert, contre-budget, 7 octobre 2026",
+          "url": "https://vert.eco/chaleurs-actuelles/marine-le-pen-presente-le-contre-budget-du-rn-pour-2027-une-attaque-contre-les-renouvelables-et-les-agences-environnementales/"
         }
       ],
-      "reading": "Notre lecture : la cohérence est claire, faire payer moins l'énergie et cesser de financer l'éolien et le solaire. Le mécanisme du prix français reste flou : Jordan Bardella disait en avril 2026 que la France resterait dans le marché européen, selon Selectra. Le moratoire ne touche que les projets nouveaux, pas les contrats déjà signés."
+      "reading": "Notre lecture : la cohérence est claire, faire payer moins l'énergie et cesser de financer l'éolien et le solaire. Le mécanisme du prix français reste flou : Jordan Bardella disait en avril 2026 que la France resterait dans le marché européen, et elle-même en parle comme d'un point de négociation. Le prêt rénovation à 20 milliards par an est l'une des rares dépenses nouvelles chiffrées du projet, sans financement identifié dans le contre-budget."
     },
     "europe": {
       "measures": [
         {
           "title": "Constitution au-dessus des traités",
-          "text": "Inscrire dans la Constitution qu'aucun texte, « même européen », ne lui est supérieur ; le droit européen s'appliquerait sauf contradiction avec la Constitution.",
+          "text": "Inscrire qu'aucun texte, « même européen », n'est supérieur à la Constitution, et permettre aux juges d'écarter le droit européen qui lui est manifestement contraire.",
           "source": "Le Grand Continent, entretien du 9 décembre 2026",
           "url": "https://legrandcontinent.eu/fr/2026/12/09/comment-marine-le-pen-veut-presider-la-france-entretien-exclusif/"
         },
         {
-          "title": "Contribution plafonnée à 5 milliards",
-          "text": "Contribution de la France au budget européen ramenée à 5 milliards d'euros, contre environ 29 milliards en 2026.",
-          "source": "Planète Grandes Écoles, 8 octobre 2026",
-          "url": "https://www.planetegrandesecoles.com/budget-marine-le-pen-2027-mesures-contre-budget-rn"
+          "title": "Contribution européenne plafonnée à 5 milliards",
+          "text": "Contribution nette de la France au budget européen plafonnée à 5 milliards d'euros par an, pour environ 9 milliards d'économies.",
+          "source": "Euronews, 17 octobre 2026",
+          "url": "https://fr.euronews.com/2026/10/17/moins-de-fonds-pour-lukraine-et-budget-de-lue-en-baisse-que-changerait-une-victoire-de-le-"
+        },
+        {
+          "title": "Fin de l'aide financière à l'Ukraine",
+          "text": "Plus d'aide financière à Kiev au-delà des engagements pris ; formation des soldats, aide humanitaire et armes défensives maintenues.",
+          "source": "Reuters via Al-Monitor, 3 décembre 2026",
+          "url": "https://al-monitor.com/originals/2026/12/frances-le-pen-says-debt-risk-leaves-no-room-billions-ukraine-aid"
+        },
+        {
+          "title": "Sortie du commandement intégré de l'OTAN",
+          "text": "Quitter le commandement militaire intégré de l'OTAN tout en respectant l'article 5.",
+          "source": "Reuters via Al-Monitor, 3 décembre 2026",
+          "url": "https://al-monitor.com/originals/2026/12/frances-le-pen-says-debt-risk-leaves-no-room-billions-ukraine-aid"
         },
         {
           "title": "Rester dans l'UE, avec des exemptions",
-          "text": "Rester dans l'Union pour la réformer, renégocier certains traités et obtenir des exemptions quand l'intérêt national l'exige.",
+          "text": "Rester dans l'Union pour la transformer en « Europe des nations », renégocier certains traités et obtenir des exemptions quand l'intérêt national l'exige.",
           "source": "Le Grand Continent, entretien du 9 décembre 2026",
           "url": "https://legrandcontinent.eu/fr/2026/12/09/comment-marine-le-pen-veut-presider-la-france-entretien-exclusif/"
         },
         {
-          "title": "Dissuasion non partagée",
-          "text": "Dissuasion nucléaire sous contrôle exclusif de la France, pas de mutualisation de la défense, maintien du siège au Conseil de sécurité de l'ONU.",
+          "title": "Dissuasion non partagée, pas d'armée européenne",
+          "text": "Dissuasion nucléaire sous contrôle exclusif de la France, aucune mutualisation de la défense, refus d'une armée européenne.",
           "source": "Discours d'Orléans, 25 octobre 2026",
           "url": "https://www.marinelepen.com/index.php/actualites/discours-de-marine-le-pen-a-orleans"
+        },
+        {
+          "title": "Fin des sanctions contre la Russie",
+          "text": "Lever les sanctions de l'Union européenne contre la Russie.",
+          "source": "Euronews, 17 octobre 2026",
+          "url": "https://fr.euronews.com/2026/10/17/moins-de-fonds-pour-lukraine-et-budget-de-lue-en-baisse-que-changerait-une-victoire-de-le-"
+        },
+        {
+          "title": "Non à l'adhésion de l'Ukraine",
+          "text": "Opposée à l'entrée de l'Ukraine dans l'Union ; prête à envoyer des troupes dans une force de sécurité d'après-guerre, de préférence sous mandat de l'ONU.",
+          "source": "Reuters via Al-Monitor, 3 décembre 2026",
+          "url": "https://al-monitor.com/originals/2026/12/frances-le-pen-says-debt-risk-leaves-no-room-billions-ukraine-aid"
+        },
+        {
+          "title": "Alliance Paris-Rome",
+          "text": "Remplacer le couple franco-allemand par une alliance avec l'Italie et l'Espagne et viser une minorité de blocage à Bruxelles.",
+          "source": "Toute l'Europe, discours de Rome, 7 décembre 2026",
+          "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/a-rome-marine-le-pen-et-giorgia-meloni-plaident-pour-un-rapprochement-des-droites-europeennes/"
+        },
+        {
+          "title": "Mandat de la BCE élargi",
+          "text": "Revoir le mandat de la Banque centrale européenne pour donner plus de poids à la croissance.",
+          "source": "Euronews, 17 octobre 2026",
+          "url": "https://fr.euronews.com/2026/10/17/moins-de-fonds-pour-lukraine-et-budget-de-lue-en-baisse-que-changerait-une-victoire-de-le-"
+        },
+        {
+          "title": "Normes européennes au strict minimum",
+          "text": "Réduire les normes européennes au minimum et supprimer le Comité européen des régions.",
+          "source": "Euronews, 17 octobre 2026",
+          "url": "https://fr.euronews.com/2026/10/17/moins-de-fonds-pour-lukraine-et-budget-de-lue-en-baisse-que-changerait-une-victoire-de-le-"
+        },
+        {
+          "title": "Reconnaissance de la Palestine annulée",
+          "text": "Revenir sur la reconnaissance de l'État palestinien décidée par Emmanuel Macron.",
+          "source": "Reuters via Al-Monitor, 3 décembre 2026",
+          "url": "https://al-monitor.com/originals/2026/12/frances-le-pen-says-debt-risk-leaves-no-room-billions-ukraine-aid"
         }
       ],
-      "reading": "Notre lecture : la ligne est celle d'une réforme de l'intérieur, dans le sillage de Giorgia Meloni, rencontrée à Rome le 6 décembre 2026, et non plus d'une sortie. La contribution à 5 milliards dépend d'un accord des 27 : l'Institut de l'Entreprise rappelle que la baisse exigerait l'unanimité. Elle dit dans le même entretien ne pas revenir sur les jurisprudences qui font primer les traités sur la loi."
+      "reading": "Notre lecture : la ligne est celle d'une réforme de l'intérieur, dans le sillage de Giorgia Meloni rencontrée à Rome le 6 décembre 2026, et non plus d'une sortie comme en 2017. Le plafond de 5 milliards dépend d'un accord des 27 : l'Assemblée a rejeté en octobre 2026 la baisse unilatérale proposée par le RN pour 2027. La sortie du commandement intégré de l'OTAN et la levée des sanctions contre la Russie l'isolent de ses alliés européens, Meloni comprise."
+    },
+    "justice": {
+      "measures": [
+        {
+          "title": "Référendum d'initiative citoyenne à 2 millions",
+          "text": "Un référendum d'initiative citoyenne déclenché par deux millions de signatures, limité au domaine législatif.",
+          "source": "Le Grand Continent, entretien du 9 décembre 2026",
+          "url": "https://legrandcontinent.eu/fr/2026/12/09/comment-marine-le-pen-veut-presider-la-france-entretien-exclusif/"
+        },
+        {
+          "title": "Révision constitutionnelle par le seul article 11",
+          "text": "Réserver la révision de la Constitution au président par référendum et supprimer la voie du Congrès.",
+          "source": "Le Grand Continent, entretien du 9 décembre 2026",
+          "url": "https://legrandcontinent.eu/fr/2026/12/09/comment-marine-le-pen-veut-presider-la-france-entretien-exclusif/"
+        },
+        {
+          "title": "Proportionnelle avec prime majoritaire",
+          "text": "Scrutin proportionnel avec une prime à la liste arrivée en tête et un seuil de 5 % pour avoir des élus.",
+          "source": "Le Grand Continent, entretien du 9 décembre 2026",
+          "url": "https://legrandcontinent.eu/fr/2026/12/09/comment-marine-le-pen-veut-presider-la-france-entretien-exclusif/"
+        },
+        {
+          "title": "Président gardien de l'identité",
+          "text": "Le président veillerait à « la sauvegarde de l'identité et du patrimoine de la France » et pourrait saisir le Conseil constitutionnel contre une loi qui les menace.",
+          "source": "Le Grand Continent, entretien du 9 décembre 2026",
+          "url": "https://legrandcontinent.eu/fr/2026/12/09/comment-marine-le-pen-veut-presider-la-france-entretien-exclusif/"
+        },
+        {
+          "title": "Fin de vie tranchée par référendum",
+          "text": "La loi sur la fin de vie serait soumise à référendum, sans convention citoyenne tirée au sort.",
+          "source": "Le Grand Continent, entretien du 9 décembre 2026",
+          "url": "https://legrandcontinent.eu/fr/2026/12/09/comment-marine-le-pen-veut-presider-la-france-entretien-exclusif/"
+        },
+        {
+          "title": "Plus de juristes au Conseil constitutionnel",
+          "text": "Nommer davantage de juristes éminents au Conseil constitutionnel, sans révoquer les membres en place ni réformer l'institution.",
+          "source": "Le Grand Continent, entretien du 9 décembre 2026",
+          "url": "https://legrandcontinent.eu/fr/2026/12/09/comment-marine-le-pen-veut-presider-la-france-entretien-exclusif/"
+        },
+        {
+          "title": "Motion de rejet supprimée dans les niches",
+          "text": "Supprimer la motion de rejet lors des journées réservées aux groupes d'opposition.",
+          "source": "Le Grand Continent, entretien du 9 décembre 2026",
+          "url": "https://legrandcontinent.eu/fr/2026/12/09/comment-marine-le-pen-veut-presider-la-france-entretien-exclusif/"
+        },
+        {
+          "title": "Droit de tirage sur la Cour des comptes",
+          "text": "Permettre aux groupes d'opposition de saisir la Cour des comptes pour des expertises, et les informer des questions de défense sur le modèle allemand.",
+          "source": "Le Grand Continent, entretien du 9 décembre 2026",
+          "url": "https://legrandcontinent.eu/fr/2026/12/09/comment-marine-le-pen-veut-presider-la-france-entretien-exclusif/"
+        }
+      ],
+      "reading": "Notre lecture : le projet institutionnel est cohérent avec sa méthode, gouverner par référendum. Il se heurte au même obstacle que le volet migratoire : faire de l'article 11 la seule voie de révision revient à écarter le Sénat, une lecture que la plupart des constitutionnalistes rejettent. Le seuil de deux millions de signatures marque un durcissement par rapport aux 500 000 qu'elle proposait en 2022."
+    },
+    "education": {
+      "measures": [
+        {
+          "title": "Suppression de Parcoursup",
+          "text": "Supprimer Parcoursup : l'accès aux études supérieures dépendrait du seul baccalauréat, avec des vœux non hiérarchisés en mars et une affectation début juillet.",
+          "source": "AFP via Sud Radio, vidéo du 16 novembre 2026",
+          "url": "https://www.sudradio.fr/societe/lycee-le-pen-veut-supprimer-parcoursup-le-controle-continu-et-avancer-le-bac-en-mai"
+        },
+        {
+          "title": "Fin du contrôle continu au lycée",
+          "text": "Supprimer le contrôle continu en première et en terminale, jugé source de tensions entre parents et enseignants.",
+          "source": "AFP via Sud Radio, vidéo du 16 novembre 2026",
+          "url": "https://www.sudradio.fr/societe/lycee-le-pen-veut-supprimer-parcoursup-le-controle-continu-et-avancer-le-bac-en-mai"
+        },
+        {
+          "title": "Baccalauréat avancé à mai",
+          "text": "Épreuves du bac dans la seconde quinzaine de mai ; rattrapage en juin sur deux matières pour les recalés.",
+          "source": "AFP via Sud Radio, vidéo du 16 novembre 2026",
+          "url": "https://www.sudradio.fr/societe/lycee-le-pen-veut-supprimer-parcoursup-le-controle-continu-et-avancer-le-bac-en-mai"
+        },
+        {
+          "title": "Socle commun renforcé",
+          "text": "Plus de matières communes et moins d'options au lycée.",
+          "source": "AFP via Sud Radio, vidéo du 16 novembre 2026",
+          "url": "https://www.sudradio.fr/societe/lycee-le-pen-veut-supprimer-parcoursup-le-controle-continu-et-avancer-le-bac-en-mai"
+        },
+        {
+          "title": "Prime d'activité pour les étudiants",
+          "text": "Ouvrir la prime d'activité aux étudiants qui travaillent.",
+          "source": "AFP via Connaissance des énergies, débat TF1-LCI du 16 novembre 2026",
+          "url": "https://www.connaissancedesenergies.org/afp/impots-logement-smic-ce-quil-faut-retenir-du-debat-entre-candidats-a-la-presidentielle-261116"
+        },
+        {
+          "title": "Bureaux vides pour loger les étudiants",
+          "text": "Transformer des bureaux vides en logements étudiants.",
+          "source": "AFP via Connaissance des énergies, débat TF1-LCI du 16 novembre 2026",
+          "url": "https://www.connaissancedesenergies.org/afp/impots-logement-smic-ce-quil-faut-retenir-du-debat-entre-candidats-a-la-presidentielle-261116"
+        }
+      ],
+      "reading": "Notre lecture : les propositions portent surtout sur le lycée et l'entrée dans le supérieur, avec un retour assumé au bac comme examen de référence. Elle a tranché tard : un mois avant de réclamer la suppression de Parcoursup, elle hésitait encore entre suppression et réforme. Rien n'est encore chiffré sur le primaire, le collège ni la rémunération des enseignants."
     }
   },
   "stances": [
     {
       "theme": "immigration",
-      "label": "Référendum et priorité nationale",
+      "label": "Référendum, priorité nat.",
       "tone": "fort"
     },
     {
@@ -229,22 +581,22 @@
     },
     {
       "theme": "securite",
-      "label": "Tolérance zéro, peu chiffrée",
+      "label": "Peines planchers",
       "tone": "fort"
     },
     {
       "theme": "economie",
-      "label": "140 Md€ d'économies contestées",
+      "label": "140 Md€ d'économies",
       "tone": "modere"
     },
     {
       "theme": "europe",
-      "label": "Réformer l'UE sans en sortir",
+      "label": "Réformer l'UE, hors OTAN",
       "tone": "modere"
     },
     {
       "theme": "energie",
-      "label": "Prix français, mécanisme flou",
+      "label": "Prix français, flou",
       "tone": "flou"
     }
   ],
@@ -271,6 +623,14 @@
       "url": "https://legrandcontinent.eu/fr/2026/12/09/comment-marine-le-pen-veut-presider-la-france-entretien-exclusif/"
     },
     {
+      "label": "Public Sénat, contre-budget (6 octobre 2026)",
+      "url": "https://www.publicsenat.fr/actualites/politique/140-milliards-deuros-deconomies-dici-2032-leffort-radical-propose-par-marine-le-pen-pour-redresser-les-f"
+    },
+    {
+      "label": "Acteurs publics, contre-budget (octobre 2026)",
+      "url": "https://acteurspublics.fr/articles/la-reforme-de-letat-et-des-collectivites-au-coeur-des-economies-programmees-par-le-rn/"
+    },
+    {
       "label": "France 24, réforme des retraites (17 novembre 2026)",
       "url": "https://www.france24.com/fr/france/20261117-france-presidentielle-2027-reforme-des-retraites-marine-le-pen-depart-a-60-ou-62-ans-capitalisation-conditions-durcies"
     },
@@ -283,12 +643,40 @@
       "url": "https://www.publicsenat.fr/actualites/non-classe/retraite-a-60-ans-marine-le-pen-corrige-sa-copie-193936"
     },
     {
-      "label": "Planète Grandes Écoles, contre-budget passé au crible (8 octobre 2026)",
-      "url": "https://www.planetegrandesecoles.com/budget-marine-le-pen-2027-mesures-contre-budget-rn"
+      "label": "Proposition de loi constitutionnelle n° 2120 (25 janvier 2024)",
+      "url": "https://www.assemblee-nationale.fr/dyn/16/textes/l16b2120_proposition-loi.pdf"
+    },
+    {
+      "label": "Proposition de loi n° 262 sur les peines planchers (17 septembre 2024)",
+      "url": "https://www.assemblee-nationale.fr/dyn/17/textes/l17b0262_proposition-loi.pdf"
+    },
+    {
+      "label": "LCP, logement, discours d'Hénin-Beaumont (13 septembre 2026)",
+      "url": "https://lcp.fr/actualites/reserver-les-logements-hlm-aux-francais-la-proposition-de-marine-le-pen-provoque-une"
+    },
+    {
+      "label": "Batiweb, Paris Builders Show (28 septembre 2026)",
+      "url": "https://www.batiweb.com/actualites/evenement-du-batiment/presidentielle-paris-builders-show-logement-batiment-49354"
+    },
+    {
+      "label": "AFP, débat TF1-LCI (16 novembre 2026)",
+      "url": "https://www.connaissancedesenergies.org/afp/impots-logement-smic-ce-quil-faut-retenir-du-debat-entre-candidats-a-la-presidentielle-261116"
+    },
+    {
+      "label": "Reuters, défense et Ukraine (3 décembre 2026)",
+      "url": "https://al-monitor.com/originals/2026/12/frances-le-pen-says-debt-risk-leaves-no-room-billions-ukraine-aid"
+    },
+    {
+      "label": "Euronews, Europe et Ukraine (17 octobre 2026)",
+      "url": "https://fr.euronews.com/2026/10/17/moins-de-fonds-pour-lukraine-et-budget-de-lue-en-baisse-que-changerait-une-victoire-de-le-"
     },
     {
       "label": "Le JDD, référendum contre l'islamisme (17 septembre 2026)",
       "url": "https://www.lejdd.fr/politique/voile-mosquees-freres-musulmans-marine-le-pen-promet-un-referendum-sur-la-lutte-contre-lislamisme-183690"
+    },
+    {
+      "label": "Planète Grandes Écoles, chiffrage de l'Institut de l'Entreprise (8 octobre 2026)",
+      "url": "https://www.planetegrandesecoles.com/budget-marine-le-pen-2027-mesures-contre-budget-rn"
     }
   ],
   "updatedAt": "2026-12-11"
