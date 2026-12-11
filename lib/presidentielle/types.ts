@@ -15,7 +15,8 @@ export type CandidateFiche = {
   status: string;
   declaredOn?: string;
   declaredSource?: { label: string; url: string } | null;
-  photo?: { url: string; page: string; credit: string } | null;
+  /** fit « contain » : portrait serré, montré en entier sur un fond flou plutôt que rogné. */
+  photo?: { url: string; page: string; credit: string; fit?: "contain" } | null;
   standfirst: string;
   brief: string[];
   themes: Partial<Record<ThemeKey, ThemeBlock>>;

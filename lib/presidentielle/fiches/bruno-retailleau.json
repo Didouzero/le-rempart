@@ -14,7 +14,8 @@
   "photo": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Bruno_Retailleau_-_Ministre_de_l%27Int%C3%A9rieur_fran%C3%A7ais_%28cropped%29.jpg/1280px-Bruno_Retailleau_-_Ministre_de_l%27Int%C3%A9rieur_fran%C3%A7ais_%28cropped%29.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Bruno_Retailleau_-_Ministre_de_l%27Int%C3%A9rieur_fran%C3%A7ais_(cropped).jpg",
-    "credit": "Anthonymontardyfr / Wikimedia Commons, CC BY 4.0"
+    "credit": "Anthonymontardyfr / Wikimedia Commons, CC BY 4.0",
+    "fit": "contain"
   },
   "standfirst": "L'ancien ministre de l'Intérieur, désigné par 73,8 % des adhérents LR, mise sur le référendum : fin du droit du sol, Constitution au-dessus du droit européen, aides sociales plafonnées et 197 milliards d'économies.",
   "brief": [

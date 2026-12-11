@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArticleCard } from "@/components/ArticleCard";
 import { JsonLd } from "@/components/JsonLd";
+import { CandidatePhoto } from "@/components/presidentielle/CandidatePhoto";
 import { CountdownDays } from "@/components/presidentielle/CountdownDays";
 import { ThemeIcon } from "@/components/presidentielle/ThemeIcon";
 import { articlesForTags } from "@/lib/presidentielle/articles";
@@ -183,12 +184,10 @@ export default async function ElectionPage() {
               <>
                 <div className="relative aspect-[4/3] overflow-hidden">
                   {fiche?.photo ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={fiche.photo.url}
+                    <CandidatePhoto
+                      photo={fiche.photo}
                       alt={`Portrait de ${r.name}`}
-                      loading="lazy"
-                      className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
+                      className="transition-transform duration-500 group-hover:scale-[1.04]"
                     />
                   ) : (
                     <div className="pres-monogram h-full w-full text-4xl">{initials(r.name)}</div>

@@ -14,7 +14,8 @@
   "photo": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/6/63/Glucksmann_2026_cropped.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Glucksmann_2026_cropped.jpg",
-    "credit": "Port!mimi!able / Wikimedia Commons, CC BY-SA 4.0"
+    "credit": "Port!mimi!able / Wikimedia Commons, CC BY-SA 4.0",
+    "fit": "contain"
   },
   "standfirst": "Désigné par la primaire PS-Place publique avec 66,17 % des voix, l'eurodéputé promet 200 milliards pour une « révolution écologique », la taxation des méga-héritages et la proportionnelle, en rupture affichée avec LFI.",
   "brief": [

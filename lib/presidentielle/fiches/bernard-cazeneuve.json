@@ -10,7 +10,8 @@
   "photo": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Bernard_Cazeneuve%2C_%2842399145362%29_%28cropped%29.jpg/1280px-Bernard_Cazeneuve%2C_%2842399145362%29_%28cropped%29.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Bernard_Cazeneuve,_(42399145362)_(cropped).jpg",
-    "credit": "Jérémy Barande / École polytechnique / Wikimedia Commons, CC BY-SA 2.0"
+    "credit": "Jérémy Barande / École polytechnique / Wikimedia Commons, CC BY-SA 2.0",
+    "fit": "contain"
   },
   "standfirst": "L'ancien Premier ministre de François Hollande, sorti du PS en 2022, se pose en recours social-démocrate face aux « deux dégagismes » : septennat, règle d'or sociale, nucléaire assumé, mais presque aucun chiffre.",
   "brief": [

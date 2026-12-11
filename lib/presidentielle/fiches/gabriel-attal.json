@@ -14,7 +14,8 @@
   "photo": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Gabriel_Attal_in_2026.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Gabriel_Attal_in_2026.jpg",
-    "credit": "Stenbocki maja / Wikimedia Commons, CC BY 4.0"
+    "credit": "Stenbocki maja / Wikimedia Commons, CC BY 4.0",
+    "fit": "contain"
   },
   "standfirst": "L'ancien Premier ministre d'Emmanuel Macron promet de rompre avec le modèle qu'il a géré : CSG supprimée sur les salaires, fin de l'âge légal de la retraite, immigration à points et zéro déficit en 2037.",
   "brief": [

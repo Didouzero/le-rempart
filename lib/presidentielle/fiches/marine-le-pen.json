@@ -14,7 +14,8 @@
   "photo": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Marine_Le_Pen_2025_%28cropped%29.jpg/1280px-Marine_Le_Pen_2025_%28cropped%29.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Marine_Le_Pen_2025_(cropped).jpg",
-    "credit": "Vox España / Wikimedia Commons, CC0 1.0"
+    "credit": "Vox España / Wikimedia Commons, CC0 1.0",
+    "fit": "contain"
   },
   "standfirst": "Dans l'attente de la Cour de cassation sur son éligibilité, elle fait campagne sur un référendum sur l'immigration, le retour de la retraite entre 60 et 62 ans et 140 milliards d'euros d'économies.",
   "brief": [

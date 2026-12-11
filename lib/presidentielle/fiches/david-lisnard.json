@@ -14,7 +14,8 @@
   "photo": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/David_Lisnard_en_2026.jpg/1280px-David_Lisnard_en_2026.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:David_Lisnard_en_2026.jpg",
-    "credit": "Grégor Sauvagère / Wikimedia Commons, CC BY-SA 4.0"
+    "credit": "Grégor Sauvagère / Wikimedia Commons, CC BY-SA 4.0",
+    "fit": "contain"
   },
   "standfirst": "Le maire de Cannes, candidat de Nouvelle Énergie depuis le 31 mars, porte une ligne libérale assumée : 200 milliards d'économies par an à terme, dont 60 % rendus en salaire net, retraite à 65 ans et libre choix de l'école.",
   "brief": [
