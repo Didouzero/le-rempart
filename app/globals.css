@@ -1095,11 +1095,9 @@ a:hover .media-frame::after {
 .article-dropcap .prose-article p {
   margin-bottom: 1.45rem;
 }
-/* Intertitre (H2) : filet pleine largeur, puis le trait doré et un grand titre. */
+/* Intertitre (H2) : un seul repère, le trait doré, puis un grand titre bien détaché. */
 .article-dropcap .prose-article h2 {
-  margin: 3.5rem 0 1.3rem;
-  padding-top: 1.9rem;
-  border-top: 1px solid var(--rule);
+  margin: 3.75rem 0 1.3rem;
   font-size: 1.65rem;
   line-height: 1.17;
   scroll-margin-top: 6rem;
