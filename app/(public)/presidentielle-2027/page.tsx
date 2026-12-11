@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArticleCard } from "@/components/ArticleCard";
 import { JsonLd } from "@/components/JsonLd";
+import { CountdownDays } from "@/components/presidentielle/CountdownDays";
 import { ThemeIcon } from "@/components/presidentielle/ThemeIcon";
 import { articlesForTags } from "@/lib/presidentielle/articles";
 import { candidatePath, ELECTION, themePath } from "@/lib/presidentielle/election";
@@ -24,6 +25,9 @@ const longDate = (iso: string) =>
   new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(
     new Date(`${iso}T12:00:00Z`),
   );
+
+const shortDate = (iso: string) =>
+  new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${iso}T12:00:00Z`));
 
 function daysUntil(iso: string): number {
   return Math.ceil((Date.parse(`${iso}T06:00:00Z`) - Date.now()) / 86_400_000);
@@ -69,84 +73,147 @@ export default async function ElectionPage() {
         ])}
       />
 
-      <header className="border-b-[3px] border-ink pb-7">
-        <p className="pres-kicker">Élection présidentielle · 18 avril et 2 mai 2027</p>
-        <h1 className="font-headline mt-3 max-w-4xl text-[2.2rem] leading-[1.08] sm:text-[3rem]">{TITLE}</h1>
-        <p className="article-standfirst mt-4 max-w-3xl">
-          Qui se présente, ce que chacun propose et ce que les programmes ne disent pas. Des fiches tenues à jour
-          pendant toute la campagne.
-        </p>
+      {/* Ouverture : le compte à rebours et les visages, tout de suite. */}
+      <header className="pres-hero marble-band relative overflow-hidden rounded-[var(--radius)] px-5 pt-7 pb-6 text-white sm:px-8 sm:pt-9">
+        <div className="grid items-end gap-6 lg:grid-cols-[1fr_auto]">
+          <div>
+            <p className="pres-kicker !text-[#ffbd59]">Élection présidentielle 2027</p>
+            <h1 className="font-headline mt-3 text-[2.1rem] leading-[1.05] text-white sm:text-[3.2rem]">
+              Les candidats et leurs programmes
+            </h1>
+            <p className="mt-3 max-w-2xl text-[1.02rem] leading-relaxed text-white/75 sm:text-[1.1rem]">
+              Qui se présente, ce que chacun propose, ce que les programmes ne disent pas. Des fiches tenues à jour
+              jusqu&apos;au second tour.
+            </p>
+          </div>
+          <div className="flex flex-col gap-4 lg:items-end lg:gap-2 lg:text-right">
+            <p className="leading-none">
+              <span className="font-display block whitespace-nowrap text-[3.4rem] leading-none text-[#ffbd59] sm:text-[4.6rem]">
+                J-<CountdownDays date={ELECTION.firstRound} initial={days} />
+              </span>
+              <span className="font-display mt-1 block text-[0.8rem] tracking-[0.16em] text-white/70 uppercase">
+                avant le premier tour
+              </span>
+            </p>
+            <dl className="grid w-full grid-cols-3 gap-3 border-t border-white/10 pt-3 text-left text-[0.78rem] text-white/70 lg:w-auto lg:border-0 lg:pt-0 lg:text-right">
+              {[
+                ["Parrainages", shortDate(ELECTION.sponsorshipDeadline)],
+                ["1er tour", shortDate(ELECTION.firstRound)],
+                ["2e tour", shortDate(ELECTION.secondRound)],
+              ].map(([label, value]) => (
+                <div key={label}>
+                  <dt className="font-display tracking-[0.08em]">{label}</dt>
+                  <dd className="font-headline mt-0.5 whitespace-nowrap text-[1rem] font-bold text-white">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+
+        {/* Trombinoscope : un accès direct à chaque fiche. */}
+        <ul className="pres-faces mt-7 flex gap-3 overflow-x-auto pb-1 lg:justify-between lg:gap-0 lg:overflow-visible">
+          {main.map((r) => {
+            const fiche = FICHES[r.slug];
+            const face = fiche?.photo ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={fiche.photo.url} alt="" loading="lazy" className="h-full w-full object-cover object-top" />
+            ) : (
+              <span className="font-headline text-lg text-[#ffbd59]">{initials(r.name)}</span>
+            );
+            const body = (
+              <>
+                <span className="pres-face">{face}</span>
+                <span className="mt-1.5 block w-[4.8rem] text-center text-[0.72rem] leading-tight text-white/85">
+                  {r.name.split(" ").slice(-1)[0] === "Pen" ? "Le Pen" : r.name.replace(/^\S+\s/, "")}
+                </span>
+              </>
+            );
+            return (
+              <li key={r.slug} className="shrink-0">
+                {fiche ? (
+                  <Link href={candidatePath(r.slug)} className="group block no-underline hover:no-underline" title={r.name}>
+                    {body}
+                  </Link>
+                ) : (
+                  <span className="block opacity-60" title={`${r.name} : fiche en préparation`}>
+                    {body}
+                  </span>
+                )}
+              </li>
+            );
+          })}
+        </ul>
       </header>
 
-      <dl className="grid grid-cols-1 border-b border-rule sm:grid-cols-3">
-        {[
-          ["Fin des parrainages", longDate(ELECTION.sponsorshipDeadline)],
-          ["Premier tour", days > 0 ? `${longDate(ELECTION.firstRound)} · J-${days}` : longDate(ELECTION.firstRound)],
-          ["Second tour", longDate(ELECTION.secondRound)],
-        ].map(([label, value]) => (
-          <div key={label} className="border-rule px-4 py-4 sm:border-r sm:last:border-r-0">
-            <dt className="font-display text-[0.75rem] tracking-[0.14em] text-muted uppercase">{label}</dt>
-            <dd className="font-headline mt-1 text-[1.15rem] font-bold">{value}</dd>
-          </div>
-        ))}
-      </dl>
-
       {themes.length ? (
-        <section className="py-6" aria-labelledby="comparer">
-          <h2 id="comparer" className="font-display mb-3 text-[0.85rem] tracking-[0.16em] text-accent uppercase">
-            Comparer les programmes
+        <section className="pt-10" aria-labelledby="comparer">
+          <h2 id="comparer" className="font-headline text-[1.7rem] sm:text-[2rem]">
+            Comparer les programmes, thème par thème
           </h2>
-          <div className="flex flex-wrap gap-2">
-            {themes.map((t) => (
-              <Link key={t.key} href={themePath(t.key)} className="pres-chip">
-                <ThemeIcon theme={t.key} size={30} />
-                {t.label}
-              </Link>
-            ))}
-          </div>
+          <p className="mt-1 text-muted">Ce que propose chaque candidat, côte à côte.</p>
+          <ul className="mt-5 grid grid-cols-1 gap-2.5 min-[420px]:grid-cols-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-5">
+            {themes.map((t) => {
+              const count = Object.values(FICHES).filter((f) => f.themes[t.key]?.measures?.length).length;
+              return (
+                <li key={t.key}>
+                  <Link href={themePath(t.key)} className="pres-theme-tile flex items-center gap-3 sm:block">
+                    <ThemeIcon theme={t.key} size={46} />
+                    <span>
+                      <span className="block font-headline text-[1.05rem] font-bold sm:mt-3 sm:text-[1.1rem]">{t.label}</span>
+                      <span className="mt-0.5 block text-[0.78rem] text-muted">{count} candidats</span>
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
         </section>
       ) : null}
 
-      <section className="py-6" aria-labelledby="candidats">
-        <h2 id="candidats" className="font-headline mb-5 text-[1.8rem]">
+      <section className="pt-12" aria-labelledby="candidats">
+        <h2 id="candidats" className="font-headline text-[1.7rem] sm:text-[2rem]">
           Les principaux candidats
         </h2>
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <p className="mt-1 text-muted">Leur programme complet, mesure par mesure, et notre lecture.</p>
+        <ul className="mt-5 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {main.map((r) => {
             const fiche = FICHES[r.slug];
+            const count = fiche ? Object.values(fiche.themes).reduce((a, t) => a + (t?.measures?.length ?? 0), 0) : 0;
             const card = (
               <>
-                {fiche?.photo ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={fiche.photo.url}
-                    alt={`Portrait de ${r.name}`}
-                    loading="lazy"
-                    className="aspect-[4/3] w-full rounded-t-[var(--radius)] object-cover object-top"
-                  />
-                ) : (
-                  <div className="pres-monogram aspect-[4/3] w-full rounded-t-[var(--radius)] text-4xl">
-                    {initials(r.name)}
-                  </div>
-                )}
-                <div className="px-4 pt-3 pb-4">
-                  <p className="font-headline text-[1.2rem] leading-tight font-bold">{r.name}</p>
-                  <p className="mt-0.5 text-sm text-muted">
-                    {r.party} · {r.family}
-                  </p>
-                  <p className="mt-2 text-xs text-muted">{r.status}</p>
+                <div className="relative aspect-[4/3] overflow-hidden">
+                  {fiche?.photo ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={fiche.photo.url}
+                      alt={`Portrait de ${r.name}`}
+                      loading="lazy"
+                      className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
+                    />
+                  ) : (
+                    <div className="pres-monogram h-full w-full text-4xl">{initials(r.name)}</div>
+                  )}
+                  {count ? (
+                    <span className="font-display absolute bottom-2 left-2 rounded bg-[#0a0a0a]/80 px-2 py-0.5 text-[0.72rem] tracking-[0.1em] text-[#ffbd59] uppercase backdrop-blur">
+                      {count} mesures
+                    </span>
+                  ) : null}
+                </div>
+                <div className="px-3.5 pt-3 pb-3.5 sm:px-4">
+                  <p className="font-headline text-[1.08rem] leading-tight font-bold sm:text-[1.2rem]">{r.name}</p>
+                  <p className="mt-1 text-[0.82rem] leading-snug text-muted">{r.party}</p>
                   <p
-                    className={`font-display mt-3 text-[0.8rem] tracking-[0.12em] uppercase ${fiche ? "text-accent" : "text-muted"}`}
+                    className={`font-display mt-2.5 text-[0.76rem] tracking-[0.12em] uppercase ${fiche ? "text-accent" : "text-muted"}`}
                   >
-                    {fiche ? "Voir son programme →" : "Fiche en préparation"}
+                    {fiche ? "Son programme →" : "Fiche en préparation"}
                   </p>
                 </div>
               </>
             );
             return (
-              <li key={r.slug} className="pres-card overflow-hidden">
+              <li key={r.slug} className="pres-card overflow-hidden transition-shadow hover:shadow-[var(--shadow-soft)]">
                 {fiche ? (
-                  <Link href={candidatePath(r.slug)} className="block text-ink no-underline hover:no-underline">
+                  <Link href={candidatePath(r.slug)} className="group block text-ink no-underline hover:no-underline">
                     {card}
                   </Link>
                 ) : (
@@ -158,7 +225,7 @@ export default async function ElectionPage() {
         </ul>
       </section>
 
-      <section className="py-6" aria-labelledby="autres">
+      <section className="pt-12" aria-labelledby="autres">
         <h2 id="autres" className="font-headline mb-4 text-[1.4rem]">
           Les autres candidats déclarés
         </h2>
@@ -179,7 +246,7 @@ export default async function ElectionPage() {
       </section>
 
       {articles.length ? (
-        <section className="py-6" aria-labelledby="campagne">
+        <section className="pt-12 pb-4" aria-labelledby="campagne">
           <h2 id="campagne" className="font-headline mb-2 text-[1.6rem]">
             La campagne au jour le jour
           </h2>

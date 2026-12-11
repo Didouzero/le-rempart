@@ -101,51 +101,53 @@ export default async function CandidatePage({ params }: Props) {
         ])}
       />
 
-      <header className="grid items-end gap-8 border-b-[3px] border-ink pb-7 md:grid-cols-[1fr_15rem]">
-        <div>
-          <Link href={ELECTION.path} className="pres-kicker no-underline hover:no-underline">
-            {ELECTION.label} · Fiche candidat
-          </Link>
-          <h1 className="font-headline mt-3 text-[2.4rem] leading-[1.05] sm:text-[3.1rem]">{f.name}</h1>
-          <p className="font-display mt-2 text-[1.05rem] tracking-[0.08em] text-muted uppercase">
-            {f.party} · {f.family}
-          </p>
-          <p className="article-standfirst mt-4 max-w-2xl">{f.standfirst}</p>
-        </div>
-        {f.photo ? (
-          <figure className="max-w-[15rem]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={f.photo.url}
-              alt={`Portrait de ${f.name}`}
-              className="aspect-[4/5] w-full rounded-[var(--radius)] object-cover object-top"
-            />
-            <figcaption className="mt-1.5 text-xs italic text-muted">
-              Photo : <a href={f.photo.page} rel="noopener" target="_blank">{f.photo.credit}</a>
-            </figcaption>
-          </figure>
-        ) : null}
-      </header>
-
-      <dl className="grid grid-cols-2 border-b border-rule md:grid-cols-4">
-        {[
-          ["Âge", years ? `${years} ans` : "—"],
-          ["Mandat actuel", f.currentRole || "—"],
-          [
-            "Candidature",
-            // « Candidature » : l'accord se fait avec le mot, quel que soit le candidat.
-            f.declaredOn
-              ? `${f.status === "désigné" ? "Investie" : "Annoncée"} ${f.declaredOn.length === 7 ? "en" : "le"} ${longDate(f.declaredOn)}`
-              : f.status,
-          ],
-          ["Premier tour", longDate(ELECTION.firstRound)!],
-        ].map(([label, value]) => (
-          <div key={label} className="border-r border-rule px-4 py-4 last:border-r-0">
-            <dt className="font-display text-[0.75rem] tracking-[0.14em] text-muted uppercase">{label}</dt>
-            <dd className="font-headline mt-1 text-[1.05rem] leading-snug font-bold">{value}</dd>
+      <header className="pres-hero marble-band rounded-[var(--radius)] px-5 pt-6 pb-5 text-white sm:px-8 sm:pt-8">
+        <div className="grid grid-cols-[1fr_auto] items-start gap-4 sm:gap-8">
+          <div className="min-w-0">
+            <Link href={ELECTION.path} className="pres-kicker !text-[#ffbd59] no-underline hover:no-underline">
+              {ELECTION.label} · Fiche candidat
+            </Link>
+            <h1 className="font-headline mt-3 text-[2.1rem] leading-[1.04] text-white sm:text-[3.2rem]">{f.name}</h1>
+            <p className="font-display mt-2 text-[0.9rem] tracking-[0.08em] text-white/60 uppercase sm:text-[1rem]">
+              {f.party} · {f.family}
+            </p>
+            <p className="mt-4 hidden max-w-2xl text-[1.12rem] leading-relaxed text-white/85 md:block">{f.standfirst}</p>
           </div>
-        ))}
-      </dl>
+          {f.photo ? (
+            <figure className="w-24 sm:w-40 md:w-56">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={f.photo.url}
+                alt={`Portrait de ${f.name}`}
+                className="aspect-[4/5] w-full rounded-[var(--radius)] border border-white/10 object-cover object-top"
+              />
+              <figcaption className="mt-1 text-[0.62rem] leading-tight text-white/45 sm:text-[0.7rem]">
+                Photo : <a href={f.photo.page} rel="noopener" target="_blank" className="text-white/55">{f.photo.credit}</a>
+              </figcaption>
+            </figure>
+          ) : null}
+        </div>
+        <p className="mt-4 text-[1.02rem] leading-relaxed text-white/85 md:hidden">{f.standfirst}</p>
+        <dl className="mt-6 grid grid-cols-2 gap-y-3 border-t border-white/10 pt-4 md:grid-cols-4">
+          {[
+            ["Âge", years ? `${years} ans` : "—"],
+            ["Mandat actuel", f.currentRole || "—"],
+            [
+              "Candidature",
+              // « Candidature » : l'accord se fait avec le mot, quel que soit le candidat.
+              f.declaredOn
+                ? `${f.status === "désigné" ? "Investie" : "Annoncée"} ${f.declaredOn.length === 7 ? "en" : "le"} ${longDate(f.declaredOn)}`
+                : f.status,
+            ],
+            ["Premier tour", longDate(ELECTION.firstRound)!],
+          ].map(([label, value]) => (
+            <div key={label} className="pr-3">
+              <dt className="font-display text-[0.72rem] tracking-[0.14em] text-white/55 uppercase">{label}</dt>
+              <dd className="font-headline mt-0.5 text-[0.98rem] leading-snug font-bold text-white sm:text-[1.05rem]">{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </header>
 
       <nav
         aria-label="Thèmes du programme"

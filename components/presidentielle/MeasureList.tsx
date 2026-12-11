@@ -1,7 +1,6 @@
 import { Expandable } from "@/components/presidentielle/Expandable";
 import type { Measure } from "@/lib/presidentielle/types";
 
-const VISIBLE = 10;
 const MAX = 20;
 
 function Item({ m, n }: { m: Measure; n: number }) {
@@ -10,20 +9,21 @@ function Item({ m, n }: { m: Measure; n: number }) {
       <span className="pres-measure-n" aria-hidden>
         {n}
       </span>
-      <p>
-        <strong className="font-bold">{m.title}.</strong> {m.text}
-      </p>
+      <div>
+        <p className="pres-measure-title">{m.title}</p>
+        <p className="pres-measure-text">{m.text}</p>
+      </div>
     </li>
   );
 }
 
-/** Mesures classées par importance : les 10 premières, puis jusqu'à 10 de plus en dépliant. */
-export function MeasureList({ measures }: { measures: Measure[] }) {
-  const shown = measures.slice(0, VISIBLE);
-  const rest = measures.slice(VISIBLE, MAX);
+/** Mesures classées par importance : les premières, puis le reste (jusqu'à 20) en dépliant. */
+export function MeasureList({ measures, visible = 10 }: { measures: Measure[]; visible?: number }) {
+  const shown = measures.slice(0, visible);
+  const rest = measures.slice(visible, MAX);
   return (
     <>
-      <ol className="mt-3">
+      <ol className="mt-2">
         {shown.map((m, i) => (
           <Item key={m.title} m={m} n={i + 1} />
         ))}
@@ -32,7 +32,7 @@ export function MeasureList({ measures }: { measures: Measure[] }) {
         <Expandable label={rest.length === 1 ? "Voir l'autre mesure" : `Voir les ${rest.length} autres mesures`}>
           <ol>
             {rest.map((m, i) => (
-              <Item key={m.title} m={m} n={VISIBLE + i + 1} />
+              <Item key={m.title} m={m} n={visible + i + 1} />
             ))}
           </ol>
         </Expandable>

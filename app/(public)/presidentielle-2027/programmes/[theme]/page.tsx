@@ -20,7 +20,7 @@ export function generateStaticParams() {
 function texts(theme: string) {
   const meta = themeMeta(theme)!;
   const title = `${meta.label} : ce que proposent les candidats à la présidentielle 2027`;
-  const description = `Le programme de chaque candidat à la présidentielle 2027 sur ${meta.long}, mesure par mesure et sources à l'appui.`;
+  const description = `Le programme de chaque candidat à la présidentielle 2027 sur ${meta.long}, mesure par mesure, avec notre lecture.`;
   return { meta, title, description };
 }
 
@@ -52,16 +52,50 @@ export default async function ThemePage({ params }: Props) {
         ])}
       />
 
-      <header className="flex items-start gap-5 border-b-[3px] border-ink pb-7">
-        <ThemeIcon theme={theme} size={72} className="mt-1 hidden sm:inline-flex" />
+      <header className="pres-hero marble-band flex items-start gap-5 rounded-[var(--radius)] px-5 py-7 text-white sm:px-8 sm:py-9">
+        <ThemeIcon theme={theme} size={76} className="pres-ico-hero mt-1 hidden sm:inline-flex" />
         <div>
-          <Link href={ELECTION.path} className="pres-kicker no-underline hover:no-underline">
+          <Link href={ELECTION.path} className="pres-kicker !text-[#ffbd59] no-underline hover:no-underline">
             {ELECTION.label} · Comparatif
           </Link>
-          <h1 className="font-headline mt-3 text-[2rem] leading-[1.1] sm:text-[2.6rem]">{title}</h1>
-          <p className="article-standfirst mt-4">{description}</p>
+          <h1 className="font-headline mt-3 text-[1.9rem] leading-[1.1] text-white sm:text-[2.6rem]">{title}</h1>
+          <p className="mt-3 max-w-2xl text-[1.02rem] leading-relaxed text-white/75">{description}</p>
         </div>
       </header>
+
+      {fiches.length ? (
+        <section className="pt-8" aria-labelledby="apercu">
+          <h2 id="apercu" className="font-display text-[0.85rem] tracking-[0.16em] text-accent uppercase">
+            En un coup d&apos;œil
+          </h2>
+          <ul className="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+            {fiches.map((f) => {
+              const stance = f!.stances.find((x) => x.theme === theme);
+              const n = f!.themes[theme]!.measures.length;
+              return (
+                <li key={f!.slug}>
+                  <a href={`#${f!.slug}`} className="pres-glance">
+                    {f!.photo ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={f!.photo.url} alt="" loading="lazy" className="h-11 w-11 shrink-0 rounded-full object-cover object-top" />
+                    ) : (
+                      <span className="pres-monogram h-11 w-11 shrink-0 rounded-full text-sm">
+                        {f!.name.split(" ").map((w) => w[0]).filter((c) => /[A-ZÉ]/.test(c)).slice(0, 2).join("")}
+                      </span>
+                    )}
+                    <span className="min-w-0">
+                      <span className="block font-headline font-bold leading-tight">{f!.name}</span>
+                      <span className="block truncate text-[0.85rem] text-muted">
+                        {stance ? stance.label : `${n} mesure${n > 1 ? "s" : ""}`}
+                      </span>
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ) : null}
 
       {fiches.length === 0 ? (
         <p className="py-10 text-muted">Les premières fiches arrivent. Revenez bientôt.</p>
@@ -71,11 +105,11 @@ export default async function ThemePage({ params }: Props) {
             const block = f!.themes[theme]!;
             const stance = f!.stances.find((s) => s.theme === theme);
             return (
-              <section key={f!.slug} className="pres-card px-5 pt-5 pb-4 sm:px-6">
+              <section key={f!.slug} id={f!.slug} className="pres-card scroll-mt-24 px-5 pt-5 pb-4 sm:px-6">
                 <div className="flex flex-wrap items-center gap-3">
                   {f!.photo ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={f!.photo.url} alt="" className="h-12 w-12 rounded-full object-cover object-top" />
+                    <img src={f!.photo.url} alt="" className="h-14 w-14 rounded-full object-cover object-top" />
                   ) : null}
                   <div>
                     <h2 className="font-headline text-[1.4rem] leading-tight">
@@ -92,7 +126,7 @@ export default async function ThemePage({ params }: Props) {
                     </span>
                   ) : null}
                 </div>
-                <MeasureList measures={block.measures} />
+                <MeasureList measures={block.measures} visible={5} />
                 {block.reading ? (
                   <p className="pres-reading">
                     <span className="pres-reading-label">Notre lecture</span>
