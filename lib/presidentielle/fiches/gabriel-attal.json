@@ -1,0 +1,336 @@
+{
+  "slug": "gabriel-attal",
+  "name": "Gabriel Attal",
+  "party": "Renaissance",
+  "family": "centre",
+  "birthDate": "1989-03-16",
+  "currentRole": "Député des Hauts-de-Seine, secrétaire général de Renaissance",
+  "status": "déclaré",
+  "declaredOn": "2026-05-22",
+  "declaredSource": {
+    "label": "Public Sénat",
+    "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-gabriel-attal-officialise-sa-candidature-en-aveyron"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Gabriel_Attal_in_2026.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Gabriel_Attal_in_2026.jpg",
+    "credit": "Stenbocki maja / Wikimedia Commons, CC BY 4.0"
+  },
+  "standfirst": "L'ancien Premier ministre d'Emmanuel Macron promet de rompre avec le modèle qu'il a géré : CSG supprimée sur les salaires, fin de l'âge légal de la retraite, immigration à points et zéro déficit en 2037.",
+  "brief": [
+    "**Supprimer la CSG sur les salaires** dès l'été 2027, jusqu'à 270 euros nets de plus par mois.",
+    "**Zéro déficit public en 2037**, avec 150 milliards d'euros d'économies, dont deux tiers sur les dépenses sociales, et aucune hausse d'impôt.",
+    "**Une immigration à points**, inspirée du Canada, avec des quotas votés tous les deux ans et une « préférence travail » dans la Constitution.",
+    "**Le brevet obligatoire pour entrer au lycée** et moins de vingt élèves par classe en primaire d'ici cinq ans."
+  ],
+  "themes": {
+    "economie": {
+      "measures": [
+        {
+          "title": "Zéro déficit en 2037",
+          "text": "Déficit sous 3 % du PIB avant 2032, Sécurité sociale à l'équilibre en 2032, comptes publics en 2037. Effort de 150 milliards d'euros, aux deux tiers sur les dépenses sociales, dont une année blanche en 2028 qui épargne les petites retraites.",
+          "source": "Programme Attal 2027, mesure du 3 juillet 2026",
+          "url": "https://attalpresident.fr/programme/mesures/zero-deficit-2037"
+        },
+        {
+          "title": "Cent mille postes publics en moins",
+          "text": "Supprimer 100 000 postes dans l'État et les collectivités par départs volontaires et non-remplacement, sans licenciement. L'Éducation nationale, les Armées, la Justice et l'Intérieur sont épargnés.",
+          "source": "Programme Attal 2027, mesure du 3 juillet 2026",
+          "url": "https://attalpresident.fr/programme/mesures/cent-mille-postes-en-moins"
+        },
+        {
+          "title": "Une règle d'or dans la Constitution",
+          "text": "Interdire par référendum les déficits publics hors période de crise, et des dépenses de fonctionnement supérieures aux dépenses d'investissement.",
+          "source": "Programme Attal 2027, mesure du 3 juillet 2026",
+          "url": "https://attalpresident.fr/programme/mesures/regle-d-or-constitution"
+        },
+        {
+          "title": "Sanctionner les dérapages budgétaires",
+          "text": "Un ministre ou un directeur d'administration centrale qui dépasse son enveloppe quitte ses fonctions ; après trois ans de dérive hors crise majeure, le gouvernement démissionne.",
+          "source": "Programme Attal 2027, mesure du 3 juillet 2026",
+          "url": "https://attalpresident.fr/programme/mesures/responsabilite-budgetaire-gouvernement"
+        },
+        {
+          "title": "Réforme de l'assurance chômage",
+          "text": "Reprendre la réforme lancée à Matignon et interrompue par la dissolution : 15 mois d'indemnisation au plus, 8 mois de cotisation pour ouvrir des droits, 5 milliards d'euros d'économies et au moins 100 000 emplois attendus.",
+          "source": "Programme Attal 2027, mesure du 3 juillet 2026",
+          "url": "https://attalpresident.fr/programme/mesures/reforme-assurance-chomage-cinq-milliards"
+        }
+      ],
+      "reading": "Le candidat promet la rigueur qu'il n'a pas appliquée à Matignon. Selon le rapport de la commission des finances du Sénat, il a écarté avec l'Élysée une loi de finances rectificative au printemps 2024 et s'en est tenu à 10 milliards d'euros d'annulations, quand il en aurait fallu 30. Le déficit, voté à 4,4 % du PIB, était alors attendu à 6,1 % (Public Sénat, 19 novembre 2024). Sa trajectoire actuelle reste moins exigeante que celle du Conseil de l'UE, qui vise la fin du déficit excessif dès 2029 (Toute l'Europe, 3 décembre 2026)."
+    },
+    "fiscalite": {
+      "measures": [
+        {
+          "title": "Supprimer la CSG sur les salaires",
+          "text": "Supprimer la CSG sur les revenus d'activité dès l'été 2027 : jusqu'à 270 euros nets de plus par mois, soit 3 240 euros par an au salaire médian de 2 200 euros nets, sans coût pour l'employeur.",
+          "source": "Programme Attal 2027, mesure du 22 juillet 2026",
+          "url": "https://attalpresident.fr/programme/mesures/droit-au-brut"
+        },
+        {
+          "title": "Aucune hausse d'impôt pendant cinq ans",
+          "text": "Pas de hausse d'impôt sur le quinquennat, ni des droits de succession ni de la fiscalité de l'assurance-vie ; retour sur plusieurs taxes votées depuis la dissolution et baisse continue des impôts de production.",
+          "source": "Programme Attal 2027, mesure du 3 juillet 2026",
+          "url": "https://attalpresident.fr/programme/mesures/aucune-hausse-impots"
+        },
+        {
+          "title": "Une loi de paix fiscale sur cinq ans",
+          "text": "Une loi votée dès 2027 qui fige pour cinq ans les règles fiscales, économiques et énergétiques et garantit le crédit d'impôt recherche et le pacte Dutreil.",
+          "source": "Programme Attal 2027, mesure du 27 août 2026",
+          "url": "https://attalpresident.fr/programme/mesures/loi-de-stabilite-fiscale"
+        }
+      ],
+      "reading": "La page de la mesure sur la CSG n'en donne pas le coût. Elle la dit financée par le gel des dépenses de l'État, la réforme de l'assurance chômage et un an de gel des prestations sociales, leviers que le programme compte aussi dans les 150 milliards d'euros destinés à réduire le déficit. Les 5 milliards d'euros attendus de l'assurance chômage sont même promis deux fois : à l'effort de redressement et à la baisse des cotisations (programme Attal, mesures du 3 juillet 2026)."
+    },
+    "immigration": {
+      "measures": [
+        {
+          "title": "Une immigration à points",
+          "text": "Un système à points inspiré du Canada : admission au séjour selon une offre d'emploi stable, un logement, la maîtrise du français et le respect des valeurs.",
+          "source": "Programme Attal 2027, mesure du 30 mai 2026",
+          "url": "https://attalpresident.fr/programme/mesures/immigration-systeme-a-points"
+        },
+        {
+          "title": "Des quotas votés tous les deux ans",
+          "text": "Les partenaires sociaux définissent les besoins ; le Parlement vote tous les deux ans des quotas limitatifs par métier, origine géographique et nationalité. Les centres de renvoi dans des pays tiers sont écartés.",
+          "source": "Programme Attal 2027, mesure du 6 septembre 2026",
+          "url": "https://attalpresident.fr/programme/mesures/quotas-migratoires-revises"
+        },
+        {
+          "title": "Regroupement familial durci",
+          "text": "24 mois de présence au lieu de 18, maîtrise du français, conditions de logement et de ressources renforcées.",
+          "source": "Programme Attal 2027, mesure du 23 mai 2026",
+          "url": "https://attalpresident.fr/programme/mesures/durcir-regroupement-familial"
+        },
+        {
+          "title": "Une « préférence travail » dans la Constitution",
+          "text": "Réviser la Constitution pour réduire l'immigration familiale au profit de l'immigration professionnelle, quelle que soit la majorité.",
+          "source": "Programme Attal 2027, mesure du 25 août 2026",
+          "url": "https://attalpresident.fr/programme/mesures/preference-travail-constitution"
+        },
+        {
+          "title": "Pas de régularisation massive unilatérale",
+          "text": "Renforcer la coordination dans l'espace Schengen pour qu'aucun État ne décide seul de régularisations massives.",
+          "source": "Programme Attal 2027, mesure du 25 août 2026",
+          "url": "https://attalpresident.fr/programme/mesures/schengen-aucune-regularisation-massive-seul"
+        }
+      ],
+      "reading": "Il promet l'immigration de travail après des années Macron qui ont produit l'inverse : en 2025, les premiers titres de séjour ont augmenté de 11,2 % (384 230) quand les titres pour motif économique reculaient de 13 % (51 190), selon la DGEF (Public Sénat, 27 janvier 2026). Le cœur du dispositif suppose une révision de la Constitution, et il écarte les centres de renvoi dans des pays tiers (programme Attal, 6 septembre 2026)."
+    },
+    "justice": {
+      "measures": [
+        {
+          "title": "Fin de l'excuse de minorité automatique",
+          "text": "L'atténuation de peine accordée aux mineurs ne s'appliquerait plus automatiquement, en menant à terme les réformes interrompues par la dissolution.",
+          "source": "Programme Attal 2027, mesure du 10 juin 2026",
+          "url": "https://attalpresident.fr/programme/mesures/excuse-de-minorite-attenuee"
+        },
+        {
+          "title": "Comparution immédiate pour les mineurs",
+          "text": "Ouvrir la comparution immédiate aux mineurs, quitte à réviser la Constitution après la censure partielle de sa loi.",
+          "source": "Programme Attal 2027, mesure du 10 juin 2026",
+          "url": "https://attalpresident.fr/programme/mesures/comparution-immediate-mineurs"
+        },
+        {
+          "title": "Perpétuité réelle pour les prédateurs",
+          "text": "Punir les viols sur mineurs comme les meurtres, jusqu'à la perpétuité, et instaurer la perpétuité réelle pour les violeurs en série et les prédateurs sexuels les plus dangereux.",
+          "source": "Programme Attal 2027, mesure du 12 juin 2026",
+          "url": "https://attalpresident.fr/programme/mesures/perpetuite-reelle-predateurs"
+        },
+        {
+          "title": "Supprimer le juge de l'application des peines",
+          "text": "La peine prononcée devient la peine appliquée ; fin des remises de peine et des aménagements pour les multirécidivistes. 450 postes de magistrat libérés, s'ajoutant à 3 000 magistrats et greffiers recrutés.",
+          "source": "Programme Attal 2027, mesure du 2 août 2026",
+          "url": "https://attalpresident.fr/programme/mesures/suppression-juge-application-peines"
+        },
+        {
+          "title": "Des prisons par une loi d'urgence",
+          "text": "Une loi d'exception sur le modèle de Notre-Dame pour construire prisons et centres de rétention, classés opérations d'intérêt national.",
+          "source": "Programme Attal 2027, mesure du 2 août 2026",
+          "url": "https://attalpresident.fr/programme/mesures/prisons-operation-interet-national"
+        }
+      ],
+      "reading": "Ses deux mesures phares sur les mineurs reprennent sa propre loi, dont le Conseil constitutionnel a censuré le 19 juin 2025 la comparution immédiate dès 16 ans et la dérogation à l'excuse de minorité, au nom des principes propres à la justice des mineurs (Public Sénat, 19 juin 2025). Il parle de réviser la Constitution « si nécessaire », sans dire comment. Son programme reconnaît que le budget de la justice a crû de 50 % depuis 2016 sans réduire les délais : c'est le bilan d'une majorité dont il a été Premier ministre."
+    },
+    "education": {
+      "measures": [
+        {
+          "title": "Moins de vingt élèves par classe",
+          "text": "Garder à l'école les moyens libérés par la baisse démographique pour passer sous vingt élèves par classe en primaire d'ici cinq ans, en commençant par l'éducation prioritaire et le CP-CE1-CE2.",
+          "source": "Programme Attal 2027, mesure du 25 août 2026",
+          "url": "https://attalpresident.fr/programme/mesures/vingt-eleves-par-classe"
+        },
+        {
+          "title": "Un certificat d'études en CM2",
+          "text": "Un examen de lecture, d'écriture et de calcul avant le collège ; les élèves qui échouent suivent une année passerelle.",
+          "source": "Programme Attal 2027, mesure du 9 septembre 2026",
+          "url": "https://attalpresident.fr/programme/mesures/certificat-etudes-cm2"
+        },
+        {
+          "title": "Le brevet obligatoire pour le lycée",
+          "text": "Sans le brevet, pas de seconde : une « prépa Lycée » d'un an, en petits effectifs, consolide les fondamentaux.",
+          "source": "Programme Attal 2027, mesure du 25 août 2026",
+          "url": "https://attalpresident.fr/programme/mesures/brevet-obligatoire-entree-lycee"
+        },
+        {
+          "title": "Revaloriser les professeurs",
+          "text": "200 euros nets de plus par mois dès la rentrée 2027, jusqu'à 500 euros en milieu de carrière, financés notamment par des économies sur les dépenses sociales.",
+          "source": "Programme Attal 2027, mesure du 1er septembre 2026",
+          "url": "https://attalpresident.fr/programme/mesures/revalorisation-salaires-professeurs"
+        }
+      ],
+      "reading": "Le « choc des savoirs » qu'il a lancé rue de Grenelle fin 2023 a peu survécu : le ministère a renoncé aux groupes de besoin en 4e et 3e en janvier 2025, l'Inspection générale n'y a vu aucun bénéfice significatif pour les élèves en difficulté, et moins de 19 % des collèges les appliquaient strictement en 6e et 5e (L'Étudiant, 17 novembre 2025). Son programme admet lui-même que le brevet obligatoire, autre pièce de cette réforme, a été « abandonné depuis »."
+    },
+    "retraites": {
+      "measures": [
+        {
+          "title": "Fin de l'âge légal",
+          "text": "Supprimer l'âge légal au profit de la seule durée de cotisation, dans un système universel avec décote et surcote, géré par les partenaires sociaux avec une obligation d'équilibre.",
+          "source": "Programme Attal 2027, mesure du 27 août 2026",
+          "url": "https://attalpresident.fr/programme/mesures/retraite-duree-cotisation"
+        },
+        {
+          "title": "1 000 euros à chaque nouveau-né",
+          "text": "L'État ouvre à la naissance un plan d'épargne retraite de 1 000 euros, que la famille complète sans impôt, premier pas vers un pilier de capitalisation.",
+          "source": "Programme Attal 2027, mesure du 30 mai 2026",
+          "url": "https://attalpresident.fr/programme/mesures/mille-euros-par-nouveau-ne"
+        }
+      ],
+      "reading": "En novembre 2025, il assurait qu'aucun député de son camp ne remettait en cause « le choix fait en 2023 de voter la réforme Borne », tout en envisageant l'abstention sur sa suspension (LCP, 10 novembre 2025). Il propose désormais un système universel à points qui reprend l'idée de la réforme avortée de l'hiver 2019, et esquive la question de l'âge, quand Édouard Philippe affiche 65 ans (Public Sénat, 30 septembre 2026). Son plan d'économies prévoit en outre une année blanche des prestations en 2028."
+    },
+    "energie": {
+      "measures": [
+        {
+          "title": "Un plan Messmer II",
+          "text": "Ramener les énergies fossiles de près de 60 % à 40 % de la consommation en 2030 et 30 % en 2035, confirmer les 14 EPR 2 avec l'objectif d'un réacteur construit par an, neutralité carbone en 2050.",
+          "source": "Programme Attal 2027, mesure du 23 septembre 2026",
+          "url": "https://attalpresident.fr/programme/mesures/plan-messmer-2"
+        },
+        {
+          "title": "Une électricité moins chère",
+          "text": "Viser 75 euros le mégawattheure pour les ménages, environ 200 euros d'économies par an pour une famille de quatre, et moins de 50 euros pour les entreprises.",
+          "source": "Programme Attal 2027, mesure du 23 septembre 2026",
+          "url": "https://attalpresident.fr/programme/mesures/plan-messmer-2"
+        },
+        {
+          "title": "Des prix stables cinq ans",
+          "text": "Garantir la stabilité des prix de l'électricité pendant cinq ans pour attirer les centres de calcul et faire de la France la première puissance européenne de l'IA.",
+          "source": "Programme Attal 2027, mesure du 17 juin 2026",
+          "url": "https://attalpresident.fr/programme/mesures/stabilite-prix-electricite"
+        },
+        {
+          "title": "Une voiture électrique à 10 000 euros",
+          "text": "Réunir les conditions industrielles, budgétaires et fiscales d'une voiture électrique française ou européenne à 10 000 euros.",
+          "source": "Programme Attal 2027, mesure du 10 octobre 2026",
+          "url": "https://attalpresident.fr/programme/mesures/voiture-electrique-dix-mille-euros"
+        }
+      ],
+      "reading": "Sur le nucléaire, c'est la continuité : il s'agit de « confirmer » la commande des 14 EPR 2. Le programme fixe un prix cible de 75 euros le mégawattheure contre environ 100 aujourd'hui, mais ne dit ni par quel mécanisme ni à quel coût pour EDF ou l'État ; la voiture à 10 000 euros repose sur des conditions qu'il dit avoir « identifiées » sans les publier (programme Attal, 23 septembre et 10 octobre 2026)."
+    },
+    "europe": {
+      "measures": [
+        {
+          "title": "Les États-Unis d'Europe",
+          "text": "Dès le premier jour, une fusion économique, technologique et écologique avec un noyau de pays volontaires (fondateurs, puis Espagne, Portugal, Pologne, pays nordiques et baltes), ouverte au Royaume-Uni ; le régalien reste aux États.",
+          "source": "Programme Attal 2027, mesure du 17 septembre 2026",
+          "url": "https://attalpresident.fr/programme/mesures/etats-unis-d-europe"
+        },
+        {
+          "title": "Taxer les produits chinois vendus à perte",
+          "text": "Des droits de douane ciblés sur l'acier, les voitures électriques et les panneaux solaires chinois vendus sous leur coût.",
+          "source": "Programme Attal 2027, mesure du 29 septembre 2026",
+          "url": "https://attalpresident.fr/programme/mesures/taxer-produits-chinois-vendus-a-perte"
+        },
+        {
+          "title": "Refuser le Mercosur",
+          "text": "Rejeter le traité en l'état et imposer des clauses miroirs dans tous les accords commerciaux.",
+          "source": "Programme Attal 2027, mesure du 4 juin 2026",
+          "url": "https://attalpresident.fr/programme/mesures/refuser-mercosur"
+        },
+        {
+          "title": "Saisir les avoirs russes gelés",
+          "text": "Mobiliser plus de 200 milliards d'euros d'avoirs russes gelés en Europe pour financer le soutien à l'Ukraine et sa reconstruction.",
+          "source": "Programme Attal 2027, mesure du 5 mars 2025",
+          "url": "https://attalpresident.fr/programme/mesures/saisir-avoirs-russes-geles"
+        }
+      ],
+      "reading": "Le projet est franchement fédéraliste : rapprochement fiscal et social, marchés de capitaux unifiés, président élu au suffrage universel continental. Selon Toute l'Europe, l'ensemble exige une révision des traités, donc l'unanimité des Vingt-Sept, et seules les coopérations renforcées sont disponibles d'ici là (Toute l'Europe, 3 décembre 2026)."
+    }
+  },
+  "stances": [
+    {
+      "theme": "economie",
+      "label": "150 Md€ d'économies",
+      "tone": "fort"
+    },
+    {
+      "theme": "fiscalite",
+      "label": "CSG supprimée, coût flou",
+      "tone": "flou"
+    },
+    {
+      "theme": "immigration",
+      "label": "Immigration choisie",
+      "tone": "modere"
+    },
+    {
+      "theme": "justice",
+      "label": "Fin des remises de peine",
+      "tone": "fort"
+    },
+    {
+      "theme": "retraites",
+      "label": "Fin de l'âge légal",
+      "tone": "fort"
+    },
+    {
+      "theme": "europe",
+      "label": "États-Unis d'Europe",
+      "tone": "fort"
+    }
+  ],
+  "tag": "Gabriel Attal",
+  "sources": [
+    {
+      "label": "Programme officiel « Gabriel Attal 2027 »",
+      "url": "https://attalpresident.fr/programme"
+    },
+    {
+      "label": "Public Sénat, déclaration de candidature (22 mai 2026)",
+      "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-gabriel-attal-officialise-sa-candidature-en-aveyron"
+    },
+    {
+      "label": "France 24 / AFP, présentation des 74 propositions (2 décembre 2026)",
+      "url": "https://www.france24.com/fr/info-en-continu/20261202-pr%C3%A9sidentielle-les-dilemmes-de-gabriel-attal"
+    },
+    {
+      "label": "Toute l'Europe, l'Europe dans le programme Attal (3 décembre 2026)",
+      "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-souveraine-dans-le-programme-de-gabriel-attal/"
+    },
+    {
+      "label": "Public Sénat, rapport du Sénat sur le dérapage du déficit (19 novembre 2024)",
+      "url": "https://www.publicsenat.fr/actualites/economie/derapage-du-deficit-le-rapport-du-senat-pointe-les-responsabilites-de-bruno-le-maire-elisabeth-borne-gabriel-attal-et-emmanuel-macron"
+    },
+    {
+      "label": "Public Sénat, titres de séjour 2025 (27 janvier 2026)",
+      "url": "https://www.publicsenat.fr/actualites/societe/immigration-titres-de-sejour-en-nette-hausse-et-regularisations-en-baisse-sur-lannee-2025"
+    },
+    {
+      "label": "Public Sénat, censure de la loi Attal sur les mineurs (19 juin 2025)",
+      "url": "https://www.publicsenat.fr/actualites/politique/justice-des-mineurs-le-conseil-constitutionnel-censure-largement-le-texte-attal-notamment-la-derogation-de-lexcuse-de-minorite"
+    },
+    {
+      "label": "L'Étudiant, groupes de besoin (17 novembre 2025)",
+      "url": "https://www.letudiant.fr/college/moins-dun-college-sur-cinq-applique-les-groupes-de-besoin-en-francais-et-maths-selon-le-snes-fsu.html"
+    },
+    {
+      "label": "LCP, retraites et suspension de la réforme (10 novembre 2025)",
+      "url": "https://lcp.fr/index%2Ephp/actualites/retraites-avant-le-debat-sur-la-suspension-de-la-reforme-gabriel-attal-prone-une"
+    },
+    {
+      "label": "Public Sénat, les candidats et les retraites (30 septembre 2026)",
+      "url": "https://www.publicsenat.fr/actualites/politique/reculer-ou-avancer-lage-legal-avec-ou-sans-capitalisation-ce-que-proposent-les-principaux-candidats-a-lelection-presidentielle-sur-les-retraites"
+    }
+  ],
+  "updatedAt": "2026-12-11"
+}
