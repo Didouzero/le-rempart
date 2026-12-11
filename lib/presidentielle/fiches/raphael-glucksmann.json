@@ -18,12 +18,95 @@
   },
   "standfirst": "Désigné par la primaire PS-Place publique avec 66,17 % des voix, l'eurodéputé promet 200 milliards pour une « révolution écologique », la taxation des méga-héritages et la proportionnelle, en rupture affichée avec LFI.",
   "brief": [
-    "**Révolution écologique** : 200 milliards d'euros de dépenses publiques engagées dès les premiers jours du mandat.",
+    "**Révolution écologique** : 200 milliards d'euros d'argent public sur le quinquennat, avec un premier train de mesures dans les 100 premiers jours.",
     "**Méga-héritages taxés** au-delà de 2 millions d'euros pour baisser la CSG sur les salaires, avec 15 milliards d'euros attendus.",
     "**Proportionnelle et fin du 49.3** : scrutin proportionnel aux législatives, puis dissolution de l'Assemblée.",
     "**Service civique obligatoire** de dix mois pour tous les jeunes, le volet militaire restant volontaire."
   ],
   "themes": {
+    "europe": {
+      "measures": [
+        {
+          "title": "Parapluie nucléaire étendu",
+          "text": "Proposer aux partenaires européens « une nouvelle architecture de sécurité fondée sur l'extension du parapluie nucléaire français », annoncée au meeting du 6 décembre 2026.",
+          "source": "Le JDD, 9 décembre 2026",
+          "url": "https://www.lejdd.fr/politique/nucleaire-que-proposent-les-candidats-a-la-presidentielle-190899"
+        },
+        {
+          "title": "« Pacte de souveraineté » et saut fédéral",
+          "text": "Proposer dès les premiers jours, à Varsovie, Berlin et Bruxelles, un pacte mettant fin aux dépendances énergétiques, industrielles et technologiques, et un « saut fédéral » mené « à 20, à 15, à 10 » si les Vingt-Sept ne suivent pas.",
+          "source": "RTBF (AFP), 6 décembre 2026",
+          "url": "https://www.rtbf.be/article/campagne-pour-la-presidentielle-en-france-si-la-france-tombe-en-2027-alors-l-europe-tombera-affirme-raphael-glucksmann-a-son-premier-meeting-11826094"
+        },
+        {
+          "title": "Avoirs russes pour l'Ukraine",
+          "text": "Saisir les quelque 210 milliards d'euros d'avoirs publics russes gelés en Europe pour financer l'aide militaire et financière à Kiev.",
+          "source": "Euronews, 26 novembre 2026",
+          "url": "https://fr.euronews.com/2026/11/26/presidentielle-de-2027-pour-glucksmann-le-choix-des-francais-determinera-le-destin-de-leur"
+        },
+        {
+          "title": "Bouclier aérien pour l'Ukraine",
+          "text": "Renforcer nettement l'aide militaire et financière française et européenne, et protéger une partie de l'espace aérien ukrainien contre missiles et drones russes.",
+          "source": "Euronews, 26 novembre 2026",
+          "url": "https://fr.euronews.com/2026/11/26/presidentielle-de-2027-pour-glucksmann-le-choix-des-francais-determinera-le-destin-de-leur"
+        },
+        {
+          "title": "Fin du veto au Conseil",
+          "text": "Supprimer le droit de veto des États en étendant la majorité qualifiée, notamment en politique étrangère et en fiscalité.",
+          "source": "LCP, 26 mai 2026",
+          "url": "https://lcp.fr/actualites/presidentielle-raphael-glucksmann-devoile-les-premieres-lignes-de-son-possible-programme"
+        },
+        {
+          "title": "Grand emprunt européen",
+          "text": "Un grand emprunt commun pour la souveraineté européenne et la transition écologique ; en février 2025, il chiffrait un emprunt défense à 500 milliards d'euros.",
+          "source": "LCP, 26 mai 2026",
+          "url": "https://lcp.fr/actualites/presidentielle-raphael-glucksmann-devoile-les-premieres-lignes-de-son-possible-programme"
+        },
+        {
+          "title": "« Buy European Act »",
+          "text": "Une préférence européenne dans la commande publique pour la défense, la transition écologique et le numérique, et des quotas et droits de douane plus rapides contre les importations massives.",
+          "source": "Toute l'Europe, 8 décembre 2026",
+          "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-puissante-de-raphael-glucksmann/"
+        },
+        {
+          "title": "Taxe carbone aux frontières renforcée",
+          "text": "Renforcer le mécanisme d'ajustement carbone aux frontières et le devoir de vigilance, imposer des clauses miroirs et « sortir des logiques de libre-échange ».",
+          "source": "Livret « Révolution écologique », 9 novembre 2026, p. 15",
+          "url": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf"
+        },
+        {
+          "title": "Taxe européenne sur les superprofits",
+          "text": "Défendre une taxe européenne sur les superprofits pétroliers et gaziers, déjà demandée par six États membres.",
+          "source": "Livret « Révolution écologique », 9 novembre 2026, p. 8",
+          "url": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf"
+        },
+        {
+          "title": "Une « CECA » de la tech",
+          "text": "Mettre en commun chercheurs et puissance de calcul entre 10 à 20 États si les Vingt-Sept refusent, avec un plan IA européen (puces, cloud, énergie, compétences).",
+          "source": "Toute l'Europe, 8 décembre 2026",
+          "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-puissante-de-raphael-glucksmann/"
+        },
+        {
+          "title": "Interdire la vente des données personnelles",
+          "text": "Interdire la commercialisation des données personnelles, créer un réseau social européen et soutenir l'euro numérique.",
+          "source": "Toute l'Europe, 8 décembre 2026",
+          "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-puissante-de-raphael-glucksmann/"
+        },
+        {
+          "title": "Initiative législative au Parlement européen",
+          "text": "Donner au Parlement européen le droit de proposer des lois, aujourd'hui réservé à la Commission, ce qui suppose une révision des traités.",
+          "source": "Toute l'Europe, 8 décembre 2026",
+          "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-puissante-de-raphael-glucksmann/"
+        },
+        {
+          "title": "Plafonner les aides de la PAC",
+          "text": "Réduire les aides à l'hectare qui favorisent les grandes exploitations, plafonner les paiements par exploitation et créer un revenu de transition écologique pour agriculteurs et pêcheurs.",
+          "source": "Toute l'Europe, 8 décembre 2026",
+          "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-puissante-de-raphael-glucksmann/"
+        }
+      ],
+      "reading": "Plusieurs mesures dépendent de l'accord des Vingt-Sept : supprimer le veto exige lui-même l'unanimité, et l'usage des avoirs russes reste bloqué par la Belgique, où ils sont pour l'essentiel détenus. Étendre la dissuasion française à des partenaires, passer la fiscalité à la majorité qualifiée et revendiquer un « saut fédéral » font de l'Europe le marqueur le plus fédéraliste de sa candidature ; il assume d'avancer à dix États si les autres ne suivent pas."
+    },
     "fiscalite": {
       "measures": [
         {
@@ -34,9 +117,9 @@
         },
         {
           "title": "Baisse de la CSG sur les salaires",
-          "text": "Les recettes de la taxe sur les héritages de plus de 2 millions d'euros financeraient une baisse de la CSG prélevée sur les salaires.",
-          "source": "LCP, débat de la primaire, 4 octobre 2026",
-          "url": "https://lcp.fr/actualites/glucksmann-face-a-royal-divisions-sur-lfi-lycees-ce-qu-il-faut-retenir-du-dernier-debat"
+          "text": "Les recettes de la taxe sur les héritages de plus de 2 millions d'euros financeraient une baisse de la CSG sur les salaires, qui doit se traduire par une hausse nette de 85 à 150 euros par mois sous 4 000 euros nets.",
+          "source": "Euronews, meeting du 6 décembre 2026",
+          "url": "https://fr.euronews.com/2026/12/06/presidentielle-2027-raphael-glucksmann-joue-gros-pour-son-premier-grand-meeting"
         },
         {
           "title": "Contribution exceptionnelle sur les grandes fortunes",
@@ -45,44 +128,45 @@
           "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-raphael-glucksmann-met-200-milliards-sur-la-table-et-invite-le-senat-a-voter-en-faveur-dune-future-republique-ecologique"
         },
         {
-          "title": "Taxes sur l'aérien et la consommation ostentatoire",
-          "text": "Nouvelle taxe sur le transport aérien et la consommation ostentatoire, fin de l'exonération de taxe sur le kérosène des vols intérieurs, et taxe européenne sur les superprofits pétroliers et gaziers.",
-          "source": "Public Sénat, 9 novembre 2026",
-          "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-raphael-glucksmann-met-200-milliards-sur-la-table-et-invite-le-senat-a-voter-en-faveur-dune-future-republique-ecologique"
-        }
-      ],
-      "reading": "L'usage de la taxe sur les héritages a changé trois fois : 15 milliards « versés sur les fiches de paie » en août 2026, une baisse de CSG le 4 octobre, puis une hausse de 85 à 150 euros promise le 6 décembre sans financement précisé. Le seuil, absent en août, est passé à 2 millions d'euros au débat de la primaire, ce qui frappe bien au-delà des seules grandes fortunes. La contribution de 5 % sur les patrimoines de plus de 100 millions ne rapporte qu'une fois : 50 milliards, la seule recette chiffrée du plan climat."
-    },
-    "economie": {
-      "measures": [
-        {
-          "title": "Hausse des salaires",
-          "text": "Une hausse de 85 à 150 euros pour les salariés touchant moins de 4 000 euros nets par mois, présentée comme sa priorité lors de son premier grand meeting.",
-          "source": "Public Sénat, 6 décembre 2026",
-          "url": "https://www.publicsenat.fr/actualites/politique/jupiter-cest-fini-place-au-collectif-tres-offensif-raphael-glucksmann-reussit-son-premier-grand-meeting-de-campagne"
+          "title": "Taxer l'aérien dès les 100 premiers jours",
+          "text": "Fin des exonérations fiscales sur le carburant des vols intérieurs et hausse de la taxe sur les billets d'avion dès les 100 premiers jours, combats ensuite portés au niveau européen.",
+          "source": "Livret « Révolution écologique », 9 novembre 2026, p. 8",
+          "url": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf"
         },
         {
-          "title": "Loi pluriannuelle des finances locales",
-          "text": "Une loi de programmation pluriannuelle des finances des collectivités, et un « état d'urgence industriel » dont le contenu n'est pas détaillé.",
-          "source": "Public Sénat, 6 décembre 2026",
-          "url": "https://www.publicsenat.fr/actualites/politique/jupiter-cest-fini-place-au-collectif-tres-offensif-raphael-glucksmann-reussit-son-premier-grand-meeting-de-campagne"
+          "title": "Cibler jets privés et yachts",
+          "text": "Une taxation de la « consommation ostentatoire », jets privés et yachts en tête, au nom du principe pollueur-payeur ; aucun montant n'est annoncé.",
+          "source": "Livret « Révolution écologique », 9 novembre 2026, p. 8",
+          "url": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf"
         },
         {
-          "title": "Un nouveau livret d'épargne",
-          "text": "Fusion du livret A et du LDDS dans un produit unique, au plafond doublé et rémunéré à 2,5 %, pour financer la transition.",
-          "source": "Public Sénat, 9 novembre 2026",
-          "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-raphael-glucksmann-met-200-milliards-sur-la-table-et-invite-le-senat-a-voter-en-faveur-dune-future-republique-ecologique"
+          "title": "Moratoire sur les taxes sur l'électricité",
+          "text": "Gel des hausses de taxes sur l'électricité et garantie que son prix n'augmente pas plus vite que l'inflation.",
+          "source": "Livret « Révolution écologique », 9 novembre 2026, p. 15",
+          "url": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf"
         }
       ],
-      "reading": "Le candidat assure que « chaque mesure » sera financée par une « trajectoire budgétaire sérieuse », mais n'a donné au 6 décembre ni coût de la hausse des salaires, ni trajectoire de déficit ; le programme complet est renvoyé au début de 2027. Un livret à 2,5 % au plafond doublé a lui aussi un coût pour les banques et l'État, non chiffré."
+      "reading": "Le seuil de la taxe sur les héritages, absent en août 2026, a été fixé à 2 millions d'euros au débat de la primaire, ce qui touche bien au-delà des seules grandes fortunes. Les 15 milliards attendus ne financent une hausse de 85 euros par mois que pour 15 millions de salariés, alors que la France en compte plus de 25 millions, dont la grande majorité gagne moins de 4 000 euros nets. La contribution de 5 % sur les patrimoines de plus de 100 millions ne rapporte qu'une fois : 50 milliards."
     },
     "energie": {
       "measures": [
         {
           "title": "200 milliards pour la « révolution écologique »",
-          "text": "200 milliards d'euros de dépenses de l'État, des collectivités et de la Sécurité sociale, engagées dès les premiers jours, et une loi de programmation écologique calquée sur la loi de programmation militaire.",
-          "source": "Public Sénat, 9 novembre 2026",
-          "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-raphael-glucksmann-met-200-milliards-sur-la-table-et-invite-le-senat-a-voter-en-faveur-dune-future-republique-ecologique"
+          "text": "200 milliards d'euros d'argent public sur le quinquennat, avec un premier train de mesures dans les 100 premiers jours, et une loi de programmation écologique qui s'impose chaque année aux lois de finances.",
+          "source": "Livret « Révolution écologique », 9 novembre 2026, p. 7 et 18",
+          "url": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf"
+        },
+        {
+          "title": "Doubler les renouvelables d'ici 2035",
+          "text": "Au moins doubler les capacités renouvelables installées d'ici 2035, par un contrat État-régions et l'autoconsommation, financé surtout par le privé.",
+          "source": "Livret « Révolution écologique », 9 novembre 2026, p. 14",
+          "url": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf"
+        },
+        {
+          "title": "Nucléaire prolongé, EPR2 sous condition",
+          "text": "Prolonger et sécuriser les réacteurs existants ; de nouveaux EPR2 seulement après examen du projet par la Cour des comptes.",
+          "source": "Le JDD, 9 décembre 2026",
+          "url": "https://www.lejdd.fr/politique/nucleaire-que-proposent-les-candidats-a-la-presidentielle-190899"
         },
         {
           "title": "Leasing social de voitures électriques",
@@ -97,19 +181,90 @@
           "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-raphael-glucksmann-met-200-milliards-sur-la-table-et-invite-le-senat-a-voter-en-faveur-dune-future-republique-ecologique"
         },
         {
+          "title": "Sortir de Rosatom",
+          "text": "Retirer EDF, Framatome et Orano de leurs partenariats avec Rosatom et rendre de nouveau indépendant le contrôle de la sûreté nucléaire.",
+          "source": "Livret « Révolution écologique », 9 novembre 2026, p. 14",
+          "url": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf"
+        },
+        {
           "title": "« République écologique » dans la Constitution",
           "text": "Inscrire la « République écologique » à l'article 1er de la Constitution dans les cent premiers jours, ce qui suppose un vote conforme du Sénat.",
           "source": "Public Sénat, 9 novembre 2026",
           "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-raphael-glucksmann-met-200-milliards-sur-la-table-et-invite-le-senat-a-voter-en-faveur-dune-future-republique-ecologique"
         },
         {
-          "title": "Nucléaire et renouvelables",
-          "text": "Sécuriser et maintenir le parc nucléaire existant et construire de nouveaux EPR, tout en rattrapant le retard sur les renouvelables et en relocalisant la production de panneaux solaires.",
-          "source": "LCP, 25 août 2026",
-          "url": "https://lcp.fr/actualites/presidentielle-2027-s-il-gagne-raphael-glucksmann-engagera-les-100-jours-de-la"
+          "title": "Transports du quotidien",
+          "text": "5 000 lignes de covoiturage d'ici 2035 et un Pass Mobilité Durable à 1 euro par jour pour les moins de 25 ans.",
+          "source": "Livret « Révolution écologique », 9 novembre 2026, p. 12",
+          "url": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf"
+        },
+        {
+          "title": "Heures creuses en journée",
+          "text": "Multiplier les heures creuses en journée pour les ménages et TPE au tarif réglementé, afin de profiter du solaire.",
+          "source": "Livret « Révolution écologique », 9 novembre 2026, p. 15",
+          "url": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf"
+        },
+        {
+          "title": "1 milliard pour la sécurité civile",
+          "text": "1 milliard d'euros d'investissement dès juin 2027 contre canicules et incendies, et un fonds qui avance l'indemnisation des sinistrés.",
+          "source": "Livret « Révolution écologique », 9 novembre 2026, p. 17",
+          "url": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf"
+        },
+        {
+          "title": "Un « droit à la fraîcheur »",
+          "text": "Un plan national avec les collectivités : ombrage urbain, refuges climatiques, piscines gratuites et location de climatiseurs d'urgence en canicule.",
+          "source": "Livret « Révolution écologique », 9 novembre 2026, p. 17",
+          "url": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf"
+        },
+        {
+          "title": "Un État sobre",
+          "text": "Flottes de l'État passées à l'électrique avec préférence aux véhicules fabriqués en France ou en Europe ; ministres invités à préférer le train à l'avion.",
+          "source": "Livret « Révolution écologique », 9 novembre 2026, p. 20",
+          "url": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf"
         }
       ],
-      "reading": "Sur 200 milliards annoncés, une seule recette est chiffrée : les 50 milliards de la contribution exceptionnelle sur les grandes fortunes ; la durée du plan n'est pas précisée. Sur le nucléaire, l'alliance avec Yannick Jadot laisse la question ouverte : Glucksmann veut de nouveaux EPR, Jadot s'y oppose, et les deux hommes se sont contentés le 25 août 2026 de « scénarios » pour trancher d'ici le milieu du siècle (LCP)."
+      "reading": "Sur 200 milliards annoncés en cinq ans, la seule recette chiffrée est la contribution exceptionnelle de 50 milliards, prélevée une seule fois ; le reste repose sur la promesse de stabiliser la dette en 2032, sans trajectoire publiée. Sur le nucléaire, le livret cosigné avec Yannick Jadot se borne à prolonger le parc : Glucksmann défendait de nouveaux EPR en août 2026, il ne les soutient plus en décembre qu'après un audit de la Cour des comptes."
+    },
+    "economie": {
+      "measures": [
+        {
+          "title": "Hausse des salaires au 1er septembre 2027",
+          "text": "Une hausse nette de 85 à 150 euros par mois pour les salariés touchant moins de 4 000 euros nets, à compter du 1er septembre 2027, présentée comme sa priorité au meeting du 6 décembre.",
+          "source": "Euronews, meeting du 6 décembre 2026",
+          "url": "https://fr.euronews.com/2026/12/06/presidentielle-2027-raphael-glucksmann-joue-gros-pour-son-premier-grand-meeting"
+        },
+        {
+          "title": "« État d'urgence industrielle »",
+          "text": "Proclamer l'« état d'urgence industrielle » pour les secteurs menacés par la Chine et assumer un « bras de fer avec Pékin » contre les importations d'acier, d'aluminium, de panneaux solaires et de voitures électriques.",
+          "source": "RTBF (AFP), 6 décembre 2026",
+          "url": "https://www.rtbf.be/article/campagne-pour-la-presidentielle-en-france-si-la-france-tombe-en-2027-alors-l-europe-tombera-affirme-raphael-glucksmann-a-son-premier-meeting-11826094"
+        },
+        {
+          "title": "Plan industriel adossé à la commande publique",
+          "text": "Soutien à la production nationale de batteries et plan négocié avec les constructeurs, adossé à la commande publique, pour les pompes à chaleur, la mobilité électrique et la décarbonation de l'industrie.",
+          "source": "Livret « Révolution écologique », 9 novembre 2026, p. 15",
+          "url": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf"
+        },
+        {
+          "title": "Un nouveau livret d'épargne",
+          "text": "Fusion du livret A et du LDDS dans un produit unique, au plafond doublé et rémunéré à 2,5 %, pour financer la transition.",
+          "source": "Public Sénat, 9 novembre 2026",
+          "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-raphael-glucksmann-met-200-milliards-sur-la-table-et-invite-le-senat-a-voter-en-faveur-dune-future-republique-ecologique"
+        },
+        {
+          "title": "Loi pluriannuelle des finances locales",
+          "text": "Une loi de programmation pluriannuelle des finances des collectivités et un « nouveau contrat social entre les maires et l'État ».",
+          "source": "Public Sénat, 6 décembre 2026",
+          "url": "https://www.publicsenat.fr/actualites/politique/jupiter-cest-fini-place-au-collectif-tres-offensif-raphael-glucksmann-reussit-son-premier-grand-meeting-de-campagne"
+        },
+        {
+          "title": "Encadrer les centres de données",
+          "text": "Maîtriser l'implantation des data centers, imposer le partage local de la valeur et la récupération de leur chaleur pour les réseaux locaux.",
+          "source": "Livret « Révolution écologique », 9 novembre 2026, p. 15",
+          "url": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf"
+        }
+      ],
+      "reading": "Le candidat assure que « chaque mesure » sera financée et que la dette sera stabilisée en 2032, mais n'a publié ni coût global ni trajectoire de déficit ; le programme complet est renvoyé à janvier 2027. L'« état d'urgence industrielle », annoncé dès juin 2026, n'a toujours ni contenu juridique ni budget, et le livret à 2,5 % au plafond doublé a un coût non chiffré pour les banques et l'État."
     },
     "retraites": {
       "measures": [
@@ -126,61 +281,21 @@
           "url": "https://www.publicsenat.fr/actualites/politique/fiscalite-ecole-immigration-ce-que-propose-raphael-glucksmann"
         }
       ],
-      "reading": "Le 24 août 2026, il promettait une réforme « juste et ambitieuse » où certains travailleraient plus longtemps ; le 4 octobre, en pleine primaire, il s'engage à revenir à 62 ans. Ni le coût du retour à 62 ans ni la manière de concilier les deux annonces n'ont été chiffrés ou précisés."
-    },
-    "immigration": {
-      "measures": [
-        {
-          "title": "Convention citoyenne sur l'immigration",
-          "text": "Une convention de citoyens tirés au sort, dont les propositions seraient soumises au vote du Parlement ; il cite l'inexécution des OQTF parmi les sujets à traiter.",
-          "source": "Public Sénat, 24 août 2026",
-          "url": "https://www.publicsenat.fr/actualites/politique/fiscalite-ecole-immigration-ce-que-propose-raphael-glucksmann"
-        },
-        {
-          "title": "Régularisation des travailleurs sans papiers",
-          "text": "Il s'engage à régulariser les travailleurs sans papiers, affirmant que la mesure « sera populaire ».",
-          "source": "LCP, débat de la primaire, 4 octobre 2026",
-          "url": "https://lcp.fr/actualites/glucksmann-face-a-royal-divisions-sur-lfi-lycees-ce-qu-il-faut-retenir-du-dernier-debat"
-        }
-      ],
-      "reading": "En mai 2026, il renvoyait la politique migratoire à une convention citoyenne et affirmait que s'installer en France n'est pas un droit universel (LCP) ; le 4 octobre, il annonçait déjà la régularisation des travailleurs sans papiers, sans attendre cette convention. Au Parlement européen, il a voté contre le pacte sur la migration et l'asile adopté en 2024, jugé insuffisamment solidaire entre États (Toute l'Europe). Aucun objectif chiffré d'entrées ou d'éloignements n'est annoncé."
-    },
-    "europe": {
-      "measures": [
-        {
-          "title": "Avoirs russes pour l'Ukraine",
-          "text": "Mobiliser les plus de 210 milliards d'euros d'avoirs russes gelés en Europe pour financer l'aide militaire et financière à Kiev.",
-          "source": "Toute l'Europe, 8 décembre 2026",
-          "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-puissante-de-raphael-glucksmann/"
-        },
-        {
-          "title": "Parapluie nucléaire étendu",
-          "text": "Proposer aux partenaires européens « une nouvelle architecture de sécurité fondée sur l'extension du parapluie nucléaire français », annoncé au meeting du 6 décembre 2026.",
-          "source": "Toute l'Europe, 8 décembre 2026",
-          "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-puissante-de-raphael-glucksmann/"
-        },
-        {
-          "title": "Fin de l'unanimité au Conseil",
-          "text": "Étendre le vote à la majorité qualifiée, notamment en politique étrangère et en fiscalité, où chaque État dispose aujourd'hui d'un droit de veto.",
-          "source": "Toute l'Europe, 8 décembre 2026",
-          "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-puissante-de-raphael-glucksmann/"
-        },
-        {
-          "title": "Grand emprunt et « Buy European Act »",
-          "text": "Un grand emprunt européen commun et une préférence européenne dans la commande publique pour la défense, la transition écologique et le numérique ; en février 2025, il chiffrait un emprunt défense à 500 milliards d'euros.",
-          "source": "Toute l'Europe, 8 décembre 2026",
-          "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-puissante-de-raphael-glucksmann/"
-        }
-      ],
-      "reading": "Plusieurs mesures dépendent de l'accord des Vingt-Sept : l'extension de la majorité qualifiée exige elle-même l'unanimité, et la saisie des avoirs russes reste bloquée par la Belgique, où ils sont détenus (Toute l'Europe). Partager la dissuasion nucléaire et transférer de nouveaux pans de souveraineté à Bruxelles, notamment la fiscalité, est le marqueur le plus fédéraliste de sa candidature."
+      "reading": "En juin 2025, il voulait permettre aux travailleurs « cassés » de partir à 60 ans ; le 24 août 2026, il prévenait que certains devraient partir plus tard ; le 4 octobre, il s'engageait à revenir à 62 ans en excluant 60 ans. Ni le coût du retour à 62 ans ni l'articulation avec un âge modulé selon l'espérance de vie en bonne santé ne sont chiffrés."
     },
     "education": {
       "measures": [
         {
           "title": "Loi de programmation pour l'école",
-          "text": "Une loi de programmation sur cinq ans, présentée comme son « premier acte » : baisse des effectifs par classe, meilleure rémunération des enseignants, rénovation des bâtiments.",
-          "source": "LCP, débat de la primaire, 4 octobre 2026",
-          "url": "https://lcp.fr/actualites/glucksmann-face-a-royal-divisions-sur-lfi-lycees-ce-qu-il-faut-retenir-du-dernier-debat"
+          "text": "Un plan sur cinq ans, présenté comme son « premier acte » : hausse du salaire des enseignants, moins d'élèves par classe en primaire, rénovation du bâti scolaire.",
+          "source": "Public Sénat, 24 août 2026",
+          "url": "https://www.publicsenat.fr/actualites/politique/fiscalite-ecole-immigration-ce-que-propose-raphael-glucksmann"
+        },
+        {
+          "title": "Rénover 4 000 écoles par an",
+          "text": "Viser chaque année la rénovation de 4 000 écoles primaires et de plus de 2 800 collèges et lycées, en commençant par ceux fermés pendant les canicules.",
+          "source": "Livret « Révolution écologique », 9 novembre 2026, p. 17",
+          "url": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf"
         },
         {
           "title": "Service civique obligatoire",
@@ -201,7 +316,30 @@
           "url": "https://lcp.fr/actualites/presidentielle-raphael-glucksmann-devoile-les-premieres-lignes-de-son-possible-programme"
         }
       ],
-      "reading": "Aucune de ces mesures n'est chiffrée : ni la hausse des salaires enseignants, ni le coût d'un service civique de dix mois pour une classe d'âge entière. Imposer la mixité sociale au privé sous contrat revient à peser sur le libre choix des familles, sans que les modalités soient précisées."
+      "reading": "Hormis le rythme de rénovation des écoles, rien n'est chiffré : ni la hausse des salaires enseignants, ni le coût d'un service civique de dix mois pour une classe d'âge d'environ 800 000 jeunes. Imposer la mixité sociale au privé sous contrat revient à peser sur le libre choix des familles, sans que les modalités soient précisées."
+    },
+    "immigration": {
+      "measures": [
+        {
+          "title": "Convention citoyenne sur l'immigration",
+          "text": "Une convention de citoyens tirés au sort, dont les propositions seraient soumises au vote du Parlement ; il cite l'inexécution des OQTF parmi les sujets à traiter.",
+          "source": "Public Sénat, 24 août 2026",
+          "url": "https://www.publicsenat.fr/actualites/politique/fiscalite-ecole-immigration-ce-que-propose-raphael-glucksmann"
+        },
+        {
+          "title": "Régularisation des travailleurs sans papiers",
+          "text": "Il s'engage à régulariser les travailleurs sans papiers, affirmant que la mesure « sera populaire ».",
+          "source": "LCP, débat de la primaire, 4 octobre 2026",
+          "url": "https://lcp.fr/actualites/glucksmann-face-a-royal-divisions-sur-lfi-lycees-ce-qu-il-faut-retenir-du-dernier-debat"
+        },
+        {
+          "title": "Asile : solidarité et sauvetage en mer",
+          "text": "Harmoniser les procédures d'asile avec une répartition plus cohérente entre États, créer une force européenne de sauvetage en mer et mettre fin à l'externalisation de l'asile.",
+          "source": "Toute l'Europe, 8 décembre 2026",
+          "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-puissante-de-raphael-glucksmann/"
+        }
+      ],
+      "reading": "En mai 2026, il renvoyait la politique migratoire à une convention citoyenne et refusait « l'immigration zéro » ; le 4 octobre, il annonçait déjà la régularisation des travailleurs sans papiers, sans attendre cette convention. Au Parlement européen, il a voté contre le pacte sur la migration et l'asile adopté en 2024, jugé insuffisamment solidaire entre États. Aucun objectif chiffré d'entrées ou d'éloignements n'est annoncé."
     },
     "securite": {
       "measures": [
@@ -218,7 +356,24 @@
           "url": "https://www.publicsenat.fr/actualites/politique/narcotrafic-raphael-glucksmann-defend-une-politique-sans-naivete-aucune-sur-la-securite"
         }
       ],
-      "reading": "Il répète depuis 2025 que la gauche doit « prendre à bras-le-corps » la sécurité, mais n'a annoncé ni effectifs, ni budget, ni mesure pénale ; ses rares propositions datent de novembre 2025 et ne figurent pas dans les annonces de campagne de l'automne 2026."
+      "reading": "Il répète depuis 2025 que la gauche doit « prendre à bras-le-corps » la sécurité et a consacré une étape télévisée au sujet le 29 novembre 2026, mais n'a annoncé ni effectifs, ni budget, ni mesure pénale ; ses propositions écrites datent de novembre 2025."
+    },
+    "justice": {
+      "measures": [
+        {
+          "title": "Loi intégrale contre les violences sexuelles",
+          "text": "Faire adopter la proposition de loi transpartisane « intégrale » contre les violences faites aux femmes et aux enfants.",
+          "source": "LCP, 14 juin 2026",
+          "url": "https://lcp.fr/actualites/gagner-en-2027-raphael-glucksmann-lance-sa-campagne-et-veut-ramener-la-gauche-au-pouvoir"
+        },
+        {
+          "title": "Crimes de haine en eurocrimes",
+          "text": "Ajouter les crimes et discours de haine à la liste des infractions européennes et interdire les thérapies de conversion.",
+          "source": "Toute l'Europe, 8 décembre 2026",
+          "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-puissante-de-raphael-glucksmann/"
+        }
+      ],
+      "reading": "Ses propositions portent sur les violences sexuelles et les discriminations, pas sur la réponse pénale : rien à ce stade sur les prisons, l'échelle des peines ou les délais de jugement."
     }
   },
   "stances": [
@@ -298,6 +453,38 @@
     {
       "label": "Public Sénat, narcotrafic et sécurité, 19 novembre 2025",
       "url": "https://www.publicsenat.fr/actualites/politique/narcotrafic-raphael-glucksmann-defend-une-politique-sans-naivete-aucune-sur-la-securite"
+    },
+    {
+      "label": "Livret « Révolution écologique » (Glucksmann-Jadot), 9 novembre 2026",
+      "url": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf"
+    },
+    {
+      "label": "Euronews, meeting du 6 décembre 2026",
+      "url": "https://fr.euronews.com/2026/12/06/presidentielle-2027-raphael-glucksmann-joue-gros-pour-son-premier-grand-meeting"
+    },
+    {
+      "label": "France 24 (AFP), meeting du 6 décembre 2026",
+      "url": "https://www.france24.com/fr/france/20261206-pr%C3%A9sidentielle-2027-rapha%C3%ABl-glucksmann-joue-gros-pour-son-premier-meeting-%C3%A0-paris"
+    },
+    {
+      "label": "RTBF (AFP), meeting du 6 décembre 2026",
+      "url": "https://www.rtbf.be/article/campagne-pour-la-presidentielle-en-france-si-la-france-tombe-en-2027-alors-l-europe-tombera-affirme-raphael-glucksmann-a-son-premier-meeting-11826094"
+    },
+    {
+      "label": "Le JDD, nucléaire : les programmes des candidats, 9 décembre 2026",
+      "url": "https://www.lejdd.fr/politique/nucleaire-que-proposent-les-candidats-a-la-presidentielle-190899"
+    },
+    {
+      "label": "Euronews, Ukraine et avoirs russes, 26 novembre 2026",
+      "url": "https://fr.euronews.com/2026/11/26/presidentielle-de-2027-pour-glucksmann-le-choix-des-francais-determinera-le-destin-de-leur"
+    },
+    {
+      "label": "Public Sénat, congrès des maires, 25 novembre 2026",
+      "url": "https://www.publicsenat.fr/actualites/politique/nous-eviterons-le-duel-rassemblement-national-la-france-insoumise-au-second-tour-declare-raphael-glucksmann"
+    },
+    {
+      "label": "LCP, meeting d'Aubervilliers, 14 juin 2026",
+      "url": "https://lcp.fr/actualites/gagner-en-2027-raphael-glucksmann-lance-sa-campagne-et-veut-ramener-la-gauche-au-pouvoir"
     }
   ],
   "updatedAt": "2026-12-11"
