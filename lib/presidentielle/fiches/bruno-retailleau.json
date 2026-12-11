@@ -24,6 +24,53 @@
     "**Écarter le droit européen** contraire à la Constitution ou sorti des compétences de l'Union, par une révision soumise au peuple."
   ],
   "themes": {
+    "securite": {
+      "measures": [
+        {
+          "title": "Le droit à la sécurité dans la Constitution",
+          "text": "Inscrire le droit à la sécurité dans la Constitution, à égalité avec les libertés fondamentales, pour que le juge le mette en balance avec elles ; c'est ce qui rendrait possibles peines minimales, majorité pénale à 15 ans et renforcement des moyens technologiques des forces de l'ordre.",
+          "source": "Projet Retailleau 2027, mesure 07",
+          "url": "https://www.avecretailleau.fr/projet/mesure/inscrire-le-droit-a-la-securite-dans-la-constitution"
+        },
+        {
+          "title": "Un état d'urgence anti-trafics",
+          "text": "Boucler 24 heures sur 24 les quartiers tenus par le narcotrafic, avec au besoin des blindés de la gendarmerie, et frapper les trafiquants au portefeuille ; une révision de la Constitution le rendrait applicable.",
+          "source": "franceinfo, 23 avril 2026",
+          "url": "https://www.franceinfo.fr/politique/bruno-retailleau/en-campagne-pour-la-presidentielle-2027-bruno-retailleau-veut-boucler-les-quartiers-du-narcotrafic_7959272.html"
+        },
+        {
+          "title": "Arsenal antiterroriste renforcé",
+          "text": "Rétention de sûreté pour les terroristes en fin de peine, interdiction de consulter des contenus djihadistes, fouilles en prison et audition à distance des détenus dangereux sécurisées.",
+          "source": "Projet Retailleau 2027, mesure 07",
+          "url": "https://www.avecretailleau.fr/projet/mesure/inscrire-le-droit-a-la-securite-dans-la-constitution"
+        },
+        {
+          "title": "Vision par ordinateur pour la sécurité",
+          "text": "Autoriser dans un cadre légal et contrôlé l'analyse automatisée des images pour la sécurité intérieure, avec interdiction expresse de la reconnaissance faciale en temps réel dans l'espace public.",
+          "source": "Projet Retailleau 2027, mesure 107",
+          "url": "https://www.avecretailleau.fr/projet/mesure/repondre-a-la-guerre-informationnelle"
+        },
+        {
+          "title": "IA de défense multipliée par cinq",
+          "text": "Porter les moyens de l'IA de défense de 130 millions d'euros par an (2024) à 650 millions, soit 2,5 milliards sur cinq ans dont 500 millions nouveaux, sur la cybersécurité, les drones, la robotisation et le quantique, commandés en priorité à des entreprises françaises et européennes.",
+          "source": "Projet Retailleau 2027, mesure 105",
+          "url": "https://www.avecretailleau.fr/projet/mesure/multiplier-par-cinq-les-moyens-de-l-ia-de-defense"
+        },
+        {
+          "title": "Un plan Vauban numérique",
+          "text": "2,3 milliards d'euros sur le quinquennat pour basculer les hébergements sensibles vers le cloud souverain, cartographier les dépendances critiques, créer une inspection générale du numérique et pouvoir couper les réseaux compromis.",
+          "source": "Projet Retailleau 2027, mesure 106",
+          "url": "https://www.avecretailleau.fr/projet/mesure/proteger-les-services-publics-et-les-entreprises-contre-les"
+        },
+        {
+          "title": "Riposte aux ingérences étrangères",
+          "text": "Renforcer Viginum pour une détection continue des campagnes d'ingérence et assumer une riposte informationnelle, fondée uniquement sur des faits établis.",
+          "source": "Projet Retailleau 2027, mesure 107",
+          "url": "https://www.avecretailleau.fr/projet/mesure/repondre-a-la-guerre-informationnelle"
+        }
+      ],
+      "reading": "Le narcotrafic est le terrain où il revendique son bilan de ministre, avec la loi de 2025 qu'il veut compléter ; mais le bouclage permanent de quartiers dépasse l'état d'urgence de 1955, que le gouvernement ne peut décréter que pour douze jours, et suppose donc la révision constitutionnelle dont dépend presque tout son projet. Les dépenses numériques sont chiffrées (2,3 milliards pour la cybersécurité, 2,5 milliards pour l'IA de défense), le bouclage des quartiers ne l'est ni en effectifs ni en coût. Le chapitre sécurité de son site reste « à venir » à quatre mois du scrutin, pour celui qui a dirigé Beauvau."
+    },
     "immigration": {
       "measures": [
         {
@@ -33,16 +80,16 @@
           "url": "https://www.avecretailleau.fr/projet/mesure/supprimer-le-droit-du-sol"
         },
         {
-          "title": "Des quotas migratoires votés par le Parlement",
-          "text": "Le Parlement fixerait par la loi les quotas de visas et de titres de séjour ; les visas baisseraient pour les pays qui refusent de reprendre leurs ressortissants, et les contrôles aux frontières intérieures n'auraient plus de limite de durée.",
-          "source": "Projet Retailleau 2027, mesure 09",
-          "url": "https://www.avecretailleau.fr/projet/mesure/faire-fixer-par-la-loi-des-quotas-migratoires"
-        },
-        {
           "title": "Expulsion obligatoire des étrangers condamnés",
           "text": "Inscrire dans la Constitution l'expulsion obligatoire de tout étranger condamné pénalement ou menaçant l'ordre public, et subordonner le mariage à la régularité du séjour.",
           "source": "Projet Retailleau 2027, mesure 08",
           "url": "https://www.avecretailleau.fr/projet/mesure/rendre-a-la-france-la-maitrise-de-son-immigration"
+        },
+        {
+          "title": "Des quotas migratoires votés par le Parlement",
+          "text": "Le Parlement fixerait par la loi les quotas de visas et de titres de séjour ; les visas baisseraient pour les pays qui refusent de reprendre leurs ressortissants, et les contrôles aux frontières intérieures n'auraient plus de limite de durée.",
+          "source": "Projet Retailleau 2027, mesure 09",
+          "url": "https://www.avecretailleau.fr/projet/mesure/faire-fixer-par-la-loi-des-quotas-migratoires"
         },
         {
           "title": "Départ forcé immédiat, 4 milliards par an",
@@ -51,7 +98,7 @@
           "url": "https://www.avecretailleau.fr/projet/mesure/faire-du-depart-force-et-immediat-la-regle"
         },
         {
-          "title": "Cinq ans de séjour et de travail pour les prestations",
+          "title": "Cinq ans de séjour avant les prestations",
           "text": "Conditionner l'accès des étrangers aux prestations sociales à cinq ans de séjour régulier et de travail en France, et l'aide sociale à la régularité du séjour, par une inscription dans la Constitution.",
           "source": "Projet Retailleau 2027, mesure 10",
           "url": "https://www.avecretailleau.fr/projet/mesure/conditionner-les-prestations-sociales-a-cinq-ans-de-sejour"
@@ -81,10 +128,46 @@
           "url": "https://www.avecretailleau.fr/projet/mesure/mettre-fin-au-devoiement-du-droit-d-asile-et-examiner-les"
         },
         {
+          "title": "Visas indexés sur les retours",
+          "text": "Indexer les visas sur les expulsions réellement exécutées, suspendre l'aide au développement et les avantages douaniers des pays qui refusent leurs ressortissants, et réserver les transferts d'argent vers l'étranger aux étrangers en situation régulière.",
+          "source": "Projet Retailleau 2027, mesure 130",
+          "url": "https://www.avecretailleau.fr/projet/mesure/conditionner-visas-aides-et-accords-aux-reconduites"
+        },
+        {
           "title": "Centres de retour hors d'Europe",
           "text": "Négocier dans les cent premiers jours un centre de retour en Afrique de l'Est pour Mayotte, puis un second pour la Guyane, en s'appuyant sur le règlement européen « retours » d'octobre 2026.",
           "source": "Projet Retailleau 2027, mesure 133",
           "url": "https://www.avecretailleau.fr/projet/mesure/ouvrir-des-centres-de-retour-vers-des-pays-tiers-comme-d"
+        },
+        {
+          "title": "Immigration étudiante divisée par deux",
+          "text": "Fin du visa étudiant quasi automatique, ressources et caution bancaire exigées, aucune aide sociale ni logement Crous, titre retiré au premier redoublement ; retour à 200 000 étudiants étrangers, contre 445 000 en 2024-2025.",
+          "source": "Projet Retailleau 2027, mesure 127",
+          "url": "https://www.avecretailleau.fr/projet/mesure/n-accueillir-que-les-etudiants-dont-la-france-a-besoin"
+        },
+        {
+          "title": "Immigration de travail à points",
+          "text": "Un système à points inspiré du Canada (âge, diplômes, français, casier vierge), des titres temporaires sans droit à l'installation, et la fin du maintien d'un an pour le salarié étranger au chômage.",
+          "source": "Projet Retailleau 2027, mesure 126",
+          "url": "https://www.avecretailleau.fr/projet/mesure/limiter-strictement-l-immigration-de-travail-a-nos-besoins"
+        },
+        {
+          "title": "Frontières tenues, fin du jour franc",
+          "text": "Refus d'entrée garantis aux frontières intérieures, Force frontière renforcée avec drones et IA, appui des armées, rétention des demandeurs d'asile à la frontière plutôt qu'à l'hôtel et fin du jour franc.",
+          "source": "Projet Retailleau 2027, mesure 123",
+          "url": "https://www.avecretailleau.fr/projet/mesure/reprendre-le-controle-de-nos-frontieres-de-chez-nous-jusqu"
+        },
+        {
+          "title": "Passeurs : quinze ans de réclusion",
+          "text": "Jusqu'à quinze ans de réclusion et un million d'euros d'amende en bande organisée, saisie des bateaux et véhicules, retrait des annonces sous 24 heures et démantèlement de tous les campements en six mois.",
+          "source": "Projet Retailleau 2027, mesure 124",
+          "url": "https://www.avecretailleau.fr/projet/mesure/combattre-les-filieres-de-passeurs"
+        },
+        {
+          "title": "Titre de séjour deux fois plus cher",
+          "text": "Doubler le prix du premier titre de séjour, aujourd'hui 350 euros, et rendre payants les réexamens de demande d'asile, la première demande restant gratuite.",
+          "source": "Projet Retailleau 2027, mesure 132",
+          "url": "https://www.avecretailleau.fr/projet/mesure/faire-payer-aux-etrangers-les-couts-de-la-politique-d"
         }
       ],
       "reading": "Le bilan à Beauvau est contrasté : en 2025, d'après les chiffres provisoires du ministère, les éloignements forcés ont progressé de 21 % (15 569) et les régularisations reculé de 10,1 %, mais les premiers titres de séjour ont augmenté de 11,2 % (384 230), hausse qu'il impute aux règles automatiques. Le programme vise justement ces règles et chiffre l'effort, avec des moyens contre l'immigration irrégulière portés de 1,6 à environ 4 milliards d'euros par an. Mais l'essentiel (droit du sol, expulsion obligatoire, conditions des prestations) passe par une révision de la Constitution soumise au référendum : la proposition constitutionnelle de LR de 2023 sur l'immigration avait été retirée faute de majorité."
@@ -134,7 +217,7 @@
           "url": "https://www.avecretailleau.fr/projet/mesure/faire-gagner-plus-a-ceux-qui-reprennent-un-emploi"
         },
         {
-          "title": "Cent règles supprimées, seuil de 50 salariés relevé à 100",
+          "title": "Cent règles supprimées, seuil relevé à 100",
           "text": "Supprimer par ordonnances, dès l'été 2027, les cent règles les plus pénalisantes pour la production, dont le relèvement à 100 salariés du seuil de 50 pour toutes les obligations.",
           "source": "Projet Retailleau 2027, mesure 30",
           "url": "https://www.avecretailleau.fr/projet/mesure/supprimer-100-regles-qui-penalisent-le-plus-les-entreprises"
@@ -150,6 +233,66 @@
           "text": "Soumettre au référendum dans les cent jours la révision constitutionnelle sur l'équilibre des finances publiques votée par les deux chambres en juillet 2011 : plafond de dépenses annuel contraignant, pas de budget sans loi-cadre.",
           "source": "Projet Retailleau 2027, mesure 115",
           "url": "https://www.avecretailleau.fr/projet/mesure/la-regle-d-or-de-2011"
+        },
+        {
+          "title": "L'IA pour alléger l'administration",
+          "text": "Rendre aux services publics l'équivalent de 300 000 emplois à temps plein d'ici 2032 : 150 000 agents redéployés vers le contact et le contrôle, 150 000 départs en retraite non remplacés, sans licenciement ; environ 15 milliards d'euros d'économies par an à terme.",
+          "source": "Projet Retailleau 2027, mesure 102",
+          "url": "https://www.avecretailleau.fr/projet/mesure/simplifier-les-demarches-et-reduire-les-taches"
+        },
+        {
+          "title": "Construire deux fois plus vite",
+          "text": "Une loi d'urgence dès les premiers mois, dans l'esprit de la loi Notre-Dame, pour diviser par deux les délais de construction, avec un guichet unique où le silence vaut accord et la fin des recours abusifs.",
+          "source": "Projet Retailleau 2027, mesure 59",
+          "url": "https://www.avecretailleau.fr/projet/mesure/construire-plus-vite-avec-les-maires"
+        },
+        {
+          "title": "Fin de l'encadrement des loyers",
+          "text": "Supprimer l'encadrement des loyers de la loi Élan et les plafonnements de la loi de 1989 : le loyer serait librement fixé à la signature du bail.",
+          "source": "Projet Retailleau 2027, mesure 68",
+          "url": "https://www.avecretailleau.fr/projet/mesure/supprimer-l-encadrement-des-loyers"
+        },
+        {
+          "title": "Abroger le ZAN",
+          "text": "Supprimer le zéro artificialisation nette, la sobriété foncière étant fixée par des contrats entre le préfet et chaque intercommunalité selon les besoins du territoire.",
+          "source": "Projet Retailleau 2027, mesure 74",
+          "url": "https://www.avecretailleau.fr/projet/mesure/abroger-le-zan"
+        },
+        {
+          "title": "Plus d'interdiction de louer liée au DPE",
+          "text": "Le DPE resterait obligatoire mais informatif et ne pourrait plus interdire de louer : environ 450 000 logements remis sur le marché ou préservés de l'interdiction des F en 2028.",
+          "source": "Projet Retailleau 2027, mesure 67",
+          "url": "https://www.avecretailleau.fr/projet/mesure/lever-les-interdictions-de-louer-liees-au-dpe"
+        },
+        {
+          "title": "Néonicotinoïdes autorisés comme chez nos voisins",
+          "text": "Reconnaissance mutuelle automatique des produits autorisés dans plusieurs États membres, sans réévaluation par l'Anses, et retour de certains néonicotinoïdes, dont l'acétamipride.",
+          "source": "Projet Retailleau 2027, mesure 50",
+          "url": "https://www.avecretailleau.fr/projet/mesure/ne-plus-jamais-evaluer-deux-fois-ce-qui-l-a-deja-ete"
+        },
+        {
+          "title": "Suppression de l'OFB",
+          "text": "Supprimer l'Office français de la biodiversité, la police de l'environnement hors chasse revenant à la gendarmerie, et poser une présomption de bonne foi des agriculteurs lors des contrôles.",
+          "source": "Projet Retailleau 2027, mesure 49",
+          "url": "https://www.avecretailleau.fr/projet/mesure/supprimer-l-ofb-et-accelerer-les-autorisations-sanitaires"
+        },
+        {
+          "title": "Un Fonds France Production de 600 millions",
+          "text": "600 millions d'euros par an, apportés à parts égales par l'État, les régions et les fonds européens, pour moderniser et robotiser les usines, avec un suramortissement fiscal des équipements productifs.",
+          "source": "Projet Retailleau 2027, mesure 44",
+          "url": "https://www.avecretailleau.fr/projet/mesure/creer-un-fonds-france-production-pour-moderniser-nos-usines"
+        },
+        {
+          "title": "Fin des quotas SRU",
+          "text": "Remplacer le quota de 20 ou 25 % de logements sociaux par commune par des objectifs en volume négociés avec le préfet, aucun en zone détendue ; plus d'aide aux nouvelles opérations là où le logement social dépasse 30 %.",
+          "source": "Projet Retailleau 2027, mesure 71",
+          "url": "https://www.avecretailleau.fr/projet/mesure/construire-des-logements-sociaux-selon-les-besoins-locaux"
+        },
+        {
+          "title": "Vendre leur pavillon aux locataires HLM",
+          "text": "Vendre 10 % des 864 000 pavillons HLM, près de 86 000 logements, avec une décote de 20 % après dix ans d'occupation, chaque logement vendu devant être remplacé par un neuf.",
+          "source": "Projet Retailleau 2027, mesure 64",
+          "url": "https://www.avecretailleau.fr/projet/mesure/vendre-leur-logement-aux-locataires-hlm-qui-le-souhaitent"
         }
       ],
       "reading": "Le chiffrage est publié et détaillé, ce qui reste rare : 197 milliards d'économies en 2032, dont 25 milliards par le non-remplacement de 400 000 départs en retraite. Mais les 30 milliards rendus en cotisations reposent pour près de la moitié sur le durcissement de l'assurance chômage (12,5 à 15,7 milliards) et pour un tiers sur le compte social unique et la lutte contre la fraude (10 milliards), des recettes par nature incertaines. La trajectoire part enfin d'un déficit supposé ramené à 5,2 % fin 2027, sur lequel le prochain président n'aura pas la main."
@@ -163,10 +306,22 @@
           "url": "https://www.avecretailleau.fr/projet/mesure/reduire-de-60-le-handicap-fiscal-de-nos-entreprises-par"
         },
         {
-          "title": "Un Revenu familial à la place du quotient familial",
+          "title": "Un Revenu familial à la place du quotient",
           "text": "Fusionner douze dispositifs, dont le quotient familial et les allocations familiales, en 240 euros par mois et par enfant dès le premier, versés via l'impôt à la source, sous condition de résidence régulière et de cinq ans d'activité ; budget constant annoncé (41 milliards supprimés, 40,3 milliards de coût).",
           "source": "Projet Retailleau 2027, mesure 75",
           "url": "https://www.avecretailleau.fr/projet/mesure/verser-240-euros-par-mois-par-enfant-mineur"
+        },
+        {
+          "title": "Revenu familial doublé au troisième enfant",
+          "text": "480 euros par mois pour le troisième enfant mineur, soit 960 euros pour trois enfants et 1 200 euros pour quatre ; environ 1,5 milliard d'euros, pris sur le solde de la réforme.",
+          "source": "Projet Retailleau 2027, mesure 76",
+          "url": "https://www.avecretailleau.fr/projet/mesure/doubler-le-revenu-familial-pour-le-troisieme-enfant"
+        },
+        {
+          "title": "Droits de succession différés pour les entreprises",
+          "text": "Les droits de mutation sur une entreprise ou une exploitation agricole transmise ne seraient exigibles qu'à sa cession ou sa liquidation, tant que l'activité se poursuit ; holdings éligibles seulement pour leurs participations opérationnelles.",
+          "source": "Projet Retailleau 2027, mesures 33 et 54",
+          "url": "https://www.avecretailleau.fr/projet/mesure/liberer-et-faciliter-la-transmission-des-entreprises"
         },
         {
           "title": "Dons familiaux exonérés jusqu'à 150 000 euros",
@@ -175,15 +330,9 @@
           "url": "https://www.avecretailleau.fr/projet/mesure/debloquer-la-transmission-entre-generations"
         },
         {
-          "title": "Droits de succession différés pour les entreprises",
-          "text": "Les droits de mutation sur une entreprise transmise ne seraient exigibles qu'à sa cession ou sa liquidation, tant que l'activité se poursuit ; holdings éligibles seulement pour leurs participations opérationnelles.",
-          "source": "Projet Retailleau 2027, mesure 33",
-          "url": "https://www.avecretailleau.fr/projet/mesure/liberer-et-faciliter-la-transmission-des-entreprises"
-        },
-        {
           "title": "Intérêts d'emprunt déductibles pour les familles",
-          "text": "Pour la résidence principale, intérêts déductibles à 50 % avec un enfant mineur, 75 % avec deux, 100 % à partir de trois, plafonnés au meilleur taux du marché ; prêts immobiliers rendus transférables.",
-          "source": "Projet Retailleau 2027, mesure 65",
+          "text": "Pour la résidence principale, intérêts déductibles à 50 % avec un enfant mineur, 75 % avec deux, 100 % à partir de trois, retenus au meilleur taux du marché ; la page Famille plafonne l'avantage à 400 euros par an, plus 400 euros par enfant. Prêts immobiliers rendus transférables.",
+          "source": "Projet Retailleau 2027, mesures 65 et 78",
           "url": "https://www.avecretailleau.fr/projet/mesure/reduire-le-cout-du-credit-des-familles"
         },
         {
@@ -193,10 +342,10 @@
           "url": "https://www.avecretailleau.fr/projet/mesure/alleger-l-impot-sur-les-loyers"
         },
         {
-          "title": "Épargne retraite défiscalisée pour tous",
-          "text": "Déduction des versements sur le PER portée à 50 000 euros par an, crédit d'impôt de 30 % pour les non-imposables et rente défiscalisée à hauteur de 25 %.",
-          "source": "Projet Retailleau 2027, mesure 114",
-          "url": "https://www.avecretailleau.fr/projet/mesure/preserver-et-renforcer-l-epargne-retraite-volontaire"
+          "title": "8 milliards contre la fraude",
+          "text": "Gel administratif des avoirs étendu aux grands montages fiscaux, IA anti-fraude et croisement des fichiers, amendes indexées sur le profit ; 5 milliards attendus sur la fraude fiscale et aux aides, 3 milliards sur les abus des associations.",
+          "source": "Projet Retailleau 2027, mesure 120",
+          "url": "https://www.avecretailleau.fr/projet/mesure/etre-juste-fraude-fiscale-et-aux-aides-publiques-abus-des"
         },
         {
           "title": "Fin de la taxe sur l'actionnariat salarié",
@@ -205,10 +354,34 @@
           "url": "https://www.avecretailleau.fr/projet/mesure/supprimer-la-taxe-qui-penalise-l-actionnariat-salarie"
         },
         {
-          "title": "8 milliards contre la fraude",
-          "text": "Gel administratif des avoirs étendu aux grands montages fiscaux, IA anti-fraude et croisement des fichiers, amendes indexées sur le profit ; 5 milliards attendus sur la fraude fiscale et aux aides, 3 milliards sur les abus des associations.",
-          "source": "Projet Retailleau 2027, mesure 120",
-          "url": "https://www.avecretailleau.fr/projet/mesure/etre-juste-fraude-fiscale-et-aux-aides-publiques-abus-des"
+          "title": "Garde d'enfants aidée par l'employeur",
+          "text": "Exonérer jusqu'à 7 000 euros par an et par salarié, contre 2 421 aujourd'hui, l'aide de l'employeur à la garde d'enfants, et supprimer le plafond de 500 000 euros du crédit d'impôt famille ; 800 millions d'euros de coût brut.",
+          "source": "Projet Retailleau 2027, mesure 81",
+          "url": "https://www.avecretailleau.fr/projet/mesure/faire-de-l-entreprise-un-acteur-de-la-garde-d-enfants"
+        },
+        {
+          "title": "Cinq ans sans impôt pour les talents rentrés",
+          "text": "Exonération totale d'impôt sur le revenu pendant cinq ans pour les meilleurs Français de la tech qui reviennent de l'étranger, et un visa Talents Tech délivré en quelques semaines.",
+          "source": "Projet Retailleau 2027, mesure 95",
+          "url": "https://www.avecretailleau.fr/projet/mesure/faire-revenir-les-talents-francais-et-attirer-les-experts"
+        },
+        {
+          "title": "Un prêt à taux zéro sans zonage",
+          "text": "PTZ réservé aux primo-accédants mais ouvert partout, au neuf comme à l'ancien, aux maisons comme aux appartements ; ses intérêts seraient pris en charge par la Caisse des dépôts et non plus par le budget de l'État.",
+          "source": "Projet Retailleau 2027, mesure 63",
+          "url": "https://www.avecretailleau.fr/projet/mesure/faciliter-l-achat-de-son-logement"
+        },
+        {
+          "title": "Friches : malus pour qui laisse en l'état",
+          "text": "Malus de 3 000 euros par hectare et par an, croissant avec la vacance, pour le propriétaire d'une friche inscrite au répertoire national, crédit d'impôt de 30 % pour celui qui la dépollue, et fin des subventions directes.",
+          "source": "Projet Retailleau 2027, mesure 45",
+          "url": "https://www.avecretailleau.fr/projet/mesure/reconquerir-les-friches-industrielles"
+        },
+        {
+          "title": "Fin de l'exonération d'IS des HLM",
+          "text": "Supprimer en cinq ans l'exonération d'impôt sur les sociétés des bailleurs sociaux (350 millions d'euros par an) et la redistribuer en aides à la pierre aux seuls bailleurs qui construisent et rénovent.",
+          "source": "Projet Retailleau 2027, mesure 73",
+          "url": "https://www.avecretailleau.fr/projet/mesure/financer-les-bailleurs-qui-construisent-et-renovent"
         }
       ],
       "reading": "Aucun impôt nouveau n'est annoncé : les baisses portent sur la production et la transmission, et les impôts de production les plus lourds pour l'industrie disparaîtraient. La rupture la plus profonde est familiale : le quotient familial, pilier depuis 1945, serait fondu dans un Revenu familial universel réservé aux parents justifiant de cinq ans d'activité, à budget constant selon sa page. Plusieurs mesures (dons exonérés, statut du bailleur) sont présentées comme financées par l'activité qu'elles déclencheraient, hypothèse qui reste à vérifier."
@@ -250,6 +423,12 @@
           "text": "Pension majorée de 5 % par année travaillée à temps plein après 65 ans, ou cumul avec un salaire jusqu'à 24 heures par semaine sans cotisations sociales ni délai de carence.",
           "source": "Projet Retailleau 2027, mesure 111",
           "url": "https://www.avecretailleau.fr/projet/mesure/rendre-le-travail-toujours-gagnant-apres-65-ans"
+        },
+        {
+          "title": "Seniors sans cotisations avant l'âge légal",
+          "text": "Le salarié qui a tous ses trimestres avant l'âge légal ne paierait plus de cotisations retraite ni chômage s'il continue ; après l'âge légal, un cumul emploi-retraite unique sans délai de carence de six mois remplacerait surcote et cumul actuels.",
+          "source": "Projet Retailleau 2027, mesure 27",
+          "url": "https://www.avecretailleau.fr/projet/mesure/augmenter-le-salaire-net-des-seniors-ayant-tous-leurs"
         },
         {
           "title": "Épargne retraite renforcée",
@@ -321,6 +500,12 @@
           "text": "Porter les stocks d'uranium naturel à cinq ans de consommation et neutraliser l'accès à distance aux onduleurs photovoltaïques de fabricants chinois.",
           "source": "Projet Retailleau 2027, mesure 92",
           "url": "https://www.avecretailleau.fr/projet/mesure/securiser-l-uranium-les-batteries-et-le-reseau-electrique"
+        },
+        {
+          "title": "Suppression de l'Ademe",
+          "text": "Supprimer l'Agence de la transition écologique et confier ses missions aux régions, annoncé le 12 novembre 2026.",
+          "source": "franceinfo, 12 novembre 2026",
+          "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-bruno-retailleau-veut-economiser-300-000-postes-dans-la-fonction-publique-grace-a-l-intelligence-artificielle_8279522.html"
         }
       ],
       "reading": "Position tenue de longue date : dès juillet 2025, alors ministre de l'Intérieur, il réclamait par tribune l'arrêt des subventions à l'éolien et au solaire, contre la ligne du gouvernement auquel il appartenait. Le programme chiffre désormais les EPR2 (environ 84 milliards d'euros aux prix de 2026) et la baisse de 5 % liée aux certificats d'économies d'énergie ; la baisse de 5 à 10 % visée après 2030 reste un objectif sans calcul publié. La prolongation à 80 ans est suspendue à l'avis de l'autorité de sûreté sur le fonctionnement au-delà de 60 ans, et la priorité au nucléaire sur le réseau devra passer l'examen de la Commission européenne."
@@ -340,16 +525,22 @@
           "url": "https://www.avecretailleau.fr/projet/mesure/introduire-dans-la-constitution-une-clause-de-sauvegarde"
         },
         {
+          "title": "Une dissuasion qui ne se partage pas",
+          "text": "La dissuasion nucléaire française « ne se partage pas, ne se concerte pas, ne s'élargit pas » : coopérations conventionnelles avec les Européens, mais aucune discussion sur la portée européenne de nos intérêts vitaux.",
+          "source": "Tribune, avecretailleau.fr, 1er mars 2026",
+          "url": "https://www.avecretailleau.fr/presse/communiques/la-dissuasion-nucleaire-francaise-ne-se-partage-pas"
+        },
+        {
+          "title": "Aide à l'Ukraine maintenue",
+          "text": "Maintenir au même niveau l'aide financière et militaire française à Kiev, une paix durable supposant selon lui un rapport de force face à la Russie.",
+          "source": "Toute l'Europe, 4 décembre 2026",
+          "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-l-europe-des-etats-dans-le-programme-de-bruno-retailleau/"
+        },
+        {
           "title": "Fin de la surtransposition",
           "text": "Interdire par une loi organique d'aller au-delà des directives européennes, sauf nécessité justifiée devant le Parlement, sur le modèle italien.",
           "source": "Projet Retailleau 2027, mesure 51",
           "url": "https://www.avecretailleau.fr/projet/mesure/aligner-les-regles-agricoles-sur-l-europe"
-        },
-        {
-          "title": "Un veto sur les normes excessives",
-          "text": "Créer une autorité indépendante chargée d'évaluer les nouvelles normes avant leur adoption, avec un droit de veto, et une cellule de veille réglementaire à Bruxelles.",
-          "source": "Projet Retailleau 2027, mesure 32",
-          "url": "https://www.avecretailleau.fr/projet/mesure/limiter-le-cout-des-nouvelles-regles-pour-les-entreprises"
         },
         {
           "title": "Non au paquet européen sur les réseaux",
@@ -370,16 +561,40 @@
           "url": "https://www.avecretailleau.fr/projet/mesure/garantir-le-budget-agricole-europeen-sur-sept-ans"
         },
         {
+          "title": "Non à l'Ukraine dans le marché agricole",
+          "text": "S'opposer à l'intégration de l'Ukraine au marché agricole européen, et rendre les enseignes responsables des pratiques de leurs centrales d'achat européennes.",
+          "source": "Projet Retailleau 2027, mesure 58",
+          "url": "https://www.avecretailleau.fr/projet/mesure/encadrer-les-negociations-et-controler-les-importations"
+        },
+        {
+          "title": "RGPD et AI Act suspendus trois ans",
+          "text": "Un régime expérimental de dérogation de trois ans au RGPD et à l'AI Act pour les projets de recherche et d'innovation stratégiques, et une Cnil recentrée après audit.",
+          "source": "Projet Retailleau 2027, mesure 97",
+          "url": "https://www.avecretailleau.fr/projet/mesure/lever-les-freins-reglementaires-a-l-innovation-en-ia"
+        },
+        {
+          "title": "Un veto sur les normes excessives",
+          "text": "Créer une autorité indépendante chargée d'évaluer les nouvelles normes avant leur adoption, avec un droit de veto, et une cellule de veille réglementaire à Bruxelles.",
+          "source": "Projet Retailleau 2027, mesure 32",
+          "url": "https://www.avecretailleau.fr/projet/mesure/limiter-le-cout-des-nouvelles-regles-pour-les-entreprises"
+        },
+        {
           "title": "Acheter européen dans le numérique",
           "text": "Appliquer le « Buy European First » aux fonctions régaliennes et critiques, avec un score de souveraineté dans les marchés publics ; 700 millions d'euros sur le quinquennat.",
           "source": "Projet Retailleau 2027, mesure 104",
           "url": "https://www.avecretailleau.fr/projet/mesure/acheter-europeen-pour-les-besoins-numeriques-essentiels-de"
         },
         {
-          "title": "Aide à l'Ukraine maintenue",
-          "text": "Maintenir au même niveau l'aide financière et militaire française à Kiev, une paix durable supposant selon lui un rapport de force face à la Russie.",
-          "source": "Toute l'Europe, 4 décembre 2026",
-          "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-l-europe-des-etats-dans-le-programme-de-bruno-retailleau/"
+          "title": "Assouplir la concurrence européenne",
+          "text": "Demander des exceptions ciblées au droit européen de la concurrence pour permettre des rapprochements dans le cloud, les logiciels critiques et les data centers.",
+          "source": "Projet Retailleau 2027, mesure 98",
+          "url": "https://www.avecretailleau.fr/projet/mesure/financer-la-croissance-des-entreprises-d-ia"
+        },
+        {
+          "title": "Données sensibles sous juridiction européenne",
+          "text": "Héberger toutes les applications d'IA régaliennes et critiques sur des offres de type SecNumCloud, sous juridiction européenne, et créer des espaces de données sectoriels souverains, EuroDatas.",
+          "source": "Projet Retailleau 2027, mesure 93",
+          "url": "https://www.avecretailleau.fr/projet/mesure/proteger-les-donnees-sensibles-sous-juridiction-europeenne"
         }
       ],
       "reading": "La ligne est constante : pas de sortie de l'Union, mais la Constitution au-dessus du droit européen, à l'image des cours allemande, danoise et tchèque qu'il invoque. Le mécanisme heurte toutefois la jurisprudence de la Cour de justice sur la primauté, qu'une révision de la Constitution française ne suffit pas à lever : il ouvrirait un contentieux durable avec Bruxelles, que des juristes jugent capable de poser la question du maintien dans l'Union. La clause de sauvegarde vise, elle, la Convention européenne des droits de l'homme, sans la dénoncer."
@@ -388,31 +603,49 @@
       "measures": [
         {
           "title": "Peines minimales obligatoires",
-          "text": "Inscrire le droit à la sécurité dans la Constitution pour permettre des peines minimales obligatoires pour les infractions les plus graves et l'abaissement de la majorité pénale à 15 ans.",
+          "text": "Inscrire le droit à la sécurité dans la Constitution pour permettre des peines minimales que les juges devront obligatoirement prononcer pour les infractions les plus graves.",
           "source": "Projet Retailleau 2027, mesure 07",
           "url": "https://www.avecretailleau.fr/projet/mesure/inscrire-le-droit-a-la-securite-dans-la-constitution"
         },
         {
-          "title": "Référendum sur la justice pénale",
-          "text": "Soumettre directement au référendum une « véritable révolution de notre justice pénale », annoncée le jour de sa déclaration de candidature.",
-          "source": "Public Sénat, 12 février 2026",
-          "url": "https://www.publicsenat.fr/actualites/politique/je-suis-pret-bruno-retailleau-se-declare-candidat-a-lelection-presidentielle-2027"
+          "title": "Majorité pénale abaissée à 15 ans",
+          "text": "Abaisser la majorité pénale à quinze ans, réforme de l'excuse de minorité qu'il juge impossible sans révision constitutionnelle.",
+          "source": "Projet Retailleau 2027, mesure 07",
+          "url": "https://www.avecretailleau.fr/projet/mesure/inscrire-le-droit-a-la-securite-dans-la-constitution"
         },
         {
-          "title": "40 000 places de prison",
-          "text": "Créer 40 000 places de prison supplémentaires.",
+          "title": "Référendum sur la politique pénale",
+          "text": "Après la révision constitutionnelle, soumettre aux Français un texte de « politique pénale de grande fermeté », à côté de celui sur l'immigration.",
+          "source": "Le JDD, 8 septembre 2026",
+          "url": "https://www.lejdd.fr/politique/suppression-du-droit-du-sol-peines-minimales-bruno-retailleau-devoile-ses-ambitions-sur-cnews-182979"
+        },
+        {
+          "title": "Référendum sur tout sujet, à l'abri du juge",
+          "text": "Ouvrir le référendum législatif à tout sujet, sécurité, justice et immigration comprises ; la loi adoptée par le peuple ne pourrait plus être remise en cause par aucun juge.",
+          "source": "Projet Retailleau 2027, mesure 01",
+          "url": "https://www.avecretailleau.fr/projet/mesure/elargir-le-referendum-a-toute-la-matiere-legislative-et"
+        },
+        {
+          "title": "Le dernier mot au peuple après une censure",
+          "text": "Quand le Conseil constitutionnel censure une loi, le président pourrait la soumettre au référendum ou au Congrès (majorité des trois cinquièmes) ; la loi sur les mineurs délinquants censurée en juin 2025 aurait pu l'être.",
+          "source": "Projet Retailleau 2027, mesure 02",
+          "url": "https://www.avecretailleau.fr/projet/mesure/lorsque-le-conseil-constitutionnel-censure-une-loi"
+        },
+        {
+          "title": "Supprimer le juge de l'application des peines",
+          "text": "Supprimer le juge de l'application des peines, pour qu'une peine prononcée soit une peine exécutée.",
           "source": "franceinfo, 12 novembre 2026",
           "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-bruno-retailleau-veut-economiser-300-000-postes-dans-la-fonction-publique-grace-a-l-intelligence-artificielle_8279522.html"
         },
         {
           "title": "Courtes peines de prison",
-          "text": "Prononcer des peines de prison courtes, « de deux semaines, trois semaines, un mois », pour réduire l'écart entre peines prononcées et peines exécutées.",
+          "text": "Prononcer des peines de prison courtes, « de deux semaines, trois semaines, un mois », dès le premier délit grave, notamment pour les mineurs.",
           "source": "franceinfo, 12 novembre 2026",
           "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-bruno-retailleau-veut-economiser-300-000-postes-dans-la-fonction-publique-grace-a-l-intelligence-artificielle_8279522.html"
         },
         {
-          "title": "Supprimer le juge de l'application des peines",
-          "text": "Supprimer le juge de l'application des peines, annoncé le 12 novembre 2026.",
+          "title": "40 000 places de prison",
+          "text": "Créer 40 000 places de prison supplémentaires.",
           "source": "franceinfo, 12 novembre 2026",
           "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-bruno-retailleau-veut-economiser-300-000-postes-dans-la-fonction-publique-grace-a-l-intelligence-artificielle_8279522.html"
         },
@@ -423,16 +656,10 @@
           "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-bruno-retailleau-veut-economiser-300-000-postes-dans-la-fonction-publique-grace-a-l-intelligence-artificielle_8279522.html"
         },
         {
-          "title": "Le dernier mot au peuple après une censure",
-          "text": "Quand le Conseil constitutionnel censure une loi, le président pourrait la soumettre au référendum ou au Congrès (majorité des trois cinquièmes) ; la loi sur les mineurs délinquants censurée en juin 2025 aurait pu l'être.",
-          "source": "Projet Retailleau 2027, mesure 02",
-          "url": "https://www.avecretailleau.fr/projet/mesure/lorsque-le-conseil-constitutionnel-censure-une-loi"
-        },
-        {
-          "title": "Arsenal antiterroriste",
-          "text": "Rétention de sûreté pour les terroristes en fin de peine, interdiction de consulter des contenus djihadistes, fouilles en prison et audition à distance des détenus dangereux sécurisées.",
-          "source": "Projet Retailleau 2027, mesure 07",
-          "url": "https://www.avecretailleau.fr/projet/mesure/inscrire-le-droit-a-la-securite-dans-la-constitution"
+          "title": "Peines minimales pour qui frappe un policier",
+          "text": "Des peines minimales pour ceux qui agressent des policiers, des gendarmes ou des pompiers.",
+          "source": "Le JDD, 8 septembre 2026",
+          "url": "https://www.lejdd.fr/politique/suppression-du-droit-du-sol-peines-minimales-bruno-retailleau-devoile-ses-ambitions-sur-cnews-182979"
         },
         {
           "title": "Squatteurs expulsés sous dix jours",
@@ -441,10 +668,16 @@
           "url": "https://www.avecretailleau.fr/projet/mesure/accelerer-les-expulsions-pour-squat-ou-impayes"
         }
       ],
-      "reading": "La ligne prolonge celle du ministre, qui réclamait dès février 2025 des peines de prison courtes dès le premier délit grave. Mais l'argument avancé contre le juge de l'application des peines, selon lequel seules la France et l'Italie en auraient un, est inexact : la Belgique, l'Espagne, le Portugal ou la Pologne confient aussi l'exécution des peines à un juge. Les 40 000 places de prison n'ont ni coût ni calendrier, et peines minimales comme majorité pénale à 15 ans supposent d'abord la révision constitutionnelle qu'il soumettrait au référendum."
+      "reading": "La ligne prolonge celle du ministre, qui réclamait dès février 2025 des peines de prison courtes dès le premier délit grave. Mais l'argument avancé contre le juge de l'application des peines, selon lequel seules la France et l'Italie en auraient un, est inexact : la Belgique, l'Espagne, le Portugal ou la Pologne confient aussi l'exécution des peines à un juge. Les 40 000 places de prison n'ont ni coût ni calendrier, peines minimales comme majorité pénale à 15 ans attendent d'abord la révision constitutionnelle, et le chapitre justice de son site reste « à venir »."
     },
     "education": {
       "measures": [
+        {
+          "title": "Fin du collège unique",
+          "text": "Un examen d'entrée en sixième affecterait les élèves dans des groupes de niveau, revus régulièrement avec des passerelles jusqu'en troisième.",
+          "source": "Projet Retailleau 2027, mesure 17",
+          "url": "https://www.avecretailleau.fr/projet/mesure/mettre-l-intelligence-artificielle-au-service-des"
+        },
         {
           "title": "Mille écoles autonomes",
           "text": "Créer d'ici 2032 mille écoles, collèges et lycées publics libres de recruter leurs professeurs et de choisir leurs méthodes, sous contrat de cinq ans et à enveloppe constante.",
@@ -456,12 +689,6 @@
           "text": "135 euros nets de plus par mois en début de carrière et environ 300 euros en milieu de carrière, sur le traitement et non en primes.",
           "source": "Projet Retailleau 2027, mesure 15",
           "url": "https://www.avecretailleau.fr/projet/mesure/concentrer-le-primaire-et-le-college-sur-les-savoirs"
-        },
-        {
-          "title": "Fin du collège unique",
-          "text": "Un examen d'entrée en sixième affecterait les élèves dans des groupes de niveau, revus régulièrement avec des passerelles jusqu'en troisième.",
-          "source": "Projet Retailleau 2027, mesure 17",
-          "url": "https://www.avecretailleau.fr/projet/mesure/mettre-l-intelligence-artificielle-au-service-des"
         },
         {
           "title": "Fin de la carte scolaire",
@@ -479,19 +706,7 @@
           "title": "Notes chiffrées et internats disciplinaires",
           "text": "Rétablir les notes chiffrées, faire du brevet un palier d'orientation et créer au moins un internat disciplinaire par académie, l'affectation s'imposant aux parents après des exclusions répétées.",
           "source": "Projet Retailleau 2027, mesures 19 et 20",
-          "url": "https://www.avecretailleau.fr/projet/mesure/retablir-l-evaluation-qui-dit-la-verite-et-la-selection-au"
-        },
-        {
-          "title": "Professeurs protégés",
-          "text": "Reconnaître le professeur dépositaire de l'autorité publique, avec peines aggravées pour ses agresseurs, et étendre la neutralité religieuse aux accompagnateurs de sorties scolaires.",
-          "source": "Projet Retailleau 2027, mesure 21",
-          "url": "https://www.avecretailleau.fr/projet/mesure/refonder-l-education-prioritaire-et-passer-de-l-inclusion"
-        },
-        {
-          "title": "Aucun adulte sans contrôle auprès des enfants",
-          "text": "Vérification avant embauche et alerte permanente pour tout adulte au contact d'enfants, interdiction définitive d'exercer après une condamnation pour violence sexuelle sur mineur.",
-          "source": "Projet Retailleau 2027, mesure 22",
-          "url": "https://www.avecretailleau.fr/projet/mesure/refaire-de-l-ecole-un-sanctuaire-restaurer-l-autorite-et"
+          "url": "https://www.avecretailleau.fr/projet/mesure/evaluer-et-certifier-chaque-etablissement-decentraliser-et"
         },
         {
           "title": "Suppression des INSPE",
@@ -500,13 +715,132 @@
           "url": "https://www.avecretailleau.fr/projet/mesure/supprimer-les-inspe-former-des-maitres-qui-maitrisent-leur"
         },
         {
+          "title": "Professeurs protégés",
+          "text": "Reconnaître le professeur dépositaire de l'autorité publique, avec peines aggravées pour ses agresseurs, et étendre la neutralité religieuse aux accompagnateurs de sorties scolaires.",
+          "source": "Projet Retailleau 2027, mesure 21",
+          "url": "https://www.avecretailleau.fr/projet/mesure/refonder-l-education-prioritaire-et-passer-de-l-inclusion"
+        },
+        {
+          "title": "Pré-apprentissage obligatoire pour les décrocheurs",
+          "text": "Six à douze mois de pré-apprentissage obligatoire pour les décrocheurs, avec un revenu d'engagement de 500 euros conditionné à l'assiduité ; avant 25 ans, plus aucune aide sans travail, formation ou service, et aucun jeune plus de 45 jours sans solution.",
+          "source": "Projet Retailleau 2027, mesure 37",
+          "url": "https://www.avecretailleau.fr/projet/mesure/ne-laisser-aucun-jeune-hors-radar"
+        },
+        {
           "title": "Frais d'inscription relevés à l'université",
           "text": "Droits portés à environ 1 000 euros en licence et 2 500 euros en master, avec exonération pour les plus modestes et les plus méritants.",
           "source": "Projet Retailleau 2027, mesure 141",
           "url": "https://www.avecretailleau.fr/projet/mesure/donner-a-l-universite-les-moyens-de-son-ambition"
+        },
+        {
+          "title": "Aucun adulte sans contrôle auprès des enfants",
+          "text": "Vérification avant embauche et alerte permanente pour tout adulte au contact d'enfants, interdiction définitive d'exercer après une condamnation pour violence sexuelle sur mineur.",
+          "source": "Projet Retailleau 2027, mesure 22",
+          "url": "https://www.avecretailleau.fr/projet/mesure/refaire-de-l-ecole-un-sanctuaire-restaurer-l-autorite-et"
+        },
+        {
+          "title": "Voie professionnelle confiée aux régions",
+          "text": "Retirer la voie professionnelle à l'Éducation nationale : les régions fixent la carte des formations, les branches écrivent les diplômes, et les lycées professionnels deviennent d'ici 2032 des Campus Métiers sur le modèle des CFA.",
+          "source": "Projet Retailleau 2027, mesure 35",
+          "url": "https://www.avecretailleau.fr/projet/mesure/confier-la-voie-professionnelle-aux-regions-et-aux-branches"
+        },
+        {
+          "title": "Deux niveaux de mathématiques au lycée",
+          "text": "Dès la seconde, deux niveaux de mathématiques avec passerelle, spécialité réservée au parcours renforcé, enseignement d'économie, et apprentissage possible dès la quatrième.",
+          "source": "Projet Retailleau 2027, mesure 16",
+          "url": "https://www.avecretailleau.fr/projet/mesure/refaire-un-lycee-de-l-excellence"
+        },
+        {
+          "title": "Signes religieux interdits à l'université",
+          "text": "Étendre à l'université la loi de 2004 en interdisant les signes religieux ostensibles, avec une charte de la laïcité contraignante dans chaque établissement.",
+          "source": "Projet Retailleau 2027, mesure 138",
+          "url": "https://www.avecretailleau.fr/projet/mesure/ancrer-la-republique-dans-les-amphitheatres-assurer-le"
+        },
+        {
+          "title": "Suppression de l'institut des sciences humaines du CNRS",
+          "text": "Supprimer l'INSHS du CNRS en transférant ses chercheurs aux universités, renforcer l'ANR sur le modèle suisse et supprimer le Cneser.",
+          "source": "Projet Retailleau 2027, mesure 142",
+          "url": "https://www.avecretailleau.fr/projet/mesure/rebatir-une-recherche-puissante-et-la-mettre-au-service-de"
+        },
+        {
+          "title": "Bourses relevées au niveau du RSA",
+          "text": "Bourses augmentées aux trois niveaux de revenus, les plus modestes portées au niveau du RSA et indexées sur l'inflation, en échange d'une assiduité contrôlée ; financées par la suppression des micro-bourses.",
+          "source": "Projet Retailleau 2027, mesure 136",
+          "url": "https://www.avecretailleau.fr/projet/mesure/recompenser-l-etudiant-qui-s-investit-et-lui-donner-les"
+        },
+        {
+          "title": "Des places selon les besoins du pays",
+          "text": "L'État fixerait le nombre de places par secteur, redéploierait des moyens des sciences humaines vers les filières en pénurie et viserait 40 000 ingénieurs en IA d'ici 2030 ; une Université des métiers par région.",
+          "source": "Projet Retailleau 2027, mesure 135",
+          "url": "https://www.avecretailleau.fr/projet/mesure/reequilibrer-l-offre-de-formation-de-l-universite-vers-les"
+        },
+        {
+          "title": "Apprentissage recentré jusqu'à bac + 2",
+          "text": "Éteindre les aides à l'apprentissage dans le supérieur tertiaire, sanctuariser l'industrie, porter l'aide à l'embauche en TPE-PME de 5 000 à 6 000 euros ; 4 milliards de gains, dont 2,6 réaffectés aux CAP, bacs pro et BTS.",
+          "source": "Projet Retailleau 2027, mesure 36",
+          "url": "https://www.avecretailleau.fr/projet/mesure/donner-priorite-a-l-apprentissage-jusqu-a-bac-2-et-a-l"
+        },
+        {
+          "title": "Le recteur contre les blocages",
+          "text": "En cas de blocage ou de trouble persistant, le recteur se substituerait sans délai au président d'université.",
+          "source": "Projet Retailleau 2027, mesure 137",
+          "url": "https://www.avecretailleau.fr/projet/mesure/garantir-a-chaque-etudiant-ses-cours-ses-examens-et-la"
+        },
+        {
+          "title": "Une année de réflexion avant la licence",
+          "text": "Une année de remise à niveau sur les fondamentaux pour les bacheliers fragiles, hors durée de la licence, et publication obligatoire des taux d'insertion de chaque formation.",
+          "source": "Projet Retailleau 2027, mesure 134",
+          "url": "https://www.avecretailleau.fr/projet/mesure/orienter-chaque-jeune-vers-la-reussite"
         }
       ],
       "reading": "La revalorisation des professeurs serait financée par plus de 3 milliards d'euros par an libérés en fin de quinquennat, pari fondé sur la baisse attendue de 1,7 million d'élèves en dix ans. Sa réforme du collège reprend les groupes de niveau promis en 2024, ramenés depuis à une simple option ; les mille écoles autonomes se feraient sans moyens supplémentaires. La hausse des droits universitaires, jusqu'à 2 500 euros en master, tranche avec la quasi-gratuité actuelle et ferait payer aux étudiants une partie des moyens promis aux universités."
+    },
+    "sante": {
+      "measures": [
+        {
+          "title": "Aide médicale d'urgence au lieu de l'AME",
+          "text": "Supprimer l'aide médicale d'État et la remplacer par une aide médicale d'urgence au panier de soins réduit.",
+          "source": "Egora, 12 novembre 2026",
+          "url": "https://www.egora.fr/actus-pro/politiques/deserts-medicaux-hopital-ame-huit-candidats-la-presidentielle-devoilent-leurs"
+        },
+        {
+          "title": "L'hôpital dirigé par un médecin",
+          "text": "Le président de l'hôpital serait un médecin, assisté d'un administrateur, pour « débureaucratiser » l'hôpital.",
+          "source": "Egora, 12 novembre 2026",
+          "url": "https://www.egora.fr/actus-pro/politiques/deserts-medicaux-hopital-ame-huit-candidats-la-presidentielle-devoilent-leurs"
+        },
+        {
+          "title": "Généralistes déchargés de l'administratif",
+          "text": "Libérer les généralistes d'environ sept heures de tâches administratives par semaine, notamment par l'IA, l'équivalent selon lui de 6 000 médecins de plus pour les patients sans médecin traitant.",
+          "source": "Egora, 12 novembre 2026",
+          "url": "https://www.egora.fr/actus-pro/politiques/deserts-medicaux-hopital-ame-huit-candidats-la-presidentielle-devoilent-leurs"
+        },
+        {
+          "title": "Docteurs juniors payés à l'acte",
+          "text": "Les docteurs juniors de médecine générale seraient rémunérés à l'acte et non plus au salaire de stagiaire.",
+          "source": "Egora, 12 novembre 2026",
+          "url": "https://www.egora.fr/actus-pro/politiques/deserts-medicaux-hopital-ame-huit-candidats-la-presidentielle-devoilent-leurs"
+        },
+        {
+          "title": "La prévention confiée aux complémentaires",
+          "text": "Les mutuelles prendraient en charge la prévention, avec un bonus réduisant la cotisation de complémentaire des assurés qui suivent les recommandations.",
+          "source": "Egora, 12 novembre 2026",
+          "url": "https://www.egora.fr/actus-pro/politiques/deserts-medicaux-hopital-ame-huit-candidats-la-presidentielle-devoilent-leurs"
+        },
+        {
+          "title": "Médecins retraités remis en activité",
+          "text": "Simplifier les démarches des médecins retraités qui veulent reprendre une activité.",
+          "source": "franceinfo, 12 novembre 2026",
+          "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-bruno-retailleau-veut-economiser-300-000-postes-dans-la-fonction-publique-grace-a-l-intelligence-artificielle_8279522.html"
+        },
+        {
+          "title": "Déserts médicaux : 200 euros d'indemnité",
+          "text": "Rembourser les frais de déplacement des médecins qui vont exercer dans les déserts médicaux, avec une indemnité de 200 euros.",
+          "source": "Egora, 12 novembre 2026",
+          "url": "https://www.egora.fr/actus-pro/politiques/deserts-medicaux-hopital-ame-huit-candidats-la-presidentielle-devoilent-leurs"
+        }
+      ],
+      "reading": "L'indemnité pour les médecins qui exercent dans les déserts médicaux reprend la mission de solidarité territoriale lancée à l'automne 2025, que le gouvernement entend déjà généraliser. Aucune de ces pistes n'est chiffrée, hors l'équivalent de 6 000 médecins attendu de l'allègement administratif, et le chapitre santé de son site reste « à venir ». La seule rupture nette, la fin de l'AME au profit d'une aide médicale d'urgence, reprend une mesure votée par le Sénat en novembre 2023 puis écartée de la loi immigration définitive."
     }
   },
   "stances": [
@@ -516,56 +850,68 @@
       "tone": "fort"
     },
     {
-      "theme": "europe",
-      "label": "Constitution au-dessus du droit européen",
-      "tone": "fort"
-    },
-    {
-      "theme": "economie",
-      "label": "197 Md€ d'économies, aides plafonnées",
-      "tone": "fort"
-    },
-    {
-      "theme": "retraites",
-      "label": "63 ans avec décote, taux plein à 65",
-      "tone": "modere"
-    },
-    {
-      "theme": "energie",
-      "label": "Tout nucléaire, fin des aides aux renouvelables",
+      "theme": "securite",
+      "label": "État d'urgence anti-trafics",
       "tone": "fort"
     },
     {
       "theme": "justice",
       "label": "Peines minimales, fin du JAP",
       "tone": "fort"
+    },
+    {
+      "theme": "europe",
+      "label": "La Constitution avant l'UE",
+      "tone": "fort"
+    },
+    {
+      "theme": "economie",
+      "label": "197 Md€ d'économies",
+      "tone": "fort"
+    },
+    {
+      "theme": "energie",
+      "label": "Tout nucléaire",
+      "tone": "fort"
     }
   ],
   "tag": "Bruno Retailleau",
   "sources": [
     {
-      "label": "Projet Retailleau 2027 (plan)",
+      "label": "Projet Retailleau 2027 (plan, 144 mesures, consulté le 12 décembre 2026)",
       "url": "https://www.avecretailleau.fr/projet?niveau=plan"
     },
     {
-      "label": "Projet Retailleau 2027, pages de mesures (consultées le 11 décembre 2026)",
-      "url": "https://www.avecretailleau.fr/projet/theme/immigration"
+      "label": "Projet Retailleau 2027, FAQ",
+      "url": "https://www.avecretailleau.fr/projet/faq"
     },
     {
-      "label": "Projet Retailleau 2027, pages de mesures (consultées le 11 décembre 2026)",
-      "url": "https://www.avecretailleau.fr/projet/theme/immigration"
+      "label": "Tribune sur la dissuasion nucléaire, 1er mars 2026",
+      "url": "https://www.avecretailleau.fr/presse/communiques/la-dissuasion-nucleaire-francaise-ne-se-partage-pas"
     },
     {
-      "label": "Projet Retailleau 2027, pages de mesures (consultées le 11 décembre 2026)",
-      "url": "https://www.avecretailleau.fr/projet/theme/immigration"
+      "label": "franceinfo, plan anti-narcotrafic à Nanterre, 23 avril 2026",
+      "url": "https://www.franceinfo.fr/politique/bruno-retailleau/en-campagne-pour-la-presidentielle-2027-bruno-retailleau-veut-boucler-les-quartiers-du-narcotrafic_7959272.html"
+    },
+    {
+      "label": "Dépêche AFP reprise par La Gazette France, 23 avril 2026",
+      "url": "https://www.lagazettefrance.fr/article/presidentielle-retailleau-lr-veut-boucler-les-quartiers-du-narcotrafic"
+    },
+    {
+      "label": "Le JDD, entretien sur CNews, 8 septembre 2026",
+      "url": "https://www.lejdd.fr/politique/suppression-du-droit-du-sol-peines-minimales-bruno-retailleau-devoile-ses-ambitions-sur-cnews-182979"
+    },
+    {
+      "label": "franceinfo, grand oral sur les services publics, 12 novembre 2026",
+      "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-bruno-retailleau-veut-economiser-300-000-postes-dans-la-fonction-publique-grace-a-l-intelligence-artificielle_8279522.html"
+    },
+    {
+      "label": "Egora, mesures santé des candidats, 12 novembre 2026",
+      "url": "https://www.egora.fr/actus-pro/politiques/deserts-medicaux-hopital-ame-huit-candidats-la-presidentielle-devoilent-leurs"
     },
     {
       "label": "Toute l'Europe, 4 décembre 2026",
       "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-l-europe-des-etats-dans-le-programme-de-bruno-retailleau/"
-    },
-    {
-      "label": "franceinfo, 12 novembre 2026",
-      "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-bruno-retailleau-veut-economiser-300-000-postes-dans-la-fonction-publique-grace-a-l-intelligence-artificielle_8279522.html"
     },
     {
       "label": "Public Sénat, déclaration de candidature, 12 février 2026",
