@@ -1314,3 +1314,32 @@ a:hover .media-frame::after {
   font-family: var(--font-headline);
   font-weight: 700;
 }
+.pres-more-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.4rem 0 0.2rem;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.pres-more-summary::-webkit-details-marker {
+  display: none;
+}
+.pres-more-summary::after {
+  content: "▾";
+  font-size: 0.9em;
+}
+.pres-more[open] .pres-more-summary::after {
+  content: "▴";
+}
+.pres-more-summary:hover {
+  border-color: var(--accent);
+}

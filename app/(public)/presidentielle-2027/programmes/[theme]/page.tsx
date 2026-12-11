@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
+import { MeasureList } from "@/components/presidentielle/MeasureList";
 import { ThemeIcon } from "@/components/presidentielle/ThemeIcon";
 import { candidatePath, ELECTION, themePath } from "@/lib/presidentielle/election";
 import { comparableThemes, FICHES, ROSTER } from "@/lib/presidentielle/roster";
@@ -86,13 +87,7 @@ export default async function ThemePage({ params }: Props) {
                   </div>
                   {stance ? <span className={`pres-pill pres-pill-${stance.tone}`}>{stance.label}</span> : null}
                 </div>
-                <ul className="mt-3">
-                  {block.measures.map((m) => (
-                    <li key={m.title} className="border-t border-rule py-2.5 leading-relaxed first:border-t-0">
-                      <strong>{m.title}.</strong> {m.text}
-                    </li>
-                  ))}
-                </ul>
+                <MeasureList measures={block.measures} />
                 {block.reading ? (
                   <p className="pres-reading">
                     <span className="pres-reading-label">Notre lecture</span>

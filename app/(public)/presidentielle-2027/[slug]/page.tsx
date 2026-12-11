@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import { JsonLd } from "@/components/JsonLd";
+import { MeasureList } from "@/components/presidentielle/MeasureList";
 import { ThemeIcon } from "@/components/presidentielle/ThemeIcon";
 import { articlePublicPath } from "@/lib/article-url";
 import { articlesForTags } from "@/lib/presidentielle/articles";
@@ -182,18 +183,7 @@ export default async function CandidatePage({ params }: Props) {
                     {block.measures.length} mesure{block.measures.length > 1 ? "s" : ""}
                   </span>
                 </div>
-                <ul className="mt-3">
-                  {block.measures.map((m) => (
-                    <li
-                      key={m.title}
-                      className="border-t border-rule py-3 first:border-t-0"
-                    >
-                      <p className="leading-relaxed">
-                        <strong className="font-bold">{m.title}.</strong> {m.text}
-                      </p>
-                    </li>
-                  ))}
-                </ul>
+                <MeasureList measures={block.measures} />
                 {block.reading ? (
                   <p className="pres-reading">
                     <span className="pres-reading-label">Notre lecture</span>
@@ -257,3 +247,4 @@ export default async function CandidatePage({ params }: Props) {
     </article>
   );
 }
+
