@@ -39,6 +39,12 @@
           "url": "https://www.unenouvelleenergie.fr/questions/quelles-economies-david-lisnard-propose-t-il-et-ou-exactement/"
         },
         {
+          "title": "Départs de fonctionnaires non remplacés",
+          "text": "Ne plus remplacer l'ensemble des quelque 500 000 départs annuels de la fonction publique, à commencer par les fonctions administratives (Saint-Raphaël, 3 juillet 2026) ; le 22 novembre 2026, il évoque 400 000 à 450 000 agents publics en moins sur le quinquennat.",
+          "source": "Nouvelle Énergie, FAQ nombre de fonctionnaires",
+          "url": "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-reduire-le-nombre-de-fonctionnaires/"
+        },
+        {
           "title": "Moins de tâches administratives",
           "text": "Ramener la part des tâches administratives dans la fonction publique de 33 % à 25 %, le taux allemand, et « faire basculer 450 000 fonctionnaires des bureaux vers le terrain ».",
           "source": "Programme, « Être maître de notre destin »",
@@ -46,18 +52,42 @@
         },
         {
           "title": "Règle d'or et dépense en baisse",
-          "text": "Inscrire dans la Constitution une règle d'or sur les dépenses de fonctionnement, hors investissement, et réduire la dépense publique de 8 points de PIB en dix ans pour la maintenir sous 50 %.",
+          "text": "Instaurer une règle d'or institutionnelle limitant les déficits sur les dépenses de fonctionnement, hors investissement, et réduire la dépense publique de 8 points de PIB en dix ans pour la maintenir sous 50 %.",
           "source": "Programme, « Être maître de notre destin »",
           "url": "https://www.unenouvelleenergie.fr/notre-programme/etre-maitre-de-notre-destin/"
+        },
+        {
+          "title": "Allocation sociale unique",
+          "text": "Regrouper l'ensemble des aides en une allocation unique plafonnée à un pourcentage du SMIC, non chiffré (Saint-Raphaël, 3 juillet 2026), avec l'engagement qu'un temps plein au salaire le plus bas rapporte au moins 500 euros de plus que le revenu d'assistance le plus élevé (Benfeld, 25 septembre 2026).",
+          "source": "Nouvelle Énergie, FAQ allocation unique",
+          "url": "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-regrouper-les-aides-sociales-en-une-allocation-unique/"
         },
         {
           "title": "Contrat de travail unique",
           "text": "Fusion du CDI et du CDD dans un contrat unique pour les nouvelles embauches, avec indemnités de licenciement progressives ; charges patronales négatives pour l'embauche d'un allocataire du RSA depuis plus de deux ans.",
           "source": "Programme, « Réussir une nouvelle ambition française »",
           "url": "https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/"
+        },
+        {
+          "title": "35 heures par accord d'entreprise",
+          "text": "Tout accord d'entreprise pourrait déroger à la durée légale du travail, à la hausse comme à la baisse, dans le respect du repos de onze heures ; heures supplémentaires majorées de 10 % par défaut, sans supplément de charges patronales.",
+          "source": "Nouvelle Énergie, FAQ 35 heures (Livre noir)",
+          "url": "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-assouplir-les-35-heures/"
+        },
+        {
+          "title": "Deux normes supprimées pour une créée",
+          "text": "Par ordonnances, toute nouvelle norme imposerait d'en supprimer deux de rang équivalent ; tout citoyen ou toute entreprise pourrait contester une règle jugée absurde, qui serait alors supprimée ; codes du travail, des impôts, des marchés publics, de l'urbanisme et minier refondus (discours du 22 avril et Saint-Raphaël, 3 juillet 2026).",
+          "source": "Nouvelle Énergie, FAQ normes et agences",
+          "url": "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-supprimer-des-normes-et-des-agences-de-l-etat/"
+        },
+        {
+          "title": "Fin des subventions aux entreprises",
+          "text": "Supprimer « au maximum » les aides publiques aux entreprises, qu'il chiffrait en 2023 à au moins 157 milliards d'euros répartis en plus de 2 000 dispositifs, en contrepartie de la baisse des prélèvements.",
+          "source": "Nouvelle Énergie, FAQ subventions aux entreprises",
+          "url": "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-supprimer-les-subventions-aux-entreprises/"
         }
       ],
-      "reading": "Le cap est cohérent avec son bilan cannois : selon l'AFP (24 novembre 2026), la dette de la ville est passée de plus de 250 à 170 millions d'euros et l'effectif a baissé de 174 agents depuis 2014. Mais la répartition annoncée (120 milliards pour les salaires, 40 pour les impôts de production, 20 % pour la modernisation de l'État) ne réserve, de l'aveu même de son site, aucune part chiffrée au désendettement. Le chiffre de 450 000 a aussi glissé : redéploiement « vers le terrain » dans le programme, baisse nette de postes chiffrée à 30 milliards sur France 2 le 10 décembre, selon Économie Matin."
+      "reading": "Le cap est cohérent avec son bilan cannois : la dette de la ville est passée de plus de 250 à 170 millions d'euros et l'effectif a baissé de 174 agents depuis 2014. Mais l'usage des économies a bougé : en janvier 2026, 40 milliards devaient aller au désendettement, en juillet ces 20 % sont devenus la « modernisation de l'État », et aucune part chiffrée ne revient plus à la dette. Le chiffre de 450 000 a aussi glissé : redéploiement « vers le terrain » dans le programme, 400 000 à 450 000 postes en moins sur le quinquennat le 22 novembre 2026. Le plafond de l'allocation unique, clé de l'écart de 500 euros promis, n'est pas fixé."
     },
     "fiscalite": {
       "measures": [
@@ -78,15 +108,39 @@
           "text": "Suppression de la C3S et, si besoin, de la CVAE, soit 11,5 milliards d'euros, pour diviser par deux les impôts de production, de 2 % à 1 % du PIB ; réforme des droits de succession sur les entreprises.",
           "source": "Programme, « Réussir une nouvelle ambition française »",
           "url": "https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/"
+        },
+        {
+          "title": "CSG des actifs alignée à la baisse",
+          "text": "Aligner la CSG des actifs, 9,2 % selon lui, sur celle des inactifs, 6,6 %, présentée comme l'une de ses premières mesures et financée par la réduction de moitié d'organismes publics jugés inutiles (campus de La Gagne, 29 août 2026).",
+          "source": "Nouvelle Énergie, FAQ travail et assistanat",
+          "url": "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-que-le-travail-paie-plus-que-l-assistanat/"
+        },
+        {
+          "title": "Fin des droits de succession en ligne directe",
+          "text": "Supprimer les droits de succession en ligne directe, l'IFI et les droits de mutation (10 novembre 2026), et libérer « totalement » la transmission des entreprises de tout droit de succession (Benfeld, 25 septembre 2026).",
+          "source": "Nouvelle Énergie, FAQ droits de succession",
+          "url": "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-supprimer-les-droits-de-succession/"
+        },
+        {
+          "title": "Impôt sur les sociétés à 20 %",
+          "text": "Ramener l'impôt sur les sociétés à 20 %, avec une part variable de 0 à 5 % laissée aux collectivités locales (tribune du 9 novembre 2024).",
+          "source": "Nouvelle Énergie, FAQ baisse des impôts",
+          "url": "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-baisser-les-impots/"
+        },
+        {
+          "title": "Quotient familial déplafonné",
+          "text": "Relancer la politique familiale, démantelée selon le programme depuis 2013, notamment par le déplafonnement du quotient familial.",
+          "source": "Programme, « Réussir une nouvelle ambition française »",
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/"
         }
       ],
-      "reading": "L'ambition a quadruplé : le programme écrit chiffrait la baisse des impôts de production à 11,5 milliards, le candidat parle de 40 milliards depuis septembre. Le gain promis reste stable en proportion, environ 10 % du salaire net (250 euros pour 2 500 euros, campus de Cannes, 29 août 2026), mais le partage entre cotisations patronales et salariales n'est pas détaillé, et la TVA « compétitivité » reste, selon le programme, non tranchée."
+      "reading": "L'ambition a quadruplé : le programme écrit chiffrait la baisse des impôts de production à 11,5 milliards, le candidat parle de 40 milliards depuis janvier 2026. Le gain promis varie selon les discours, près de 400 euros en moyenne en janvier, plus de 200 euros pour 2 000 euros nets en juillet, 250 euros pour 2 500 euros en août, et le partage entre cotisations patronales et salariales n'est pas détaillé. Sur l'héritage, il est passé d'un taux marginal ramené à 20 % (2021) à la suppression des droits en ligne directe, de l'IFI et des droits de mutation (novembre 2026), sans chiffrage. La TVA « compétitivité » reste, selon le programme, non tranchée."
     },
     "retraites": {
       "measures": [
         {
           "title": "65 ans tout de suite",
-          "text": "Relèvement de l'âge légal de départ à 65 ans, présenté comme priorité immédiate avant toute réforme plus large.",
+          "text": "Relèvement de l'âge légal de départ à 65 ans, présenté par le programme comme un « impératif national urgent » et par le candidat, le 22 novembre 2026, comme une « dernière réforme paramétrique » incontournable.",
           "source": "Programme, « Réussir une nouvelle ambition française »",
           "url": "https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/"
         },
@@ -101,9 +155,33 @@
           "text": "Les autres régimes passeraient à la capitalisation par cotisations obligatoires, en huit étapes environ, jusqu'à 116 milliards d'euros capitalisés, présentés comme 40 % des pensions ; une agence publique centrale remplacerait les caisses existantes.",
           "source": "Programme, « Réussir une nouvelle ambition française »",
           "url": "https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/"
+        },
+        {
+          "title": "3 points de cotisation capitalisés",
+          "text": "Sur les 27 ou 28 points de cotisation retraite actuels, 24 resteraient à la répartition et 3 iraient à un étage de capitalisation collective obligatoire ; il chiffre à 30 milliards le manque du système et prévoit d'affecter un point de PIB par an à la capitalisation (22 novembre 2026).",
+          "source": "Nouvelle Énergie, FAQ retraite par capitalisation",
+          "url": "https://www.unenouvelleenergie.fr/questions/quel-candidat-propose-la-retraite-par-capitalisation/"
+        },
+        {
+          "title": "Plus hautes pensions désindexées",
+          "text": "Désindexer certaines années les pensions les plus élevées, à partir d'au moins 2 000 euros selon lui (11 octobre 2026), et supprimer l'abattement fiscal de 10 % des retraités, tout en refusant d'aligner à la hausse leur CSG (tribune du 17 novembre 2026).",
+          "source": "Nouvelle Énergie, FAQ capitalisation",
+          "url": "https://www.unenouvelleenergie.fr/questions/david-lisnard-est-il-favorable-a-la-retraite-par-capitalisation/"
+        },
+        {
+          "title": "Fin des régimes spéciaux",
+          "text": "Faire converger les règles de retraite du public et du privé et mettre fin aux régimes spéciaux, l'usure des métiers étant évaluée selon des critères communs quel que soit le statut (tribune du 17 novembre 2026).",
+          "source": "Nouvelle Énergie, tribune « Pour une réforme des retraites qui réconcilie les générations »",
+          "url": "https://www.unenouvelleenergie.fr/pour-une-reforme-des-retraites-qui-reconcilie-les-generations/"
+        },
+        {
+          "title": "Épargne retraite au choix",
+          "text": "Chaque Français placerait ses cotisations obligatoires dans le dispositif individuel de son choix, une partie étant investie dans les entreprises françaises, et pourrait en débloquer une part pour acheter sa résidence principale.",
+          "source": "Programme, « Réussir une nouvelle ambition française »",
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/"
         }
       ],
-      "reading": "Le volet est sans ambiguïté sur l'âge, 65 ans. Le programme ne chiffre pas le coût de la transition, pendant laquelle les actifs devraient financer les pensions en cours tout en épargnant pour les leurs, ni le calendrier des huit étapes."
+      "reading": "Le volet est sans ambiguïté sur l'âge, 65 ans. La capitalisation a en revanche été nettement revue à la baisse : le programme vise environ 40 % des pensions capitalisées, le candidat ne parle plus, le 22 novembre 2026, que de 3 points de cotisation sur 27 ou 28. Le coût de la transition, pendant laquelle les actifs financeraient les pensions en cours tout en épargnant pour les leurs, n'est chiffré que par un point de PIB par an, et les modalités annoncées pour « décembre ou janvier » ne sont pas publiées. Sur la désindexation, il cite un seuil de 2 000 euros en octobre, puis dit vouloir commencer par la réforme de l'État."
     },
     "immigration": {
       "measures": [
@@ -112,6 +190,12 @@
           "text": "Réduire de huit fois la délivrance des titres de séjour, avec des quotas de main-d'œuvre qualifiée et un regroupement familial conditionné aux ressources et à un test d'intégration.",
           "source": "Programme, Immigration",
           "url": "https://www.unenouvelleenergie.fr/notre-programme/immigration/"
+        },
+        {
+          "title": "Moins de 100 000 entrées par an",
+          "text": "Ramener l'immigration à moins de 100 000 personnes par an, étudiants compris, contre près de 400 000 titres de séjour supplémentaires en 2025 hors asile selon lui (Benfeld, 25 septembre 2026).",
+          "source": "Nouvelle Énergie, FAQ maîtrise de l'immigration",
+          "url": "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-maitriser-l-immigration-sans-demagogie/"
         },
         {
           "title": "Fin du droit du sol automatique",
@@ -126,21 +210,45 @@
           "url": "https://www.unenouvelleenergie.fr/notre-programme/immigration/"
         },
         {
+          "title": "Référendum sur l'immigration",
+          "text": "Élargir par référendum le champ de l'article 11 de la Constitution pour faire primer la maîtrise de l'immigration sur le droit au regroupement familial, et instaurer un référendum d'initiative populaire sur le modèle suisse (La Gagne, 29 août 2026).",
+          "source": "Nouvelle Énergie, FAQ référendum sur l'immigration",
+          "url": "https://www.unenouvelleenergie.fr/questions/quel-candidat-propose-un-referendum-sur-l-immigration/"
+        },
+        {
+          "title": "Délit de séjour irrégulier rétabli",
+          "text": "Rétablir le délit de séjour irrégulier et expulser systématiquement les étrangers condamnés pour délits graves ainsi que les fichés S étrangers.",
+          "source": "Programme, Immigration",
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/immigration/"
+        },
+        {
           "title": "Rétention à 24 mois, AME supprimée",
           "text": "Davantage de centres de rétention et une durée portée à 24 mois ; AME remplacée par une aide d'urgence (700 millions d'euros d'économies) ; prestations non contributives réservées aux étrangers en situation régulière depuis cinq ans.",
           "source": "Programme, Immigration",
           "url": "https://www.unenouvelleenergie.fr/notre-programme/immigration/"
+        },
+        {
+          "title": "Plus de régularisation des clandestins",
+          "text": "Supprimer toute possibilité de régularisation après une entrée clandestine, limiter strictement les titres « vie privée et familiale » et faire croiser les fichiers des préfectures, de la police, des impôts, de la Sécurité sociale et des hôpitaux.",
+          "source": "Programme, « Réussir une nouvelle ambition française »",
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/"
+        },
+        {
+          "title": "Rétorsion et asile en consulat",
+          "text": "Pressions diplomatiques et rétorsions contre les pays qui refusent leurs ressortissants (visas, transferts d'argent, aide au développement) et traitement des demandes d'asile dans les consulats à l'étranger.",
+          "source": "Programme, Immigration",
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/immigration/"
         }
       ],
-      "reading": "Le volet est ferme, mais l'objectif phare, « diviser par huit », n'est rapporté à aucune année de référence. L'économie attendue sur l'AME (700 millions) reste inférieure au coût du dispositif cité par son propre site, près de 1,5 milliard par an, puisqu'une aide d'urgence subsisterait. La primauté constitutionnelle sur le droit européen suppose une révision de la Constitution."
+      "reading": "Le volet est ferme, mais ses deux objectifs chiffrés ne coïncident pas : diviser par huit les titres de séjour ramènerait les quelque 400 000 titres qu'il cite pour 2025 à environ 50 000, alors qu'il parle à Benfeld d'un plafond de 100 000 entrées par an, étudiants compris. L'économie attendue sur l'AME (700 millions) reste inférieure au coût qu'il cite lui-même, près de 1,5 milliard par an, puisqu'une aide d'urgence subsisterait. La primauté constitutionnelle suppose une révision de la Constitution, et la dérogation « à la danoise » au droit européen de l'asile une modification des traités, donc l'accord des autres États membres."
     },
     "securite": {
       "measures": [
         {
-          "title": "Polices municipales armées",
-          "text": "Les communes volontaires pourraient armer leur police municipale et lui donner accès aux fichiers et aux amendes forfaitaires délictuelles ; ces options resteraient facultatives.",
-          "source": "Programme, Sécurité",
-          "url": "https://www.unenouvelleenergie.fr/notre-programme/securite/"
+          "title": "Police nationale remise à niveau",
+          "text": "Un « plan massif » de remise à niveau de la police nationale, présenté comme la première priorité de sécurité, déployé sur dix ans.",
+          "source": "Programme, « Réussir une nouvelle ambition française »",
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/"
         },
         {
           "title": "Policiers sur le terrain",
@@ -149,19 +257,43 @@
           "url": "https://www.unenouvelleenergie.fr/notre-programme/securite/"
         },
         {
+          "title": "Polices municipales armées",
+          "text": "Les communes volontaires pourraient armer leur police municipale et lui donner accès aux fichiers et aux amendes forfaitaires délictuelles ; ces options resteraient facultatives.",
+          "source": "Programme, Sécurité",
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/securite/"
+        },
+        {
+          "title": "Police territoriale décentralisée",
+          "text": "Un secrétariat d'État à la Sécurité intérieure piloterait agences nationales et police territoriale ; les collectivités auraient un corps de police territoriale doté de la qualité d'officier et d'agent de police judiciaire et d'officiers du ministère public.",
+          "source": "Programme, « Réussir une nouvelle ambition française »",
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/"
+        },
+        {
           "title": "Cellules anti-stups",
           "text": "Cellules locales antidrogue sous l'autorité du préfet, saisies ciblées, infiltration numérique des réseaux et task forces dédiées aux outre-mer.",
           "source": "Programme, Sécurité",
           "url": "https://www.unenouvelleenergie.fr/notre-programme/securite/"
         },
         {
+          "title": "Logement social retiré aux délinquants",
+          "text": "Retirer le logement social et les aides sociales aux délinquants et aux familles qui les hébergent (Saint-Raphaël, 3 juillet 2026), et donner aux maires un pouvoir d'exclusion des délinquants des logements sociaux.",
+          "source": "Nouvelle Énergie, FAQ narcotrafic",
+          "url": "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-lutter-contre-le-narcotrafic/"
+        },
+        {
           "title": "Contre l'entrisme islamiste",
           "text": "Interdire les Frères musulmans, contrôler les écoles hors contrat, expulser les prêcheurs radicaux et interdire le voile à l'université.",
           "source": "Programme, Sécurité",
           "url": "https://www.unenouvelleenergie.fr/notre-programme/securite/"
+        },
+        {
+          "title": "Mosquées contrôlées, signes ostentatoires",
+          "text": "Contrôle effectif des mosquées et fermeture de celles jugées à risque, renvoi des imams étrangers prêchant la haine, information des maires sur les radicalisés (2020) ; interdiction des signes politico-religieux ostentatoires à l'université, sur les plages et pour les accompagnateurs de sorties scolaires (2021).",
+          "source": "Nouvelle Énergie, FAQ laïcité",
+          "url": "https://www.unenouvelleenergie.fr/questions/quel-candidat-defend-la-laicite-face-a-l-islamisme/"
         }
       ],
-      "reading": "Le maire de Cannes, réélu le 25 novembre 2026 à la tête de l'Association des maires de France avec plus de 72 % des voix (LCP), fait des maires un pilier de la sécurité, en laissant chaque commune libre de s'engager ou non. Les mesures sont précises dans leur principe mais aucune n'est chiffrée en effectifs ou en budget."
+      "reading": "Le maire de Cannes, réélu le 25 novembre 2026 à la tête de l'Association des maires de France avec plus de 72 % des voix, fait des maires un pilier de la sécurité, en laissant chaque commune libre de s'engager ou non. Les mesures sont précises dans leur principe, mais ni le plan de dix ans pour la police nationale ni la police territoriale ne sont chiffrés en effectifs ou en budget."
     },
     "justice": {
       "measures": [
@@ -172,19 +304,55 @@
           "url": "https://www.unenouvelleenergie.fr/notre-programme/securite/"
         },
         {
+          "title": "20 000 places de prison",
+          "text": "Construire 20 000 places de prison par délégation de service public, en faisant payer les détenus (Saint-Raphaël, 3 juillet 2026), chiffre qu'il réclame depuis 2020.",
+          "source": "Nouvelle Énergie, FAQ places de prison",
+          "url": "https://www.unenouvelleenergie.fr/questions/quel-candidat-propose-de-construire-des-places-de-prison/"
+        },
+        {
+          "title": "Perpétuité réelle",
+          "text": "Instaurer la perpétuité réelle, supprimer le non-cumul des peines pour les crimes graves et faire exécuter intégralement les peines, « des plus courtes aux plus longues » (Saint-Raphaël, 3 juillet 2026).",
+          "source": "Nouvelle Énergie, FAQ exécution des peines",
+          "url": "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-que-les-peines-soient-reellement-executees/"
+        },
+        {
           "title": "Majorité pénale à 16 ans",
           "text": "Abaisser la majorité pénale à 16 ans, remettre en cause l'excuse de minorité dès 13 ans, comparution immédiate dès 13 ans pour les cas graves et internats disciplinaires fermés.",
           "source": "Programme, Sécurité",
           "url": "https://www.unenouvelleenergie.fr/notre-programme/securite/"
         },
         {
+          "title": "Parents payeurs",
+          "text": "Lever l'excuse de minorité pour tous les crimes et réécrire le code pénal des mineurs ; les parents de mineurs sous le seuil de responsabilité paieraient les dégradations, ou verraient la somme déduite de leurs aides sociales (Saint-Raphaël, 3 juillet 2026).",
+          "source": "Nouvelle Énergie, FAQ responsabilité des parents",
+          "url": "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-rendre-les-parents-responsables-des-delits-de-leurs-enfants/"
+        },
+        {
           "title": "Deux fois plus de juges correctionnels",
           "text": "Doubler les effectifs des juridictions correctionnelles, renforcer les greffes et dématérialiser la chaîne judiciaire.",
           "source": "Programme, Sécurité",
           "url": "https://www.unenouvelleenergie.fr/notre-programme/securite/"
+        },
+        {
+          "title": "Budget de la justice au niveau européen",
+          "text": "Porter le budget de la justice, 0,20 % du PIB selon le programme, à la moyenne européenne, le séparer de celui de l'administration pénitentiaire et doubler le nombre de procureurs et de juges d'application des peines.",
+          "source": "Programme, « Réussir une nouvelle ambition française »",
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/"
+        },
+        {
+          "title": "Responsabilité des magistrats",
+          "text": "Rétablir la responsabilité des magistrats et interdire le Syndicat de la magistrature, au nom de la neutralité de la justice (Saint-Raphaël, 3 juillet 2026).",
+          "source": "Nouvelle Énergie, FAQ responsabilité des magistrats",
+          "url": "https://www.unenouvelleenergie.fr/questions/quel-candidat-propose-de-retablir-la-responsabilite-des-magistrats/"
+        },
+        {
+          "title": "Un Conseil supérieur de la justice",
+          "text": "Transformer le CSM en Conseil supérieur de la justice ouvert à d'autres professions, ouvrir le recrutement des magistrats hors de l'ENM, publier en ligne les résultats de chaque tribunal et créer un délit de recel de violation du secret de l'instruction.",
+          "source": "Programme, « Réussir une nouvelle ambition française »",
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/"
         }
       ],
-      "reading": "Le diagnostic est classique à droite, la réponse l'est moins sur les mineurs, avec une majorité pénale abaissée à 16 ans. Doubler les juridictions correctionnelles coûte cher, mais le programme ne donne ni montant ni calendrier, alors que le programme vise par ailleurs une « réduction de la masse salariale » publique."
+      "reading": "Le diagnostic est classique à droite, la réponse l'est moins sur les mineurs, avec une majorité pénale abaissée à 16 ans et des parents tenus de payer. Doubler juridictions correctionnelles, procureurs et juges d'application des peines et rejoindre la moyenne européenne coûte cher, sans montant ni calendrier, alors qu'il vise 400 000 à 450 000 agents publics en moins ; il répond que les coupes porteront sur les fonctions administratives. Interdire un syndicat de magistrats se heurterait à la liberté syndicale, garantie par le préambule de 1946 qui a valeur constitutionnelle."
     },
     "education": {
       "measures": [
@@ -211,9 +379,33 @@
           "text": "Hausse de 20 % des salaires en cinq ans contre plus de présence, de formation et d'évaluation, et passage progressif à un corps unique d'enseignants contractuels recrutés sur concours national.",
           "source": "Programme, Éducation",
           "url": "https://www.unenouvelleenergie.fr/notre-programme/education/"
+        },
+        {
+          "title": "Tronc commun de 6 à 16 ans",
+          "text": "Recentrer l'Éducation nationale sur un tronc commun obligatoire de 6 à 16 ans et confier l'éveil des 1-6 ans aux communes ; rythmes scolaires laissés à une autonomie locale encadrée.",
+          "source": "Programme, Éducation",
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/education/"
+        },
+        {
+          "title": "Examens nationaux, niveau publié",
+          "text": "Un horaire minimal de tronc commun, le reste du temps laissé au projet de chaque école ; français, mathématiques et langue étrangère évalués individuellement, et des examens nationaux pour mesurer objectivement le niveau de chaque école.",
+          "source": "Programme, « Générer un renouveau civique »",
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/generer-un-renouveau-civique/"
+        },
+        {
+          "title": "Internats et externats d'excellence",
+          "text": "Intensifier les internats d'excellence, 307 établissements et environ 30 000 places selon le programme, et créer des externats d'excellence au même encadrement pour des élèves qui rentrent chez eux le soir.",
+          "source": "Programme, « Générer un renouveau civique »",
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/generer-un-renouveau-civique/"
+        },
+        {
+          "title": "Voie pro pilotée localement",
+          "text": "Lier lycées professionnels et CFA aux entreprises, décider localement de l'ouverture ou de la fermeture des formations selon les débouchés, et créer des classes d'excellence en mathématiques et en sciences dans chaque académie.",
+          "source": "Programme, Éducation",
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/education/"
         }
       ],
-      "reading": "C'est la rupture la plus nette avec le modèle actuel : chèque-éducation, autonomie des établissements et fin du statut de fonctionnaire des nouveaux enseignants ; l'AFP range ces propositions parmi celles qui valent au candidat les attaques de ses concurrents. Le programme présente le crédit scolarité comme « neutre » pour le budget, mais ne chiffre pas la hausse de 20 % des rémunérations."
+      "reading": "C'est la rupture la plus nette avec le modèle actuel : chèque-éducation, autonomie des établissements et fin du statut de fonctionnaire des nouveaux enseignants, propositions qui lui valent les attaques de ses concurrents. Le programme présente le crédit scolarité comme « neutre » pour le budget, mais ne chiffre ni la hausse de 20 % des rémunérations ni les externats d'excellence. Le périmètre varie aussi : le programme parle d'un financement que la famille choisisse « public ou privé », le Livre noir du parti limite l'allocation au public et au privé sous contrat, avec une suppression de la carte scolaire en trois ans."
     },
     "sante": {
       "measures": [
@@ -237,18 +429,42 @@
         },
         {
           "title": "Sécurité sociale en concurrence",
-          "text": "Mettre l'assurance maladie en concurrence avec des organismes privés, proposition relevée par l'AFP le 7 décembre 2026.",
-          "source": "AFP, 7 décembre 2026",
-          "url": "https://www.dhnet.be/dernieres-depeches/2026/12/07/presidentielle-haro-sur-le-liberal-lisnard-propulse-troisieme-homme-BRK2DJKEHVCZNISKRXESNLLZ74/"
+          "text": "Mettre l'assurance maladie en concurrence sur le modèle néerlandais : un panier de soins obligatoire qu'aucun organisme ne peut refuser de rembourser, et le libre choix de son organisme ; il estime l'écart de coût avec les Pays-Bas à près de 60 milliards d'euros (La Gagne, 29 août 2026).",
+          "source": "Nouvelle Énergie, FAQ Sécurité sociale",
+          "url": "https://www.unenouvelleenergie.fr/questions/david-lisnard-veut-il-supprimer-la-securite-sociale/"
+        },
+        {
+          "title": "Médecins incités, pas contraints",
+          "text": "Refus de réguler l'installation ; en zone sous-dense, exonération de cotisation foncière des entreprises pour les libéraux, prélèvements sociaux réduits les cinq premières années et centres de formation en zone rurale (livret Santé).",
+          "source": "Nouvelle Énergie, FAQ déserts médicaux",
+          "url": "https://www.unenouvelleenergie.fr/questions/comment-david-lisnard-compte-t-il-lutter-contre-les-deserts-medicaux/"
+        },
+        {
+          "title": "Dépistage précoce obligatoire",
+          "text": "Une politique de prévention (sport, alimentation) avec une détection précoce obligatoire à l'école et à chaque tranche d'âge ; selon lui, un euro de prévention économise sept euros de soins (La Gagne, 29 août 2026).",
+          "source": "Nouvelle Énergie, FAQ hôpital public",
+          "url": "https://www.unenouvelleenergie.fr/questions/quel-candidat-propose-une-reforme-de-l-hopital-public/"
+        },
+        {
+          "title": "Soignants payés aux responsabilités",
+          "text": "Revaloriser les soignants selon leurs responsabilités plutôt que leur statut, recruter sous contrat avec des passerelles public-privé et reconnaître pleinement les compétences paramédicales.",
+          "source": "Programme, Santé",
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/sante/"
+        },
+        {
+          "title": "Un « Airbus » du médicament",
+          "text": "Créer un consortium pharmaceutique européen pour mutualiser la demande et relocaliser la production, la France ne produisant plus que 30 % de ses médicaments selon le programme, et des clusters de biotechnologie et de médecine génomique.",
+          "source": "Programme, Santé",
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/sante/"
         }
       ],
-      "reading": "Le volet santé décentralise et libère l'installation plutôt que de la contraindre. La mise en concurrence de la Sécurité sociale lui vaut le plus de critiques, jusque dans son camp : Bruno Retailleau a répondu qu'il ne propose « pas de privatiser la Sécurité sociale » (AFP, 7 décembre 2026). Le mécanisme précis n'est pas décrit dans le programme santé publié."
+      "reading": "Le volet santé décentralise et libère l'installation plutôt que de la contraindre. La mise en concurrence de la Sécurité sociale lui vaut le plus de critiques, jusque dans son camp : Bruno Retailleau a répondu le 7 décembre 2026 qu'il ne propose « pas de privatiser la Sécurité sociale ». L'idée figure dans ses discours et sur son site, pas dans la page santé du programme, et les 60 milliards d'économies qu'il attribue au modèle néerlandais ne sont pas documentés. Les incitations fiscales aux médecins, elles, ne sont pas chiffrées."
     },
     "energie": {
       "measures": [
         {
           "title": "Nucléaire prolongé et relancé",
-          "text": "Prolonger les réacteurs jusqu'à 60 ans et construire des EPR de nouvelle génération et des mini-réacteurs.",
+          "text": "Prolonger les réacteurs jusqu'à 60 ans, construire des EPR de nouvelle génération et des mini-réacteurs, et financer la recherche sur le traitement des déchets par laser ; il proposait en 2021 une première série de six EPR.",
           "source": "Programme, « Générer un renouveau civique »",
           "url": "https://www.unenouvelleenergie.fr/notre-programme/generer-un-renouveau-civique/"
         },
@@ -257,9 +473,45 @@
           "text": "Ramener les énergies renouvelables dans le droit commun des prix et de l'urbanisme ; fiscalité verte à prélèvement total constant, redistribuée aux perdants.",
           "source": "Programme, « Générer un renouveau civique »",
           "url": "https://www.unenouvelleenergie.fr/notre-programme/generer-un-renouveau-civique/"
+        },
+        {
+          "title": "Éolien et solaire en autoconsommation",
+          "text": "Pas de « deux colonnes vertébrales » : l'éolien et le solaire seraient choisis localement pour l'autoconsommation, le nucléaire et l'hydroélectrique concentrant les investissements (Mutualité, 20 janvier 2026).",
+          "source": "Nouvelle Énergie, FAQ écologie pragmatique",
+          "url": "https://www.unenouvelleenergie.fr/questions/quel-candidat-defend-une-ecologie-pragmatique-et-non-punitive/"
+        },
+        {
+          "title": "Carburant : CEE suspendus six mois",
+          "text": "Suspendre pendant six mois l'obligation de certificats d'économies d'énergie sur les carburants, soit selon lui 17 centimes de moins par litre, sans coût budgétaire (22 septembre 2026).",
+          "source": "Nouvelle Énergie, FAQ prix du carburant",
+          "url": "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-faire-baisser-le-prix-du-carburant/"
+        },
+        {
+          "title": "Suppression des ZFE",
+          "text": "Supprimer les zones à faibles émissions par une loi dès son arrivée au pouvoir, après la censure d'une première suppression pour cavalier législatif (21 mai 2026).",
+          "source": "Nouvelle Énergie, FAQ ZFE",
+          "url": "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-supprimer-les-zones-a-faibles-emissions-zfe/"
+        },
+        {
+          "title": "Principe de responsabilité",
+          "text": "Retirer de la Constitution le principe de précaution, inscrit en 2005, au profit d'un « principe de responsabilité » (Saint-Raphaël, 3 juillet 2026).",
+          "source": "Nouvelle Énergie, FAQ réchauffement climatique",
+          "url": "https://www.unenouvelleenergie.fr/questions/que-pense-david-lisnard-du-rechauffement-climatique/"
+        },
+        {
+          "title": "Fin du « zéro artificialisation nette »",
+          "text": "Remplacer le ZAN, qu'il juge « absurde et inapplicable », par une incitation à la densité pour libérer du foncier industriel (La Gagne, 29 août 2026).",
+          "source": "Nouvelle Énergie, FAQ réindustrialisation",
+          "url": "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-reindustrialiser-la-france/"
+        },
+        {
+          "title": "Hydrogène et captage du CO2",
+          "text": "Développer des filières industrielles de niveau mondial sur le captage du CO2, l'hydrogène par électrolyse et les piles à combustible, et engager la France dans un programme international de fixation du carbone.",
+          "source": "Programme, « Générer un renouveau civique »",
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/generer-un-renouveau-civique/"
         }
       ],
-      "reading": "La ligne est nucléaire sans ambiguïté et met fin au régime de faveur des renouvelables, mais le programme ne fixe ni nombre de réacteurs ni coût."
+      "reading": "La ligne est nucléaire sans ambiguïté et met fin au régime de faveur des renouvelables, mais le programme ne fixe ni nombre de réacteurs ni coût ; les six EPR datent d'une tribune de 2021. La suspension des certificats d'économies d'énergie est présentée comme gratuite pour l'État, mais ce prélèvement finance, de son propre aveu, des aides à la rénovation, et il ne dit pas comment elles seraient compensées pendant six mois. La suppression des ZFE reprend une mesure déjà adoptée par le Parlement puis censurée comme cavalier législatif."
     },
     "europe": {
       "measures": [
@@ -270,19 +522,49 @@
           "url": "https://www.unenouvelleenergie.fr/notre-programme/etre-maitre-de-notre-destin/"
         },
         {
+          "title": "Asile et immigration : la voie danoise",
+          "text": "Obtenir pour la France, comme le Danemark, une dispense des règles européennes communes d'asile et d'immigration, une révision de la Constitution ne suffisant pas face au droit de l'Union (Bayeux, 17 juin 2026).",
+          "source": "Nouvelle Énergie, FAQ Union européenne",
+          "url": "https://www.unenouvelleenergie.fr/questions/que-pense-david-lisnard-de-l-union-europeenne/"
+        },
+        {
           "title": "Référendum contre une norme européenne",
           "text": "Permettre un référendum lorsqu'une règle supranationale bloque la souveraineté d'un État.",
           "source": "Programme, « Être maître de notre destin »",
           "url": "https://www.unenouvelleenergie.fr/notre-programme/etre-maitre-de-notre-destin/"
         },
         {
+          "title": "Fin de la surtransposition",
+          "text": "Les ordonnances interdiraient de surtransposer les directives européennes, sauf justification écrite soumise au Conseil national d'évaluation des normes et validée par le Parlement (22 avril 2026).",
+          "source": "Nouvelle Énergie, FAQ normes et agences",
+          "url": "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-supprimer-des-normes-et-des-agences-de-l-etat/"
+        },
+        {
+          "title": "Clauses miroirs et PAC productive",
+          "text": "Clauses miroirs obligatoires pour les produits importés, ce qui est interdit en France ne devant plus être autorisé à l'import, et une PAC recentrée sur la production, la souveraineté alimentaire et l'export.",
+          "source": "Programme, Agriculture",
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/agriculture/"
+        },
+        {
+          "title": "Mercosur sans l'élevage",
+          "text": "Garder l'essentiel de l'accord avec le Mercosur, jugé bon pour les semenciers, mais en sortir l'élevage (26 octobre 2026).",
+          "source": "Nouvelle Énergie, FAQ agriculteurs",
+          "url": "https://www.unenouvelleenergie.fr/questions/quel-candidat-defend-les-agriculteurs/"
+        },
+        {
           "title": "Fonds conditionnés à l'État de droit",
-          "text": "Conditionner les transferts de cohésion au respect de l'État de droit et des règles anticorruption ; coopérations volontaires dans le spatial, les données, l'énergie décarbonée et la recherche médicale.",
+          "text": "Conditionner les transferts de cohésion entre États membres au respect de l'État de droit et des règles anticorruption, et à l'assentiment des citoyens européens.",
+          "source": "Programme, « Être maître de notre destin »",
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/etre-maitre-de-notre-destin/"
+        },
+        {
+          "title": "Coopérations de projets",
+          "text": "Relancer l'Europe par des coopérations entre États volontaires dans le spatial, les données numériques, l'énergie décarbonée, les technologies de rupture et la recherche médicale.",
           "source": "Programme, « Être maître de notre destin »",
           "url": "https://www.unenouvelleenergie.fr/notre-programme/etre-maitre-de-notre-destin/"
         }
       ],
-      "reading": "Ni sortie ni fédéralisme : une Europe des nations à compétences réduites. Le nouveau traité suppose l'accord des autres États membres, et le programme ne dit pas ce qui se passerait en cas de refus."
+      "reading": "Ni sortie ni fédéralisme : une Europe des nations à compétences réduites, la « souveraineté européenne » étant pour lui un « oxymore ». Le nouveau traité comme la dérogation sur l'asile supposent l'accord unanime des autres États membres, et le programme ne dit pas ce qui se passerait en cas de refus. La ligne sur le Mercosur, garder l'accord sans l'élevage, suppose de rouvrir un texte déjà négocié, ce qu'il ne détaille pas."
     }
   },
   "stances": [
@@ -324,6 +606,22 @@
       "url": "https://www.unenouvelleenergie.fr/notre-programme/"
     },
     {
+      "label": "Nouvelle Énergie, FAQ (index des questions)",
+      "url": "https://www.unenouvelleenergie.fr/questions/"
+    },
+    {
+      "label": "Nouvelle Énergie, tribune retraites (17 novembre 2026)",
+      "url": "https://www.unenouvelleenergie.fr/pour-une-reforme-des-retraites-qui-reconcilie-les-generations/"
+    },
+    {
+      "label": "Nouvelle Énergie, programme Immigration",
+      "url": "https://www.unenouvelleenergie.fr/notre-programme/immigration/"
+    },
+    {
+      "label": "Nouvelle Énergie, programme Agriculture",
+      "url": "https://www.unenouvelleenergie.fr/notre-programme/agriculture/"
+    },
+    {
       "label": "Nouvelle Énergie, FAQ économies",
       "url": "https://www.unenouvelleenergie.fr/questions/quelles-economies-david-lisnard-propose-t-il-et-ou-exactement/"
     },
@@ -354,14 +652,6 @@
     {
       "label": "AFP via La DH, critiques du programme (7 décembre 2026)",
       "url": "https://www.dhnet.be/dernieres-depeches/2026/12/07/presidentielle-haro-sur-le-liberal-lisnard-propulse-troisieme-homme-BRK2DJKEHVCZNISKRXESNLLZ74/"
-    },
-    {
-      "label": "Économie Matin, 450 000 postes (11 décembre 2026)",
-      "url": "https://www.economiematin.fr/david-lisnard-450000-postes-fonction-publique-30-milliards-france-2"
-    },
-    {
-      "label": "Les Énergies renouvelables, AO10 (2 novembre 2026)",
-      "url": "https://www.les-energies-renouvelables.eu/article/actualites/energies/david-lisnard-devoile-sa-vision-de-lenergie-et-leolien-en-mer-en-fait-les-frais-2461/"
     }
   ],
   "updatedAt": "2026-12-11"
