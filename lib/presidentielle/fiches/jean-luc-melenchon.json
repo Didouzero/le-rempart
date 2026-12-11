@@ -34,7 +34,7 @@
         },
         {
           "title": "Taxe Zucman et héritage maximal",
-          "text": "Impôt minimal de 2 % sur le patrimoine des centimillionnaires et héritage plafonné à 12 millions d'euros. LFI chiffre la taxe Zucman à 15 milliards et sa taxe sur les héritages à 20 milliards.",
+          "text": "Impôt minimal de 2 % sur le patrimoine des centimillionnaires, exit tax renforcée contre l'exil fiscal et héritage plafonné à 12 millions d'euros. LFI chiffre la taxe Zucman à 15 milliards et sa taxe sur les héritages à 20 milliards.",
           "source": "L'Avenir en commun, éd. 2027, partie 2, chap. 2",
           "url": "https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre2"
         },
@@ -45,13 +45,49 @@
           "url": "https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre2"
         },
         {
+          "title": "Fin du quotient conjugal",
+          "text": "Supprimer le quotient conjugal, qui permet aux couples mariés ou pacsés d'être imposés sur leurs revenus mis en commun, et créer un crédit d'impôt par enfant pour toutes les familles.",
+          "source": "L'Avenir en commun, éd. 2027, partie 2, chap. 2",
+          "url": "https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre2"
+        },
+        {
+          "title": "Successions : toute la vie comptée",
+          "text": "Alourdir les droits de succession sur les plus hauts patrimoines en additionnant tous les dons et héritages reçus au cours de la vie ; exonérer les héritages inférieurs à 150 000 euros.",
+          "source": "L'Avenir en commun, éd. 2027, partie 2, chap. 2",
+          "url": "https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre2"
+        },
+        {
+          "title": "Impôt sur les sociétés progressif",
+          "text": "Un barème progressif de l'impôt sur les sociétés, modulé selon l'usage des bénéfices pour favoriser leur réinvestissement plutôt que les dividendes, et une taxe sur les superprofits activée en période de crise.",
+          "source": "L'Avenir en commun, éd. 2027, partie 2, chap. 2",
+          "url": "https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre2"
+        },
+        {
           "title": "Rabot sur les niches fiscales",
           "text": "Revue des niches jugées injustes ou nuisibles à l'écologie, dont le crédit d'impôt recherche et le pacte Dutreil : 22 milliards d'euros attendus selon le contre-budget présenté le 14 octobre 2026.",
           "source": "Public Sénat, 14 octobre 2026",
           "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-jean-luc-melenchon-table-sur-106-milliards-de-recettes-supplementaires-et-82-milliards-de-depenses-nouvelles-pour-2027"
+        },
+        {
+          "title": "Retour de la taxe d'habitation",
+          "text": "Rétablir une taxe d'habitation progressive, selon les revenus des occupants et la valeur du logement, dont 80 % des ménages seraient exonérés ; rendre la taxe foncière progressive selon le patrimoine total.",
+          "source": "L'Avenir en commun, éd. 2027, partie 5, chap. 3",
+          "url": "https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre3"
+        },
+        {
+          "title": "TVA « grand luxe »",
+          "text": "Une TVA majorée sur les produits jugés ostentatoires : yachts, jets privés, palaces.",
+          "source": "L'Avenir en commun, éd. 2027, partie 2, chap. 2",
+          "url": "https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre2"
+        },
+        {
+          "title": "Impôt universel",
+          "text": "Imposer les entreprises sur l'activité réellement réalisée en France et instaurer un impôt universel sur les revenus des particuliers contre l'évasion fiscale, avec des mesures unilatérales si les négociations internationales bloquent.",
+          "source": "L'Avenir en commun, éd. 2027, partie 2, chap. 2",
+          "url": "https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre2"
         }
       ],
-      "reading": "LFI annonce 106,4 milliards d'euros de recettes nouvelles, mais les mesures détaillées le 14 octobre 2026 n'en totalisent qu'environ 84 milliards selon le décompte de LCP ; l'écart n'est pas expliqué. Plus de la moitié des montants détaillés (45 milliards : taxe Zucman, héritages, ISF climatique) pèse sur les très gros patrimoines, et le chiffrage complet du programme n'est promis que pour début 2027."
+      "reading": "LFI annonce 106,4 milliards d'euros de recettes nouvelles dans son contre-budget du 14 octobre 2026, mais les mesures détaillées n'en totalisent qu'environ 84 milliards, et l'écart n'est pas expliqué. Plus de la moitié des montants détaillés (45 milliards : taxe Zucman, héritages, ISF climatique) repose sur les très gros patrimoines, les plus mobiles. La hausse ne s'arrête pourtant pas aux fortunes : la fin du quotient conjugal alourdirait l'impôt des couples aux revenus inégaux, et la taxe d'habitation reviendrait pour un ménage sur cinq. Le chiffrage complet du programme n'est promis que pour début 2027."
     },
     "economie": {
       "measures": [
@@ -62,25 +98,61 @@
           "url": "https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre2"
         },
         {
-          "title": "Écart de salaire limité de 1 à 20",
-          "text": "Un salaire maximal dans chaque entreprise, limitant à 20 fois l'écart entre le plus bas et le plus haut salaire.",
-          "source": "L'Avenir en commun, éd. 2027, partie 2, chap. 2",
-          "url": "https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre2"
-        },
-        {
           "title": "Blocage des prix de première nécessité",
           "text": "Bloquer et encadrer les prix de l'alimentation, de l'énergie et des carburants, et interdire la « réduflation ».",
           "source": "L'Avenir en commun, éd. 2027, partie 2, chap. 2",
           "url": "https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre2"
         },
         {
+          "title": "35 heures effectives, 32 heures en métiers pénibles",
+          "text": "Rétablir immédiatement les 35 heures, avec des heures supplémentaires majorées de 25 % puis 50 %, passer aux 32 heures dans les métiers pénibles ou de nuit et généraliser une sixième semaine de congés payés.",
+          "source": "L'Avenir en commun, éd. 2027, partie 3, chap. 1",
+          "url": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre1"
+        },
+        {
+          "title": "Garantie d'autonomie à 1 337 euros",
+          "text": "Porter le revenu mensuel de chaque personne au seuil de pauvreté, soit 1 337 euros pour une personne seule, y compris pour les jeunes détachés du foyer fiscal parental.",
+          "source": "L'Avenir en commun, éd. 2027, partie 3, chap. 1",
+          "url": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre1"
+        },
+        {
           "title": "Point d'indice et APL",
-          "text": "Hausse du point d'indice des fonctionnaires, chiffrée à 17 milliards d'euros, et des APL de 10 %, chiffrée à 8 milliards, dans le contre-budget de LFI.",
+          "text": "Hausse de 10 % du point d'indice des fonctionnaires, chiffrée à 17 milliards d'euros, et des APL de 10 %, chiffrée à 8 milliards, dans le contre-budget de LFI.",
           "source": "LCP, 14 octobre 2026",
           "url": "https://lcp.fr/actualites/contre-budget-lfi-propose-1064-milliards-d-euros-de-recettes-supplementaires-et-817"
+        },
+        {
+          "title": "Plafond de contrats précaires",
+          "text": "Limiter les contrats précaires à 10 % des effectifs dans les PME et 5 % dans les grandes entreprises, abroger la loi El Khomri et les ordonnances Pénicaud, et titulariser les précaires des trois fonctions publiques.",
+          "source": "L'Avenir en commun, éd. 2027, partie 3, chap. 1",
+          "url": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre1"
+        },
+        {
+          "title": "Assurance chômage dès le premier jour",
+          "text": "Annuler les réformes Macron de l'assurance chômage, indemniser dès la fin du contrat, supprimer l'obligation d'accepter une « offre raisonnable d'emploi » et abroger les 15 heures d'activité exigées des allocataires du RSA.",
+          "source": "L'Avenir en commun, éd. 2027, partie 3, chap. 1",
+          "url": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre1"
+        },
+        {
+          "title": "Veto des salariés sur les licenciements",
+          "text": "Donner aux comités d'entreprise un veto suspensif sur les plans de licenciements et les cessions, et au moins un tiers des sièges aux salariés dans les conseils des grandes entreprises.",
+          "source": "L'Avenir en commun, éd. 2027, partie 2, chap. 1",
+          "url": "https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre1"
+        },
+        {
+          "title": "Renationalisations",
+          "text": "Revenir sur les privatisations (aéroports, autoroutes, Française des jeux), rendre effectif le droit de réquisition des entreprises d'intérêt général et créer des pôles publics dans la banque, l'assurance, l'énergie, l'armement, les transports et le médicament.",
+          "source": "L'Avenir en commun, éd. 2027, partie 2, chap. 1",
+          "url": "https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre1"
+        },
+        {
+          "title": "Écart de salaire limité de 1 à 20",
+          "text": "Un salaire maximal dans chaque entreprise, limitant à 20 fois l'écart entre le plus bas et le plus haut salaire.",
+          "source": "L'Avenir en commun, éd. 2027, partie 2, chap. 2",
+          "url": "https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre2"
         }
       ],
-      "reading": "Le contre-budget prévoit 81,7 milliards d'euros de dépenses nouvelles et vise un déficit de 5 % du PIB, soit le niveau du projet de budget du gouvernement Lecornu : la dépense supplémentaire n'est donc pas consacrée au redressement des comptes. Le coût de la hausse du Smic, du blocage des prix et de l'indexation des pensions n'est pas chiffré dans ce document."
+      "reading": "Le contre-budget prévoit 81,7 milliards d'euros de dépenses nouvelles et vise un déficit de 5 % du PIB, soit le niveau du projet de budget du gouvernement Lecornu : la dépense supplémentaire n'est pas consacrée au redressement des comptes. Le programme cumule hausse du Smic, retour aux 35 heures payées en heures supplémentaires au-delà, sixième semaine de congés, plafond de contrats courts et veto des salariés sur les licenciements, sans étude d'impact publiée sur l'emploi ni sur les coûts des PME. La garantie d'autonomie, le blocage des prix et l'indexation des salaires ne sont pas chiffrés."
     },
     "retraites": {
       "measures": [
@@ -101,9 +173,39 @@
           "text": "Porter les pensions d'une carrière complète au niveau du Smic revalorisé et aligner le minimum vieillesse sur le seuil de pauvreté.",
           "source": "L'Avenir en commun, éd. 2027, partie 3, chap. 1",
           "url": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre1"
+        },
+        {
+          "title": "Une cotisation sociale universelle",
+          "text": "Fusionner les cotisations sociales et la CSG en une cotisation unique, en partie progressive selon les revenus, perçue directement par les caisses de Sécurité sociale.",
+          "source": "L'Avenir en commun, éd. 2027, partie 3, chap. 1",
+          "url": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre1"
+        },
+        {
+          "title": "Exonérations de cotisations compensées",
+          "text": "Revenir sur la non-compensation par l'État des exonérations de cotisations, présentée comme un manque à gagner pour les retraites.",
+          "source": "L'Avenir en commun, éd. 2027, partie 3, chap. 1",
+          "url": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre1"
+        },
+        {
+          "title": "Fin des avantages de la capitalisation",
+          "text": "Supprimer les avantages fiscaux de la retraite par capitalisation pour financer la répartition, et interdire au Fonds de réserve pour les retraites d'investir dans les secteurs polluants.",
+          "source": "L'Avenir en commun, éd. 2027, partie 3, chap. 1",
+          "url": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre1"
+        },
+        {
+          "title": "Trimestres validés au RSA",
+          "text": "Comptabiliser les périodes au RSA pour valider des trimestres de retraite.",
+          "source": "L'Avenir en commun, éd. 2027, partie 3, chap. 1",
+          "url": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre1"
+        },
+        {
+          "title": "Fin des retraites chapeaux",
+          "text": "Interdire les retraites chapeaux et les parachutes dorés des dirigeants.",
+          "source": "L'Avenir en commun, éd. 2027, partie 2, chap. 2",
+          "url": "https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre2"
         }
       ],
-      "reading": "Le retour à 60 ans devient un horizon « à terme » après un passage par 62 ans, un calendrier que Public Sénat (6 novembre 2026) juge plus progressif qu'en 2022. Seule l'étape des 62 ans est chiffrée ; ni les 60 ans ni l'alignement des pensions sur un Smic à 1 700 euros n'ont de coût publié."
+      "reading": "En 2022, L'Avenir en commun promettait directement la retraite à 60 ans ; l'édition 2027 passe d'abord par 62 ans et renvoie les 60 ans à une baisse progressive, sans calendrier. Seule l'étape des 62 ans est chiffrée (9 milliards) ; ni les 60 ans, ni l'alignement des pensions sur un Smic à 1 700 euros, ni la validation de trimestres au RSA n'ont de coût publié. Le financement repose sur des recettes nouvelles (cotisation universelle, fin des niches de la capitalisation) dont le rendement n'est pas donné, alors que le rapport entre cotisants et retraités continue de baisser."
     },
     "energie": {
       "measures": [
@@ -121,24 +223,48 @@
         },
         {
           "title": "Tarifs réglementés et pôle public",
-          "text": "Tarifs fixés à partir des coûts de production, gratuité des premières quantités, annulation de la libéralisation des marchés et renationalisation d'Engie.",
+          "text": "Tarifs fixés à partir des coûts de production pour les particuliers comme pour les entreprises, gratuité des premières quantités, annulation de la libéralisation des marchés, arrêt de la privatisation des barrages et renationalisation d'Engie.",
           "source": "L'Avenir en commun, éd. 2027, partie 1, chap. 3",
           "url": "https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale/chapitre3"
+        },
+        {
+          "title": "Fin du projet Cigéo",
+          "text": "Mettre fin au projet d'enfouissement des déchets nucléaires et poursuivre la recherche d'une autre solution ; abroger la fusion de l'ASN et de l'IRSN.",
+          "source": "L'Avenir en commun, éd. 2027, partie 1, chap. 3",
+          "url": "https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale/chapitre3"
+        },
+        {
+          "title": "Éolien en mer : 45 gigawatts en 2050",
+          "text": "Déployer l'éolien en mer, posé et flottant, jusqu'à au moins 45 GW installés en 2050, ainsi que l'hydrolien et l'énergie de la houle.",
+          "source": "L'Avenir en commun, éd. 2027, partie 4, chap. 5",
+          "url": "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre5"
         },
         {
           "title": "Isolation de 700 000 logements par an",
           "text": "Refaire l'isolation d'au moins 700 000 logements chaque année.",
           "source": "L'Avenir en commun, éd. 2027, partie 1, chap. 3",
           "url": "https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale/chapitre3"
+        },
+        {
+          "title": "Fin du fioul et du gaz pour se chauffer",
+          "text": "Remplacer progressivement tous les chauffages au fioul et au gaz fossile par des systèmes sans émissions comme les pompes à chaleur, et interdire réellement la location des passoires thermiques.",
+          "source": "L'Avenir en commun, éd. 2027, partie 1, chap. 3",
+          "url": "https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale/chapitre3"
+        },
+        {
+          "title": "Plus de subventions aux fossiles",
+          "text": "Arrêter toutes les subventions aux énergies fossiles, y compris à l'étranger, et sortir des fossiles avant 2050.",
+          "source": "L'Avenir en commun, éd. 2027, partie 1, chap. 3",
+          "url": "https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale/chapitre3"
         }
       ],
-      "reading": "Le programme recule lui-même ses échéances : la baisse de 65 % des émissions passe de 2030 à 2033 et le 100 % renouvelable de 2050 à 2060, selon LCP (6 novembre 2026). Il renonce à l'EPR2 sans dire par quoi remplacer la production nucléaire d'ici là, et ne chiffre ni la renationalisation d'Engie ni le plan de rénovation."
+      "reading": "Le programme recule lui-même ses échéances : la baisse de 65 % des émissions, fixée à 2030 dans l'édition 2022, passe à 2033, et le 100 % renouvelable glisse de 2050 à 2060. Il renonce à l'EPR2, à la prolongation des centrales au-delà de 60 ans et au stockage géologique des déchets, sans dire par quoi remplacer la production nucléaire ni où entreposer durablement ses déchets. Ni la renationalisation d'Engie, ni le plan de rénovation, ni le remplacement des chaudières au gaz ne sont chiffrés."
     },
     "europe": {
       "measures": [
         {
           "title": "Désobéissance aux règles bloquantes",
-          "text": "Appliquer le programme « même si cela n'est pas permis par les traités », en désobéissant aux règles européennes chaque fois que nécessaire.",
+          "text": "Appliquer le programme « même si cela n'est pas permis par les traités », en désobéissant aux règles européennes chaque fois que nécessaire, sans sortir ni de l'Union ni de la zone euro.",
           "source": "L'Avenir en commun, éd. 2027, partie 6, chap. 1",
           "url": "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre1"
         },
@@ -149,31 +275,55 @@
           "url": "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre1"
         },
         {
+          "title": "Principe de non-régression",
+          "text": "Ne transposer une règle européenne que si elle améliore le droit français ; refuser ainsi le pacte sur la migration et l'asile, le règlement « retour », la directive sur les travailleurs détachés et les textes de simplification dits « omnibus ».",
+          "source": "L'Avenir en commun, éd. 2027, partie 6, chap. 1",
+          "url": "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre1"
+        },
+        {
           "title": "Fin de la règle des 3 % et BCE sous contrôle",
           "text": "Suspendre pour tous les États la limite de 3 % de déficit et faire racheter la dette publique par une BCE « placée sous contrôle démocratique ».",
           "source": "L'Avenir en commun, éd. 2027, partie 6, chap. 1",
           "url": "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre1"
         },
         {
+          "title": "BCE prêteuse directe des États",
+          "text": "Modifier le traité et les statuts de la BCE pour qu'elle achète la dette publique sans passer par les banques, avec un découvert autorisé aux États, et annuler ou transformer en dette perpétuelle à taux nul la dette qu'elle détient.",
+          "source": "L'Avenir en commun, éd. 2027, partie 2, chap. 3",
+          "url": "https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre3"
+        },
+        {
+          "title": "Sortie de l'Otan",
+          "text": "Se retirer immédiatement du commandement intégré de l'Otan, puis, par étapes, de l'organisation elle-même.",
+          "source": "L'Avenir en commun, éd. 2027, partie 6, chap. 2",
+          "url": "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre2"
+        },
+        {
           "title": "Taxe kilométrique et veto commercial",
           "text": "Une taxe kilométrique aux frontières de l'UE, un droit de veto sur les accords de libre-échange et une contribution française au budget européen conditionnée.",
           "source": "L'Avenir en commun, éd. 2027, partie 6, chap. 1",
           "url": "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre1"
+        },
+        {
+          "title": "Coalition des pays du Sud",
+          "text": "Bâtir avec d'autres États, notamment du sud de l'Europe, une sortie coordonnée du marché européen de l'énergie, une réforme de la PAC et la suspension de l'accord d'association UE-Israël.",
+          "source": "L'Avenir en commun, éd. 2027, partie 6, chap. 1",
+          "url": "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre1"
+        },
+        {
+          "title": "Référendum sur les nouveaux traités",
+          "text": "Tout accord de changement des traités serait soumis à référendum ; en attendant, la France négocie et désobéit en parallèle.",
+          "source": "L'Avenir en commun, éd. 2027, partie 6, chap. 1",
+          "url": "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre1"
         }
       ],
-      "reading": "Le financement direct des États par la BCE est interdit par l'article 123 du traité sur le fonctionnement de l'UE, et la suspension unilatérale de règles exposerait la France à des procédures d'infraction, rappelle Toute l'Europe (2 décembre 2026). Le projet d'accord avec Les Écologistes du 30 novembre 2026 abandonne déjà le mot « désobéissance » au profit de dérogations négociées et conditionne la sortie de l'Otan : le cap européen n'est pas fixé."
+      "reading": "Le financement direct des États par la BCE est interdit par l'article 123 du traité sur le fonctionnement de l'UE : le programme le reconnaît en proposant de modifier ce traité, ce qui exige l'unanimité des Vingt-Sept, tandis que la suspension unilatérale de règles exposerait la France à des procédures d'infraction. Il promet à la fois de rester dans l'euro et de refuser les règles qui l'encadrent. Le projet d'accord avec Les Écologistes du 30 novembre 2026 abandonne déjà le mot « désobéissance » au profit de dérogations négociées et conditionne la sortie de l'Otan : le cap européen n'est pas fixé."
     },
     "immigration": {
       "measures": [
         {
           "title": "Régularisation des sans-papiers",
           "text": "Régulariser les travailleurs, les étudiants et les parents d'enfants scolarisés sans papiers.",
-          "source": "L'Avenir en commun, éd. 2027, partie 6, chap. 3",
-          "url": "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre3"
-        },
-        {
-          "title": "Carte de séjour de dix ans",
-          "text": "Faciliter l'accès aux visas et faire de la carte de séjour de dix ans le titre de référence.",
           "source": "L'Avenir en commun, éd. 2027, partie 6, chap. 3",
           "url": "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre3"
         },
@@ -194,21 +344,51 @@
           "text": "Rétablir le droit du sol intégral sur tout le territoire, faciliter l'accès à la nationalité et instituer le droit de vote des étrangers aux élections locales.",
           "source": "L'Avenir en commun, éd. 2027, partie 3, chap. 4",
           "url": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre4"
+        },
+        {
+          "title": "AME intégrée à la Sécurité sociale",
+          "text": "Intégrer l'aide médicale d'État au régime général, abroger les restrictions d'accès instaurées en 2026 et renforcer sa couverture.",
+          "source": "L'Avenir en commun, éd. 2027, partie 3, chap. 1",
+          "url": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre1"
+        },
+        {
+          "title": "Carte de séjour de dix ans",
+          "text": "Faciliter l'accès aux visas et faire de la carte de séjour de dix ans le titre de référence.",
+          "source": "L'Avenir en commun, éd. 2027, partie 6, chap. 3",
+          "url": "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre3"
+        },
+        {
+          "title": "Hébergement et asile garantis",
+          "text": "Créer des structures d'accueil et d'hébergement en nombre suffisant sur tout le territoire avec un guichet unique, garantir « sans concession » le droit d'asile et l'indépendance de l'Ofpra.",
+          "source": "L'Avenir en commun, éd. 2027, partie 6, chap. 3",
+          "url": "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre3"
+        },
+        {
+          "title": "Interdiction d'expulser les enfants",
+          "text": "Faire respecter l'interdiction d'expulsion des enfants et abolir l'enfermement des mineurs et des familles en rétention.",
+          "source": "L'Avenir en commun, éd. 2027, partie 3, chap. 2",
+          "url": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre2"
+        },
+        {
+          "title": "Statut de « détresse environnementale »",
+          "text": "Une protection temporaire, pouvant devenir durable, pour les personnes déplacées par une catastrophe climatique.",
+          "source": "L'Avenir en commun, éd. 2027, partie 6, chap. 3",
+          "url": "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre3"
+        },
+        {
+          "title": "Mêmes droits pour les étudiants étrangers",
+          "text": "Gratuité de l'enseignement supérieur « quelle que soit la nationalité des étudiants » et accès des étudiants étrangers aux aides au logement.",
+          "source": "L'Avenir en commun, éd. 2027, partie 4, chap. 2",
+          "url": "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre2"
         }
       ],
-      "reading": "Le chapitre se présente comme une politique « humaniste et réaliste », mais ne contient aucune mesure d'éloignement : la fermeture des centres de rétention supprime l'outil principal d'exécution des obligations de quitter le territoire. Le programme ne dit ni combien de personnes seraient régularisées ni ce que coûterait l'extension de l'accueil et de l'AME."
+      "reading": "Le chapitre se présente comme une politique « humaniste et réaliste », mais ne contient aucune mesure d'éloignement : la fermeture des centres de rétention supprime l'outil principal d'exécution des obligations de quitter le territoire. Chaque mesure élargit l'accès au séjour ou aux droits (régularisations, AME intégrée au régime général, université gratuite et APL pour les étudiants étrangers, nouveau statut climatique), sans que le programme dise combien de personnes seraient concernées ni ce que coûterait cette extension."
     },
     "securite": {
       "measures": [
         {
           "title": "Démantèlement de la BAC et de la BRAV-M",
           "text": "Démanteler les brigades anticriminalité et la BRAV-M, et rétablir la police de proximité « comme pilier du service public ».",
-          "source": "L'Avenir en commun, éd. 2027, partie 5, chap. 2",
-          "url": "https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre2"
-        },
-        {
-          "title": "Suppression de l'IGPN et de l'IGGN",
-          "text": "Remplacer les inspections de la police et de la gendarmerie par une autorité indépendante rattachée au Défenseur des droits.",
           "source": "L'Avenir en commun, éd. 2027, partie 5, chap. 2",
           "url": "https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre2"
         },
@@ -225,21 +405,69 @@
           "url": "https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre2"
         },
         {
+          "title": "Cannabis légalisé",
+          "text": "Légaliser la production, la vente et la consommation de cannabis sous monopole d'État, à usage médical et récréatif, généraliser les salles de consommation et confier la politique des drogues au ministère de la Santé.",
+          "source": "L'Avenir en commun, éd. 2027, partie 4, chap. 4",
+          "url": "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre4"
+        },
+        {
+          "title": "Suppression de l'IGPN et de l'IGGN",
+          "text": "Remplacer les inspections de la police et de la gendarmerie par une autorité indépendante rattachée au Défenseur des droits.",
+          "source": "L'Avenir en commun, éd. 2027, partie 5, chap. 2",
+          "url": "https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre2"
+        },
+        {
+          "title": "Récépissé de contrôle d'identité",
+          "text": "Instaurer un récépissé pour chaque contrôle d'identité et abroger les amendes forfaitaires délictuelles, qui remplacent le procès par une sanction immédiate.",
+          "source": "L'Avenir en commun, éd. 2027, partie 3, chap. 4",
+          "url": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre4"
+        },
+        {
+          "title": "Pas de reconnaissance faciale",
+          "text": "Interdire la reconnaissance faciale et toute surveillance biométrique généralisée dans l'espace public.",
+          "source": "L'Avenir en commun, éd. 2027, partie 5, chap. 2",
+          "url": "https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre2"
+        },
+        {
+          "title": "Antiterrorisme revu",
+          "text": "Abroger les dispositions jugées liberticides des lois antiterroristes, recentrer la lutte sur le renseignement humain et la placer sous l'autorité du Premier ministre, avec le contrôle du juge judiciaire.",
+          "source": "L'Avenir en commun, éd. 2027, partie 5, chap. 2",
+          "url": "https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre2"
+        },
+        {
+          "title": "Fin de la politique du chiffre",
+          "text": "Supprimer les primes aux résultats des policiers et gendarmes et faire de la criminalité organisée, des trafics et de la délinquance financière une priorité, avec des effectifs spécialisés renforcés.",
+          "source": "L'Avenir en commun, éd. 2027, partie 5, chap. 2",
+          "url": "https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre2"
+        },
+        {
           "title": "Formation et police scientifique",
           "text": "Porter à deux ans la formation des gardiens de la paix, doubler les moyens de la police scientifique et intégrer les polices municipales dans une police de proximité sans armes létales.",
           "source": "L'Avenir en commun, éd. 2027, partie 5, chap. 2",
           "url": "https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre2"
         }
       ],
-      "reading": "Le volet sécurité retire des outils aux forces de l'ordre (BAC, LBD, taser, cadre légal du refus d'obtempérer) sans fixer d'objectif d'effectifs ni de baisse de la délinquance. Les polices municipales intégrées perdraient leurs armes létales, sans que soit précisé comment ce transfert s'opérerait avec les communes qui les financent."
+      "reading": "Le volet sécurité retire des outils aux forces de l'ordre (BAC, LBD, taser, cadre légal du refus d'obtempérer, amendes forfaitaires, reconnaissance faciale) sans fixer d'objectif d'effectifs ni de baisse de la délinquance. La légalisation du cannabis est présentée comme une politique de santé, mais le programme ne dit pas comment un monopole d'État ferait reculer des réseaux qui vendent aussi d'autres drogues. Les polices municipales intégrées perdraient leurs armes létales, sans que soit précisé comment ce transfert s'opérerait avec les communes qui les financent."
     },
     "justice": {
       "measures": [
         {
-          "title": "Police judiciaire sous l'autorité des juges",
-          "text": "Recréer un corps de police judiciaire indépendant, placé sous l'autorité des magistrats enquêteurs.",
+          "title": "Régulation carcérale contraignante",
+          "text": "Sortir du « tout carcéral » et mettre fin à la surpopulation par un « mécanisme contraignant de régulation carcérale », en assurant aux détenus les moyens de se réinsérer.",
           "source": "L'Avenir en commun, éd. 2027, partie 5, chap. 2",
           "url": "https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre2"
+        },
+        {
+          "title": "Retour à l'ordonnance de 1945",
+          "text": "Revenir sur toutes les mesures qui alignent la justice des mineurs sur celle des adultes et rétablir la primauté de l'éducatif sur le répressif.",
+          "source": "L'Avenir en commun, éd. 2027, partie 3, chap. 2",
+          "url": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre2"
+        },
+        {
+          "title": "Loi d'amnistie militante",
+          "text": "Amnistier les syndicalistes, Gilets jaunes, militants écologistes, associatifs et militants des mouvements sociaux ultramarins condamnés « pour leur participation à la vie publique ».",
+          "source": "L'Avenir en commun, éd. 2027, partie 5, chap. 1",
+          "url": "https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre1"
         },
         {
           "title": "Retour des jurés populaires",
@@ -248,19 +476,43 @@
           "url": "https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre2"
         },
         {
+          "title": "Police judiciaire sous l'autorité des juges",
+          "text": "Recréer un corps de police judiciaire indépendant, placé sous l'autorité des magistrats enquêteurs.",
+          "source": "L'Avenir en commun, éd. 2027, partie 5, chap. 2",
+          "url": "https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre2"
+        },
+        {
           "title": "Délinquance financière",
-          "text": "Doubler les effectifs des services de lutte contre la délinquance financière, augmenter le nombre de juges d'instruction et supprimer la convention judiciaire d'intérêt public.",
+          "text": "Doubler les effectifs des services de lutte contre la délinquance financière, supprimer réellement le « verrou de Bercy », augmenter le nombre de juges d'instruction et supprimer la convention judiciaire d'intérêt public.",
+          "source": "L'Avenir en commun, éd. 2027, partie 5, chap. 2",
+          "url": "https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre2"
+        },
+        {
+          "title": "Politique pénale votée par le Parlement",
+          "text": "Un débat et un vote annuels du Parlement sur la politique pénale, et l'interdiction des remontées d'information individuelles vers le ministre, sauf en matière d'ordre public.",
+          "source": "L'Avenir en commun, éd. 2027, partie 5, chap. 2",
+          "url": "https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre2"
+        },
+        {
+          "title": "Service public des victimes",
+          "text": "Créer un service public d'accueil et d'accompagnement des victimes, avec un statut de victime reconnu indépendamment de l'issue d'une procédure pénale.",
           "source": "L'Avenir en commun, éd. 2027, partie 5, chap. 2",
           "url": "https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre2"
         },
         {
           "title": "Justice gratuite",
-          "text": "Rendre gratuites les procédures courantes comme le divorce et supprimer la taxe de 50 euros pour saisir la justice.",
+          "text": "Rendre gratuites les procédures courantes comme le divorce, supprimer la taxe de 50 euros pour saisir la justice, augmenter l'aide juridictionnelle et rouvrir des tribunaux de proximité.",
+          "source": "L'Avenir en commun, éd. 2027, partie 5, chap. 2",
+          "url": "https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre2"
+        },
+        {
+          "title": "Fin des procédures d'exception pour les étrangers",
+          "text": "Garantir l'égalité de traitement des étrangers devant la justice en abolissant les procédures d'exception.",
           "source": "L'Avenir en commun, éd. 2027, partie 5, chap. 2",
           "url": "https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre2"
         }
       ],
-      "reading": "Le programme annonce des recrutements de magistrats, de greffiers et d'agents de la protection judiciaire de la jeunesse sans en donner ni le nombre ni le coût. Son chapitre justice ne contient aucune mesure sur l'exécution des peines ni sur les places de prison."
+      "reading": "Contre la surpopulation carcérale, le programme ne prévoit aucune place de prison supplémentaire mais un « mécanisme contraignant de régulation » dont il ne précise pas le fonctionnement ; s'y ajoutent le retour à l'ordonnance de 1945 pour les mineurs et une amnistie pour des militants condamnés. Le programme annonce des recrutements de magistrats, de greffiers et d'agents de la protection judiciaire de la jeunesse sans en donner ni le nombre ni le coût, et ne contient aucune mesure sur l'exécution effective des peines prononcées."
     },
     "education": {
       "measures": [
@@ -277,8 +529,20 @@
           "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-jean-luc-melenchon-table-sur-106-milliards-de-recettes-supplementaires-et-82-milliards-de-depenses-nouvelles-pour-2027"
         },
         {
+          "title": "Service citoyen obligatoire de neuf mois",
+          "text": "Une conscription citoyenne obligatoire avant 25 ans, rémunérée au Smic revalorisé pendant neuf mois, tournée vers la sécurité civile et l'environnement, avec formation militaire initiale, bilan de santé et permis de conduire gratuit ; abrogation du service militaire volontaire.",
+          "source": "L'Avenir en commun, éd. 2027, partie 4, chap. 2",
+          "url": "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre2"
+        },
+        {
           "title": "Fin de Parcoursup",
           "text": "Démanteler Parcoursup et garantir à tout bachelier l'accès sans sélection à la formation de son choix, rétablir le bac national et étendre la scolarité obligatoire à 18 ans.",
+          "source": "L'Avenir en commun, éd. 2027, partie 4, chap. 2",
+          "url": "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre2"
+        },
+        {
+          "title": "Abrogation du « choc des savoirs »",
+          "text": "Abroger le « choc des savoirs », mettre fin au « pacte enseignant » et à l'expérimentation de l'uniforme, et revenir sur les réformes du lycée, du collège et de la voie professionnelle.",
           "source": "L'Avenir en commun, éd. 2027, partie 4, chap. 2",
           "url": "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre2"
         },
@@ -287,23 +551,47 @@
           "text": "Abroger la loi Carle, interdire les subventions d'investissement facultatives des collectivités et appliquer un malus aux établissements accusés de ségrégation scolaire.",
           "source": "L'Avenir en commun, éd. 2027, partie 4, chap. 2",
           "url": "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre2"
+        },
+        {
+          "title": "Salaires des enseignants",
+          "text": "Rattraper le gel du point d'indice depuis 2010, revaloriser les grilles salariales et titulariser tous les contractuels de l'Éducation nationale.",
+          "source": "L'Avenir en commun, éd. 2027, partie 4, chap. 2",
+          "url": "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre2"
+        },
+        {
+          "title": "Université gratuite",
+          "text": "Gratuité de la licence au doctorat, suppression de la contribution de vie étudiante, abrogation des lois LRU et Fioraso et interdiction du but lucratif dans le supérieur privé.",
+          "source": "L'Avenir en commun, éd. 2027, partie 4, chap. 2",
+          "url": "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre2"
+        },
+        {
+          "title": "Lycée professionnel",
+          "text": "Rétablir le bac professionnel en quatre ans, interdire les diplômes professionnels privés et réserver la taxe d'apprentissage aux établissements publics.",
+          "source": "L'Avenir en commun, éd. 2027, partie 4, chap. 2",
+          "url": "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre2"
+        },
+        {
+          "title": "Recherche : fin de l'ANR et du CIR",
+          "text": "Supprimer l'Agence nationale de la recherche, le crédit d'impôt recherche et le Hcéres au profit de dotations récurrentes aux universités et aux grands organismes publics.",
+          "source": "L'Avenir en commun, éd. 2027, partie 4, chap. 2",
+          "url": "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre2"
         }
       ],
-      "reading": "La fin de toute sélection à l'entrée du supérieur ne s'accompagne d'aucun chiffrage des places à créer dans les filières demandées. La baisse des effectifs par classe n'est pas chiffrée non plus : seuls 10 000 postes d'enseignants, pour 500 millions d'euros, figurent au contre-budget."
+      "reading": "La fin de toute sélection à l'entrée du supérieur ne s'accompagne d'aucun chiffrage des places à créer dans les filières demandées. Le service citoyen obligatoire rémunérerait une classe d'âge entière au Smic pendant neuf mois, sans coût publié, et la baisse des effectifs par classe n'est pas chiffrée non plus : seuls 10 000 postes d'enseignants, pour 500 millions d'euros, figurent au contre-budget. Le programme défait les réformes récentes (choc des savoirs, lycée professionnel, Parcoursup) sans dresser leur bilan."
     },
     "sante": {
       "measures": [
         {
           "title": "100 % Sécu",
-          "text": "Rembourser à 100 % les soins prescrits en intégrant les complémentaires santé à la Sécurité sociale, et supprimer franchises médicales et participations forfaitaires.",
+          "text": "Rembourser à 100 % les soins prescrits en intégrant les complémentaires santé à la Sécurité sociale, supprimer franchises médicales et participations forfaitaires et mettre fin aux dépassements d'honoraires dans le secteur conventionné.",
           "source": "L'Avenir en commun, éd. 2027, partie 3, chap. 1",
           "url": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre1"
         },
         {
-          "title": "Régulation de l'installation des médecins",
-          "text": "Réguler l'installation des médecins, rétablir l'obligation de permanence des soins et créer des centres de santé publics.",
-          "source": "L'Avenir en commun, éd. 2027, partie 4, chap. 4",
-          "url": "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre4"
+          "title": "Arrêts maladie payés à 100 %",
+          "text": "Indemniser les arrêts maladie à 100 % du salaire, supprimer les jours de carence et instaurer l'auto-déclaration pour les arrêts de courte durée.",
+          "source": "L'Avenir en commun, éd. 2027, partie 3, chap. 1",
+          "url": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre1"
         },
         {
           "title": "Hôpital : 3 milliards et 10 000 soignants",
@@ -312,13 +600,49 @@
           "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-jean-luc-melenchon-table-sur-106-milliards-de-recettes-supplementaires-et-82-milliards-de-depenses-nouvelles-pour-2027"
         },
         {
+          "title": "Régulation de l'installation des médecins",
+          "text": "Réguler l'installation des médecins, rétablir l'obligation de permanence des soins, recruter des médecins publics et créer des centres de santé publics.",
+          "source": "L'Avenir en commun, éd. 2027, partie 4, chap. 4",
+          "url": "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre4"
+        },
+        {
+          "title": "Urgences et maternités à moins de 30 minutes",
+          "text": "Rouvrir progressivement des services d'urgence, des maternités et des Ehpad publics pour garantir un service de santé à moins de 30 minutes de chaque Français.",
+          "source": "L'Avenir en commun, éd. 2027, partie 4, chap. 4",
+          "url": "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre4"
+        },
+        {
+          "title": "Fin de la tarification à l'acte",
+          "text": "Sortir de la T2A à l'hôpital au profit d'un financement par dotation, et remplacer l'objectif de dépenses d'assurance maladie (Ondam) par un objectif « des besoins ».",
+          "source": "L'Avenir en commun, éd. 2027, partie 4, chap. 4",
+          "url": "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre4"
+        },
+        {
+          "title": "10 000 places d'Ehpad publics par an",
+          "text": "Créer 10 000 places par an pendant cinq ans en Ehpad publics et confier les Ehpad privés lucratifs à des associations ou coopératives.",
+          "source": "L'Avenir en commun, éd. 2027, partie 3, chap. 2",
+          "url": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre2"
+        },
+        {
           "title": "Pôle public du médicament",
           "text": "Relocaliser la production, constituer une réserve stratégique et nationaliser des filiales jugées critiques.",
           "source": "L'Avenir en commun, éd. 2027, partie 4, chap. 4",
           "url": "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre4"
+        },
+        {
+          "title": "Psychiatrie",
+          "text": "Rouvrir des lits de psychiatrie publics et rembourser à 100 % les séances de psychologue au-delà de 12 par an, et renforcer la prise en charge des séances de psychothérapie.",
+          "source": "L'Avenir en commun, éd. 2027, partie 4, chap. 4",
+          "url": "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre4"
+        },
+        {
+          "title": "Aide à mourir dans la Constitution",
+          "text": "Inscrire dans la Constitution le droit de mourir dans la dignité, y compris avec assistance, et l'accès garanti aux soins palliatifs.",
+          "source": "L'Avenir en commun, éd. 2027, partie 3, chap. 2",
+          "url": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre2"
         }
       ],
-      "reading": "L'absorption des complémentaires santé, qui reportera sur les finances publiques des dépenses aujourd'hui privées, n'est pas chiffrée. La régulation de l'installation répartit autrement les médecins sans en augmenter le nombre ; la hausse des places en faculté, elle, ne produira d'effet qu'après la dizaine d'années de formation."
+      "reading": "L'absorption des complémentaires santé et l'indemnisation des arrêts maladie à 100 % sans jour de carence, avec auto-déclaration, reportent sur la Sécurité sociale des dépenses aujourd'hui supportées par les mutuelles, les employeurs et les assurés, sans aucun chiffrage. La régulation de l'installation répartit autrement les médecins sans en augmenter le nombre ; la hausse des places en faculté ne produira d'effet qu'après la dizaine d'années de formation."
     }
   },
   "stances": [
