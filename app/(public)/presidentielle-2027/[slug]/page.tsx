@@ -8,7 +8,7 @@ import { articlePublicPath } from "@/lib/article-url";
 import { articlesForTags } from "@/lib/presidentielle/articles";
 import { candidatePath, ELECTION, themePath } from "@/lib/presidentielle/election";
 import { FICHES, ficheFor } from "@/lib/presidentielle/roster";
-import { THEMES, themeMeta, type ThemeKey } from "@/lib/presidentielle/themes";
+import { stripCitations, THEMES, themeMeta, type ThemeKey } from "@/lib/presidentielle/themes";
 import type { CandidateFiche } from "@/lib/presidentielle/types";
 import { absoluteUrl, breadcrumbJsonLd, buildPageMetadata, ORGANIZATION_ID } from "@/lib/seo";
 import { slugify } from "@/lib/slug";
@@ -186,19 +186,10 @@ export default async function CandidatePage({ params }: Props) {
                   {block.measures.map((m) => (
                     <li
                       key={m.title}
-                      className="grid gap-1 border-t border-rule py-3 first:border-t-0 sm:grid-cols-[1fr_auto] sm:gap-4"
+                      className="border-t border-rule py-3 first:border-t-0"
                     >
                       <p className="leading-relaxed">
                         <strong className="font-bold">{m.title}.</strong> {m.text}
-                      </p>
-                      <p className="text-[0.8rem] text-muted sm:max-w-[11rem] sm:text-right">
-                        {m.url ? (
-                          <a href={m.url} target="_blank" rel="noopener noreferrer" className="text-muted">
-                            {m.source}
-                          </a>
-                        ) : (
-                          m.source
-                        )}
                       </p>
                     </li>
                   ))}
@@ -206,7 +197,7 @@ export default async function CandidatePage({ params }: Props) {
                 {block.reading ? (
                   <p className="pres-reading">
                     <span className="pres-reading-label">Notre lecture</span>
-                    {block.reading.replace(/^Notre lecture\s*:\s*/i, "")}
+                    {stripCitations(block.reading.replace(/^Notre lecture\s*:\s*/i, ""))}
                   </p>
                 ) : null}
                 <p className="mt-3 text-right text-sm">
@@ -218,18 +209,7 @@ export default async function CandidatePage({ params }: Props) {
             );
           })}
 
-          <p className="mt-6 text-sm text-muted">
-            Fiche mise à jour le {longDate(f.updatedAt)}. Sources :{" "}
-            {f.sources.map((s, i) => (
-              <span key={s.url}>
-                {i ? ", " : ""}
-                <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-muted">
-                  {s.label}
-                </a>
-              </span>
-            ))}
-            .
-          </p>
+          <p className="mt-6 text-sm text-muted">Fiche mise à jour le {longDate(f.updatedAt)}.</p>
         </div>
 
         <aside className="space-y-5 lg:sticky lg:top-36 lg:self-start">

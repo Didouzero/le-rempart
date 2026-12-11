@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { ThemeIcon } from "@/components/presidentielle/ThemeIcon";
 import { candidatePath, ELECTION, themePath } from "@/lib/presidentielle/election";
 import { comparableThemes, FICHES, ROSTER } from "@/lib/presidentielle/roster";
-import { isThemeKey, themeMeta, THEMES } from "@/lib/presidentielle/themes";
+import { isThemeKey, stripCitations, themeMeta, THEMES } from "@/lib/presidentielle/themes";
 import { breadcrumbJsonLd, buildPageMetadata, collectionPageJsonLd } from "@/lib/seo";
 
 type Props = { params: Promise<{ theme: string }> };
@@ -89,21 +89,14 @@ export default async function ThemePage({ params }: Props) {
                 <ul className="mt-3">
                   {block.measures.map((m) => (
                     <li key={m.title} className="border-t border-rule py-2.5 leading-relaxed first:border-t-0">
-                      <strong>{m.title}.</strong> {m.text}{" "}
-                      {m.url ? (
-                        <a href={m.url} target="_blank" rel="noopener noreferrer" className="text-sm text-muted">
-                          ({m.source})
-                        </a>
-                      ) : (
-                        <span className="text-sm text-muted">({m.source})</span>
-                      )}
+                      <strong>{m.title}.</strong> {m.text}
                     </li>
                   ))}
                 </ul>
                 {block.reading ? (
                   <p className="pres-reading">
                     <span className="pres-reading-label">Notre lecture</span>
-                    {block.reading.replace(/^Notre lecture\s*:\s*/i, "")}
+                    {stripCitations(block.reading.replace(/^Notre lecture\s*:\s*/i, ""))}
                   </p>
                 ) : null}
               </section>
