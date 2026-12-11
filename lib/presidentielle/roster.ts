@@ -15,6 +15,8 @@ export type RosterEntry = {
   /** Mention courte affichée sous le nom. */
   status: string;
   main: boolean;
+  /** Photo de la carte tant que la fiche n'existe pas (ensuite, celle de la fiche). */
+  photo?: NonNullable<CandidateFiche["photo"]>;
 };
 
 export const ROSTER: RosterEntry[] = [
@@ -27,7 +29,20 @@ export const ROSTER: RosterEntry[] = [
   { slug: "gabriel-attal", name: "Gabriel Attal", party: "Renaissance", family: "Centre", status: "Candidat déclaré", main: true },
   { slug: "bernard-cazeneuve", name: "Bernard Cazeneuve", party: "La Convention", family: "Gauche", status: "Candidature non officialisée", main: true },
   { slug: "raphael-glucksmann", name: "Raphaël Glucksmann", party: "Place publique", family: "Gauche", status: "Vainqueur de la primaire", main: true },
-  { slug: "marine-tondelier", name: "Marine Tondelier", party: "Les Écologistes", family: "Écologistes", status: "Sous réserve du vote des adhérents", main: true },
+  {
+    slug: "marine-tondelier",
+    name: "Marine Tondelier",
+    party: "Les Écologistes",
+    family: "Écologistes",
+    status: "Sous réserve du vote des adhérents",
+    main: true,
+    photo: {
+      url: "https://upload.wikimedia.org/wikipedia/commons/6/60/Huma2023MarineTondelier_%28cropped%29.jpg",
+      page: "https://commons.wikimedia.org/wiki/File:Huma2023MarineTondelier_(cropped).jpg",
+      credit: "Selbymay / Wikimedia Commons, CC BY 4.0",
+      fit: "contain",
+    },
+  },
   { slug: "fabien-roussel", name: "Fabien Roussel", party: "Parti communiste français", family: "Gauche", status: "Candidat déclaré", main: true },
   { slug: "jean-luc-melenchon", name: "Jean-Luc Mélenchon", party: "La France insoumise", family: "Gauche radicale", status: "Candidat déclaré", main: true },
 

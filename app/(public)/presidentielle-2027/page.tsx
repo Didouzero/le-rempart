@@ -115,9 +115,10 @@ export default async function ElectionPage() {
         <ul className="pres-faces mt-7 flex gap-3 overflow-x-auto pb-1 lg:justify-between lg:gap-0 lg:overflow-visible">
           {main.map((r) => {
             const fiche = FICHES[r.slug];
-            const face = fiche?.photo ? (
+            const photo = fiche?.photo ?? r.photo;
+            const face = photo ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={fiche.photo.url} alt="" loading="lazy" className="h-full w-full object-cover object-top" />
+              <img src={photo.url} alt="" loading="lazy" className="h-full w-full object-cover object-top" />
             ) : (
               <span className="font-headline text-lg text-[#ffbd59]">{initials(r.name)}</span>
             );
@@ -179,13 +180,14 @@ export default async function ElectionPage() {
         <ul className="mt-5 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {main.map((r) => {
             const fiche = FICHES[r.slug];
+            const photo = fiche?.photo ?? r.photo;
             const count = fiche ? Object.values(fiche.themes).reduce((a, t) => a + (t?.measures?.length ?? 0), 0) : 0;
             const card = (
               <>
                 <div className="relative aspect-[4/3] overflow-hidden">
-                  {fiche?.photo ? (
+                  {photo ? (
                     <CandidatePhoto
-                      photo={fiche.photo}
+                      photo={photo}
                       alt={`Portrait de ${r.name}`}
                       className="transition-transform duration-500 group-hover:scale-[1.04]"
                     />
