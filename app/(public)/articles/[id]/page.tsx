@@ -236,7 +236,7 @@ export default async function ArticlePage({ params }: Props) {
       />
 
       {/* Colonne de lecture centrée : fil d'Ariane, titre, photo et texte alignés. */}
-      <div className="mx-auto max-w-3xl">
+      <div className="mx-auto max-w-[44rem]">
         <header className="mb-8">
           {/* La rubrique une seule fois, en surtitre ; la date est dans la signature. */}
           <p className="section-kicker">
