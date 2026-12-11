@@ -33,14 +33,20 @@
           "url": "https://www.edouardphilippe.fr/programme/securite"
         },
         {
-          "title": "RSA suspendu pour les délinquants condamnés",
-          "text": "Suspension automatique du RSA des délinquants condamnés, sauf décision contraire du maire après examen individuel ; amendes impayées prélevées de force, y compris sur les prestations sociales.",
+          "title": "Frapper l'argent et les têtes des réseaux",
+          "text": "La DGSI mobilisée contre les trafiquants, une « fiche S financière », la saisie de leurs biens et avoirs, et une liste noire européenne des pays qui refusent de coopérer.",
           "source": "Programme 2027, Sécurité",
           "url": "https://www.edouardphilippe.fr/programme/securite"
         },
         {
           "title": "Un pouvoir de sanction pour les maires",
           "text": "Les maires pourraient infliger des amendes rapides à ceux qui dégradent l'espace public ou commettent des incivilités.",
+          "source": "Programme 2027, Sécurité",
+          "url": "https://www.edouardphilippe.fr/programme/securite"
+        },
+        {
+          "title": "RSA suspendu pour les délinquants condamnés",
+          "text": "Suspension automatique du RSA des délinquants condamnés, sauf décision contraire du maire après examen individuel ; amendes impayées prélevées de force, y compris sur les prestations sociales.",
           "source": "Programme 2027, Sécurité",
           "url": "https://www.edouardphilippe.fr/programme/securite"
         },
@@ -55,9 +61,33 @@
           "text": "Pour les faits liés au trafic de drogue, levée de l'excuse de minorité et comparution immédiate des mineurs, avec des établissements de réinsertion et de soin pour les condamnés.",
           "source": "Programme 2027, Sécurité",
           "url": "https://www.edouardphilippe.fr/programme/securite"
+        },
+        {
+          "title": "Les consommateurs de drogue sanctionnés",
+          "text": "Opérations « place nette » dans les boîtes de nuit et les festivals, amendes plus fortes et réellement payées, au besoin prélevées sur les prestations sociales ; tout agent public poursuivi pour usage de stupéfiants signalé à son employeur.",
+          "source": "Programme 2027, Sécurité",
+          "url": "https://www.edouardphilippe.fr/programme/securite"
+        },
+        {
+          "title": "Éradiquer les Frères musulmans",
+          "text": "Combattre l'islamisme et éradiquer les Frères musulmans et les organisations qui leur sont affiliées.",
+          "source": "Programme 2027, Sécurité",
+          "url": "https://www.edouardphilippe.fr/programme/securite"
+        },
+        {
+          "title": "Policiers protégés de la corruption",
+          "text": "Criblage systématique des fonctions sensibles et réforme des habilitations de sécurité pour protéger forces de l'ordre et agents exposés contre la corruption des trafiquants.",
+          "source": "Programme 2027, Sécurité",
+          "url": "https://www.edouardphilippe.fr/programme/securite"
+        },
+        {
+          "title": "Deux fois plus de navires aux Antilles",
+          "text": "Doubler les navires de la Marine nationale aux Antilles pour bloquer la drogue en mer, et renforcer la présence en mer de l'État dans tous les outre-mer.",
+          "source": "Programme 2027, Outre-mer",
+          "url": "https://www.edouardphilippe.fr/programme/outre-mer"
         }
       ],
-      "reading": "Contre les casseurs, il reprend une voie déjà empruntée à Matignon : la loi anticasseurs adoptée sous son gouvernement a perdu le 4 avril 2019 son article phare, l'interdiction administrative de manifester, censuré par le Conseil constitutionnel pour la « latitude excessive » laissée à l'administration (franceinfo). Ni l'état d'urgence narco ni la vidéoprotection par intelligence artificielle ne sont assortis d'un coût ou d'effectifs sur sa page."
+      "reading": "Contre les casseurs, il reprend une voie déjà empruntée à Matignon : la loi anticasseurs adoptée sous son gouvernement a perdu le 4 avril 2019 son article phare, l'interdiction administrative de manifester, censuré par le Conseil constitutionnel pour la « latitude excessive » laissée à l'administration. Ni l'état d'urgence narco, ni la vidéoprotection par intelligence artificielle, ni le doublement des navires aux Antilles ne sont assortis d'un coût ou d'effectifs dans son programme."
     },
     "justice": {
       "measures": [
@@ -86,13 +116,43 @@
           "url": "https://www.edouardphilippe.fr/programme/justice"
         },
         {
-          "title": "Interdire les syndicats de magistrats",
-          "text": "Les juges perdraient le droit syndical, comme les militaires et les préfets ; le code de procédure pénale serait refondu en 100 jours par un comité de simplification.",
+          "title": "Des juges plus responsables",
+          "text": "Saisine directe du Conseil supérieur de la magistrature facilitée pour les justiciables et pouvoir disciplinaire de premier niveau confié aux chefs de juridiction.",
           "source": "Programme 2027, Justice",
           "url": "https://www.edouardphilippe.fr/programme/justice"
+        },
+        {
+          "title": "Interdire les syndicats de magistrats",
+          "text": "Les magistrats perdraient le droit de se syndiquer, comme les militaires et les préfets, au nom de l'impartialité.",
+          "source": "Programme 2027, Justice",
+          "url": "https://www.edouardphilippe.fr/programme/justice"
+        },
+        {
+          "title": "Le code de procédure pénale refondu en 100 jours",
+          "text": "Un comité de simplification chargé de réécrire le code de procédure pénale en 100 jours, et l'intelligence artificielle déployée massivement pour accélérer l'instruction des dossiers.",
+          "source": "Programme 2027, Justice",
+          "url": "https://www.edouardphilippe.fr/programme/justice"
+        },
+        {
+          "title": "Le retour des juges de paix",
+          "text": "Une justice civile plus rapide et plus proche, et une magistrature ouverte aux avocats et autres professionnels du droit, avec une formation et une sélection revues.",
+          "source": "Programme 2027, Justice",
+          "url": "https://www.edouardphilippe.fr/programme/justice"
+        },
+        {
+          "title": "Crimes sur mineurs imprescriptibles",
+          "text": "Les crimes commis sur des mineurs poursuivis sans limite de temps ; toute plainte concernant un enfant entraînerait l'éloignement immédiat de l'adulte en cause, sans attendre la fin de l'enquête.",
+          "source": "Programme 2027, Protection de l'enfance",
+          "url": "https://www.edouardphilippe.fr/programme/protection-de-l-enfance"
+        },
+        {
+          "title": "Un « droit de savoir » pour les parents",
+          "text": "Sur le modèle de la « Sarah's law » britannique, les parents pourraient demander à la police de vérifier les antécédents d'un adulte en contact avec leur enfant ; certificats d'honorabilité généralisés et Inspection nationale de l'enfance contrôlant les lieux d'accueil au moins tous les trois ans.",
+          "source": "Programme 2027, Protection de l'enfance",
+          "url": "https://www.edouardphilippe.fr/programme/protection-de-l-enfance"
         }
       ],
-      "reading": "Revirement net : la loi Belloubet de 2019, votée sous son gouvernement, a rendu impossibles les peines fermes de moins d'un mois et imposé d'aménager celles de moins de six mois (Public Sénat, 10 octobre 2024). Il promet aujourd'hui la prison courte dès le premier délit. Son plan prison de 2018 visait 7 000 places d'ici 2022 (Public Sénat, 12 septembre 2018) ; il en annonce 30 000, sans coût ni calendrier sur sa page."
+      "reading": "Revirement net : la loi Belloubet de 2019, votée sous son gouvernement, a rendu impossibles les peines fermes de moins d'un mois et imposé d'aménager celles de moins de six mois. Il promet aujourd'hui la prison courte dès le premier délit. Son plan prison de 2018 visait 7 000 places d'ici 2022 ; il en annonce 30 000, sans coût ni calendrier dans son programme."
     },
     "immigration": {
       "measures": [
@@ -121,13 +181,43 @@
           "url": "https://www.edouardphilippe.fr/programme/immigration"
         },
         {
-          "title": "Asile restreint, Mayotte en exception",
-          "text": "Liste des pays sûrs votée chaque année par le Parlement, fin de l'asile à vie, demandes d'asile suspendues à Mayotte et en Guyane pendant le quinquennat, droit du sol suspendu à Mayotte.",
+          "title": "Des « centres de retour » à l'étranger",
+          "text": "Utiliser les centres de retour prévus par le nouveau règlement européen pour exécuter les éloignements, dont un premier centre français en Afrique de l'Est pour les étrangers en situation irrégulière à Mayotte.",
+          "source": "Programme 2027, Immigration",
+          "url": "https://www.edouardphilippe.fr/programme/immigration"
+        },
+        {
+          "title": "Mayotte : moratoire total",
+          "text": "À Mayotte, toutes les voies d'immigration fermées pendant le quinquennat, y compris familiale, et droit du sol totalement suspendu pendant plusieurs années ; nouvelles demandes d'asile suspendues à Mayotte et en Guyane.",
+          "source": "Programme 2027, Outre-mer",
+          "url": "https://www.edouardphilippe.fr/programme/outre-mer"
+        },
+        {
+          "title": "Asile restreint",
+          "text": "Liste des pays sûrs votée chaque année par le Parlement, fin de l'asile à vie et régime européen d'urgence pour suspendre les nouvelles demandes quand un pays fait pression avec les migrants.",
+          "source": "Programme 2027, Immigration",
+          "url": "https://www.edouardphilippe.fr/programme/immigration"
+        },
+        {
+          "title": "Une nationalité jamais automatique",
+          "text": "Sans revenir sur le droit du sol, l'acquisition de la nationalité française ne serait plus jamais automatique ; intégration exigée par la langue, le travail et l'adhésion aux valeurs républicaines.",
+          "source": "Programme 2027, Immigration",
+          "url": "https://www.edouardphilippe.fr/programme/immigration"
+        },
+        {
+          "title": "Sanctions européennes contre les passeurs",
+          "text": "Un régime européen de sanctions contre les passeurs : gel des avoirs, interdiction de territoire et sanctions contre leurs réseaux.",
+          "source": "Programme 2027, Immigration",
+          "url": "https://www.edouardphilippe.fr/programme/immigration"
+        },
+        {
+          "title": "Étudiants étrangers sous conditions",
+          "text": "Vérifier qu'ils peuvent réellement financer leurs études et appliquer vraiment la hausse des droits d'inscription prévue pour les étudiants extra-européens.",
           "source": "Programme 2027, Immigration",
           "url": "https://www.edouardphilippe.fr/programme/immigration"
         }
       ],
-      "reading": "L'objectif est chiffré par rapport à un point de départ élevé : 384 230 premiers titres de séjour en 2025, en hausse de 11,2 % (Public Sénat, 27 janvier 2026). À Matignon, la tendance n'a pas été inversée : 274 676 titres délivrés en 2019 selon le ministère de l'Intérieur, dans une hausse continue depuis dix ans (franceinfo, 1er septembre 2021). Il exclut de revenir sur le droit du sol, hors Mayotte."
+      "reading": "L'objectif est chiffré par rapport à un point de départ élevé : 384 230 premiers titres de séjour en 2025, en hausse de 11,2 %. À Matignon, la tendance n'a pas été inversée : 274 676 titres délivrés en 2019 selon le ministère de l'Intérieur, dans une hausse continue depuis dix ans. Il exclut de revenir sur le droit du sol hors Mayotte, et ses centres de retour comme ses sanctions contre les passeurs dépendent d'accords avec des pays tiers ou avec les partenaires européens."
     },
     "economie": {
       "measures": [
@@ -160,9 +250,39 @@
           "text": "Trois jours de carence pour les arrêts maladie, dans le privé comme dans le public.",
           "source": "Programme 2027, Travail et salaires",
           "url": "https://www.edouardphilippe.fr/programme/travail"
+        },
+        {
+          "title": "Plus de salaire net",
+          "text": "Une partie des économies sur les retraites, l'assurance chômage et les arrêts maladie redistribuée aux salariés pour réduire l'écart entre salaire brut et salaire net.",
+          "source": "Programme 2027, Travail et salaires",
+          "url": "https://www.edouardphilippe.fr/programme/travail"
+        },
+        {
+          "title": "Une loi annuelle de suppression de normes",
+          "text": "Fin de la surtransposition, régime de déclaration au lieu d'autorisation pour de nombreuses procédures, délais des projets divisés par deux, suppression de la Commission nationale du débat public et du code des marchés publics.",
+          "source": "Programme 2027, Entreprises et industrie",
+          "url": "https://www.edouardphilippe.fr/programme/entreprises"
+        },
+        {
+          "title": "Un « livret capital France »",
+          "text": "Un livret d'épargne et des fonds de capitalisation pour orienter l'épargne des Français vers les entreprises et les champions technologiques.",
+          "source": "Programme 2027, Entreprises et industrie",
+          "url": "https://www.edouardphilippe.fr/programme/entreprises"
+        },
+        {
+          "title": "Arrêt maladie et rupture conventionnelle",
+          "text": "Un délai incompressible de 3 à 6 mois entre un arrêt maladie et une rupture conventionnelle.",
+          "source": "Programme 2027, Travail et salaires",
+          "url": "https://www.edouardphilippe.fr/programme/travail"
+        },
+        {
+          "title": "Agriculture : fin des négociations annuelles",
+          "text": "Zéro surtransposition agricole, accords-cadres pluriannuels de partage de la valeur à la place des négociations commerciales annuelles, et 100 territoires de souveraineté alimentaire.",
+          "source": "Programme 2027, Entreprises et industrie",
+          "url": "https://www.edouardphilippe.fr/programme/entreprises"
         }
       ],
-      "reading": "Les 120 000 suppressions de postes promises en 2017 n'ont pas eu lieu sous son gouvernement : l'objectif pour l'État est passé de 50 000 à 10 500, avec 47 suppressions nettes au budget 2020 (franceinfo, 26 septembre 2019), et il reconnaissait en mai 2019 des hausses d'effectifs dans plusieurs ministères (franceinfo). Les près de 150 milliards ne sont ventilés que par grandes masses, dont un quart attendu de la croissance."
+      "reading": "Les 120 000 suppressions de postes promises en 2017 n'ont pas eu lieu sous son gouvernement : l'objectif pour l'État est passé de 50 000 à 10 500, avec 47 suppressions nettes au budget 2020, et il reconnaissait en mai 2019 des hausses d'effectifs dans plusieurs ministères. Les près de 150 milliards ne sont ventilés que par grandes masses, dont un quart attendu de la croissance ; et les économies sur les retraites, le chômage et les arrêts maladie doivent à la fois financer la moitié du redressement et une hausse du salaire net, sans partage chiffré."
     },
     "fiscalite": {
       "measures": [
@@ -180,7 +300,13 @@
         },
         {
           "title": "350 euros dès le premier enfant",
-          "text": "Allocation familiale unique de 350 euros par mois dès le premier enfant, dégressive avec le revenu ; pas d'impôt sur le revenu pour les classes moyennes pendant les trois premières années de l'enfant.",
+          "text": "Une allocation familiale unique, versée dès le premier enfant, qui remplacerait les aides actuelles : 350 euros par mois pour les plus modestes, dégressive avec le revenu.",
+          "source": "Programme 2027, Famille",
+          "url": "https://www.edouardphilippe.fr/programme/famille"
+        },
+        {
+          "title": "Zéro impôt pour les jeunes parents",
+          "text": "Impôt sur le revenu supprimé pendant les trois premières années de l'enfant pour les classes moyennes (4e à 6e décile et début du 7e) ; réduction d'impôt de 3 000 euros par an pour les familles plus aisées qui travaillent.",
           "source": "Programme 2027, Famille",
           "url": "https://www.edouardphilippe.fr/programme/famille"
         },
@@ -189,9 +315,33 @@
           "text": "Exonération de droits de mutation pour le premier achat de résidence principale des moins de 35 ans, soit 7 000 euros pour un bien de 100 000 euros.",
           "source": "Programme 2027, Logement",
           "url": "https://www.edouardphilippe.fr/programme/logement"
+        },
+        {
+          "title": "Revenus locatifs taxés comme le capital",
+          "text": "Prélèvement forfaitaire unique sur les revenus de la location longue durée, après charges et amortissement accéléré, et fin de l'IFI sur les logements loués à long terme.",
+          "source": "Programme 2027, Logement",
+          "url": "https://www.edouardphilippe.fr/programme/logement"
+        },
+        {
+          "title": "Donations doublées",
+          "text": "Plafonds de donation du vivant aux enfants et petits-enfants doublés pendant les trois premières années du quinquennat ; défiscalisation des donations pour un premier achat pérennisée.",
+          "source": "Programme 2027, Entreprises et industrie",
+          "url": "https://www.edouardphilippe.fr/programme/entreprises"
+        },
+        {
+          "title": "Pacte Dutreil maintenu, « super Dutreil » agricole",
+          "text": "Maintien du pacte Dutreil pour transmettre les entreprises familiales et création d'un « super Dutreil agricole » qui défiscalise les transmissions d'exploitations.",
+          "source": "Programme 2027, Entreprises et industrie",
+          "url": "https://www.edouardphilippe.fr/programme/entreprises"
+        },
+        {
+          "title": "La TVA du neuf versée aux maires",
+          "text": "La TVA sur les logements neufs reviendrait à la commune où ils sont construits.",
+          "source": "Programme 2027, Logement",
+          "url": "https://www.edouardphilippe.fr/programme/logement"
         }
       ],
-      "reading": "À Matignon, son gouvernement a dû suspendre le 4 décembre 2018, face aux gilets jaunes, la hausse de la taxe sur les carburants prévue au 1er janvier (franceinfo). Le pacte de 50 milliards est neutre sur le papier, mais sa page ne dit pas quelles aides aux entreprises disparaîtraient ; l'allocation de 350 euros et l'exonération d'impôt des jeunes parents n'y sont pas chiffrées."
+      "reading": "À Matignon, son gouvernement a dû suspendre le 4 décembre 2018, face aux gilets jaunes, la hausse de la taxe sur les carburants prévue au 1er janvier. Le pacte de 50 milliards est neutre sur le papier, mais son programme ne dit pas quelles aides aux entreprises disparaîtraient. L'allocation de 350 euros, l'impôt supprimé pour les jeunes parents, les donations doublées et la sortie de l'IFI des logements loués n'y sont pas chiffrés, alors qu'il promet un déficit sous 2,5 % du PIB."
     },
     "retraites": {
       "measures": [
@@ -208,19 +358,31 @@
           "url": "https://www.edouardphilippe.fr/programme/retraites"
         },
         {
-          "title": "Capitalisation pour tous",
-          "text": "Capitalisation collective généralisée à tous les salariés et plan d'épargne retraite ouvert à chaque Français, avec 500 euros versés par l'État dès le premier emploi.",
+          "title": "Capitalisation collective pour tous",
+          "text": "Généraliser à tous les salariés la capitalisation collective dont bénéficient déjà les fonctionnaires, en complément de la répartition ; cette épargne financerait aussi les entreprises françaises.",
+          "source": "Programme 2027, Retraites",
+          "url": "https://www.edouardphilippe.fr/programme/retraites"
+        },
+        {
+          "title": "500 euros dès le premier emploi",
+          "text": "Un plan d'épargne retraite ouvert à chaque Français, avec un premier versement de 500 euros par l'État dès le premier emploi.",
           "source": "Programme 2027, Retraites",
           "url": "https://www.edouardphilippe.fr/programme/retraites"
         },
         {
           "title": "Les partenaires sociaux aux commandes",
-          "text": "Gestion du système confiée aux partenaires sociaux une fois l'équilibre retrouvé.",
+          "text": "Négociation de la pénibilité confiée dès le départ aux partenaires sociaux, puis gestion du système une fois l'équilibre retrouvé.",
+          "source": "Programme 2027, Retraites",
+          "url": "https://www.edouardphilippe.fr/programme/retraites"
+        },
+        {
+          "title": "Cumul emploi-retraite développé",
+          "text": "Développer la retraite progressive et le cumul emploi-retraite, et former, recruter et accompagner les salariés après 50 ans.",
           "source": "Programme 2027, Retraites",
           "url": "https://www.edouardphilippe.fr/programme/retraites"
         }
       ],
-      "reading": "À Matignon, il défendait un âge d'équilibre de 64 ans en 2027, retiré le 11 janvier 2020 face à la CFDT (Public Sénat), avant de faire passer sa réforme par le 49.3 avec un âge légal maintenu à 62 ans (franceinfo, 1er mars 2020). Il promet désormais 65 ans ; sa page ne chiffre ni le rendement de la réforme ni le coût des 500 euros versés à chaque nouvel actif."
+      "reading": "À Matignon, il défendait un âge d'équilibre de 64 ans en 2027, retiré le 11 janvier 2020 face à la CFDT, avant d'engager le 49.3 sur sa réforme fin février 2020 avec un âge légal maintenu à 62 ans. Il promet désormais 65 ans ; son programme ne chiffre ni le rendement de la réforme ni le coût des 500 euros versés à chaque nouvel actif."
     },
     "energie": {
       "measures": [
@@ -243,31 +405,79 @@
           "url": "https://www.edouardphilippe.fr/programme/energie"
         },
         {
+          "title": "Capter le carbone de l'industrie lourde",
+          "text": "Accélérer la décarbonation de l'industrie lourde et investir massivement dans la capture de carbone.",
+          "source": "Programme 2027, Énergie",
+          "url": "https://www.edouardphilippe.fr/programme/energie"
+        },
+        {
           "title": "Un plan géothermie et biométhane",
           "text": "Un « plan Messmer des énergies de la Terre » avec les collectivités et les agriculteurs.",
           "source": "Programme 2027, Énergie",
           "url": "https://www.edouardphilippe.fr/programme/energie"
+        },
+        {
+          "title": "Électrique d'occasion aidé comme le neuf",
+          "text": "La même aide pour l'achat d'une voiture électrique d'occasion que pour une neuve.",
+          "source": "Programme 2027, Énergie",
+          "url": "https://www.edouardphilippe.fr/programme/energie"
+        },
+        {
+          "title": "Électricité réservée à l'IA européenne",
+          "text": "Accès préférentiel à l'électricité décarbonée pour les acteurs nationaux et européens de l'IA, avec des règles de raccordement inspirées des « AI Growth Zones » britanniques.",
+          "source": "Programme 2027, Énergie",
+          "url": "https://www.edouardphilippe.fr/programme/energie"
+        },
+        {
+          "title": "2 milliards par an pour l'adaptation",
+          "text": "Un fonds d'adaptation au changement climatique de 2 milliards d'euros par an, et davantage de stockage et de réutilisation de l'eau.",
+          "source": "Programme 2027, Adaptation climatique",
+          "url": "https://www.edouardphilippe.fr/programme/adaptation-climatique"
         }
       ],
-      "reading": "Revirement daté : en février 2020, sous son gouvernement, le premier réacteur de Fessenheim était arrêté et la fermeture de 14 réacteurs sur 58 programmée d'ici 2035 (franceinfo, 19 février 2020). Il propose aujourd'hui 14 nouveaux réacteurs, sans coût ni calendrier sur sa page."
+      "reading": "Revirement daté : en février 2020, sous son gouvernement, le premier réacteur de Fessenheim était arrêté et la fermeture de 14 réacteurs sur 58 programmée d'ici 2035. Il propose aujourd'hui 14 nouveaux réacteurs, sans coût ni calendrier dans son programme ; le fonds d'adaptation de 2 milliards par an et l'aide à l'électrique d'occasion ne sont adossés à aucune économie précise."
     },
     "education": {
       "measures": [
         {
           "title": "+20 % pour les professeurs",
-          "text": "Hausse moyenne de 20 % du salaire des enseignants pendant le quinquennat.",
+          "text": "Hausse moyenne de 20 % du salaire des enseignants pendant le quinquennat, pour atteindre au moins la moyenne européenne, surtout en milieu de carrière.",
           "source": "Programme 2027, École",
           "url": "https://www.edouardphilippe.fr/programme/ecole"
         },
         {
           "title": "Des écoles publiques autonomes",
-          "text": "Nouveau statut pour les établissements volontaires, libres d'adapter méthodes, horaires et organisation des classes, et d'avancer la rentrée d'une à deux semaines pour les élèves qui en ont besoin.",
+          "text": "Nouveau statut pour les établissements volontaires : méthodes, horaires, discipline, uniforme et participation au recrutement des professeurs décidés sur place, rentrée avancée d'une à deux semaines pour les élèves qui en ont besoin.",
           "source": "Programme 2027, École",
           "url": "https://www.edouardphilippe.fr/programme/ecole"
         },
         {
           "title": "Moins d'élèves par classe",
-          "text": "Classes réduites en maternelle et en primaire, apprentissage de la lecture dès la maternelle et soutien scolaire universel.",
+          "text": "Classes réduites en maternelle et en primaire, primaire recentré sur lire, écrire, compter ; lecture dès la maternelle, avec 2 500 mots maîtrisés à l'entrée au CP.",
+          "source": "Programme 2027, École",
+          "url": "https://www.edouardphilippe.fr/programme/ecole"
+        },
+        {
+          "title": "Un soutien scolaire universel",
+          "text": "Un service public du soutien scolaire ouvert à tous les élèves, avec des brigades d'anciens professeurs et d'étudiants volontaires et un assistant d'intelligence artificielle.",
+          "source": "Programme 2027, École",
+          "url": "https://www.edouardphilippe.fr/programme/ecole"
+        },
+        {
+          "title": "Portable interdit jusqu'au lycée",
+          "text": "Téléphone strictement interdit à l'école primaire, au collège et au lycée, confisqué et rendu uniquement aux parents.",
+          "source": "Programme 2027, École",
+          "url": "https://www.edouardphilippe.fr/programme/ecole"
+        },
+        {
+          "title": "Une amende pour les parents",
+          "text": "« Amende de responsabilisation scolaire » infligée par le maire, sur proposition de l'équipe éducative, aux parents d'enfants harceleurs, perturbateurs ou absentéistes et aux parents violents.",
+          "source": "Programme 2027, École",
+          "url": "https://www.edouardphilippe.fr/programme/ecole"
+        },
+        {
+          "title": "Sélection à l'université",
+          "text": "Chaque université choisirait son mode de sélection ; les formations aux faibles taux de diplomation et d'insertion seraient fermées et les filières scientifiques revalorisées.",
           "source": "Programme 2027, École",
           "url": "https://www.edouardphilippe.fr/programme/ecole"
         },
@@ -278,13 +488,19 @@
           "url": "https://www.edouardphilippe.fr/programme/ecole"
         },
         {
-          "title": "Sélection à l'université",
-          "text": "Assumer une sélection à l'entrée de l'université.",
-          "source": "LCP, 18 novembre 2026",
-          "url": "https://lcp.fr/actualites/presidentielle-2027-edouard-philippe-promet-des-reformes-radicales-pour-relancer-sa"
+          "title": "Résultats des écoles publiés",
+          "text": "Évaluations de performance de chaque établissement rendues publiques auprès des parents et des élus locaux.",
+          "source": "Programme 2027, École",
+          "url": "https://www.edouardphilippe.fr/programme/ecole"
+        },
+        {
+          "title": "100 000 ingénieurs par an",
+          "text": "Porter de 40 000 à 100 000 le nombre d'ingénieurs formés chaque année en cinq ans.",
+          "source": "Programme 2027, École",
+          "url": "https://www.edouardphilippe.fr/programme/ecole"
         }
       ],
-      "reading": "Les priorités sont claires, mais ni la hausse de 20 % des salaires ni la baisse des effectifs par classe ne sont chiffrées sur sa page, alors que le même programme supprime 250 000 postes de fonctionnaires et vise près de 150 milliards d'économies."
+      "reading": "Ni la hausse de 20 % des salaires, ni la baisse des effectifs par classe, ni le soutien scolaire universel ne sont chiffrés dans son programme, alors que le même programme supprime 250 000 postes de fonctionnaires et vise près de 150 milliards d'économies. Le portable est interdit à l'école et au collège depuis une loi du 3 août 2018, votée sous son gouvernement : il étend l'interdiction au lycée."
     },
     "europe": {
       "measures": [
@@ -296,7 +512,7 @@
         },
         {
           "title": "L'Ukraine dans l'OTAN",
-          "text": "Soutien plein à l'Ukraine, qui « a vocation à intégrer l'OTAN ».",
+          "text": "Soutien financier et opérationnel plein à l'Ukraine, qui « a vocation à intégrer l'OTAN » et à être solidement arrimée à l'Union européenne.",
           "source": "Programme 2027, Défense",
           "url": "https://www.edouardphilippe.fr/programme/defense"
         },
@@ -308,12 +524,95 @@
         },
         {
           "title": "Protéger le marché face à la Chine",
-          "text": "Transferts de technologie, quotas de production et coentreprises exigés dans les secteurs stratégiques ; achèvement du marché unique par la suppression des spécifications nationales.",
-          "source": "Toute l'Europe, 1er décembre 2026",
-          "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-combative-d-edouard-philippe/"
+          "text": "Dans les secteurs stratégiques, transferts de technologie, quotas de production et coentreprises imposés aux entreprises chinoises ; prix du carbone aux frontières européennes et préférence européenne massive dans l'industrie.",
+          "source": "Programme 2027, Entreprises et industrie",
+          "url": "https://www.edouardphilippe.fr/programme/entreprises"
+        },
+        {
+          "title": "Achever le marché unique",
+          "text": "Achever en priorité l'Union des marchés de capitaux et supprimer les spécifications nationales qui font office de droits de douane cachés.",
+          "source": "Programme 2027, Entreprises et industrie",
+          "url": "https://www.edouardphilippe.fr/programme/entreprises"
+        },
+        {
+          "title": "Un pacte européen de puissance numérique",
+          "text": "Une priorité européenne dans l'achat technologique et une France leader européen de la puissance de calcul et des centres de données.",
+          "source": "Programme 2027, Intelligence artificielle",
+          "url": "https://www.edouardphilippe.fr/programme/intelligence-artificielle"
+        },
+        {
+          "title": "L'Europe, puissance énergétique",
+          "text": "Mobiliser la Banque européenne d'investissement pour financer le nucléaire et les interconnexions électriques.",
+          "source": "Programme 2027, Énergie",
+          "url": "https://www.edouardphilippe.fr/programme/energie"
         }
       ],
-      "reading": "Ligne européenne et atlantiste assumée, mais plusieurs mesures dépendent des partenaires : le verrou Schengen suppose de modifier le droit de l'Union (Toute l'Europe, 1er décembre 2026), et la règle du 1 % s'imposerait à tous les États membres."
+      "reading": "Ligne européenne et atlantiste assumée, mais l'essentiel dépend des partenaires : le verrou Schengen suppose de modifier le droit de l'Union, la règle du 1 % s'imposerait à tous les États membres, et les quotas et coentreprises imposés aux entreprises chinoises relèvent de la politique commerciale, compétence de l'Union."
+    },
+    "sante": {
+      "measures": [
+        {
+          "title": "Une semaine par an dans les déserts médicaux",
+          "text": "Chaque médecin, généraliste ou spécialiste, hospitalier ou libéral, consacrerait au moins une semaine par an à des consultations ou des gardes dans une zone sous-dotée proche de son lieu d'exercice, dès la première année ; près de 250 000 médecins concernés, avec sanction en cas de manquement.",
+          "source": "Programme 2027, Santé",
+          "url": "https://www.edouardphilippe.fr/programme/sante"
+        },
+        {
+          "title": "Installation régulée si la négociation échoue",
+          "text": "Un an laissé aux médecins pour négocier une meilleure répartition ; à défaut, toute nouvelle installation en zone bien dotée serait conditionnée au départ d'un confrère.",
+          "source": "Programme 2027, Santé",
+          "url": "https://www.edouardphilippe.fr/programme/sante"
+        },
+        {
+          "title": "14 000 médecins formés par an",
+          "text": "14 000 médecins formés chaque année pendant le quinquennat, 20 000 assistants médicaux et 10 000 infirmiers en pratique avancée recrutés.",
+          "source": "Programme 2027, Santé",
+          "url": "https://www.edouardphilippe.fr/programme/sante"
+        },
+        {
+          "title": "Assurance maladie à l'équilibre sans impôt",
+          "text": "Ramener à l'équilibre une branche maladie en déficit de 16 milliards en 2025 en lui réaffectant des recettes des retraites et du chômage, puis faire évoluer recettes et dépenses au rythme de la richesse nationale ; ni déremboursement général ni hausse du reste à charge.",
+          "source": "Programme 2027, Santé",
+          "url": "https://www.edouardphilippe.fr/programme/sante"
+        },
+        {
+          "title": "Nouvelles vaccinations obligatoires",
+          "text": "Vaccin contre la grippe obligatoire pour les soignants et les résidents d'Ehpad, vaccin contre les papillomavirus pour les filles et les garçons.",
+          "source": "Programme 2027, Santé",
+          "url": "https://www.edouardphilippe.fr/programme/sante"
+        },
+        {
+          "title": "Un hôpital plus libre et noté",
+          "text": "Hôpitaux libres de recruter leurs médecins, rémunération au mérite, plan d'investissement ; résultats de chaque hôpital et clinique publiés en ligne, un tiers de la rémunération lié à des indicateurs de qualité.",
+          "source": "Programme 2027, Santé",
+          "url": "https://www.edouardphilippe.fr/programme/sante"
+        },
+        {
+          "title": "Bilan de santé mentale à 6 et 12 ans",
+          "text": "Un bilan de santé mentale à l'école pour chaque enfant à six et douze ans, des centres d'intervention précoce pour adolescents dans chaque région et une médecine scolaire rattachée au ministère de la Santé.",
+          "source": "Programme 2027, Santé",
+          "url": "https://www.edouardphilippe.fr/programme/sante"
+        },
+        {
+          "title": "Une « loi Évin des écrans »",
+          "text": "Des repères légaux : pas d'écran avant 3 ans, pas de téléphone avant 11 ans, sans internet de 11 à 13 ans, sans réseaux sociaux avant 13 ans et réseaux sociaux sûrs à partir de 15 ans.",
+          "source": "Programme 2027, Santé",
+          "url": "https://www.edouardphilippe.fr/programme/sante"
+        },
+        {
+          "title": "Médicaments produits en Europe",
+          "text": "Une prime aux médicaments dont les principes actifs sont fabriqués dans l'Union, des essais cliniques simplifiés et le nombre d'agences sanitaires, 19 aujourd'hui, divisé par deux.",
+          "source": "Programme 2027, Santé",
+          "url": "https://www.edouardphilippe.fr/programme/sante"
+        },
+        {
+          "title": "Un assistant médical IA pour chacun",
+          "text": "Un assistant médical fondé sur l'intelligence artificielle, gratuit, souverain et hébergé en France ; analyses, imagerie et comptes rendus versés automatiquement dans Mon espace santé sous un an.",
+          "source": "Programme 2027, Santé",
+          "url": "https://www.edouardphilippe.fr/programme/sante"
+        }
+      ],
+      "reading": "Le retour à l'équilibre de l'Assurance maladie repose sur des recettes prises aux retraites et au chômage, dont les économies servent déjà au redressement des comptes et à la hausse promise du salaire net. Ni les 14 000 médecins formés par an, ni les 30 000 assistants et infirmiers recrutés, ni le plan d'investissement hospitalier ne sont chiffrés. La régulation de l'installation, seule mesure contraignante sur la répartition des médecins, n'interviendrait qu'après un an de négociation et un constat d'échec."
     }
   },
   "stances": [
@@ -353,6 +652,18 @@
     {
       "label": "Programme 2027, « Avec Édouard » (thématiques)",
       "url": "https://www.edouardphilippe.fr/programme"
+    },
+    {
+      "label": "Programme 2027, Santé (mise à jour du 30 novembre 2026)",
+      "url": "https://www.edouardphilippe.fr/programme/sante"
+    },
+    {
+      "label": "Programme 2027, Outre-mer",
+      "url": "https://www.edouardphilippe.fr/programme/outre-mer"
+    },
+    {
+      "label": "Programme 2027, Protection de l'enfance",
+      "url": "https://www.edouardphilippe.fr/programme/protection-de-l-enfance"
     },
     {
       "label": "Public Sénat, présentation du programme, 18 novembre 2026",
@@ -425,6 +736,10 @@
     {
       "label": "franceinfo, Fessenheim et 14 réacteurs, 19 février 2020",
       "url": "https://www.franceinfo.fr/environnement/energie/nucleaire/nucleaire-la-mise-a-l-arret-de-14-reacteurs-programmee-d-ici-2035_3833041.html"
+    },
+    {
+      "label": "Ministère de l'Éducation nationale, loi du 3 août 2018 sur le portable",
+      "url": "https://www.education.gouv.fr/adoption-de-la-loi-interdisant-l-utilisation-du-telephone-portable-dans-les-etablissements-scolaires-455895"
     }
   ],
   "updatedAt": "2026-12-11"
