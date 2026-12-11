@@ -9,6 +9,8 @@
  *   aud:JOUR:h:HH:pv|v       pages vues et visites par heure (graphique du jour)
  *   aud:JOUR:h:HH:vs:SOURCE  visites par heure et par provenance
  *   aud:live:MINUTE:pv|v     pages vues et visites par minute (direct), effacées après 2 h
+ *   aud:JOUR:ev:NOM          événements comptés (ex. bandeau newsletter affiché)
+ *   aud:JOUR:nl:SOURCE       inscriptions à la newsletter, par emplacement
  */
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
@@ -214,19 +216,54 @@ export async function hourlyCounts(
   return out;
 }
 
-/** Visites et pages vues jour par jour (du plus ancien au plus récent). */
+/** Visites et pages vues jour par jour (du plus ancien au plus récent), en une seule requête. */
 export async function dailyCounts(days: string[]): Promise<Array<{ day: string; pageViews: number; visits: number }>> {
+  const sorted = [...days].sort();
+  if (!sorted.length) return [];
   const rows = await prisma.appSetting.findMany({
-    where: { OR: days.map((d) => ({ key: { startsWith: `${PREFIX}${d}:` } })) },
+    where: { key: { gte: `${PREFIX}${sorted[0]}:`, lt: `${PREFIX}${sorted[sorted.length - 1]};` } },
     select: { key: true, value: true },
   });
-  const map = new Map(days.map((day) => [day, { day, pageViews: 0, visits: 0 }]));
+  const map = new Map(sorted.map((day) => [day, { day, pageViews: 0, visits: 0 }]));
   for (const { key, value } of rows) {
     const [, day, kind] = key.split(":");
     const slot = map.get(day);
     if (!slot) continue;
     if (kind === "pv") slot.pageViews += Number(value) || 0;
     else if (kind === "visit") slot.visits += Number(value) || 0;
+  }
+  return [...map.values()];
+}
+
+/** Événements comptés côté navigateur, liste fermée. */
+export const AUDIENCE_EVENTS = ["nl-banner"] as const;
+export type AudienceEvent = (typeof AUDIENCE_EVENTS)[number];
+
+export async function recordEvent(name: AudienceEvent): Promise<void> {
+  await bump([`${PREFIX}${parisDay()}:ev:${name}`]);
+}
+
+/** Une inscription à la newsletter (nouvelle ou réinscription), par emplacement. */
+export async function recordNewsletterSignup(source: string): Promise<void> {
+  const safe = source.replace(/[^a-z0-9-]/gi, "").slice(0, 40) || "autre";
+  await bump([`${PREFIX}${parisDay()}:nl:${safe}`]);
+}
+
+/** Événements et inscriptions jour par jour. */
+export async function conversionCounts(
+  days: string[],
+): Promise<Array<{ day: string; events: Record<string, number>; signups: Record<string, number> }>> {
+  const rows = await prisma.appSetting.findMany({
+    where: { OR: days.flatMap((d) => [{ key: { startsWith: `${PREFIX}${d}:ev:` } }, { key: { startsWith: `${PREFIX}${d}:nl:` } }]) },
+    select: { key: true, value: true },
+  });
+  const map = new Map(days.map((day) => [day, { day, events: {} as Record<string, number>, signups: {} as Record<string, number> }]));
+  for (const { key, value } of rows) {
+    const [, day, kind, name] = key.split(":");
+    const slot = map.get(day);
+    if (!slot) continue;
+    const bucket = kind === "ev" ? slot.events : slot.signups;
+    bucket[name] = (bucket[name] ?? 0) + (Number(value) || 0);
   }
   return [...map.values()].sort((a, b) => a.day.localeCompare(b.day));
 }

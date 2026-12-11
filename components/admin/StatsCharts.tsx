@@ -310,3 +310,49 @@ export function StackedColumnChart({
     </div>
   );
 }
+
+/** Courbe avec choix de la période (30, 60, 90, 180 jours…). `points` : du plus ancien au plus récent. */
+export function RangeLineChart({
+  points,
+  color,
+  title,
+  ranges = [30, 60, 90, 180],
+  initial = 90,
+  emptyNote,
+}: {
+  points: Point[];
+  color: string;
+  title: string;
+  ranges?: number[];
+  initial?: number;
+  /** Affiché quand la période demandée dépasse l'historique disponible. */
+  emptyNote?: string;
+}) {
+  const [range, setRange] = useState(initial);
+  const shown = points.slice(-range);
+  return (
+    <div>
+      <div className="mb-3 flex flex-wrap items-center gap-2" role="group" aria-label="Période">
+        {ranges.map((r) => (
+          <button
+            key={r}
+            type="button"
+            onClick={() => setRange(r)}
+            aria-pressed={range === r}
+            className={`rounded-full border px-3 py-1 text-xs transition ${
+              range === r ? "border-ink bg-ink text-paper" : "border-rule bg-white text-muted hover:border-ink/40"
+            }`}
+          >
+            {r} jours
+          </button>
+        ))}
+        {emptyNote && points.length < range ? <span className="text-xs text-muted">{emptyNote}</span> : null}
+      </div>
+      {shown.length > 1 ? (
+        <LineChart title={title} color={color} points={shown} every={Math.max(1, Math.ceil(shown.length / 9))} />
+      ) : (
+        <p className="py-8 text-center text-sm text-muted">Pas encore assez de jours pour tracer une courbe.</p>
+      )}
+    </div>
+  );
+}

@@ -34,7 +34,7 @@ export async function POST(req: NextRequest) {
   try {
     const { job, brief } = await checkClaudeNewsletter(date, points);
     if (body.preview) {
-      const { htmlFree, htmlPlus } = renderNewsletter(job, brief);
+      const { htmlFree, htmlPlus } = await renderNewsletter(job, brief);
       return NextResponse.json({ ok: true, preview: true, htmlFree, htmlPlus });
     }
     const result = await sendNewsletterJob(date, "claude", points);

@@ -10,6 +10,7 @@
  * Une tâche n'est envoyée qu'une fois : l'état passe à « sending » avant le premier e-mail.
  */
 
+import { enqueteTeaserFor } from "@/lib/newsletter-enquete";
 import { isHeartbeatFresh, sendToClaude } from "@/lib/claude-job";
 import { sendEmailBatch } from "@/lib/email";
 import {
@@ -181,13 +182,15 @@ export async function sendLateNewsletter(): Promise<Record<string, unknown> | nu
 }
 
 /** Rend le brief prêt à envoyer, depuis le texte de Claude ou les chapôs du site. */
-export function renderNewsletter(
+export async function renderNewsletter(
   job: NewsletterJob,
   brief: { free: BriefItem[]; plus: BriefItem[] },
 ) {
+  // Le lendemain d'une enquête (jeudi, dimanche) : encart en tête du brief.
+  const enquete = await enqueteTeaserFor(job.date).catch(() => null);
   return {
-    htmlFree: renderBriefHtml({ dateLabel: job.dateLabel, items: brief.free, premium: false }),
-    htmlPlus: renderBriefHtml({ dateLabel: job.dateLabel, items: brief.plus, premium: true }),
+    htmlFree: renderBriefHtml({ dateLabel: job.dateLabel, items: brief.free, premium: false, enquete }),
+    htmlPlus: renderBriefHtml({ dateLabel: job.dateLabel, items: brief.plus, premium: true, enquete }),
     textFree: renderBriefText(brief.free),
     textPlus: renderBriefText(brief.plus),
   };
@@ -216,7 +219,7 @@ export async function sendNewsletterJob(
     return { sent: 0, sentPlus: 0, failed: 0, skipped: "déjà envoyée" };
   }
 
-  const { htmlFree, htmlPlus, textFree, textPlus } = renderNewsletter(job, brief);
+  const { htmlFree, htmlPlus, textFree, textPlus } = await renderNewsletter(job, brief);
 
   if (job.testOnly) {
     await sendTestToEditor(job, htmlFree, htmlPlus);

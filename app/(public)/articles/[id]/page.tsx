@@ -10,6 +10,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { NativeAdsRail } from "@/components/NativeAdsRail";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { ArticleViewBeacon } from "@/components/ArticleViewBeacon";
+import { NewsletterNudge } from "@/components/NewsletterNudge";
 import { ShareButtons } from "@/components/ShareButtons";
 import { GooglePreferredSource } from "@/components/GooglePreferredSource";
 import { AuthorBox, Byline, readingMinutesOf, TagChips, wasUpdated } from "@/components/ArticleMeta";
@@ -305,6 +306,7 @@ export default async function ArticlePage({ params }: Props) {
           {author === SITE_AUTHOR.name ? <AuthorBox /> : null}
         </footer>
         <ArticleViewBeacon publicId={article.publicId} />
+        <NewsletterNudge />
       </div>
 
       {/* Nos articles d'abord, les contenus sponsorisés ensuite. */}

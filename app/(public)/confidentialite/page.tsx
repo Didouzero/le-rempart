@@ -126,6 +126,13 @@ export default function ConfidentialitePage() {
         enregistré.
       </p>
       <p>
+        Pour ne pas vous proposer la newsletter trop souvent, votre navigateur
+        garde la date à laquelle le bandeau d&apos;inscription vous a été montré
+        et, si vous vous inscrivez, le fait que vous l&apos;êtes déjà. Ces
+        informations restent sur votre appareil et ne nous sont jamais
+        transmises.
+      </p>
+      <p>
         Les publicités et contenus sponsorisés de MGID s&apos;affichent pour
         tous les visiteurs, quel que soit leur choix dans le bandeau, et MGID
         peut déposer ses propres cookies. Seuls les abonnés Rempart+ connectés

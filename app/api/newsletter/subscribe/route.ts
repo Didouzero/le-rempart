@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { newsletterShell, sendEmail } from "@/lib/email";
+import { recordNewsletterSignup } from "@/lib/audience";
 import { prisma } from "@/lib/prisma";
 import { absoluteUrl } from "@/lib/seo";
 
@@ -31,6 +32,10 @@ export async function POST(req: Request) {
   const source = parsed.data.source?.trim() || "article";
 
   try {
+    const before = await prisma.newsletterSubscriber.findUnique({
+      where: { email },
+      select: { unsubscribedAt: true },
+    });
     await prisma.newsletterSubscriber.upsert({
       where: { email },
       create: {
@@ -44,6 +49,10 @@ export async function POST(req: Request) {
         confirmedAt: new Date(),
       },
     });
+    // Compté seulement pour une vraie inscription (nouvelle ou réinscription).
+    if (!before || before.unsubscribedAt) {
+      await recordNewsletterSignup(source).catch((err) => console.error("newsletter count", err));
+    }
   } catch (err) {
     console.error("newsletter subscribe", err);
     return NextResponse.json(

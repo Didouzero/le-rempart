@@ -2,6 +2,7 @@ import Link from "next/link";
 import { prisma, withDbTimeout } from "@/lib/prisma";
 import {
   audienceSummary,
+  conversionCounts,
   dailyCounts,
   hourlyCounts,
   lastDays,
@@ -12,10 +13,28 @@ import {
   SOURCE_LABEL,
 } from "@/lib/audience";
 import { articleIdFromPath, readGa4Kpi, readGscKpi, type GscRow } from "@/lib/kpi";
-import { AutoRefresh, ColumnChart, LineChart, StackedColumnChart } from "@/components/admin/StatsCharts";
+import { AutoRefresh, ColumnChart, RangeLineChart, StackedColumnChart } from "@/components/admin/StatsCharts";
 import { CHART, SOURCE_COLOR, UNKNOWN_SOURCE_COLOR } from "@/lib/chart-colors";
 
 export const dynamic = "force-dynamic";
+
+/* Emplacements des formulaires d'inscription (champ « source » des abonnés). */
+const SIGNUP_LABEL: Record<string, string> = {
+  "article-end": "Fin d'article",
+  "article-banner": "Bandeau mi-article",
+  "footer-bar": "Bas de page",
+  "article-before-last": "Avant-dernier paragraphe (ancien)",
+  "article-mid": "Milieu d'article (ancien)",
+  autre: "Autre",
+};
+const SIGNUP_COLOR: Record<string, string> = {
+  "article-end": "#6a4ce2",
+  "article-banner": "#00b894",
+  "footer-bar": "#f2a600",
+  "article-before-last": "#ee7fac",
+  "article-mid": "#008a17",
+  autre: "#9a9a9a",
+};
 
 
 
@@ -193,9 +212,25 @@ export default async function AdminStatsPage() {
         hourlyCounts(yesterday),
         audienceSummary([today]),
         audienceSummary(lastDays(7, 1), 15),
-        dailyCounts(lastDays(30).reverse()),
+        dailyCounts(lastDays(180)),
         readGscKpi(),
         readGa4Kpi(),
+        conversionCounts(lastDays(7, 1)),
+        prisma.newsletterSubscriber.findMany({
+          where: { createdAt: { gte: new Date(now.getTime() - 31 * 86_400_000) } },
+          select: { createdAt: true, source: true },
+        }),
+        prisma.newsletterSubscriber.count({ where: { unsubscribedAt: null } }),
+        prisma.membership.findMany({
+          where: { createdAt: { gte: new Date(now.getTime() - 90 * 86_400_000) } },
+          select: { createdAt: true, status: true, originSource: true },
+        }),
+        prisma.membership.count({
+          where: {
+            status: { in: ["active", "past_due"] },
+            OR: [{ currentPeriodEnd: null }, { currentPeriodEnd: { gt: now } }],
+          },
+        }),
       ]),
     );
   } catch {
@@ -206,7 +241,7 @@ export default async function AdminStatsPage() {
       </div>
     );
   }
-  const [live5, live30, hoursToday, hoursYesterday, todaySum, week, daily, gsc, ga4] = data;
+  const [live5, live30, hoursToday, hoursYesterday, todaySum, week, daily, gsc, ga4, conv7, recentSubs, activeSubs, recentMembers, activeMembers] = data;
 
   // Titres des articles cités (compteur interne, Google, GA4).
   const ids = new Set<number>(week.topArticles.map((a) => a.publicId));
@@ -229,6 +264,28 @@ export default async function AdminStatsPage() {
   const visitsSoFarYesterday = hoursYesterday.slice(0, hourNow + 1).reduce((a, h) => a + h.visits, 0);
   const firstDay = daily.findIndex((d) => d.visits > 0);
   const dailyShown = firstDay === -1 ? [] : daily.slice(firstDay);
+
+  // Conversion : inscriptions newsletter (fiches abonnés) et Rempart+.
+  const last30 = lastDays(30).reverse();
+  const subsByDay = new Map(last30.map((d) => [d, {} as Record<string, number>]));
+  for (const sub of recentSubs) {
+    const slot = subsByDay.get(parisDay(sub.createdAt));
+    if (!slot) continue;
+    const key = SIGNUP_LABEL[sub.source] ? sub.source : "autre";
+    slot[key] = (slot[key] ?? 0) + 1;
+  }
+  const week7 = new Set(lastDays(7, 1));
+  const signups7 = recentSubs.filter((x) => week7.has(parisDay(x.createdAt))).length;
+  const signupsToday = recentSubs.filter((x) => parisDay(x.createdAt) === today).length;
+  const bannerShown7 = conv7.reduce((a, d) => a + (d.events["nl-banner"] ?? 0), 0);
+  const bannerSignups7 = conv7.reduce((a, d) => a + (d.signups["article-banner"] ?? 0), 0);
+  const paying = recentMembers.filter((m) => m.status === "active" || m.status === "past_due");
+  const members30 = paying.filter((m) => m.createdAt.getTime() > now.getTime() - 30 * 86_400_000);
+  const memberOrigins = new Map<string, number>();
+  for (const m of paying) {
+    const k = m.originSource || "inconnue";
+    memberOrigins.set(k, (memberOrigins.get(k) ?? 0) + 1);
+  }
 
   // Google : 28 jours complets (hors aujourd'hui) contre les 28 précédents.
   const gDaily = gsc?.daily ?? [];
@@ -257,6 +314,7 @@ export default async function AdminStatsPage() {
             ["#audience", "Audience"],
             ["#google", "Google"],
             ["#lecture", "Lecture"],
+            ["#conversion", "Inscriptions"],
           ].map(([href, label]) => (
             <a key={href} href={href} className="rounded-full border border-rule bg-white px-3 py-1 hover:no-underline">
               {label}
@@ -277,7 +335,7 @@ export default async function AdminStatsPage() {
           />
           <Tile label="Pages vues aujourd'hui" value={n(todaySum.pageViews)} />
         </div>
-        <Card title="Aujourd'hui, heure par heure" note="Visites commencées dans l'heure, par provenance. Survoler une colonne pour le détail.">
+        <Card title="Visites heure par heure" note="Aujourd'hui, visites commencées dans l'heure, par provenance. Survoler une colonne pour le détail.">
           <StackedColumnChart
             title="Visites par heure et par provenance aujourd'hui"
             every={2}
@@ -293,6 +351,18 @@ export default async function AdminStatsPage() {
                 tip: `${h.hour}h–${h.hour + 1}h : ${n(h.visits)} visites, ${n(h.pageViews)} pages vues`,
               };
             })}
+          />
+        </Card>
+        <Card title="Visites par jour" note="Compteur interne, lancé le 11/12/2026.">
+          <RangeLineChart
+            title="Visites par jour"
+            color={CHART.audience}
+            emptyNote="Historique depuis le 11/12/2026."
+            points={dailyShown.map((d) => ({
+              label: shortDay(d.day),
+              value: d.visits,
+              tip: `${shortDay(d.day)} : ${n(d.visits)} visites, ${n(d.pageViews)} pages vues`,
+            }))}
           />
         </Card>
         {todaySum.bySource.length > 0 && (
@@ -312,20 +382,6 @@ export default async function AdminStatsPage() {
           <Tile label="Pages vues · 7 jours" value={n(week.pageViews)} sub={week.visits ? `${(week.pageViews / week.visits).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} par visite` : undefined} />
           <Tile label="Part de Google" value={week.visits ? pct(googleShare, 0) : "—"} sub="des visites" />
         </div>
-        {dailyShown.length > 1 && (
-          <Card title="Visites par jour">
-            <LineChart
-              title="Visites par jour"
-              color={CHART.audience}
-              every={Math.max(1, Math.ceil(dailyShown.length / 8))}
-              points={dailyShown.map((d) => ({
-                label: shortDay(d.day),
-                value: d.visits,
-                tip: `${shortDay(d.day)} : ${n(d.visits)} visites, ${n(d.pageViews)} pages vues`,
-              }))}
-            />
-          </Card>
-        )}
         <div className="grid gap-4 lg:grid-cols-2">
           <Card title="Provenance des visites">
             {week.bySource.length ? (
@@ -410,11 +466,10 @@ export default async function AdminStatsPage() {
                 })}
               />
             </Card>
-            <Card title="Clics Google par jour" note="90 jours.">
-              <LineChart
+            <Card title="Clics Google par jour">
+              <RangeLineChart
                 title="Clics Google par jour"
                 color={CHART.google}
-                every={10}
                 points={gDaily.map((d) => ({
                   label: shortDay(d.date),
                   value: d.clicks,
@@ -506,6 +561,71 @@ export default async function AdminStatsPage() {
             </Card>
           </>
         )}
+      </Section>
+      <Section
+        id="conversion"
+        title="Inscriptions"
+        note="Newsletter gratuite et Rempart+. Le taux d'inscription rapporte les inscriptions aux visites du compteur interne."
+      >
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <Tile label="Inscrits newsletter" value={n(activeSubs)} sub={`dont ${n(signupsToday)} aujourd'hui`} />
+          <Tile
+            label="Inscriptions · 7 jours"
+            value={n(signups7)}
+            sub={week.visits ? `soit 1 visite sur ${n(week.visits / Math.max(signups7, 1))}` : undefined}
+          />
+          <Tile
+            label="Taux d'inscription · 7 jours"
+            value={week.visits ? pct(signups7 / week.visits, 2) : "—"}
+            sub="objectif : 0,5 à 1 %"
+          />
+          <Tile
+            label="Rempart+ actifs"
+            value={n(activeMembers)}
+            sub={`${n(members30.length)} nouveau${members30.length > 1 ? "x" : ""} sur 30 jours`}
+          />
+        </div>
+        <Card title="Inscriptions à la newsletter par jour" note="30 jours, par emplacement du formulaire. Survoler une colonne pour le détail.">
+          <StackedColumnChart
+            title="Inscriptions à la newsletter par jour"
+            every={3}
+            series={Object.entries(SIGNUP_LABEL).map(([key, label]) => ({ key, label, color: SIGNUP_COLOR[key] }))}
+            columns={last30.map((d) => {
+              const values = subsByDay.get(d) ?? {};
+              const total = Object.values(values).reduce((a, v) => a + v, 0);
+              return { label: shortDay(d), values, tip: `${shortDay(d)} : ${n(total)} inscription${total > 1 ? "s" : ""}` };
+            })}
+          />
+        </Card>
+        <div className="grid gap-4 lg:grid-cols-2">
+          <Card title="Bandeau à mi-article" note="7 derniers jours complets. Affiché au plus une fois par mois et par lecteur.">
+            <dl className="grid grid-cols-3 gap-3 text-sm">
+              <div>
+                <dt className="text-xs uppercase tracking-[0.1em] text-muted">Affiché</dt>
+                <dd className="font-display mt-1 text-2xl">{n(bannerShown7)}</dd>
+              </div>
+              <div>
+                <dt className="text-xs uppercase tracking-[0.1em] text-muted">Inscriptions</dt>
+                <dd className="font-display mt-1 text-2xl">{n(bannerSignups7)}</dd>
+              </div>
+              <div>
+                <dt className="text-xs uppercase tracking-[0.1em] text-muted">Taux</dt>
+                <dd className="font-display mt-1 text-2xl">{bannerShown7 ? pct(bannerSignups7 / bannerShown7, 1) : "—"}</dd>
+              </div>
+            </dl>
+          </Card>
+          <Card title="D'où viennent les abonnés Rempart+" note="Abonnements actifs pris sur 90 jours.">
+            {memberOrigins.size ? (
+              <Bars
+                rows={[...memberOrigins.entries()]
+                  .sort((a, b) => b[1] - a[1])
+                  .map(([label, value]) => ({ label, value, color: CHART.audience }))}
+              />
+            ) : (
+              <p className="text-sm text-muted">Aucun nouvel abonné sur la période.</p>
+            )}
+          </Card>
+        </div>
       </Section>
     </div>
   );

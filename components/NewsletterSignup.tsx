@@ -40,6 +40,10 @@ export function NewsletterSignup({
         return;
       }
       setStatus("ok");
+      try {
+        // Le bandeau d'inscription ne se montre plus à un inscrit.
+        localStorage.setItem("rempart-nl", "1");
+      } catch {}
       setMessage(
         data.emailed === false
           ? "Inscription enregistrée, mais l’e-mail de bienvenue n’a pas pu partir. Vérifiez plus tard ou contactez-nous."
@@ -140,6 +144,7 @@ export function NewsletterSignup({
         compact ? "my-5 py-3.5" : ""
       }`}
       aria-label="Newsletter Le Rempart"
+      data-nl-signup
     >
       <p className="font-display text-[0.92rem] tracking-[0.16em] text-accent">
         Rejoignez la newsletter gratuite

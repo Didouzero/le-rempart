@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { classifySource, recordPageView } from "@/lib/audience";
+import { AUDIENCE_EVENTS, classifySource, recordEvent, recordPageView, type AudienceEvent } from "@/lib/audience";
 
 const BOT = /bot|crawl|spider|slurp|facebookexternalhit|preview|headless|lighthouse|python|curl|wget/i;
 
@@ -12,8 +12,14 @@ export async function POST(req: Request) {
     return new NextResponse(null, { status: 204 });
   }
   const body = (await req.json().catch(() => null)) as
-    | { n?: unknown; r?: unknown; u?: unknown }
+    | { n?: unknown; r?: unknown; u?: unknown; e?: unknown }
     | null;
+  if (typeof body?.e === "string") {
+    if ((AUDIENCE_EVENTS as readonly string[]).includes(body.e)) {
+      await recordEvent(body.e as AudienceEvent).catch((err) => console.error("audience event", err));
+    }
+    return new NextResponse(null, { status: 204 });
+  }
   const isNewVisit = body?.n === 1;
   const referrer = typeof body?.r === "string" ? body.r.slice(0, 300) : "";
   const utm = typeof body?.u === "string" ? body.u.slice(0, 50) : "";

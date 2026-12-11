@@ -1,6 +1,7 @@
 import { articlePublicPath } from "@/lib/article-url";
 import { categoryLabel, classifyArticleCategory } from "@/lib/categories";
 import { EMAIL_COLORS, EMAIL_FONTS, newsletterShell } from "@/lib/email";
+import { renderEnqueteTeaserHtml, type EnqueteTeaser } from "@/lib/newsletter-enquete";
 import { prisma } from "@/lib/prisma";
 import { absoluteUrl, SITE_NAME } from "@/lib/seo";
 import {
@@ -205,8 +206,10 @@ export function renderBriefHtml(opts: {
   dateLabel: string;
   items: BriefItem[];
   premium: boolean;
+  /** Enquête parue la veille : encart en tête du brief. */
+  enquete?: EnqueteTeaser | null;
 }): string {
-  const { dateLabel, items, premium } = opts;
+  const { dateLabel, items, premium, enquete } = opts;
   const C = EMAIL_COLORS;
   const F = EMAIL_FONTS;
   const kicker = premium ? "L'actu en 10 points · Rempart+" : "L'actu en 10 points";
@@ -259,7 +262,9 @@ export function renderBriefHtml(opts: {
     })
     .join("");
 
-  const cta = premium
+  const teaser = enquete ? renderEnqueteTeaserHtml(enquete, premium) : "";
+  // L'encart de l'enquête remplace l'appel générique à s'abonner.
+  const cta = premium || enquete
     ? ""
     : `
   <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;margin:8px 0 24px;">
@@ -276,8 +281,10 @@ export function renderBriefHtml(opts: {
     title: `${kicker} — ${dateText}`,
     hideTitle: true,
     plusCancelLink: premium,
-    preheader: items.slice(0, 2).map((it) => it.title).join(" · "),
-    bodyHtml: `${head}<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;">${rows}</table>${cta}`,
+    preheader: enquete
+      ? `L'enquête Rempart+ : ${enquete.title}`
+      : items.slice(0, 2).map((it) => it.title).join(" · "),
+    bodyHtml: `${head}${teaser}<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;">${rows}</table>${cta}`,
     footerNote: premium
       ? "Vous recevez la version étayée car vous êtes abonné Rempart+."
       : `Vous recevez ce brief car vous êtes abonné à ${SITE_NAME}.`,
