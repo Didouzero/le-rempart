@@ -33,15 +33,10 @@ export function splitTeaser(
       words += n;
       continue;
     }
-    // Un tableau, un encadré ou une citation ne se coupe jamais. L'encadré « Ce qu'il faut
-    // retenir » du début reste dans l'aperçu s'il ne dépasse pas trop : il donne envie de lire.
+    // Un tableau, un encadré ou une citation ne se coupe jamais : il passe en entier dans la
+    // suite (l'aperçu, coupé en hauteur sous un fondu, le cacherait à moitié).
     if (/^(\||>)/.test(block)) {
-      if (/^>\s*\[!encadre\]/i.test(block) && words + n <= maxWords * 1.5) {
-        kept.push(block);
-        words += n;
-      } else {
-        rest.push(block);
-      }
+      rest.push(block);
       i++;
       break;
     }
