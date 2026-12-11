@@ -276,10 +276,10 @@ const BOX_BLOCK = /^>\s*\[!encadre\]\s*(.*)$/i;
 function BoxAside({ block }: { block: string }) {
   const lines = block.split("\n");
   const title = lines[0]!.match(BOX_BLOCK)?.[1]?.trim() || "";
-  const body = lines
-    .slice(1)
-    .map((l) => l.replace(/^>\s?/, ""))
-    .join("\n");
+  const rows = lines.slice(1).map((l) => l.replace(/^>\s?/, "").trim());
+  // Une ligne = un fait : plusieurs lignes simples deviennent une liste à puces.
+  const asList = rows.filter(Boolean).length > 1 && rows.every((r) => r && !/^([-*+]|\d+\.)\s/.test(r));
+  const body = asList ? rows.map((r) => `- ${r}`).join("\n") : rows.join("\n");
   return (
     <aside className="prose-box" aria-label={title || "Encadré"}>
       {title ? <p className="prose-box-label">{title}</p> : null}
