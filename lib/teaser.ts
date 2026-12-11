@@ -33,6 +33,18 @@ export function splitTeaser(
       words += n;
       continue;
     }
+    // Un tableau, un encadré ou une citation ne se coupe jamais. L'encadré « Ce qu'il faut
+    // retenir » du début reste dans l'aperçu s'il ne dépasse pas trop : il donne envie de lire.
+    if (/^(\||>)/.test(block)) {
+      if (/^>\s*\[!encadre\]/i.test(block) && words + n <= maxWords * 1.5) {
+        kept.push(block);
+        words += n;
+      } else {
+        rest.push(block);
+      }
+      i++;
+      break;
+    }
     // Complète avec les premières phrases du paragraphe suivant.
     const sentences = block.match(/[^.!?…]+[.!?…]+["»”]?\s*/g) ?? [block];
     const partial: string[] = [];
