@@ -1,0 +1,432 @@
+{
+  "slug": "bernard-cazeneuve",
+  "name": "Bernard Cazeneuve",
+  "party": "La Convention",
+  "family": "Gauche",
+  "birthDate": "1963-06-02",
+  "currentRole": "Ancien Premier ministre, fondateur de La Convention",
+  "status": "Non officialisée",
+  "declaredSource": null,
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Bernard_Cazeneuve%2C_%2842399145362%29_%28cropped%29.jpg/1280px-Bernard_Cazeneuve%2C_%2842399145362%29_%28cropped%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bernard_Cazeneuve,_(42399145362)_(cropped).jpg",
+    "credit": "Jérémy Barande / École polytechnique / Wikimedia Commons, CC BY-SA 2.0"
+  },
+  "standfirst": "L'ancien Premier ministre de François Hollande, sorti du PS en 2022, se pose en recours social-démocrate face aux « deux dégagismes » : septennat, règle d'or sociale, nucléaire assumé, mais presque aucun chiffre.",
+  "brief": [
+    "**Rétablir le septennat**, avec un Premier ministre qui engage sa responsabilité devant le Parlement dès sa nomination, un usage discipliné du 49.3 et une dose de proportionnelle.",
+    "**Une « règle d'or sociale »** : toute exonération de cotisations compensée à l'euro près à la Sécurité sociale, rétroactivement depuis 2019, et des comptes équilibrés sur cinq ans.",
+    "**Retraites : la durée de cotisation plutôt que l'âge légal**, en reprenant l'allongement engagé en 2014, avec le retour de quatre critères de pénibilité.",
+    "**Une avance jeunesse de 3 000 €** pour les 18-24 ans sans diplôme ni emploi, et au moins 2 000 € de plus pour les étudiants boursiers en première et deuxième années."
+  ],
+  "themes": {
+    "securite": {
+      "measures": [
+        {
+          "title": "Une police de proximité",
+          "text": "Rétablir une police de proximité dotée d'effectifs dédiés et formés pour recréer la confiance dans les quartiers ; aucun effectif n'est chiffré.",
+          "source": "Lettre aux Françaises et aux Français, 15 juillet 2026, p. 20 et 79",
+          "url": "https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"
+        },
+        {
+          "title": "Offensive contre le narcotrafic",
+          "text": "Unités spécialisées, peines réellement exécutées, gel des avoirs, traque des financements, coopération européenne renforcée et Parquet européen aux compétences élargies.",
+          "source": "Lettre aux Françaises et aux Français, 15 juillet 2026, p. 20-21 et 79",
+          "url": "https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"
+        },
+        {
+          "title": "Miser sur la prévention",
+          "text": "Investir dans l'école, les structures de prévention et les dispositifs de seconde chance, la délinquance naissant selon lui « dans l'abandon scolaire, le chômage ».",
+          "source": "Lettre aux Françaises et aux Français, 15 juillet 2026, p. 20 et 79",
+          "url": "https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"
+        }
+      ],
+      "reading": "Aucun effectif ni budget n'accompagne la police de proximité. Contre les trafics, la lettre reprend des outils qu'elle dit elle-même « éprouvés » et se contente de les « compléter si nécessaire ». L'ancien ministre de l'Intérieur des attentats de 2015 fait de la prévention scolaire et sociale un pilier de la sécurité, sans mesure pénale nouvelle précise."
+    },
+    "immigration": {
+      "measures": [
+        {
+          "title": "Le droit d'asile sanctuarisé",
+          "text": "L'asile est présenté comme un « engagement de civilisation » que la République doit honorer en accueillant « dignement ».",
+          "source": "Lettre aux Françaises et aux Français, 15 juillet 2026, p. 55 et 84",
+          "url": "https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"
+        },
+        {
+          "title": "L'intégration par la langue et la loi",
+          "text": "Exiger l'apprentissage du français, le respect des lois communes et de l'égalité entre les femmes et les hommes.",
+          "source": "Lettre aux Françaises et aux Français, 15 juillet 2026, p. 55 et 84",
+          "url": "https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"
+        },
+        {
+          "title": "Fermeté contre l'immigration irrégulière",
+          "text": "Lutter « sans faiblesse » contre l'immigration irrégulière et démanteler les filières criminelles qui l'exploitent.",
+          "source": "Lettre aux Françaises et aux Français, 15 juillet 2026, p. 55 et 84",
+          "url": "https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"
+        },
+        {
+          "title": "Une politique migratoire européenne",
+          "text": "Penser la politique migratoire « à l'échelle du continent », dans une Europe qui décide à la majorité.",
+          "source": "Lettre aux Françaises et aux Français, 15 juillet 2026, p. 54 et 84",
+          "url": "https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"
+        }
+      ],
+      "reading": "Trois principes, aucun chiffre : rien sur les expulsions, le regroupement familial ou l'aide médicale d'État. Sur l'intégration par la langue, qu'il met en avant, un rapport sénatorial de juillet 2017 relevait que le contrat issu de sa loi du 7 mars 2016 avait réduit la formation linguistique à 200 heures au plus, contre 400 auparavant, pour un niveau A1 qu'à peine 65 % d'un panel atteignaient, sans aucune sanction en cas d'échec."
+    },
+    "retraites": {
+      "measures": [
+        {
+          "title": "La durée de cotisation plutôt que l'âge",
+          "text": "Ne plus reculer l'âge légal et reprendre, « sur des bases nouvelles et négociées », la trajectoire d'allongement de la durée de cotisation engagée en 2014.",
+          "source": "Lettre aux Françaises et aux Français, 15 juillet 2026, p. 24 et 79",
+          "url": "https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"
+        },
+        {
+          "title": "Pénibilité rétablie",
+          "text": "Rendre le droit au départ anticipé aux salariés exposés aux postures contraignantes, au port de charges, aux vibrations et aux risques chimiques.",
+          "source": "Lettre aux Françaises et aux Français, 15 juillet 2026, p. 24 et 79-80",
+          "url": "https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"
+        },
+        {
+          "title": "Carrières longues",
+          "text": "Redonner sa cohérence au dispositif des carrières longues, « durci sans nécessité », pour que ceux qui ont commencé à 16 ou 18 ans partent avant les autres.",
+          "source": "Lettre aux Françaises et aux Français, 15 juillet 2026, p. 24 et 80",
+          "url": "https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"
+        },
+        {
+          "title": "Emploi des seniors",
+          "text": "Aménagement des postes, retraites progressives, sanctions contre les discriminations à l'embauche et liberté de travailler plus longtemps ; atteindre le taux d'emploi allemand des 55-64 ans représenterait 800 000 emplois.",
+          "source": "Lettre aux Françaises et aux Français, 15 juillet 2026, p. 24-25, 49 et 80",
+          "url": "https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"
+        },
+        {
+          "title": "Retraites des femmes",
+          "text": "Corriger les retraites pénalisées par les carrières interrompues, dans le cadre d'un féminisme érigé en « inspiration des grandes politiques publiques ».",
+          "source": "Lettre aux Françaises et aux Français, 15 juillet 2026, p. 18 et 78",
+          "url": "https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"
+        }
+      ],
+      "reading": "Il veut « reprendre » l'allongement lancé par la réforme Touraine de 2014, qui portait la durée de cotisation à 43 ans pour les générations nées à partir de 1973, sans dire quelle durée ni quel âge légal il retient. Le retour des quatre critères de pénibilité retirés du compte le 1er octobre 2017 n'est pas chiffré, pas plus que le coût du départ anticipé qu'il ouvrirait."
+    },
+    "fiscalite": {
+      "measures": [
+        {
+          "title": "Taxer les très grandes fortunes",
+          "text": "Une fiscalité qui atteigne « réellement » les très grandes fortunes, les plus hauts revenus du capital et les rentes financières ; ni outil ni taux ne sont précisés.",
+          "source": "Lettre aux Françaises et aux Français, 15 juillet 2026, p. 35 et 81",
+          "url": "https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"
+        },
+        {
+          "title": "Rééquilibrer travail et capital",
+          "text": "Le travail ne doit pas être davantage taxé que le capital ; un rééquilibrage présenté comme « un long chantier ».",
+          "source": "Lettre aux Françaises et aux Français, 15 juillet 2026, p. 35 et 81",
+          "url": "https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"
+        },
+        {
+          "title": "Moins de niches, moins d'impôts de production",
+          "text": "Simplifier l'impôt (moins de dérogations et de niches) et financer une baisse des impôts de production par une réduction des aides fiscales, au profit des ETI, PME et TPE.",
+          "source": "Lettre aux Françaises et aux Français, 15 juillet 2026, p. 35-36 et 81",
+          "url": "https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"
+        },
+        {
+          "title": "Une règle d'or sociale",
+          "text": "Compenser à l'euro près toute exonération de cotisations, rétroactivement depuis 2019 ; équilibre de la maladie, de la vieillesse et de l'autonomie sur cinq ans (dix en cas de crise), avis du Haut Conseil des finances publiques et loi annuelle d'approbation des comptes sociaux.",
+          "source": "Lettre aux Françaises et aux Français, 15 juillet 2026, p. 26-27 et 80",
+          "url": "https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"
+        },
+        {
+          "title": "Vérité budgétaire",
+          "text": "Maîtriser la dette, qu'il chiffre à 117,5 % du PIB au premier trimestre 2026, selon la méthode « le politique d'abord, l'expert ensuite », avec plus de cent cinquante experts.",
+          "source": "Lettre aux Françaises et aux Français, 15 juillet 2026, p. 36-37 et 81",
+          "url": "https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"
+        }
+      ],
+      "reading": "La compensation rétroactive depuis 2019 de toutes les exonérations n'est ni chiffrée ni financée. Il impute les 1 400 milliards de dette supplémentaire depuis 2017 aux baisses d'impôts, mais ne fixe aucune cible de déficit. Il dit présenter des « priorités » plutôt que des mesures et renvoie le financement à « ensuite ». La taxation des « très grandes fortunes » n'est assortie ni d'un impôt nommé ni d'un rendement attendu."
+    },
+    "economie": {
+      "measures": [
+        {
+          "title": "Réindustrialiser en dix ans",
+          "text": "Un plan sur dix ans : filières stratégiques sécurisées par l'État, règles stables, incitations fiscales ciblées sur la recherche et l'investissement productif, écoles de métiers et zones d'activité décarbonées.",
+          "source": "Lettre aux Françaises et aux Français, 15 juillet 2026, p. 40-41 et 82",
+          "url": "https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"
+        },
+        {
+          "title": "Souveraineté alimentaire",
+          "text": "Des prix dignes pour les producteurs, la préservation du foncier agricole et un accompagnement vers des exploitations « plus sobres et plus sûres ».",
+          "source": "Lettre aux Françaises et aux Français, 15 juillet 2026, p. 41-42 et 82",
+          "url": "https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"
+        },
+        {
+          "title": "Un grand plan logement",
+          "text": "Un plan de constructions et de rénovations, « à la fois social et écologique », avec des mécanismes innovants d'accession à la propriété, pour faire baisser les prix.",
+          "source": "Lettre aux Françaises et aux Français, 15 juillet 2026, p. 22 et 79",
+          "url": "https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"
+        },
+        {
+          "title": "Des aides sociales automatiques",
+          "text": "Simplifier, unifier et automatiser les aides fondamentales contre la précarité.",
+          "source": "Lettre aux Françaises et aux Français, 15 juillet 2026, p. 22-23 et 79",
+          "url": "https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"
+        },
+        {
+          "title": "Travail et jeunes",
+          "text": "Protection des transitions professionnelles à la scandinave, formation tout au long de la vie, apprentissage généralisé dès le premier cycle universitaire, encadrement des stages et CDI redevenu la norme pour les jeunes.",
+          "source": "Lettre aux Françaises et aux Français, 15 juillet 2026, p. 49-50 et 83",
+          "url": "https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"
+        },
+        {
+          "title": "Encadrer l'intelligence artificielle",
+          "text": "Données des Français stockées en Europe, droit à ce qu'un agent réexamine tout refus d'aide, de place ou de titre dans un délai opposable, et INESIA transformée en autorité capable d'évaluer les systèmes avant leur déploiement.",
+          "source": "Lettre aux Françaises et aux Français, 15 juillet 2026, p. 57-59 et 84-85",
+          "url": "https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"
+        }
+      ],
+      "reading": "Le plan industriel sur dix ans, le plan logement et la généralisation de l'apprentissage n'ont ni montant ni calendrier. Sur le pouvoir d'achat, première préoccupation qu'il reconnaît aux Français, il refuse toute « formule magique » et n'annonce aucune mesure propre."
+    },
+    "energie": {
+      "measures": [
+        {
+          "title": "Le nucléaire assumé",
+          "text": "Assumer la filière électronucléaire, dont il serait « irresponsable de se passer », et planifier le renouvellement du parc.",
+          "source": "Lettre aux Françaises et aux Français, 15 juillet 2026, p. 40 et 82",
+          "url": "https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"
+        },
+        {
+          "title": "Renouvelables rationalisées, fossiles en sortie",
+          "text": "Rationaliser les investissements dans les renouvelables, électrifier les usages et s'émanciper des énergies fossiles.",
+          "source": "Lettre aux Françaises et aux Français, 15 juillet 2026, p. 40 et 82",
+          "url": "https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"
+        },
+        {
+          "title": "Une écologie « populaire et planifiée »",
+          "text": "Rénovation massive des logements, transports collectifs dans les territoires qui en manquent et commande publique réellement durable.",
+          "source": "Lettre aux Françaises et aux Français, 15 juillet 2026, p. 43 et 82",
+          "url": "https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"
+        },
+        {
+          "title": "Une DATAR du climat",
+          "text": "Rattachée au Premier ministre, elle cartographierait les vulnérabilités de chaque région et ordonnerait l'effort public d'adaptation.",
+          "source": "Lettre aux Françaises et aux Français, 15 juillet 2026, p. 44 et 83",
+          "url": "https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"
+        }
+      ],
+      "reading": "Le 8 avril 2017, sous son gouvernement, un décret abrogeait l'autorisation d'exploiter la centrale de Fessenheim ; le Conseil d'État l'a annulé le 25 octobre 2018, EDF n'en ayant pas fait la demande. Il défend aujourd'hui une filière nucléaire « assumée », sans nombre de réacteurs ni calendrier pour le renouvellement du parc."
+    },
+    "europe": {
+      "measures": [
+        {
+          "title": "Fin de l'unanimité",
+          "text": "Décider à la majorité « ce qui peut l'être », l'unanimité étant devenue selon lui le levier de ceux qui veulent paralyser l'Union.",
+          "source": "Lettre aux Françaises et aux Français, 15 juillet 2026, p. 54 et 84",
+          "url": "https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"
+        },
+        {
+          "title": "Réforme budgétaire et industrie commune",
+          "text": "Réformer les règles budgétaires européennes, bâtir une politique industrielle commune, une concurrence « moins dogmatique » et une approche commerciale « moins naïve ».",
+          "source": "Lettre aux Françaises et aux Français, 15 juillet 2026, p. 53-54 et 84",
+          "url": "https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"
+        },
+        {
+          "title": "Réarmer, dans l'OTAN et en Europe",
+          "text": "Réarmer « à proportion de la menace », préférence aux productions nationales et européennes, rester dans l'OTAN « sans rien y abdiquer » et réfléchir, avec le Royaume-Uni, à l'apport de la dissuasion à la sécurité européenne.",
+          "source": "Lettre aux Françaises et aux Français, 15 juillet 2026, p. 52 et 84",
+          "url": "https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"
+        },
+        {
+          "title": "Une réserve citoyenne élargie",
+          "text": "Ouvrir une réserve citoyenne plus ambitieuse à davantage de Français.",
+          "source": "Lettre aux Françaises et aux Français, 15 juillet 2026, p. 52 et 84",
+          "url": "https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"
+        },
+        {
+          "title": "Réformer l'ONU",
+          "text": "Défendre l'ordre international fondé sur le droit, réformer le Conseil de sécurité et nouer un partenariat sans paternalisme avec les pays du Sud.",
+          "source": "Lettre aux Françaises et aux Français, 15 juillet 2026, p. 53 et 84",
+          "url": "https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"
+        }
+      ],
+      "reading": "Renoncer à l'unanimité, c'est accepter que la France puisse être mise en minorité, ce qu'il assume : « Y consentir, ce n'est pas diluer nos intérêts ». Évoquer l'apport de la dissuasion française à la sécurité du continent ouvre la question de son partage, que la lettre ne tranche pas. Le réarmement n'est assorti d'aucun objectif de dépense."
+    },
+    "justice": {
+      "measures": [
+        {
+          "title": "Aucune plainte d'enfant sans réponse",
+          "text": "Mobilisation pour que toute plainte pour violences faites à un enfant reçoive une réponse, avec le rappel de magistrats retraités volontaires pour reprendre les dossiers en souffrance.",
+          "source": "Lettre aux Françaises et aux Français, 15 juillet 2026, p. 17 et 78",
+          "url": "https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"
+        },
+        {
+          "title": "Contrôle des adultes au contact d'enfants",
+          "text": "Cadre national unifié pour la petite enfance, compétences vérifiées, inspection régulière des établissements et signalement national avec réponse obligatoire sous délai fixe.",
+          "source": "Lettre aux Françaises et aux Français, 15 juillet 2026, p. 16 et 78",
+          "url": "https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"
+        },
+        {
+          "title": "Moins de comparutions immédiates",
+          "text": "Sortir du « tout-comparution immédiate » et de « la prison par défaut », jugée « fabrique de récidives et d'islamisme carcéral ».",
+          "source": "Lettre aux Françaises et aux Français, 15 juillet 2026, p. 31 et 81",
+          "url": "https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"
+        },
+        {
+          "title": "Des moyens et des magistrats protégés",
+          "text": "Davantage de moyens, une indépendance reconnue, des magistrats protégés contre les intimidations et une justice civile rapprochée des citoyens.",
+          "source": "Lettre aux Françaises et aux Français, 15 juillet 2026, p. 31 et 81",
+          "url": "https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"
+        }
+      ],
+      "reading": "Il veut moins de prison « par défaut » sans annoncer de places nouvelles. Au 1er janvier 2017, sous son gouvernement, les maisons d'arrêt étaient occupées à 140 %, et son garde des Sceaux présentait le 23 février 2017 un plan de construction de cellules. Le rappel de magistrats retraités n'est ni chiffré ni daté."
+    },
+    "education": {
+      "measures": [
+        {
+          "title": "Des enseignants mieux payés",
+          "text": "Des professeurs « mieux formés, mieux payés, mieux considérés » ; aucune revalorisation n'est chiffrée.",
+          "source": "Lettre aux Françaises et aux Français, 15 juillet 2026, p. 45 et 83",
+          "url": "https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"
+        },
+        {
+          "title": "Savoirs fondamentaux et Humanités",
+          "text": "Retour aux Humanités, effort égal pour les sciences et les mathématiques, esprit critique et éthique des données dès le collège, philosophie dès la seconde.",
+          "source": "Lettre aux Françaises et aux Français, 15 juillet 2026, p. 44-46 et 83",
+          "url": "https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"
+        },
+        {
+          "title": "Un service public de l'IA éducative",
+          "text": "Former massivement les enseignants au numérique et créer un service public de l'intelligence artificielle éducative.",
+          "source": "Lettre aux Françaises et aux Français, 15 juillet 2026, p. 46 et 83",
+          "url": "https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"
+        },
+        {
+          "title": "Contre l'évitement scolaire",
+          "text": "Lutter contre la ségrégation scolaire et « l'évitement organisé » entre établissements publics et privés.",
+          "source": "Lettre aux Françaises et aux Français, 15 juillet 2026, p. 47 et 83",
+          "url": "https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"
+        },
+        {
+          "title": "Plan École-Climat-Solidarité",
+          "text": "Un engagement sur dix ans pour rénover les établissements scolaires, désimperméabiliser et planter les cours.",
+          "source": "Lettre aux Françaises et aux Français, 15 juillet 2026, p. 43-44 et 82-83",
+          "url": "https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"
+        },
+        {
+          "title": "Aides aux jeunes",
+          "text": "Au moins 2 000 € de plus par étudiant boursier en première et deuxième années ; avance jeunesse de 3 000 € pour les 18-24 ans sans diplôme ni emploi, sous conditions de ressources.",
+          "source": "Lettre aux Françaises et aux Français, 15 juillet 2026, p. 48 et 83",
+          "url": "https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"
+        }
+      ],
+      "reading": "L'aide aux boursiers et l'avance jeunesse sont les seuls engagements chiffrés en euros de la lettre, mais sans coût total ni nombre de bénéficiaires. Le plan École-Climat-Solidarité, qu'il présente comme les « grands travaux » de son quinquennat, n'a pas de budget."
+    },
+    "sante": {
+      "measures": [
+        {
+          "title": "Reconnaissance des soignants",
+          "text": "Restaurer le sens des métiers du soin et la reconnaissance de la Nation envers les soignants, dans tous les territoires.",
+          "source": "Lettre aux Françaises et aux Français, 15 juillet 2026, p. 19 et 78",
+          "url": "https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"
+        },
+        {
+          "title": "Santé mentale, grande cause nationale",
+          "text": "Faire de la santé mentale, en particulier des jeunes, une grande cause nationale, avec la formation des personnels de santé et de l'éducation.",
+          "source": "Lettre aux Françaises et aux Français, 15 juillet 2026, p. 19 et 78",
+          "url": "https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"
+        },
+        {
+          "title": "Grand âge et aidants",
+          "text": "Prendre en charge le grand âge, la dépendance et le soutien aux aidants familiaux, avec une soutenabilité financière garantie aux familles modestes.",
+          "source": "Lettre aux Françaises et aux Français, 15 juillet 2026, p. 19 et 79",
+          "url": "https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"
+        }
+      ],
+      "reading": "Aucun poste, aucun budget, aucune mesure sur l'accès aux médecins : la santé tient en intentions. Le chantier du grand âge est reconnu « considérable » sans que son financement soit esquissé."
+    }
+  },
+  "stances": [
+    {
+      "theme": "retraites",
+      "label": "Pas de recul de l'âge légal",
+      "tone": "modere"
+    },
+    {
+      "theme": "fiscalite",
+      "label": "Taxer les grandes fortunes",
+      "tone": "fort"
+    },
+    {
+      "theme": "energie",
+      "label": "Nucléaire assumé",
+      "tone": "fort"
+    },
+    {
+      "theme": "europe",
+      "label": "Fin de l'unanimité",
+      "tone": "fort"
+    },
+    {
+      "theme": "immigration",
+      "label": "Principes, sans mesure",
+      "tone": "flou"
+    },
+    {
+      "theme": "securite",
+      "label": "Proximité et prévention",
+      "tone": "modere"
+    }
+  ],
+  "tag": "Bernard Cazeneuve",
+  "sources": [
+    {
+      "label": "Lettre aux Françaises et aux Français, 15 juillet 2026 (PDF)",
+      "url": "https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"
+    },
+    {
+      "label": "La Convention, page de la lettre",
+      "url": "https://www.la-convention.fr/lettre"
+    },
+    {
+      "label": "LCP, « je présente ma candidature », 16 juillet 2026",
+      "url": "https://lcp.fr/actualites/presidentielle-2027-pret-a-se-lancer-dans-la-course-a-l-elysee-bernard-cazeneuve-decline"
+    },
+    {
+      "label": "franceinfo, la lettre aux Français, 16 juillet 2026",
+      "url": "https://www.franceinfo.fr/elections/presidentielle/si-je-peux-etre-utile-je-le-serai-bernard-cazeneuve-s-adresse-aux-francais-mais-maintient-le-suspense-sur-une-candidature-a-la-presidentielle-2027_8110241.html"
+    },
+    {
+      "label": "Public Sénat, 17 juillet 2026",
+      "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-la-candidature-de-bernard-cazeneuve-traduit-la-difficulte-de-notre-personnel-politique-a-se-renouveler-selon-bruno-cautres"
+    },
+    {
+      "label": "LCP, « mon objectif, c'est de devenir président », 30 juillet 2026",
+      "url": "https://lcp.fr/actualites/presidentielle-2027-l-objectif-de-bernard-cazeneuve-est-de-devenir-president-de-la"
+    },
+    {
+      "label": "franceinfo, France Inter, 19 mai 2026",
+      "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-2027-ma-determination-a-etre-dans-le-debat-est-totale-affirme-l-ancien-premier-ministre-bernard-cazeneuve_8013683.html"
+    },
+    {
+      "label": "Public Sénat, réforme Touraine (2014)",
+      "url": "https://www.publicsenat.fr/actualites/politique/retraites-ce-qu-il-faut-savoir-de-la-reforme-touraine-qui-modifie-la-duree-de"
+    },
+    {
+      "label": "INRS, facteurs de pénibilité exclus au 1er octobre 2017",
+      "url": "https://www.inrs.fr/demarche/penibilite/tracabilite-des-expositions-aux-facteurs-de-penibilite.html"
+    },
+    {
+      "label": "Sénat, rapport d'information n° 660 (2016-2017), Roger Karoutchi",
+      "url": "https://www.senat.fr/rap/r16-660/r16-6603.html"
+    },
+    {
+      "label": "Banque des Territoires (AFP), annulation du décret Fessenheim, 25 octobre 2018",
+      "url": "https://www.banquedesterritoires.fr/annulation-du-decret-sur-la-fermeture-de-la-centrale-nucleaire-de-fessenheim"
+    },
+    {
+      "label": "Conseil d'État, décision n° 410109 du 25 octobre 2018",
+      "url": "https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2018-10-25/410109"
+    },
+    {
+      "label": "Ministère de la Justice, plan encellulement individuel, 23 février 2017",
+      "url": "https://www.justice.gouv.fr/actualites/espace-presse/presentation-du-plan-encellulement-individuel"
+    }
+  ],
+  "updatedAt": "2026-12-11"
+}
