@@ -1,5 +1,7 @@
 import { articlePublicUrl } from "@/lib/article-url";
 import { ARTICLE_CATEGORIES, CATEGORY_META, categoryLabel, categoryPath } from "@/lib/categories";
+import { candidatePath, ELECTION, themePath } from "@/lib/presidentielle/election";
+import { comparableThemes, FICHES } from "@/lib/presidentielle/roster";
 import { prisma, withDbTimeout } from "@/lib/prisma";
 import { ABOUT_PATH, CHARTER_PATH, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/seo";
 
@@ -41,6 +43,16 @@ export async function GET() {
     "",
     ...ARTICLE_CATEGORIES.map(
       (c) => `- [${CATEGORY_META[c].label}](${SITE_URL}${categoryPath(c)}): ${oneLine(CATEGORY_META[c].description)}`,
+    ),
+    "",
+    "## Présidentielle 2027",
+    "",
+    `- [Les candidats et leurs programmes](${SITE_URL}${ELECTION.path}): liste des candidats, dates clés, comparatifs par thème.`,
+    ...Object.values(FICHES).map(
+      (f) => `- [${f.name} : son programme](${SITE_URL}${candidatePath(f.slug)}): ${oneLine(f.standfirst)}`,
+    ),
+    ...comparableThemes().map(
+      (t) => `- [${t.label} : ce que proposent les candidats](${SITE_URL}${themePath(t.key)})`,
     ),
     "",
     "## Derniers articles",

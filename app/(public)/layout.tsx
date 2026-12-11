@@ -1,5 +1,6 @@
 import { AdSlot, adsEnabled } from "@/components/AdSlot";
 import { AudienceBeacon } from "@/components/AudienceBeacon";
+import { ElectionBand } from "@/components/presidentielle/ElectionBand";
 import { BackToTop } from "@/components/BackToTop";
 import { ConsentBanner } from "@/components/ConsentBanner";
 import { Header } from "@/components/Header";
@@ -28,6 +29,7 @@ export default function PublicLayout({
           <NavigationProgress />
         </Suspense>
         <Header />
+        <ElectionBand />
         <div
           className={`mx-auto grid w-full max-w-[1680px] flex-1 grid-cols-1 gap-0 xl:px-4 ${
             showAds

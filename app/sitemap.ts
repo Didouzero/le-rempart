@@ -8,6 +8,8 @@ import {
 import { prisma, withDbTimeout } from "@/lib/prisma";
 import { dossierPath } from "@/lib/seo";
 import { prismaTagSitemapRows } from "@/lib/tags";
+import { candidatePath, ELECTION, themePath } from "@/lib/presidentielle/election";
+import { comparableThemes, FICHES } from "@/lib/presidentielle/roster";
 
 /** Rafraîchit le sitemap au plus toutes les heures. */
 export const revalidate = 3600;
@@ -128,5 +130,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     console.error("sitemap: failed to load tags", err);
   }
 
-  return [...staticPages, ...articleEntries, ...dossierEntries, ...tagEntries];
+  // Espace présidentielle : accueil, fiches des candidats, comparatifs qui ont de quoi comparer.
+  const ficheDates = Object.values(FICHES).map((f) => new Date(`${f.updatedAt}T12:00:00Z`));
+  const latestFiche = ficheDates.length ? new Date(Math.max(...ficheDates.map((d) => d.getTime()))) : undefined;
+  const electionEntries: MetadataRoute.Sitemap = [
+    { url: `${base}${ELECTION.path}`, lastModified: latestFiche, changeFrequency: "daily", priority: 0.8 },
+    ...Object.values(FICHES).map((f) => ({
+      url: `${base}${candidatePath(f.slug)}`,
+      lastModified: new Date(`${f.updatedAt}T12:00:00Z`),
+      changeFrequency: "weekly" as const,
+      priority: 0.7,
+    })),
+    ...comparableThemes().map((t) => ({
+      url: `${base}${themePath(t.key)}`,
+      lastModified: latestFiche,
+      changeFrequency: "weekly" as const,
+      priority: 0.6,
+    })),
+  ];
+
+  return [...staticPages, ...electionEntries, ...articleEntries, ...dossierEntries, ...tagEntries];
 }

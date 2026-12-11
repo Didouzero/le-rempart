@@ -1,0 +1,268 @@
+{
+  "slug": "eric-zemmour",
+  "name": "Éric Zemmour",
+  "party": "Reconquête",
+  "family": "droite nationale",
+  "birthDate": "1958-08-31",
+  "currentRole": "Président de Reconquête",
+  "status": "déclaré",
+  "declaredOn": "2026-11-10",
+  "declaredSource": {
+    "label": "Sud Radio",
+    "url": "https://www.sudradio.fr/societe/eric-zemmour-annonce-sa-candidature-a-la-presidentielle-pour-conserver-une-france-francaise"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/%C3%89ric_zemmour_2023.jpg/1280px-%C3%89ric_zemmour_2023.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:%C3%89ric_zemmour_2023.jpg",
+    "credit": "ManoSolo13241324 / Wikimedia Commons, CC BY-SA 4.0"
+  },
+  "standfirst": "Deuxième candidature après 7,07 % en 2022 : deux millions d'immigrés en moins en cinq ans, 280 milliards d'euros de dépenses publiques en moins et la retraite à 65 ans, avec une part de capitalisation.",
+  "brief": [
+    "**Deux millions d'immigrés en moins** à la fin du quinquennat, avec un référendum sur la politique migratoire.",
+    "**280 milliards d'euros de dépenses publiques en moins**, moitié pour baisser les impôts, moitié pour réduire le déficit.",
+    "**Suppression de la CSG sur les revenus du travail**, soit selon lui 10 % de revenu net en plus pour les actifs.",
+    "**100 000 places de prison** en préfabriqué et 40 000 gardiens recrutés, avec le retour des peines planchers."
+  ],
+  "themes": {
+    "immigration": {
+      "measures": [
+        {
+          "title": "Deux millions d'immigrés en moins",
+          "text": "Objectif d'une baisse de deux millions du nombre d'immigrés à la fin du quinquennat, au nom d'une « immigration négative » où les départs dépassent les arrivées.",
+          "source": "TF1, 10 novembre 2026 (Euronews)",
+          "url": "https://fr.euronews.com/2026/11/10/eric-zemmour-annonce-sa-candidature-a-la-presidentielle"
+        },
+        {
+          "title": "Expulsion des détenus étrangers",
+          "text": "Expulser les délinquants étrangers actuellement incarcérés.",
+          "source": "TF1, 10 novembre 2026 (Sud Radio)",
+          "url": "https://www.sudradio.fr/societe/eric-zemmour-annonce-sa-candidature-a-la-presidentielle-pour-conserver-une-france-francaise"
+        },
+        {
+          "title": "Expulsion des chômeurs étrangers",
+          "text": "Éloigner les étrangers au chômage depuis plus de six mois, y compris ceux en situation régulière.",
+          "source": "TF1, 10 novembre 2026 (Euronews)",
+          "url": "https://fr.euronews.com/2026/11/10/eric-zemmour-annonce-sa-candidature-a-la-presidentielle"
+        },
+        {
+          "title": "Référendum migratoire",
+          "text": "Soumettre la politique migratoire à un référendum, parce que « ce n'est pas à un juge » de gouverner à la place du peuple.",
+          "source": "TF1, 10 novembre 2026 (Sud Radio)",
+          "url": "https://www.sudradio.fr/societe/eric-zemmour-annonce-sa-candidature-a-la-presidentielle-pour-conserver-une-france-francaise"
+        },
+        {
+          "title": "Priorité aux Français",
+          "text": "Réserver en priorité aux Français certaines prestations sociales, renforcer les expulsions et réduire fortement les flux.",
+          "source": "Meeting de Toulon, 21 novembre 2026 (Var Actu)",
+          "url": "https://www.varactu.fr/eric-zemmour-a-toulon-les-annonces-a-retenir-de-son-premier-meeting-pour-2027/"
+        }
+      ],
+      "reading": "Le durcissement est daté : le 17 septembre sur BFMTV, il parlait d'un départ des étrangers en situation régulière après « plus de six mois à un an » de chômage (AFP, Les Nouvelles calédoniennes) ; le 10 novembre sur TF1, le seuil est fixé à six mois (Euronews). L'objectif de deux millions est chiffré, la voie juridique beaucoup moins : interrogé sur la légalité, il renvoie à une loi nouvelle et à un référendum (PolitiqueMatin, 10 novembre). En 2022, son programme prévoyait déjà la suppression du droit du sol, de l'AME et des aides sociales aux étrangers extra-européens (Public Sénat, 23 mars 2022)."
+    },
+    "economie": {
+      "measures": [
+        {
+          "title": "280 milliards de dépenses en moins",
+          "text": "Baisse des dépenses publiques de 280 milliards d'euros, la moitié servant à baisser les impôts, l'autre moitié à réduire le déficit ; 140 milliards restent à détailler.",
+          "source": "CNews-Europe 1, 26 novembre 2026 (PolitiqueMatin)",
+          "url": "https://www.politiquematin.fr/eric-zemmour-cnews-europe-1-retraite-65-ans-26-novembre-2026"
+        },
+        {
+          "title": "800 000 emplois publics non renouvelés",
+          "text": "Ne pas remplacer 800 000 emplois publics, sans licenciement, en sanctuarisant 2,2 millions de postes (enseignants, militaires, policiers, soignants).",
+          "source": "franceinfo, 12 novembre 2026",
+          "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-eric-zemmour-souhaite-supprimer-800-000-postes-dans-la-fonction-publique_8279303.html"
+        },
+        {
+          "title": "Assurance chômage",
+          "text": "Réforme de l'assurance chômage, dont il attend 30 milliards d'euros d'économies.",
+          "source": "CNews-Europe 1, 26 novembre 2026 (PolitiqueMatin)",
+          "url": "https://www.politiquematin.fr/eric-zemmour-cnews-europe-1-retraite-65-ans-26-novembre-2026"
+        },
+        {
+          "title": "RSA limité dans le temps",
+          "text": "Limiter la durée pendant laquelle on peut percevoir le RSA ; aucune durée n'a été précisée.",
+          "source": "Meeting de Toulon, 21 novembre 2026 (Var Actu)",
+          "url": "https://www.varactu.fr/eric-zemmour-a-toulon-les-annonces-a-retenir-de-son-premier-meeting-pour-2027/"
+        }
+      ],
+      "reading": "Changement d'échelle : en 2022, son programme prévoyait environ 65 milliards d'euros d'économies pour 60 milliards de dépenses nouvelles par an (Public Sénat, 23 mars 2022) ; il annonce désormais 280 milliards, dans la ligne de réduction des dépenses portée par Sarah Knafo (Sud Radio, 10 novembre). Le 26 novembre, la moitié de cette somme, 140 milliards, restait à détailler (PolitiqueMatin). Les 800 000 postes non remplacés en constituent la pièce la plus précise."
+    },
+    "fiscalite": {
+      "measures": [
+        {
+          "title": "Fin de la CSG sur le travail",
+          "text": "Supprimer la CSG sur les revenus du travail, ce qui augmenterait selon lui de 10 % le revenu net des actifs.",
+          "source": "Meeting de Toulon, 21 novembre 2026 (Var Actu)",
+          "url": "https://www.varactu.fr/eric-zemmour-a-toulon-les-annonces-a-retenir-de-son-premier-meeting-pour-2027/"
+        },
+        {
+          "title": "Fin des droits de succession",
+          "text": "Supprimer les droits de succession.",
+          "source": "Meeting de Toulon, 21 novembre 2026 (Var Actu)",
+          "url": "https://www.varactu.fr/eric-zemmour-a-toulon-les-annonces-a-retenir-de-son-premier-meeting-pour-2027/"
+        },
+        {
+          "title": "Baisse des impôts des entreprises",
+          "text": "Alléger la fiscalité des entreprises, sans montant annoncé.",
+          "source": "Meeting de Toulon, 21 novembre 2026 (Var Actu)",
+          "url": "https://www.varactu.fr/eric-zemmour-a-toulon-les-annonces-a-retenir-de-son-premier-meeting-pour-2027/"
+        }
+      ],
+      "reading": "En 2022, il proposait une baisse de la CSG réservée aux travailleurs modestes, l'équivalent d'un treizième mois (Public Sénat, 23 mars 2022) ; il propose désormais de la supprimer sur tous les revenus du travail. Le coût de cette suppression n'a pas été chiffré par le candidat ; selon lui, ces baisses d'impôts sont financées par la moitié des 280 milliards d'économies (PolitiqueMatin, 26 novembre)."
+    },
+    "retraites": {
+      "measures": [
+        {
+          "title": "Départ à 65 ans",
+          "text": "Âge de départ porté d'abord à 64 ans puis à 65 ans, avec 2032 comme échéance indicative, puis indexé sur l'espérance de vie.",
+          "source": "CNews-Europe 1, 26 novembre 2026 (PolitiqueMatin)",
+          "url": "https://www.politiquematin.fr/eric-zemmour-cnews-europe-1-retraite-65-ans-26-novembre-2026"
+        },
+        {
+          "title": "Bascule vers la capitalisation",
+          "text": "Les personnes nées avant 1980 restent dans la répartition ; pour les suivantes, les cotisations de répartition baissent progressivement au profit d'une épargne retraite individuelle.",
+          "source": "CNews-Europe 1, 26 novembre 2026 (PolitiqueMatin)",
+          "url": "https://www.politiquematin.fr/eric-zemmour-cnews-europe-1-retraite-65-ans-26-novembre-2026"
+        }
+      ],
+      "reading": "Revirement net : son programme de 2022 s'arrêtait à 64 ans (Public Sénat, 23 mars 2022) ; il vise désormais 65 ans et une part de capitalisation. Le financement de la transition, par des baisses de dépenses et une hausse du taux d'emploi, n'est pas chiffré : il renvoie au programme à venir, et Agnès Verdier-Molinié (iFRAP) l'a contesté face à lui le 26 novembre (PolitiqueMatin)."
+    },
+    "justice": {
+      "measures": [
+        {
+          "title": "100 000 places de prison",
+          "text": "Construire 100 000 places de prison en préfabriqué et recruter 40 000 gardiens.",
+          "source": "franceinfo, 12 novembre 2026",
+          "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-eric-zemmour-souhaite-supprimer-800-000-postes-dans-la-fonction-publique_8279303.html"
+        },
+        {
+          "title": "Peines planchers",
+          "text": "Instaurer des peines planchers.",
+          "source": "franceinfo, 12 novembre 2026",
+          "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-eric-zemmour-souhaite-supprimer-800-000-postes-dans-la-fonction-publique_8279303.html"
+        },
+        {
+          "title": "Fin des aménagements de peine",
+          "text": "Supprimer les aménagements accordés par le juge d'application des peines et remplacer la confusion des peines par leur cumul.",
+          "source": "franceinfo, 12 novembre 2026",
+          "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-eric-zemmour-souhaite-supprimer-800-000-postes-dans-la-fonction-publique_8279303.html"
+        },
+        {
+          "title": "Responsabilité des magistrats",
+          "text": "Rendre les magistrats « responsables de leurs actes ».",
+          "source": "franceinfo, 12 novembre 2026",
+          "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-eric-zemmour-souhaite-supprimer-800-000-postes-dans-la-fonction-publique_8279303.html"
+        }
+      ],
+      "reading": "Le volet pénal est cohérent avec le volet migratoire : il estime que les étrangers représentent 25 % des détenus et veut tous les expulser (AFP, Les Nouvelles calédoniennes, 18 septembre), ce qui libérerait des places en plus des 100 000 promises. Ni le coût des 100 000 places ni celui des 40 000 gardiens n'a été annoncé, alors que ces recrutements s'ajoutent aux 2,2 millions d'emplois publics qu'il dit sanctuariser (franceinfo, 12 novembre)."
+    },
+    "sante": {
+      "measures": [
+        {
+          "title": "Rappel des médecins retraités",
+          "text": "Solliciter les 100 000 médecins retraités et exonérer d'impôt sur le revenu ce qu'ils gagnent en reprenant une activité.",
+          "source": "franceinfo, 12 novembre 2026",
+          "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-eric-zemmour-souhaite-supprimer-800-000-postes-dans-la-fonction-publique_8279303.html"
+        },
+        {
+          "title": "Fin du numerus clausus",
+          "text": "Supprimer le numerus clausus dans les facultés de médecine.",
+          "source": "franceinfo, 12 novembre 2026",
+          "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-eric-zemmour-souhaite-supprimer-800-000-postes-dans-la-fonction-publique_8279303.html"
+        },
+        {
+          "title": "Pharmaciens et infirmiers",
+          "text": "Permettre aux pharmaciens et aux infirmiers de traiter les petites affections, sur le modèle anglais.",
+          "source": "franceinfo, 12 novembre 2026",
+          "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-eric-zemmour-souhaite-supprimer-800-000-postes-dans-la-fonction-publique_8279303.html"
+        }
+      ],
+      "reading": "Des mesures d'offre de soins plutôt que de dépense nouvelle, cohérentes avec son plan d'économies : médecins et soignants font partie des 2,2 millions d'emplois qu'il exclut des 800 000 non-remplacements (franceinfo, 12 novembre). Aucun coût n'a été donné pour l'exonération fiscale des médecins retraités. Le numerus clausus, lui, a déjà été remplacé par un « numerus apertus » fixé avec les universités, par la loi santé du 24 juillet 2019."
+    }
+  },
+  "stances": [
+    {
+      "theme": "immigration",
+      "label": "Très ferme",
+      "tone": "fort"
+    },
+    {
+      "theme": "economie",
+      "label": "Coupes massives",
+      "tone": "fort"
+    },
+    {
+      "theme": "fiscalite",
+      "label": "Baisses ciblées sur le travail",
+      "tone": "fort"
+    },
+    {
+      "theme": "retraites",
+      "label": "65 ans et capitalisation",
+      "tone": "fort"
+    },
+    {
+      "theme": "justice",
+      "label": "Répression accrue",
+      "tone": "fort"
+    },
+    {
+      "theme": "sante",
+      "label": "Mesures d'appoint",
+      "tone": "modere"
+    }
+  ],
+  "tag": "Éric Zemmour",
+  "sources": [
+    {
+      "label": "Euronews, 10 novembre 2026",
+      "url": "https://fr.euronews.com/2026/11/10/eric-zemmour-annonce-sa-candidature-a-la-presidentielle"
+    },
+    {
+      "label": "Sud Radio, 10 novembre 2026",
+      "url": "https://www.sudradio.fr/societe/eric-zemmour-annonce-sa-candidature-a-la-presidentielle-pour-conserver-une-france-francaise"
+    },
+    {
+      "label": "PolitiqueMatin, 10 novembre 2026",
+      "url": "https://www.politiquematin.fr/zemmour-presidentielle-2027-confirme-candidature-tf1-programme-101126-2055"
+    },
+    {
+      "label": "Al Jazeera, 10 novembre 2026",
+      "url": "https://aljazeera.com/news/2026/11/10/french-far-right-author-zemmour-launches-second-presidential-bid"
+    },
+    {
+      "label": "franceinfo, 12 novembre 2026",
+      "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-eric-zemmour-souhaite-supprimer-800-000-postes-dans-la-fonction-publique_8279303.html"
+    },
+    {
+      "label": "Var Actu, meeting de Toulon, 22 novembre 2026",
+      "url": "https://www.varactu.fr/eric-zemmour-a-toulon-les-annonces-a-retenir-de-son-premier-meeting-pour-2027/"
+    },
+    {
+      "label": "La Gazette France (AFP), 22 novembre 2026",
+      "url": "https://www.lagazettefrance.fr/article/zemmour-se-pose-en-candidat-de-la-liberte-de-parler-face-au-totalitarisme-d-atmosphere"
+    },
+    {
+      "label": "PolitiqueMatin, 26 novembre 2026",
+      "url": "https://www.politiquematin.fr/eric-zemmour-cnews-europe-1-retraite-65-ans-26-novembre-2026"
+    },
+    {
+      "label": "PolitiqueMatin, 7 décembre 2026",
+      "url": "https://www.politiquematin.fr/eric-zemmour-lcp-public-senat-acces-elysee-influenceurs-7-decembre-2026"
+    },
+    {
+      "label": "Les Nouvelles calédoniennes (AFP), 18 septembre 2026",
+      "url": "https://www.lnc.nc/article/presidentielle-eric-zemmour-confirme-qu-il-sera-candidat-et-durcit-encore-son-discours-sur-l-immigration"
+    },
+    {
+      "label": "LCP, 17 septembre 2026",
+      "url": "https://lcp.fr/actualites/presidentielle-2027-eric-zemmour-officialise-sa-candidature-441871"
+    },
+    {
+      "label": "Public Sénat, programme 2022, 23 mars 2022",
+      "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2022-eric-zemmour-detaille-son-programme-et-assume-le-terme"
+    }
+  ],
+  "updatedAt": "2026-12-11"
+}
