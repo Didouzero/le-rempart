@@ -18,7 +18,7 @@ import { formatPublishedAtTime } from "@/lib/format-published-at";
 import { mostReadPublicIds } from "@/lib/article-views";
 import { prisma, withDbTimeout } from "@/lib/prisma";
 import { websiteJsonLd } from "@/lib/seo";
-import { relatedByTags, tagPath, trendingTags } from "@/lib/tags";
+import { tagPath, trendingTags } from "@/lib/tags";
 
 const select = {
   id: true,
@@ -45,9 +45,7 @@ type Item = {
 // les deux colonnes de l'accueil gardent la même hauteur, sans trou sous la une.
 const SECONDARY_COUNT = 6;
 const LIVE_COUNT = 6;
-/** Titres ajoutés à « En continu » quand la une a son bloc « Sur le même sujet ». */
-const LIVE_EXTRA_WITH_RELATED = 1;
-const LATEST_COUNT = 1 + SECONDARY_COUNT + LIVE_COUNT + LIVE_EXTRA_WITH_RELATED;
+const LATEST_COUNT = 1 + SECONDARY_COUNT + LIVE_COUNT;
 // Un article en avant et quatre à côté : la colonne de droite descend aussi bas que la gauche.
 const PER_CATEGORY = 5;
 
@@ -106,9 +104,7 @@ function Media({ item, sizes, priority = false, ratio = "aspect-[16/9]" }: { ite
   );
 }
 
-type Related = { id: string; publicId: number; title: string };
-
-function Lead({ item, related = [] }: { item: Item; related?: Related[] }) {
+function Lead({ item }: { item: Item }) {
   return (
     <article className="group">
       <Media item={item} sizes="(min-width: 1024px) 46rem, 100vw" priority />
@@ -125,23 +121,6 @@ function Lead({ item, related = [] }: { item: Item; related?: Related[] }) {
         </Link>
       </h2>
       <p className="mt-3 max-w-3xl text-[1.05rem] leading-relaxed text-muted">{item.excerpt}</p>
-      {related.length ? (
-        <div className="mt-5 border-l-[3px] border-accent pl-4">
-          <p className="font-display text-[0.75rem] tracking-[0.16em] text-gold">Sur le même sujet</p>
-          <ul className="mt-1.5 space-y-1.5">
-            {related.map((r) => (
-              <li key={r.id}>
-                <Link
-                  href={articlePublicPath(r.publicId)}
-                  className="font-headline text-[1rem] leading-[1.3] text-ink no-underline hover:text-gold hover:underline"
-                >
-                  {r.title}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
     </article>
   );
 }
@@ -333,13 +312,8 @@ export async function FrontPage() {
   // Les blocs rubriques ne reprennent rien de ce qui est déjà en haut de page.
   const shown = new Set(latest.map((a) => a.id));
 
-  // Sujets du moment et articles liés à la une : une panne n'empêche pas l'accueil.
-  const [trending, leadRelated] = await Promise.all([
-    withDbTimeout(trendingTags(7, 10)).catch(() => []),
-    lead
-      ? withDbTimeout(relatedByTags(lead.id, latest.slice(1).map((a) => a.id), 3)).catch(() => [])
-      : Promise.resolve([]),
-  ]);
+  // Sujets du moment : une panne n'empêche pas l'accueil.
+  const trending = await withDbTimeout(trendingTags(7, 10)).catch(() => []);
 
   // « Les plus lus » : 48 dernières heures. Une panne du compteur ne casse pas l'accueil.
   let mostRead: Item[] = [];
@@ -391,7 +365,7 @@ export async function FrontPage() {
       ) : (
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-12">
           <div className="min-w-0">
-            <Lead item={lead} related={leadRelated} />
+            <Lead item={lead} />
             {secondary.length ? (
               <div className="mt-8 grid gap-x-6 gap-y-8 border-t border-rule pt-7 sm:grid-cols-3">
                 {secondary.map((item) => (
@@ -401,10 +375,7 @@ export async function FrontPage() {
             ) : null}
           </div>
           <LiveColumn
-            items={latest.slice(
-              1 + SECONDARY_COUNT,
-              1 + SECONDARY_COUNT + LIVE_COUNT + (leadRelated.length >= 2 ? LIVE_EXTRA_WITH_RELATED : 0),
-            )}
+            items={latest.slice(1 + SECONDARY_COUNT, 1 + SECONDARY_COUNT + LIVE_COUNT)}
             mostRead={mostRead}
           />
         </div>
