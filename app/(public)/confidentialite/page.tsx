@@ -118,6 +118,14 @@ export default function ConfidentialitePage() {
         fréquentation.
       </p>
       <p>
+        Le Site tient aussi son propre compteur de fréquentation, sans cookie
+        et sans aucune donnée personnelle : il ne conserve que des totaux par
+        jour (pages vues, lectures par article, provenance générale des visites
+        telle que « moteur de recherche » ou « réseau social »). Aucune adresse
+        IP, aucun identifiant ni aucun parcours individuel n&apos;est
+        enregistré.
+      </p>
+      <p>
         Les publicités et contenus sponsorisés de MGID s&apos;affichent pour
         tous les visiteurs, quel que soit leur choix dans le bandeau, et MGID
         peut déposer ses propres cookies. Seuls les abonnés Rempart+ connectés

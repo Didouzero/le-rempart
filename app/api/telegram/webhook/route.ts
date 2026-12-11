@@ -38,6 +38,7 @@ import {
   KIMI_RETIRED_MESSAGE,
 } from "@/lib/moonshot";
 import { publishReadyInvestigation } from "@/lib/investigation";
+import { audienceSummary, lastDays } from "@/lib/audience";
 import { prisma } from "@/lib/prisma";
 import { absoluteUrl, dossierPath } from "@/lib/seo";
 import {
@@ -153,6 +154,46 @@ const SUBJECT_QUESTION = [
   "/cancel pour annuler.",
 ].join("\n");
 
+
+/** Rapport du compteur d'audience interne (sans cookie), pour /audience. */
+async function audienceReport(): Promise<string> {
+  const fmt = (n: number) => n.toLocaleString("fr-FR");
+  const [today, yesterday, week] = await Promise.all([
+    audienceSummary(lastDays(1, 0)),
+    audienceSummary(lastDays(1, 1)),
+    audienceSummary(lastDays(7, 1), 10),
+  ]);
+  if (week.pageViews + today.pageViews === 0) {
+    return "Compteur d’audience : pas encore de données (il compte depuis sa mise en ligne).";
+  }
+  const titles = new Map(
+    (
+      await prisma.article.findMany({
+        where: { publicId: { in: week.topArticles.map((a) => a.publicId) } },
+        select: { publicId: true, title: true },
+      })
+    ).map((a) => [a.publicId, a.title]),
+  );
+  const short = (t: string) => (t.length > 70 ? `${t.slice(0, 69)}…` : t);
+  return [
+    "📊 Audience du site (compteur interne, sans cookie)",
+    "",
+    `Aujourd’hui : ${fmt(today.visits)} visites, ${fmt(today.pageViews)} pages vues`,
+    `Hier : ${fmt(yesterday.visits)} visites, ${fmt(yesterday.pageViews)} pages vues`,
+    `7 derniers jours (hors aujourd’hui) : ${fmt(week.visits)} visites, ${fmt(week.pageViews)} pages vues`,
+    "",
+    "Provenance des visites sur 7 jours :",
+    ...week.bySource.map(
+      (s) => `• ${s.label} : ${fmt(s.visits)} (${Math.round((100 * s.visits) / Math.max(1, week.visits))} %)`,
+    ),
+    "",
+    "Articles les plus lus sur 7 jours :",
+    ...week.topArticles.map(
+      (a, i) => `${i + 1}. #${a.publicId} ${short(titles.get(a.publicId) ?? "")} — ${fmt(a.reads)}`,
+    ),
+  ].join("\n");
+}
+
 function commandsHelpText(): string {
   return [
     "📘 COMMANDES LE REMPART",
@@ -191,6 +232,7 @@ function commandsHelpText(): string {
     "/fb_retry — republier le dernier article sur Facebook (dans les 24 h)",
     "/fb_retry 69 — republier l’article #69 sur Facebook",
     "/repost 69 — republier l’article #69 sur Facebook et X avec une nouvelle créative, puis le flash collé tel quel",
+    "/audience — lecteurs du site (aujourd’hui, hier, 7 jours) et provenance",
     "/id — afficher ton user id Telegram",
     "/help ou /commandes — cette liste",
     "",
@@ -610,6 +652,15 @@ async function processUpdate(update: TelegramUpdate): Promise<void> {
 
     if (cmd === "/help" || cmd === "/commandes" || cmd === "/cmds") {
       await telegramSendMessage(chatId, commandsHelpText());
+      return;
+    }
+
+    if (cmd === "/audience" || cmd === "/stats") {
+      if (!isTelegramUserAllowed(userId)) {
+        await telegramSendMessage(chatId, `Accès non autorisé.\nTon id : ${userId}`);
+        return;
+      }
+      await telegramSendMessage(chatId, await audienceReport());
       return;
     }
 

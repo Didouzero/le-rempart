@@ -3,6 +3,7 @@
  * une ligne AppSetting par article et par jour (clé views:AAAA-MM-JJ:numéro).
  * Aucune donnée personnelle : seul un total par article est gardé, 8 jours au plus.
  */
+import { recordArticleRead } from "@/lib/audience";
 import { prisma } from "@/lib/prisma";
 
 const PREFIX = "views:";
@@ -19,6 +20,8 @@ export async function recordArticleView(publicId: number): Promise<void> {
     INSERT INTO "AppSetting" (key, value, "updatedAt") VALUES (${key}, '1', NOW())
     ON CONFLICT (key) DO UPDATE
     SET value = (COALESCE(NULLIF("AppSetting".value, ''), '0')::int + 1)::text, "updatedAt" = NOW()`;
+  // Historique long (mesure d'audience), à côté du compteur court des « plus lus ».
+  await recordArticleRead(publicId);
   // Ménage occasionnel des jours trop anciens.
   if (Math.random() < 0.02) {
     const cutoff = new Date(Date.now() - KEEP_DAYS * 86_400_000);

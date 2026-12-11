@@ -1,4 +1,5 @@
 import { AdSlot, adsEnabled } from "@/components/AdSlot";
+import { AudienceBeacon } from "@/components/AudienceBeacon";
 import { BackToTop } from "@/components/BackToTop";
 import { ConsentBanner } from "@/components/ConsentBanner";
 import { Header } from "@/components/Header";
@@ -21,6 +22,7 @@ export default function PublicLayout({
     <PlusProvider>
       <div className="site-shell flex min-h-screen flex-col">
         <JsonLd data={organizationJsonLd()} />
+        <AudienceBeacon />
         {/* useSearchParams exige une limite Suspense pour ne pas rendre la page dynamique. */}
         <Suspense fallback={null}>
           <NavigationProgress />
