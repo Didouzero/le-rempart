@@ -156,7 +156,7 @@ export default async function ElectionPage() {
               const count = Object.values(FICHES).filter((f) => f.themes[t.key]?.measures?.length).length;
               return (
                 <li key={t.key}>
-                  <Link href={themePath(t.key)} className="pres-theme-tile flex items-center gap-3 sm:block">
+                  <Link href={themePath(t.key)} className="pres-theme-tile flex items-center gap-3 sm:flex-col sm:justify-center sm:gap-0 sm:text-center">
                     <ThemeIcon theme={t.key} size={46} />
                     <span>
                       <span className="block font-headline text-[1.05rem] font-bold sm:mt-3 sm:text-[1.1rem]">{t.label}</span>
