@@ -1,0 +1,295 @@
+{
+  "slug": "marine-le-pen",
+  "name": "Marine Le Pen",
+  "party": "Rassemblement national",
+  "family": "droite nationale",
+  "birthDate": "1968-08-05",
+  "currentRole": "Députée du Pas-de-Calais",
+  "status": "déclaré",
+  "declaredOn": "2026-07-07",
+  "declaredSource": {
+    "label": "RTS",
+    "url": "https://www.rts.ch/info/monde/2026/article/marine-le-pen-sera-candidate-a-la-presidentielle-de-2027-29297057.html"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Marine_Le_Pen_2025_%28cropped%29.jpg/1280px-Marine_Le_Pen_2025_%28cropped%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Marine_Le_Pen_2025_(cropped).jpg",
+    "credit": "Vox España / Wikimedia Commons, CC0 1.0"
+  },
+  "standfirst": "Dans l'attente de la Cour de cassation sur son éligibilité, elle fait campagne sur un référendum sur l'immigration, le retour de la retraite entre 60 et 62 ans et 140 milliards d'euros d'économies.",
+  "brief": [
+    "**Référendum sur l'immigration** fondé sur l'article 11, avec la priorité nationale inscrite dans la Constitution.",
+    "**Retraite entre 60 et 62 ans** selon l'âge du premier emploi, réforme Borne abrogée au 1er janvier 2028.",
+    "**140 milliards d'euros d'économies nettes** d'ici 2032 et 30 milliards de baisses d'impôts sur le quinquennat.",
+    "**TVA à 5,5 %** au lieu de 20 % sur l'électricité, le gaz, le fioul et les carburants."
+  ],
+  "themes": {
+    "immigration": {
+      "measures": [
+        {
+          "title": "Référendum sur l'immigration",
+          "text": "Un référendum constitutionnel sur son programme migratoire, fondé sur l'article 11, organisé avant les autres réformes ; elle a annoncé le 5 décembre 2026 qu'elle en rendrait le texte public au début de 2027.",
+          "source": "Boulevard Voltaire, 6 décembre 2026",
+          "url": "https://www.bvoltaire.fr/future-majorite-referendum-a-rome-une-marine-le-pen-plus-presidentielle-que-jamais/"
+        },
+        {
+          "title": "Priorité nationale dans la Constitution",
+          "text": "Inscrire dans la Constitution une « priorité d'accès » des Français à un certain nombre d'aides, ainsi que le droit des étrangers, pour le soustraire aux interprétations des juges.",
+          "source": "Le Grand Continent, entretien du 9 décembre 2026",
+          "url": "https://legrandcontinent.eu/fr/2026/12/09/comment-marine-le-pen-veut-presider-la-france-entretien-exclusif/"
+        },
+        {
+          "title": "Expulsion des étrangers délinquants",
+          "text": "Expulsion « automatique et définitive » des étrangers condamnés, annoncée au meeting d'Orléans du 25 octobre 2026.",
+          "source": "Discours d'Orléans, 25 octobre 2026",
+          "url": "https://www.marinelepen.com/index.php/actualites/discours-de-marine-le-pen-a-orleans"
+        },
+        {
+          "title": "Double frontière",
+          "text": "Rétablir une « double frontière française et européenne » et faire de la nationalité un privilège assorti de la priorité nationale.",
+          "source": "Discours d'Orléans, 25 octobre 2026",
+          "url": "https://www.marinelepen.com/index.php/actualites/discours-de-marine-le-pen-a-orleans"
+        }
+      ],
+      "reading": "Notre lecture : c'est le cœur du projet et le plus constant de ses engagements. Le point faible est juridique : le JDD rappelle que le Conseil constitutionnel pourrait refuser une révision de la Constitution par référendum sans le Parlement, et l'Institut de l'Entreprise juge les 18,1 milliards d'économies attendus des prestations réservées exposés au principe d'égalité et au droit européen. Le contenu exact du référendum n'est pas encore publié."
+    },
+    "securite": {
+      "measures": [
+        {
+          "title": "Trois certitudes pénales",
+          "text": "Garantir la certitude des poursuites, de la peine et de son exécution, avec une « tolérance zéro » et des sanctions plus lourdes pour les atteintes aux policiers, pompiers et professeurs.",
+          "source": "Discours d'Orléans, 25 octobre 2026",
+          "url": "https://www.marinelepen.com/index.php/actualites/discours-de-marine-le-pen-a-orleans"
+        },
+        {
+          "title": "Cartels traités comme terroristes",
+          "text": "Considérer les cartels de la drogue comme des organisations terroristes et appliquer le principe du « casseur-payeur ».",
+          "source": "Discours d'Orléans, 25 octobre 2026",
+          "url": "https://www.marinelepen.com/index.php/actualites/discours-de-marine-le-pen-a-orleans"
+        },
+        {
+          "title": "Référendum contre l'islamisme",
+          "text": "Un référendum sur la lutte contre les idéologies islamistes (financements, mosquées radicales, imams, interdiction des Frères musulmans), suivi d'un décret interdisant le voile dans les universités, les sorties scolaires, les fédérations sportives et les bâtiments publics.",
+          "source": "Le JDD, 17 septembre 2026 (entretien LCI du 16 septembre)",
+          "url": "https://www.lejdd.fr/politique/voile-mosquees-freres-musulmans-marine-le-pen-promet-un-referendum-sur-la-lutte-contre-lislamisme-183690"
+        }
+      ],
+      "reading": "Notre lecture : la ligne est ferme et lisible, mais les annonces d'Orléans restent des principes sans moyens chiffrés : ni effectifs, ni places de prison, ni budget de la justice. Le référendum contre l'islamisme passe après celui sur l'immigration et n'a pas de calendrier, de son propre aveu au JDD."
+    },
+    "retraites": {
+      "measures": [
+        {
+          "title": "Départ entre 60 et 62 ans",
+          "text": "Âge légal de 60 ans avec 40 annuités pour ceux qui ont commencé avant 20 ans, puis par paliers de six mois jusqu'à 62 ans et 42 annuités pour une entrée après 23 ans.",
+          "source": "France 24, 17 novembre 2026",
+          "url": "https://www.france24.com/fr/france/20261117-france-presidentielle-2027-reforme-des-retraites-marine-le-pen-depart-a-60-ou-62-ans-capitalisation-conditions-durcies"
+        },
+        {
+          "title": "Abrogation de la réforme Borne",
+          "text": "Réforme de 2023 abrogée au 1er janvier 2028, déploiement progressif jusqu'en 2032 ; un référendum est envisagé faute de majorité absolue.",
+          "source": "Public Sénat, 17 novembre 2026",
+          "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-que-contient-la-reforme-des-retraites-presentee-par-marine-le-pen"
+        },
+        {
+          "title": "Capitalisation obligatoire",
+          "text": "Un second pilier par capitalisation pour les actifs de 52 ans au plus, environ 500 euros par an par salarié, financé par le Fonds de réserve des retraites et 12 milliards par an pris sur le 1 % logement et la formation professionnelle.",
+          "source": "LCP, 17 novembre 2026",
+          "url": "https://lcp.fr/actualites/reforme-des-retraites-c-est-quoi-la-capitalisation-obligatoire-que-le-rn-veut-mettre-en"
+        },
+        {
+          "title": "Conditions durcies",
+          "text": "Un trimestre validé seulement par un mi-temps sur la période, droits liés au chômage limités, décote alourdie et majoration de 10 % des pères de trois enfants supprimée, celle des mères portée à 12 %.",
+          "source": "France 24, 17 novembre 2026",
+          "url": "https://www.france24.com/fr/france/20261117-france-presidentielle-2027-reforme-des-retraites-marine-le-pen-depart-a-60-ou-62-ans-capitalisation-conditions-durcies"
+        }
+      ],
+      "reading": "Notre lecture : le RN chiffre lui-même le coût brut à 18,6 milliards d'euros en 2032 et affiche un solde positif de 4,7 milliards, sans garantir l'équilibre du système, selon Public Sénat. Le recul est net par rapport à sa « retraite pour tous à taux plein à partir de 60 ans » d'avant 2022, déjà corrigée en février 2022 ; la capitalisation, absente de ses programmes précédents selon LCP, est la vraie nouveauté."
+    },
+    "economie": {
+      "measures": [
+        {
+          "title": "140 milliards d'économies",
+          "text": "Contre-budget présenté le 6 octobre 2026 : 140 milliards d'euros d'économies nettes en 2032 par rapport à 2026, pris surtout sur la Sécurité sociale, l'énergie, l'immigration, l'État et l'Union européenne.",
+          "source": "Planète Grandes Écoles, 8 octobre 2026",
+          "url": "https://www.planetegrandesecoles.com/budget-marine-le-pen-2027-mesures-contre-budget-rn"
+        },
+        {
+          "title": "Déficit sous 3 % en 2030",
+          "text": "Retour à l'équilibre primaire dans les 18 mois, déficit sous 3 % du PIB en 2030 et dette ramenée à 112 % du PIB en 2032.",
+          "source": "Planète Grandes Écoles, 8 octobre 2026",
+          "url": "https://www.planetegrandesecoles.com/budget-marine-le-pen-2027-mesures-contre-budget-rn"
+        },
+        {
+          "title": "Fin des agences",
+          "text": "3,4 milliards d'euros d'économies sur les opérateurs de l'État, dont l'OFB, l'Anses, les agences de l'eau et l'Ademe, et 3,7 milliards sur les associations jugées hors intérêt général à partir de 2028.",
+          "source": "Vert, 7 octobre 2026",
+          "url": "https://vert.eco/chaleurs-actuelles/marine-le-pen-presente-le-contre-budget-du-rn-pour-2027-une-attaque-contre-les-renouvelables-et-les-agences-environnementales/"
+        },
+        {
+          "title": "Fonds souverain",
+          "text": "Créer un fonds souverain au service des entreprises françaises et réduire « drastiquement » les normes.",
+          "source": "Discours d'Orléans, 25 octobre 2026",
+          "url": "https://www.marinelepen.com/index.php/actualites/discours-de-marine-le-pen-a-orleans"
+        }
+      ],
+      "reading": "Notre lecture : le RN est passé de 125 à 140 milliards d'économies annoncées. L'Institut de l'Entreprise, cercle de chefs d'entreprise, juge environ 80 % du total non documenté, juridiquement fragile ou sans effet sur le déficit, et estime le gain crédible à 7,5 milliards en 2031 ; il relève aussi que la baisse de la contribution européenne exigerait l'unanimité des États."
+    },
+    "fiscalite": {
+      "measures": [
+        {
+          "title": "TVA à 5,5 % sur l'énergie",
+          "text": "TVA ramenée de 20 % à 5,5 % sur l'électricité, le gaz, le fioul et les carburants, pour les ménages comme pour les entreprises.",
+          "source": "PolitiqueMatin, LCI, 25 novembre 2026",
+          "url": "https://www.politiquematin.fr/marine-le-pen-lci-salaires-cotisations-petits-patrons-25-novembre-2026"
+        },
+        {
+          "title": "TVA nulle sur cent produits",
+          "text": "Taux de TVA à zéro sur un panier de cent produits de première nécessité, alimentation et hygiène.",
+          "source": "PolitiqueMatin, LCI, 25 novembre 2026",
+          "url": "https://www.politiquematin.fr/marine-le-pen-lci-salaires-cotisations-petits-patrons-25-novembre-2026"
+        },
+        {
+          "title": "Suppression de la CFE",
+          "text": "Suppression de la cotisation foncière des entreprises, évaluée à 3 milliards d'euros pour les petites entreprises, et gel pendant cinq ans des cotisations sur une hausse volontaire de 10 % des salaires jusqu'à trois Smic.",
+          "source": "PolitiqueMatin, LCI, 25 novembre 2026",
+          "url": "https://www.politiquematin.fr/marine-le-pen-lci-salaires-cotisations-petits-patrons-25-novembre-2026"
+        },
+        {
+          "title": "30 milliards de baisses d'impôts",
+          "text": "Baisse nette de 30 milliards d'euros sur le quinquennat, suppression de plus de 120 taxes et remplacement de l'IFI par un impôt sur la fortune financière.",
+          "source": "Planète Grandes Écoles, 8 octobre 2026",
+          "url": "https://www.planetegrandesecoles.com/budget-marine-le-pen-2027-mesures-contre-budget-rn"
+        }
+      ],
+      "reading": "Notre lecture : la baisse d'impôts est réelle mais peu détaillée. Ni le coût de la TVA à 5,5 %, ni la compensation de la CFE, ni celle du gel des cotisations ne sont chiffrés : pour la CFE, elle renvoie à sa « trajectoire budgétaire ». Le remplacement de l'IFI par un impôt sur la fortune financière taxerait des placements que l'IFI épargne aujourd'hui, ce qui cadre mal avec sa promesse de soutenir les entreprises."
+    },
+    "energie": {
+      "measures": [
+        {
+          "title": "Fin des subventions aux renouvelables",
+          "text": "Suppression des subventions aux énergies renouvelables, plus de 5 milliards d'euros attendus dès la première année, et moratoire sur les nouveaux projets.",
+          "source": "Planète Grandes Écoles, 8 octobre 2026",
+          "url": "https://www.planetegrandesecoles.com/budget-marine-le-pen-2027-mesures-contre-budget-rn"
+        },
+        {
+          "title": "Prix français de l'électricité",
+          "text": "Fonder le prix de l'électricité payé en France sur les coûts de production français, et non plus sur le marché européen.",
+          "source": "Selectra, 17 novembre 2026 (débat du Medef, 27 août 2026)",
+          "url": "https://selectra.info/energie/actualites/marche/presidentielle-2027-facture-electricite-candidats"
+        },
+        {
+          "title": "Abrogation de la loi Hulot",
+          "text": "Abroger la loi Hulot qui interdit la recherche et l'exploitation d'hydrocarbures en France.",
+          "source": "Discours d'Orléans, 25 octobre 2026",
+          "url": "https://www.marinelepen.com/index.php/actualites/discours-de-marine-le-pen-a-orleans"
+        }
+      ],
+      "reading": "Notre lecture : la cohérence est claire, faire payer moins l'énergie et cesser de financer l'éolien et le solaire. Le mécanisme du prix français reste flou : Jordan Bardella disait en avril 2026 que la France resterait dans le marché européen, selon Selectra. Le moratoire ne touche que les projets nouveaux, pas les contrats déjà signés."
+    },
+    "europe": {
+      "measures": [
+        {
+          "title": "Constitution au-dessus des traités",
+          "text": "Inscrire dans la Constitution qu'aucun texte, « même européen », ne lui est supérieur ; le droit européen s'appliquerait sauf contradiction avec la Constitution.",
+          "source": "Le Grand Continent, entretien du 9 décembre 2026",
+          "url": "https://legrandcontinent.eu/fr/2026/12/09/comment-marine-le-pen-veut-presider-la-france-entretien-exclusif/"
+        },
+        {
+          "title": "Contribution plafonnée à 5 milliards",
+          "text": "Contribution de la France au budget européen ramenée à 5 milliards d'euros, contre environ 29 milliards en 2026.",
+          "source": "Planète Grandes Écoles, 8 octobre 2026",
+          "url": "https://www.planetegrandesecoles.com/budget-marine-le-pen-2027-mesures-contre-budget-rn"
+        },
+        {
+          "title": "Rester dans l'UE, avec des exemptions",
+          "text": "Rester dans l'Union pour la réformer, renégocier certains traités et obtenir des exemptions quand l'intérêt national l'exige.",
+          "source": "Le Grand Continent, entretien du 9 décembre 2026",
+          "url": "https://legrandcontinent.eu/fr/2026/12/09/comment-marine-le-pen-veut-presider-la-france-entretien-exclusif/"
+        },
+        {
+          "title": "Dissuasion non partagée",
+          "text": "Dissuasion nucléaire sous contrôle exclusif de la France, pas de mutualisation de la défense, maintien du siège au Conseil de sécurité de l'ONU.",
+          "source": "Discours d'Orléans, 25 octobre 2026",
+          "url": "https://www.marinelepen.com/index.php/actualites/discours-de-marine-le-pen-a-orleans"
+        }
+      ],
+      "reading": "Notre lecture : la ligne est celle d'une réforme de l'intérieur, dans le sillage de Giorgia Meloni, rencontrée à Rome le 6 décembre 2026, et non plus d'une sortie. La contribution à 5 milliards dépend d'un accord des 27 : l'Institut de l'Entreprise rappelle que la baisse exigerait l'unanimité. Elle dit dans le même entretien ne pas revenir sur les jurisprudences qui font primer les traités sur la loi."
+    }
+  },
+  "stances": [
+    {
+      "theme": "immigration",
+      "label": "Référendum et priorité nationale",
+      "tone": "fort"
+    },
+    {
+      "theme": "retraites",
+      "label": "Retour à 60-62 ans",
+      "tone": "fort"
+    },
+    {
+      "theme": "securite",
+      "label": "Tolérance zéro, peu chiffrée",
+      "tone": "fort"
+    },
+    {
+      "theme": "economie",
+      "label": "140 Md€ d'économies contestées",
+      "tone": "modere"
+    },
+    {
+      "theme": "europe",
+      "label": "Réformer l'UE sans en sortir",
+      "tone": "modere"
+    },
+    {
+      "theme": "energie",
+      "label": "Prix français, mécanisme flou",
+      "tone": "flou"
+    }
+  ],
+  "tag": "Marine Le Pen",
+  "sources": [
+    {
+      "label": "RTS, déclaration de candidature (7 juillet 2026)",
+      "url": "https://www.rts.ch/info/monde/2026/article/marine-le-pen-sera-candidate-a-la-presidentielle-de-2027-29297057.html"
+    },
+    {
+      "label": "Public Sénat, arrêt d'appel (7 juillet 2026)",
+      "url": "https://www.publicsenat.fr/actualites/politique/direct-suivez-le-delibere-du-proces-en-appel-de-marine-le-pen"
+    },
+    {
+      "label": "Public Sénat, calendrier judiciaire (11 décembre 2026)",
+      "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-le-calendrier-judiciaire-de-marine-le-pen-laisse-au-conseil-constitutionnel-le-soin-de-trancher-la-question-de-son-ineligibilite"
+    },
+    {
+      "label": "Discours d'Orléans (25 octobre 2026)",
+      "url": "https://www.marinelepen.com/index.php/actualites/discours-de-marine-le-pen-a-orleans"
+    },
+    {
+      "label": "Le Grand Continent, entretien (9 décembre 2026)",
+      "url": "https://legrandcontinent.eu/fr/2026/12/09/comment-marine-le-pen-veut-presider-la-france-entretien-exclusif/"
+    },
+    {
+      "label": "France 24, réforme des retraites (17 novembre 2026)",
+      "url": "https://www.france24.com/fr/france/20261117-france-presidentielle-2027-reforme-des-retraites-marine-le-pen-depart-a-60-ou-62-ans-capitalisation-conditions-durcies"
+    },
+    {
+      "label": "Public Sénat, réforme des retraites (17 novembre 2026)",
+      "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-que-contient-la-reforme-des-retraites-presentee-par-marine-le-pen"
+    },
+    {
+      "label": "Public Sénat, « Retraite à 60 ans : Marine Le Pen corrige sa copie » (17 février 2022)",
+      "url": "https://www.publicsenat.fr/actualites/non-classe/retraite-a-60-ans-marine-le-pen-corrige-sa-copie-193936"
+    },
+    {
+      "label": "Planète Grandes Écoles, contre-budget passé au crible (8 octobre 2026)",
+      "url": "https://www.planetegrandesecoles.com/budget-marine-le-pen-2027-mesures-contre-budget-rn"
+    },
+    {
+      "label": "Le JDD, référendum contre l'islamisme (17 septembre 2026)",
+      "url": "https://www.lejdd.fr/politique/voile-mosquees-freres-musulmans-marine-le-pen-promet-un-referendum-sur-la-lutte-contre-lislamisme-183690"
+    }
+  ],
+  "updatedAt": "2026-12-11"
+}
