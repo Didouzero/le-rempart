@@ -6,7 +6,10 @@
  *   aud:JOUR:pv              pages vues
  *   aud:JOUR:visit:SOURCE    visites (première page d'une session), par provenance
  *   aud:JOUR:a:NUMÉRO        lectures d'un article (une par session)
+ *   aud:JOUR:h:HH:pv|v       pages vues et visites par heure (graphique du jour)
+ *   aud:live:MINUTE:pv|v     pages vues et visites par minute (direct), effacées après 2 h
  */
+import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 
 const PREFIX = "aud:";
@@ -71,11 +74,16 @@ export function classifySource(referrer: string, utm = ""): AudienceSource {
 }
 
 async function bump(keys: string[]): Promise<void> {
-  for (const key of keys) {
+  if (!keys.length) return;
+  const values = Prisma.join(keys.map((key) => Prisma.sql`(${key}, '1', NOW())`));
+  await prisma.$executeRaw`
+    INSERT INTO "AppSetting" (key, value, "updatedAt") VALUES ${values}
+    ON CONFLICT (key) DO UPDATE
+    SET value = (COALESCE(NULLIF("AppSetting".value, ''), '0')::int + 1)::text, "updatedAt" = NOW()`;
+  if (Math.random() < 0.02) {
+    const liveCutoff = new Date(Date.now() - 2 * 3_600_000);
     await prisma.$executeRaw`
-      INSERT INTO "AppSetting" (key, value, "updatedAt") VALUES (${key}, '1', NOW())
-      ON CONFLICT (key) DO UPDATE
-      SET value = (COALESCE(NULLIF("AppSetting".value, ''), '0')::int + 1)::text, "updatedAt" = NOW()`;
+      DELETE FROM "AppSetting" WHERE key LIKE 'aud:live:%' AND "updatedAt" < ${liveCutoff}`;
   }
   if (Math.random() < 0.002) {
     const cutoff = new Date(Date.now() - KEEP_DAYS * 86_400_000);
@@ -84,11 +92,21 @@ async function bump(keys: string[]): Promise<void> {
   }
 }
 
+/** Heure de Paris (« 00 » à « 23 »). */
+export function parisHour(d: Date = new Date()): string {
+  return d.toLocaleTimeString("fr-FR", { timeZone: "Europe/Paris", hour: "2-digit", hour12: false }).slice(0, 2);
+}
+
+const minuteOf = (t: number) => Math.floor(t / 60_000);
+
 /** Une page vue ; `source` seulement pour la première page d'une session. */
 export async function recordPageView(source: AudienceSource | null): Promise<void> {
-  const day = parisDay();
-  const keys = [`${PREFIX}${day}:pv`];
-  if (source) keys.push(`${PREFIX}${day}:visit:${source}`);
+  const now = new Date();
+  const day = parisDay(now);
+  const hour = `${PREFIX}${day}:h:${parisHour(now)}`;
+  const live = `${PREFIX}live:${minuteOf(now.getTime())}`;
+  const keys = [`${PREFIX}${day}:pv`, `${hour}:pv`, `${live}:pv`];
+  if (source) keys.push(`${PREFIX}${day}:visit:${source}`, `${hour}:v`, `${live}:v`);
   await bump(keys);
 }
 
@@ -146,4 +164,56 @@ export async function audienceSummary(days: string[], topLimit = 10): Promise<Au
 /** Les `n` derniers jours, aujourd'hui compris (offset 0) ou à partir d'hier (offset 1). */
 export function lastDays(n: number, offset = 0): string[] {
   return Array.from({ length: n }, (_, i) => parisDay(new Date(Date.now() - (i + offset) * 86_400_000)));
+}
+
+/** Direct : pages vues et visites des `minutes` dernières minutes. */
+export async function liveCounts(minutes: number): Promise<{ pageViews: number; visits: number }> {
+  const from = minuteOf(Date.now()) - minutes + 1;
+  const rows = await prisma.appSetting.findMany({
+    where: { key: { startsWith: `${PREFIX}live:` } },
+    select: { key: true, value: true },
+  });
+  let pageViews = 0;
+  let visits = 0;
+  for (const { key, value } of rows) {
+    const [, , minute, kind] = key.split(":");
+    if (Number(minute) < from) continue;
+    if (kind === "pv") pageViews += Number(value) || 0;
+    else if (kind === "v") visits += Number(value) || 0;
+  }
+  return { pageViews, visits };
+}
+
+/** Pages vues et visites heure par heure pour un jour (24 entrées). */
+export async function hourlyCounts(day: string): Promise<Array<{ hour: number; pageViews: number; visits: number }>> {
+  const rows = await prisma.appSetting.findMany({
+    where: { key: { startsWith: `${PREFIX}${day}:h:` } },
+    select: { key: true, value: true },
+  });
+  const out = Array.from({ length: 24 }, (_, hour) => ({ hour, pageViews: 0, visits: 0 }));
+  for (const { key, value } of rows) {
+    const [, , , hh, kind] = key.split(":");
+    const slot = out[Number(hh)];
+    if (!slot) continue;
+    if (kind === "pv") slot.pageViews += Number(value) || 0;
+    else if (kind === "v") slot.visits += Number(value) || 0;
+  }
+  return out;
+}
+
+/** Visites et pages vues jour par jour (du plus ancien au plus récent). */
+export async function dailyCounts(days: string[]): Promise<Array<{ day: string; pageViews: number; visits: number }>> {
+  const rows = await prisma.appSetting.findMany({
+    where: { OR: days.map((d) => ({ key: { startsWith: `${PREFIX}${d}:` } })) },
+    select: { key: true, value: true },
+  });
+  const map = new Map(days.map((day) => [day, { day, pageViews: 0, visits: 0 }]));
+  for (const { key, value } of rows) {
+    const [, day, kind] = key.split(":");
+    const slot = map.get(day);
+    if (!slot) continue;
+    if (kind === "pv") slot.pageViews += Number(value) || 0;
+    else if (kind === "visit") slot.visits += Number(value) || 0;
+  }
+  return [...map.values()].sort((a, b) => a.day.localeCompare(b.day));
 }

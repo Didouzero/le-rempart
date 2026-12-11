@@ -9,7 +9,7 @@ export default function AdminSecureLayout({
   return (
     <>
       <header className="marble-band border-b border-black/40 text-paper">
-        <div className="mx-auto flex max-w-4xl items-center justify-between px-4 py-3 sm:px-6">
+        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3 sm:px-6">
           <Link
             href="/admin"
             className="flex items-center gap-3 no-underline hover:no-underline"
@@ -31,6 +31,7 @@ export default function AdminSecureLayout({
             <Link href="/admin">Articles</Link>
             <Link href="/admin/dossiers">Éditer enquêtes</Link>
             <Link href="/admin/abonnes">Abonnés</Link>
+            <Link href="/admin/stats">Stats</Link>
             <Link href="/admin/new">Nouveau</Link>
             <form action="/api/admin/logout" method="POST">
               <button
@@ -43,7 +44,7 @@ export default function AdminSecureLayout({
           </nav>
         </div>
       </header>
-      <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6">{children}</main>
+      <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6">{children}</main>
     </>
   );
 }

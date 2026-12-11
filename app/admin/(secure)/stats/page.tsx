@@ -1,0 +1,485 @@
+import Link from "next/link";
+import { prisma, withDbTimeout } from "@/lib/prisma";
+import {
+  audienceSummary,
+  dailyCounts,
+  hourlyCounts,
+  lastDays,
+  liveCounts,
+  parisDay,
+  parisHour,
+  type AudienceSource,
+} from "@/lib/audience";
+import { articleIdFromPath, readGa4Kpi, readGscKpi, type GscRow } from "@/lib/kpi";
+import { AutoRefresh, CHART, ColumnChart, LineChart } from "@/components/admin/StatsCharts";
+
+export const dynamic = "force-dynamic";
+
+/* Couleur de chaque provenance, fixe (jamais selon le rang). */
+const SOURCE_COLOR: Record<AudienceSource, string> = {
+  google: "#257de0",
+  facebook: "#f47230",
+  x: "#00b894",
+  telegram: "#f2a600",
+  ia: "#ee7fac",
+  "autres-moteurs": "#008a17",
+  "autres-sites": "#6a4ce2",
+  direct: "#9a9a9a",
+};
+
+const nf = new Intl.NumberFormat("fr-FR");
+const n = (v: number) => nf.format(Math.round(v));
+const pct = (v: number, digits = 1) => `${(v * 100).toLocaleString("fr-FR", { maximumFractionDigits: digits })} %`;
+const dur = (s: number) => `${Math.floor(s / 60)} min ${String(Math.round(s % 60)).padStart(2, "0")}`;
+const shortDay = (iso: string) => {
+  const [, m, d] = iso.split("-");
+  return `${Number(d)}/${Number(m)}`;
+};
+const timeFr = (d: Date) =>
+  d.toLocaleTimeString("fr-FR", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit" });
+
+function sum(rows: GscRow[]) {
+  const clicks = rows.reduce((a, r) => a + r.clicks, 0);
+  const impressions = rows.reduce((a, r) => a + r.impressions, 0);
+  const weighted = rows.reduce((a, r) => a + (r.position ?? 0) * r.impressions, 0);
+  return { clicks, impressions, ctr: impressions ? clicks / impressions : 0, position: impressions ? weighted / impressions : 0 };
+}
+
+/* ——— Petits blocs de mise en page ——— */
+
+function Section({ id, title, note, children }: { id: string; title: string; note?: string; children: React.ReactNode }) {
+  return (
+    <section id={id} className="scroll-mt-6 space-y-4">
+      <div>
+        <h2 className="font-display text-2xl">{title}</h2>
+        {note && <p className="mt-1 text-sm text-muted">{note}</p>}
+      </div>
+      {children}
+    </section>
+  );
+}
+
+function Card({ title, note, children }: { title?: string; note?: string; children: React.ReactNode }) {
+  return (
+    <div className="rounded-lg border border-rule bg-white px-5 py-4">
+      {title && <h3 className="text-sm font-semibold">{title}</h3>}
+      {note && <p className="mt-0.5 text-xs text-muted">{note}</p>}
+      <div className={title ? "mt-3" : ""}>{children}</div>
+    </div>
+  );
+}
+
+function Tile({ label, value, sub, delta, betterWhenLower }: {
+  label: string;
+  value: string;
+  sub?: string;
+  delta?: number | null;
+  betterWhenLower?: boolean;
+}) {
+  let deltaEl = null;
+  if (delta !== undefined && delta !== null && Number.isFinite(delta)) {
+    const good = betterWhenLower ? delta < 0 : delta > 0;
+    deltaEl = (
+      <span className={`text-sm font-semibold ${good ? "text-[#006c10]" : "text-[#c22d2e]"}`}>
+        {delta > 0 ? "▲" : delta < 0 ? "▼" : "■"} {Math.abs(delta * 100).toLocaleString("fr-FR", { maximumFractionDigits: 0 })} %
+      </span>
+    );
+  }
+  return (
+    <div className="rounded-lg border border-rule bg-white px-5 py-4">
+      <p className="text-xs uppercase tracking-[0.14em] text-muted">{label}</p>
+      <p className="font-display mt-2 flex items-baseline gap-3 text-4xl">
+        {value} {deltaEl}
+      </p>
+      {sub && <p className="mt-1 text-sm text-muted">{sub}</p>}
+    </div>
+  );
+}
+
+function Bars({ rows }: { rows: Array<{ label: string; value: number; color: string; detail?: string }> }) {
+  const total = rows.reduce((a, r) => a + r.value, 0) || 1;
+  const max = Math.max(...rows.map((r) => r.value), 1);
+  return (
+    <ul className="space-y-2.5">
+      {rows.map((r) => (
+        <li key={r.label} title={`${r.label} : ${n(r.value)} (${pct(r.value / total)})`}>
+          <div className="flex items-baseline justify-between gap-3 text-sm">
+            <span className="flex items-center gap-2">
+              <span className="inline-block h-2.5 w-2.5 rounded-sm" style={{ background: r.color }} />
+              {r.label}
+            </span>
+            <span className="tabular-nums text-muted">
+              <span className="font-semibold text-ink">{n(r.value)}</span> · {pct(r.value / total, 0)}
+              {r.detail ? ` · ${r.detail}` : ""}
+            </span>
+          </div>
+          <div className="mt-1 h-2 rounded-full bg-[#f1efea]">
+            <div className="h-2 rounded-full" style={{ width: `${(r.value / max) * 100}%`, background: r.color }} />
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Table({ head, rows, align }: { head: string[]; rows: React.ReactNode[][]; align?: ("l" | "r")[] }) {
+  return (
+    <div className="overflow-x-auto">
+      <table className="w-full min-w-[520px] text-left text-sm">
+        <thead className="border-b border-rule text-xs uppercase tracking-[0.08em] text-muted">
+          <tr>
+            {head.map((h, i) => (
+              <th key={h} className={`py-2 pr-3 font-semibold ${align?.[i] === "r" ? "text-right" : ""}`}>
+                {h}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r, i) => (
+            <tr key={i} className="border-b border-rule/70 last:border-0">
+              {r.map((c, j) => (
+                <td key={j} className={`py-2 pr-3 ${align?.[j] === "r" ? "text-right tabular-nums" : ""}`}>
+                  {c}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function ArticleLink({ id, titles, fallback }: { id: number | null; titles: Map<number, string>; fallback: string }) {
+  if (id === null) return <span className="text-muted">{fallback}</span>;
+  return (
+    <Link href={`/articles/${id}`} target="_blank" className="hover:underline">
+      <span className="text-muted">#{id}</span> {titles.get(id) ?? fallback}
+    </Link>
+  );
+}
+
+/* ——— Page ——— */
+
+export default async function AdminStatsPage() {
+  const now = new Date();
+  const today = parisDay(now);
+  const yesterday = parisDay(new Date(now.getTime() - 86_400_000));
+  const hourNow = Number(parisHour(now));
+
+  let data;
+  try {
+    data = await withDbTimeout(
+      Promise.all([
+        liveCounts(5),
+        liveCounts(30),
+        hourlyCounts(today),
+        hourlyCounts(yesterday),
+        audienceSummary([today]),
+        audienceSummary(lastDays(7, 1), 15),
+        dailyCounts(lastDays(30).reverse()),
+        readGscKpi(),
+        readGa4Kpi(),
+      ]),
+    );
+  } catch {
+    return (
+      <div>
+        <h1 className="font-display text-3xl">Statistiques</h1>
+        <p className="mt-4 text-muted">Base inaccessible.</p>
+      </div>
+    );
+  }
+  const [live5, live30, hoursToday, hoursYesterday, todaySum, week, daily, gsc, ga4] = data;
+
+  // Titres des articles cités (compteur interne, Google, GA4).
+  const ids = new Set<number>(week.topArticles.map((a) => a.publicId));
+  gsc?.pages.forEach((p) => {
+    const id = articleIdFromPath(p.page);
+    if (id !== null) ids.add(id);
+  });
+  ga4?.pages.forEach((p) => {
+    const id = articleIdFromPath(p.pagePath);
+    if (id !== null) ids.add(id);
+  });
+  const titles = new Map(
+    (
+      await prisma.article
+        .findMany({ where: { publicId: { in: [...ids] } }, select: { publicId: true, title: true } })
+        .catch(() => [])
+    ).map((a) => [a.publicId, a.title]),
+  );
+
+  const visitsSoFarYesterday = hoursYesterday.slice(0, hourNow + 1).reduce((a, h) => a + h.visits, 0);
+  const firstDay = daily.findIndex((d) => d.visits > 0);
+  const dailyShown = firstDay === -1 ? [] : daily.slice(firstDay);
+
+  // Google : 28 jours complets (hors aujourd'hui) contre les 28 précédents.
+  const gDaily = gsc?.daily ?? [];
+  const gDone = gDaily.filter((d) => d.date < today);
+  const g28 = sum(gDone.slice(-28));
+  const gPrev = sum(gDone.slice(-56, -28));
+  const ratio = (a: number, b: number) => (b ? a / b - 1 : null);
+  const gToday = gDaily.find((d) => d.date === today);
+  const gYesterday = gDaily.find((d) => d.date === yesterday);
+  const gHours = (gsc?.hourly ?? []).slice(-36);
+
+  const googleShare = week.visits
+    ? (week.bySource.find((s) => s.source === "google")?.visits ?? 0) / week.visits
+    : 0;
+
+  return (
+    <div className="space-y-12">
+      <header className="space-y-3">
+        <h1 className="font-display text-3xl">Statistiques</h1>
+        <p className="text-sm text-muted">
+          <AutoRefresh renderedAt={timeFr(now)} />
+        </p>
+        <nav className="flex flex-wrap gap-2 text-sm">
+          {[
+            ["#direct", "En direct"],
+            ["#audience", "Audience"],
+            ["#google", "Google"],
+            ["#lecture", "Lecture"],
+          ].map(([href, label]) => (
+            <a key={href} href={href} className="rounded-full border border-rule bg-white px-3 py-1 hover:no-underline">
+              {label}
+            </a>
+          ))}
+        </nav>
+      </header>
+
+      <Section id="direct" title="En direct" note="Compteur interne du site : tous les visiteurs, sans cookie.">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <Tile label="Pages vues · 5 min" value={n(live5.pageViews)} sub="lecteurs actifs à l'instant" />
+          <Tile label="Visites · 30 min" value={n(live30.visits)} sub={`${n(live30.pageViews)} pages vues`} />
+          <Tile
+            label="Visites aujourd'hui"
+            value={n(todaySum.visits)}
+            sub={visitsSoFarYesterday ? `hier à la même heure : ${n(visitsSoFarYesterday)}` : undefined}
+            delta={visitsSoFarYesterday ? ratio(todaySum.visits, visitsSoFarYesterday) : null}
+          />
+          <Tile label="Pages vues aujourd'hui" value={n(todaySum.pageViews)} />
+        </div>
+        <Card title="Aujourd'hui, heure par heure" note="Visites commencées dans l'heure. Survoler une colonne pour le détail.">
+          <ColumnChart
+            title="Visites par heure aujourd'hui"
+            color={CHART.audience}
+            every={2}
+            points={hoursToday.map((h) => ({
+              label: `${h.hour}h`,
+              value: h.visits,
+              tip: `${h.hour}h–${h.hour + 1}h : ${n(h.visits)} visites, ${n(h.pageViews)} pages vues`,
+            }))}
+          />
+        </Card>
+        {todaySum.bySource.length > 0 && (
+          <Card title="D'où viennent les lecteurs aujourd'hui">
+            <Bars rows={todaySum.bySource.map((s) => ({ label: s.label, value: s.visits, color: SOURCE_COLOR[s.source] }))} />
+          </Card>
+        )}
+      </Section>
+
+      <Section
+        id="audience"
+        title="Audience"
+        note="7 derniers jours complets (hier compris). Le compteur interne tourne depuis le 11/12/2026."
+      >
+        <div className="grid gap-4 sm:grid-cols-3">
+          <Tile label="Visites · 7 jours" value={n(week.visits)} />
+          <Tile label="Pages vues · 7 jours" value={n(week.pageViews)} sub={week.visits ? `${(week.pageViews / week.visits).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} par visite` : undefined} />
+          <Tile label="Part de Google" value={week.visits ? pct(googleShare, 0) : "—"} sub="des visites" />
+        </div>
+        {dailyShown.length > 1 && (
+          <Card title="Visites par jour">
+            <LineChart
+              title="Visites par jour"
+              color={CHART.audience}
+              every={Math.max(1, Math.ceil(dailyShown.length / 8))}
+              points={dailyShown.map((d) => ({
+                label: shortDay(d.day),
+                value: d.visits,
+                tip: `${shortDay(d.day)} : ${n(d.visits)} visites, ${n(d.pageViews)} pages vues`,
+              }))}
+            />
+          </Card>
+        )}
+        <div className="grid gap-4 lg:grid-cols-2">
+          <Card title="Provenance des visites">
+            {week.bySource.length ? (
+              <Bars rows={week.bySource.map((s) => ({ label: s.label, value: s.visits, color: SOURCE_COLOR[s.source] }))} />
+            ) : (
+              <p className="text-sm text-muted">Premiers chiffres demain.</p>
+            )}
+          </Card>
+          <Card title="Articles les plus lus">
+            {week.topArticles.length ? (
+              <ol className="space-y-1.5 text-sm">
+                {week.topArticles.map((a, i) => (
+                  <li key={a.publicId} className="flex justify-between gap-3">
+                    <span className="min-w-0 truncate">
+                      <span className="text-muted">{i + 1}.</span>{" "}
+                      <ArticleLink id={a.publicId} titles={titles} fallback="" />
+                    </span>
+                    <span className="shrink-0 font-semibold tabular-nums">{n(a.reads)}</span>
+                  </li>
+                ))}
+              </ol>
+            ) : (
+              <p className="text-sm text-muted">Premiers chiffres demain.</p>
+            )}
+          </Card>
+        </div>
+      </Section>
+
+      <Section
+        id="google"
+        title="Google"
+        note={
+          gsc
+            ? `Search Console, relevée à ${timeFr(new Date(gsc.updatedAt))} (toutes les 15 min). Google publie ses chiffres avec quelques heures de retard.`
+            : "Search Console : pas encore de relevé."
+        }
+      >
+        {gsc && (
+          <>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <Tile label="Clics · 28 jours" value={n(g28.clicks)} delta={ratio(g28.clicks, gPrev.clicks)} sub="vs 28 jours précédents" />
+              <Tile label="Impressions · 28 jours" value={n(g28.impressions)} delta={ratio(g28.impressions, gPrev.impressions)} />
+              <Tile label="Taux de clic" value={pct(g28.ctr)} delta={ratio(g28.ctr, gPrev.ctr)} />
+              <Tile
+                label="Position moyenne"
+                value={g28.position.toLocaleString("fr-FR", { maximumFractionDigits: 1 })}
+                delta={ratio(g28.position, gPrev.position)}
+                betterWhenLower
+              />
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <Tile label="Clics aujourd'hui" value={n(gToday?.clicks ?? 0)} sub="partiel, en cours" />
+              <Tile label="Clics hier" value={n(gYesterday?.clicks ?? 0)} sub={`${n(gYesterday?.impressions ?? 0)} impressions`} />
+              <Tile
+                label="Discover · 28 jours"
+                value={n(gsc.surfaces.discover?.clicks ?? 0)}
+                sub={`${n(gsc.surfaces.discover?.impressions ?? 0)} impressions`}
+              />
+              <Tile
+                label="Google Actualités · 28 jours"
+                value={n((gsc.surfaces.googleNews?.clicks ?? 0) + (gsc.surfaces.news?.clicks ?? 0))}
+                sub={`${n((gsc.surfaces.googleNews?.impressions ?? 0) + (gsc.surfaces.news?.impressions ?? 0))} impressions`}
+              />
+            </div>
+            <Card title="Clics Google heure par heure" note="Les 36 dernières heures publiées par Google (heure de Paris).">
+              <ColumnChart
+                title="Clics Google par heure"
+                color={CHART.google}
+                every={3}
+                points={gHours.map((h) => {
+                  const [d, hh] = h.hour.split("T");
+                  return {
+                    label: `${Number(hh)}h`,
+                    value: h.clicks,
+                    tip: `${shortDay(d)} ${Number(hh)}h : ${n(h.clicks)} clics, ${n(h.impressions)} impressions`,
+                  };
+                })}
+              />
+            </Card>
+            <Card title="Clics Google par jour" note="90 jours.">
+              <LineChart
+                title="Clics Google par jour"
+                color={CHART.google}
+                every={10}
+                points={gDaily.map((d) => ({
+                  label: shortDay(d.date),
+                  value: d.clicks,
+                  tip: `${shortDay(d.date)} : ${n(d.clicks)} clics, ${n(d.impressions)} impressions, position ${(d.position ?? 0).toLocaleString("fr-FR", { maximumFractionDigits: 1 })}`,
+                }))}
+              />
+            </Card>
+            <div className="grid gap-4 lg:grid-cols-2">
+              <Card title="Recherches qui amènent des lecteurs" note="7 derniers jours. Google masque une partie des recherches.">
+                <Table
+                  head={["Recherche", "Clics", "Impr.", "Pos."]}
+                  align={["l", "r", "r", "r"]}
+                  rows={gsc.queries.slice(0, 15).map((q) => [
+                    q.query,
+                    n(q.clicks),
+                    n(q.impressions),
+                    (q.position ?? 0).toLocaleString("fr-FR", { maximumFractionDigits: 1 }),
+                  ])}
+                />
+              </Card>
+              <Card title="Pages les plus cliquées sur Google" note="7 derniers jours.">
+                <Table
+                  head={["Page", "Clics", "Pos."]}
+                  align={["l", "r", "r"]}
+                  rows={gsc.pages.slice(0, 15).map((p) => [
+                    <span key="p" className="line-clamp-1">
+                      <ArticleLink id={articleIdFromPath(p.page)} titles={titles} fallback={p.page.replace(/^https?:\/\/[^/]+/, "") || "/"} />
+                    </span>,
+                    n(p.clicks),
+                    (p.position ?? 0).toLocaleString("fr-FR", { maximumFractionDigits: 1 }),
+                  ])}
+                />
+              </Card>
+            </div>
+            <Card title="Appareils" note="Clics Google sur 7 jours.">
+              <Bars
+                rows={gsc.devices.map((d, i) => ({
+                  label: { MOBILE: "Mobile", DESKTOP: "Ordinateur", TABLET: "Tablette" }[d.device] ?? d.device,
+                  value: d.clicks,
+                  color: ["#257de0", "#f47230", "#00b894"][i] ?? "#9a9a9a",
+                  detail: `position ${(d.position ?? 0).toLocaleString("fr-FR", { maximumFractionDigits: 1 })}`,
+                }))}
+              />
+            </Card>
+          </>
+        )}
+      </Section>
+
+      <Section
+        id="lecture"
+        title="Lecture"
+        note={
+          ga4
+            ? `Google Analytics, 7 jours, relevé à ${timeFr(new Date(ga4.updatedAt))}. Ne voit que les visiteurs qui acceptent les cookies : regarder les taux et les durées, pas les volumes.`
+            : "Google Analytics : pas encore de relevé."
+        }
+      >
+        {ga4 && (
+          <>
+            <Card title="Par provenance" note="Visite engagée : plus de 10 secondes, ou 2 pages, ou une action.">
+              <Table
+                head={["Provenance", "Visites", "Engagées", "Durée moy.", "Pages / visite"]}
+                align={["l", "r", "r", "r", "r"]}
+                rows={ga4.sources.slice(0, 12).map((s) => [
+                  `${s.sessionSource}${s.sessionMedium && s.sessionMedium !== "(none)" ? ` · ${s.sessionMedium}` : ""}`,
+                  n(s.sessions),
+                  pct(s.engagementRate, 0),
+                  dur(s.averageSessionDuration),
+                  (s.sessions ? s.screenPageViews / s.sessions : 0).toLocaleString("fr-FR", { maximumFractionDigits: 1 }),
+                ])}
+              />
+            </Card>
+            <Card title="Par page" note="Une page très visitée mais peu lue a souvent un titre qui promet plus que le texte.">
+              <Table
+                head={["Page", "Visites", "Engagées", "Durée moy."]}
+                align={["l", "r", "r", "r"]}
+                rows={ga4.pages.slice(0, 15).map((p) => [
+                  <span key="p" className="line-clamp-1">
+                    <ArticleLink id={articleIdFromPath(p.pagePath)} titles={titles} fallback={p.pagePath} />
+                  </span>,
+                  n(p.sessions),
+                  <span key="e" className={p.engagementRate < 0.5 ? "font-semibold text-[#c22d2e]" : ""}>
+                    {pct(p.engagementRate, 0)}
+                  </span>,
+                  dur(p.averageSessionDuration),
+                ])}
+              />
+            </Card>
+          </>
+        )}
+      </Section>
+    </div>
+  );
+}
