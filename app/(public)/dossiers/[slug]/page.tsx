@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
-import { ArticleBody } from "@/components/ArticleBody";
+import { ArticleBody, headingId } from "@/components/ArticleBody";
 import { Caption, captionText } from "@/components/CoverCaption";
 import { CoverImg } from "@/components/CoverImg";
 import { JsonLd } from "@/components/JsonLd";
@@ -138,7 +138,7 @@ export default async function DossierPage({ params }: Props) {
     : { teaser: dossier.content, rest: "" };
 
   return (
-    <article className="dossier-page animate-fade-up mx-auto max-w-3xl">
+    <article className="dossier-page animate-fade-up mx-auto max-w-[44rem]">
       <JsonLd
         data={newsArticleJsonLd({
           title: dossier.title,
@@ -209,6 +209,8 @@ export default async function DossierPage({ params }: Props) {
         </figure>
       ) : null}
 
+      <DossierToc content={dossier.content} linked={!locked} />
+
       {locked ? (
         <div>
           {crawler ? (
@@ -265,5 +267,30 @@ export default async function DossierPage({ params }: Props) {
         <AuthorBox />
       </footer>
     </article>
+  );
+}
+
+/** Chapitres (H2) de l'enquête, hors « Sources ». */
+function chapters(content: string): string[] {
+  return [...content.matchAll(/^##\s+(.+)$/gm)]
+    .map((m) => m[1]!.replace(/[*_`]/g, "").trim())
+    .filter((t) => t && !/^sources?$/i.test(t));
+}
+
+/** Sommaire : liens vers les chapitres pour les abonnés, simple liste sinon (la suite n'est pas envoyée). */
+function DossierToc({ content, linked }: { content: string; linked: boolean }) {
+  const items = chapters(content);
+  if (items.length < 3) return null;
+  return (
+    <nav className="dossier-toc" aria-label="Sommaire de l'enquête">
+      <p className="dossier-toc-label">Au sommaire de l&apos;enquête</p>
+      <ol>
+        {items.map((title) => (
+          <li key={title}>
+            {linked ? <a href={`#${headingId(title)}`}>{title}</a> : <span className="font-headline font-semibold">{title}</span>}
+          </li>
+        ))}
+      </ol>
+    </nav>
   );
 }

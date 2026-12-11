@@ -1047,7 +1047,8 @@ export function articleIssues(a: { title: string; excerpt: string; content: stri
     0,
     ...a.content
       .split(/\n{2,}/)
-      .filter((p) => !p.startsWith("#"))
+      // Titres, tableaux et encadrés ne sont pas des paragraphes.
+      .filter((p) => !/^(#|\||>\s*\[!encadre\])/i.test(p.trim()))
       .map(countWords),
   );
   if (longest > PARAGRAPH_MAX_WORDS) {

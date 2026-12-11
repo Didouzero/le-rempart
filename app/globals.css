@@ -845,3 +845,243 @@ a:hover .media-frame::after {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* ——— Enquêtes Rempart+ : mise en page de long format ——— */
+
+/* Colonne de lecture d'environ 70 signes par ligne. */
+.dossier-page {
+  counter-reset: chapitre;
+}
+.dossier-page .prose-article {
+  font-size: 1.15rem;
+  line-height: 1.78;
+}
+.dossier-page .prose-article p {
+  margin-bottom: 1.45rem;
+}
+
+/* Chapitre (H2) : numéro doré, grand titre, filet pleine largeur au-dessus. */
+.dossier-page .prose-article h2 {
+  counter-increment: chapitre;
+  counter-reset: partie;
+  margin: 4.5rem 0 1.6rem;
+  padding-top: 2.25rem;
+  border-top: 1px solid var(--rule);
+  font-size: 1.75rem;
+  line-height: 1.15;
+  scroll-margin-top: 6rem;
+}
+.dossier-page .prose-article h2::before {
+  content: "Partie " counter(chapitre, decimal-leading-zero);
+  display: block;
+  width: auto;
+  height: auto;
+  margin-bottom: 0.7rem;
+  background: none;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+@media (min-width: 640px) {
+  .dossier-page .prose-article h2 {
+    font-size: 2.05rem;
+  }
+}
+
+/* Sous-partie (H3) : numérotée 1.1, 1.2… dans la marge, en sans-serif, plus petite. */
+.dossier-page .prose-article h3 {
+  counter-increment: partie;
+  position: relative;
+  margin: 2.6rem 0 0.9rem;
+  padding-left: 3.1rem;
+  font-family: var(--font-source), system-ui, sans-serif;
+  font-size: 1.18rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0;
+  scroll-margin-top: 6rem;
+}
+.dossier-page .prose-article h3::before {
+  content: counter(chapitre) "." counter(partie);
+  position: absolute;
+  left: 0;
+  top: 0.05rem;
+  min-width: 2.35rem;
+  padding: 0.12rem 0.4rem;
+  border-radius: 6px;
+  background: #0a0a0a;
+  color: #ffbd59;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.35;
+  text-align: center;
+}
+/* Pas de sous-partie numérotée sans chapitre (enquêtes anciennes sans H2). */
+.dossier-page .prose-article h2 + p {
+  margin-top: 0;
+}
+
+/* Sommaire en tête d'enquête. */
+.dossier-toc {
+  margin: 0 0 2.75rem;
+  padding: 1.35rem 1.4rem 1.2rem;
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--card) 75%, transparent);
+}
+.dossier-toc-label {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.dossier-toc ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: toc;
+}
+.dossier-toc li {
+  counter-increment: toc;
+  display: flex;
+  gap: 0.85rem;
+  padding: 0.45rem 0;
+  border-top: 1px dashed color-mix(in srgb, var(--rule) 80%, transparent);
+  line-height: 1.35;
+}
+.dossier-toc li:first-child {
+  border-top: 0;
+}
+.dossier-toc li::before {
+  content: counter(toc, decimal-leading-zero);
+  flex: none;
+  width: 1.6rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--accent);
+}
+.dossier-toc a {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+.dossier-toc a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+}
+
+/* ——— Éléments du texte, articles et enquêtes ——— */
+
+/* Tableaux. */
+.prose-article .table-wrap {
+  margin: 2rem 0;
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+.prose-article table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+.prose-article thead th {
+  background: #0a0a0a;
+  color: #ffbd59;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: left;
+  white-space: nowrap;
+}
+.prose-article th,
+.prose-article td {
+  padding: 0.65rem 0.9rem;
+  vertical-align: top;
+}
+.prose-article tbody tr + tr td {
+  border-top: 1px solid var(--rule);
+}
+.prose-article tbody tr:nth-child(even) td {
+  background: color-mix(in srgb, var(--rule) 22%, transparent);
+}
+.prose-article td:first-child {
+  font-weight: 600;
+  color: var(--ink);
+}
+.prose-article th[align="right"],
+.prose-article td[align="right"] {
+  text-align: right;
+}
+
+/* Encadré « > [!encadre] Titre ». */
+.prose-article .prose-box {
+  margin: 2.25rem 0;
+  padding: 1.25rem 1.35rem 0.4rem;
+  border: 1px solid rgba(255, 189, 89, 0.28);
+  border-radius: var(--radius);
+  background: #0a0a0a;
+  color: #ece6da;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.prose-article .prose-box .prose-box-label {
+  margin: 0 0 0.7rem;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #ffbd59;
+}
+.prose-article .prose-box p,
+.prose-article .prose-box li {
+  color: #ece6da;
+}
+.prose-article .prose-box p {
+  margin-bottom: 0.9rem;
+}
+.prose-article .prose-box strong {
+  color: #fff;
+  box-shadow: none;
+}
+.prose-article .prose-box a {
+  color: #ffbd59;
+}
+
+/* Photo dans le texte, légendée. */
+.prose-article .prose-figure {
+  display: block;
+  margin: 2.25rem 0;
+}
+.prose-article .prose-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+.prose-article .prose-figcaption {
+  display: block;
+  margin-top: 0.55rem;
+  font-size: 0.9rem;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.prose-article p:has(> .prose-figure:only-child) {
+  margin: 0;
+}

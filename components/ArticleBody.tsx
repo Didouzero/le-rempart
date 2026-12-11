@@ -159,8 +159,39 @@ function VideoEmbed({
   );
 }
 
+/** Ancre d'un intertitre (« Ce que dit la loi » → « ce-que-dit-la-loi »), partagée avec le sommaire. */
+export function headingId(text: string): string {
+  return text
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[*_`«»"“”]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 80);
+}
+
 const mdComponents = {
-  h1: ({ children }: { children?: ReactNode }) => <h2>{children}</h2>,
+  h1: ({ children }: { children?: ReactNode }) => <h2 id={headingId(textOf(children))}>{children}</h2>,
+  h2: ({ children }: { children?: ReactNode }) => <h2 id={headingId(textOf(children))}>{children}</h2>,
+  // Tableau : défile horizontalement sur téléphone plutôt que de déborder.
+  table: ({ children }: { children?: ReactNode }) => (
+    <div className="table-wrap">
+      <table>{children}</table>
+    </div>
+  ),
+  // Photo dans le texte : ![description](url "Crédit") devient une figure légendée.
+  img: ({ src, alt, title }: { src?: string | Blob; alt?: string; title?: string }) => {
+    if (typeof src !== "string" || !src) return null;
+    const caption = [alt, title].filter(Boolean).join(" · ");
+    return (
+      <span className="prose-figure">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} alt={alt || ""} loading="lazy" decoding="async" />
+        {caption ? <span className="prose-figcaption">{caption}</span> : null}
+      </span>
+    );
+  },
   a: ({ href, children }: { href?: string; children?: ReactNode }) => {
     const label = textOf(children).trim().toLowerCase();
     const embed =
@@ -239,6 +270,24 @@ function splitTrailingNotes(markdown: string): [string, string] {
   return [markdown.slice(0, m.index), markdown.slice(m.index)];
 }
 
+/** Encadré : « > [!encadre] Titre » puis des lignes « > texte » (sans ligne vide). */
+const BOX_BLOCK = /^>\s*\[!encadre\]\s*(.*)$/i;
+
+function BoxAside({ block }: { block: string }) {
+  const lines = block.split("\n");
+  const title = lines[0]!.match(BOX_BLOCK)?.[1]?.trim() || "";
+  const body = lines
+    .slice(1)
+    .map((l) => l.replace(/^>\s?/, ""))
+    .join("\n");
+  return (
+    <aside className="prose-box" aria-label={title || "Encadré"}>
+      {title ? <p className="prose-box-label">{title}</p> : null}
+      <MarkdownChunk source={body} />
+    </aside>
+  );
+}
+
 /** Paragraphe « **À lire aussi :** [titre](/articles/12) · [titre](/articles/34) ». */
 const READ_ALSO_BLOCK = /^\*\*À lire aussi\s*:\*\*(.+)$/;
 
@@ -266,10 +315,11 @@ function ProseBlock({ source }: { source: string }) {
   if (!source.trim()) return null;
   // Le paragraphe « À lire aussi » devient un encadré ; le reste est du Markdown.
   const blocks = source.split(/\n{2,}/);
-  const parts: Array<{ md?: string; readAlso?: string }> = [];
+  const parts: Array<{ md?: string; readAlso?: string; box?: string }> = [];
   for (const block of blocks) {
     const m = block.trim().match(READ_ALSO_BLOCK);
     if (m) parts.push({ readAlso: m[1]! });
+    else if (BOX_BLOCK.test(block.trim().split("\n")[0]!)) parts.push({ box: block.trim() });
     else if (parts.length && parts[parts.length - 1]!.md !== undefined)
       parts[parts.length - 1]!.md += `\n\n${block}`;
     else parts.push({ md: block });
@@ -279,6 +329,8 @@ function ProseBlock({ source }: { source: string }) {
       {parts.map((part, i) =>
         part.readAlso !== undefined ? (
           <ReadAlsoBox key={i} line={part.readAlso} />
+        ) : part.box !== undefined ? (
+          <BoxAside key={i} block={part.box} />
         ) : (
           <MarkdownChunk key={i} source={part.md!} />
         ),
