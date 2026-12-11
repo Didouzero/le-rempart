@@ -23,9 +23,12 @@ export function generateStaticParams() {
 
 const longDate = (iso?: string) =>
   iso
-    ? new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(
-        new Date(`${iso.length === 7 ? `${iso}-01` : iso}T12:00:00Z`),
-      )
+    ? new Intl.DateTimeFormat("fr-FR", {
+        ...(iso.length === 7 ? {} : { day: "numeric" as const }),
+        month: "long",
+        year: "numeric",
+        timeZone: "UTC",
+      }).format(new Date(`${iso.length === 7 ? `${iso}-01` : iso}T12:00:00Z`))
     : null;
 
 function age(birthDate?: string): number | null {
@@ -129,7 +132,10 @@ export default async function CandidatePage({ params }: Props) {
           ["Mandat actuel", f.currentRole || "—"],
           [
             "Candidature",
-            f.declaredOn ? `${f.status === "désigné" ? "Désigné" : "Déclarée"} le ${longDate(f.declaredOn)}` : f.status,
+            // « Candidature » : l'accord se fait avec le mot, quel que soit le candidat.
+            f.declaredOn
+              ? `${f.status === "désigné" ? "Investie" : "Annoncée"} ${f.declaredOn.length === 7 ? "en" : "le"} ${longDate(f.declaredOn)}`
+              : f.status,
           ],
           ["Premier tour", longDate(ELECTION.firstRound)!],
         ].map(([label, value]) => (
