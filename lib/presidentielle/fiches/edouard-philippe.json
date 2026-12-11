@@ -1,0 +1,431 @@
+{
+  "slug": "edouard-philippe",
+  "name": "Édouard Philippe",
+  "party": "Horizons",
+  "family": "centre droit",
+  "birthDate": "1970-11-28",
+  "currentRole": "Maire du Havre, président d'Horizons",
+  "status": "déclaré",
+  "declaredOn": "2024-09-03",
+  "declaredSource": {
+    "label": "franceinfo",
+    "url": "https://www.franceinfo.fr/politique/edouard-philippe/l-ancien-premier-ministre-edouard-philippe-annonce-etre-candidat-a-la-prochaine-election-presidentielle_6761212.html"
+  },
+  "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Edouard_Philippe_en_2025.png/1280px-Edouard_Philippe_en_2025.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Edouard_Philippe_en_2025.png",
+    "credit": "Maxime Davaine / Wikimedia Commons, CC BY 4.0"
+  },
+  "standfirst": "L'ancien Premier ministre d'Emmanuel Macron, candidat depuis septembre 2024, promet des réformes « radicales » : retraite à 65 ans, sortie des 35 heures, 250 000 postes de fonctionnaires en moins et immigration légale divisée par deux.",
+  "brief": [
+    "**Retraite à 65 ans** et 45 ans de cotisation en moins de dix ans, avec une capitalisation collective pour tous les salariés.",
+    "**Diviser par deux l'immigration légale**, avec un moratoire sur le regroupement familial pendant tout le quinquennat.",
+    "**Sortir des 35 heures** : temps de travail fixé par accord d'entreprise, heures au-delà de 35 heures sans impôt ni cotisations salariales.",
+    "**250 000 postes de fonctionnaires en moins** et près de 150 milliards d'économies pour ramener le déficit sous 2,5 % du PIB."
+  ],
+  "themes": {
+    "securite": {
+      "measures": [
+        {
+          "title": "Un « état d'urgence narco »",
+          "text": "Régime d'exception limité dans l'espace et dans le temps pour les zones les plus touchées : interpellations de nuit à domicile, assignations à résidence, gardes à vue étendues, jusqu'à l'usage ciblé de la reconnaissance faciale.",
+          "source": "Programme 2027, Sécurité",
+          "url": "https://www.edouardphilippe.fr/programme/securite"
+        },
+        {
+          "title": "RSA suspendu pour les délinquants condamnés",
+          "text": "Suspension automatique du RSA des délinquants condamnés, sauf décision contraire du maire après examen individuel ; amendes impayées prélevées de force, y compris sur les prestations sociales.",
+          "source": "Programme 2027, Sécurité",
+          "url": "https://www.edouardphilippe.fr/programme/securite"
+        },
+        {
+          "title": "Un pouvoir de sanction pour les maires",
+          "text": "Les maires pourraient infliger des amendes rapides à ceux qui dégradent l'espace public ou commettent des incivilités.",
+          "source": "Programme 2027, Sécurité",
+          "url": "https://www.edouardphilippe.fr/programme/securite"
+        },
+        {
+          "title": "Contre les casseurs, les outils antiterroristes",
+          "text": "Fichier dédié sur le modèle du FSPRT, visites domiciliaires, mesures individuelles de contrôle administratif et assignation à résidence lors des manifestations à risque ; vidéoprotection avec intelligence artificielle.",
+          "source": "Programme 2027, Sécurité",
+          "url": "https://www.edouardphilippe.fr/programme/securite"
+        },
+        {
+          "title": "Mineurs des trafics : fin de l'excuse de minorité",
+          "text": "Pour les faits liés au trafic de drogue, levée de l'excuse de minorité et comparution immédiate des mineurs, avec des établissements de réinsertion et de soin pour les condamnés.",
+          "source": "Programme 2027, Sécurité",
+          "url": "https://www.edouardphilippe.fr/programme/securite"
+        }
+      ],
+      "reading": "Contre les casseurs, il reprend une voie déjà empruntée à Matignon : la loi anticasseurs adoptée sous son gouvernement a perdu le 4 avril 2019 son article phare, l'interdiction administrative de manifester, censuré par le Conseil constitutionnel pour la « latitude excessive » laissée à l'administration (franceinfo). Ni l'état d'urgence narco ni la vidéoprotection par intelligence artificielle ne sont assortis d'un coût ou d'effectifs sur sa page."
+    },
+    "justice": {
+      "measures": [
+        {
+          "title": "Rétablir les peines planchers",
+          "text": "Peines minimales pour les infractions les plus graves, en particulier les violences contre policiers, gendarmes, pompiers et professeurs ; exécution des peines des grands trafiquants alignée sur celle des terroristes.",
+          "source": "Programme 2027, Justice",
+          "url": "https://www.edouardphilippe.fr/programme/justice"
+        },
+        {
+          "title": "Prison courte dès la première infraction",
+          "text": "Des peines de prison courtes et dissuasives dès le premier délit, sur le modèle des pays du Nord, et 30 000 places de prison pour ces peines, par une loi d'accélération.",
+          "source": "Programme 2027, Justice",
+          "url": "https://www.edouardphilippe.fr/programme/justice"
+        },
+        {
+          "title": "Supprimer le juge de l'application des peines",
+          "text": "Pour qu'« une peine prononcée » soit « une peine exécutée » et qu'un juge ne puisse plus réduire la décision d'un autre.",
+          "source": "Programme 2027, Justice",
+          "url": "https://www.edouardphilippe.fr/programme/justice"
+        },
+        {
+          "title": "Le garde des Sceaux au-dessus des procureurs",
+          "text": "Instructions individuelles écrites du ministre aux procureurs, versées au dossier, par l'abrogation de la loi Taubira de 2013.",
+          "source": "Programme 2027, Justice",
+          "url": "https://www.edouardphilippe.fr/programme/justice"
+        },
+        {
+          "title": "Interdire les syndicats de magistrats",
+          "text": "Les juges perdraient le droit syndical, comme les militaires et les préfets ; le code de procédure pénale serait refondu en 100 jours par un comité de simplification.",
+          "source": "Programme 2027, Justice",
+          "url": "https://www.edouardphilippe.fr/programme/justice"
+        }
+      ],
+      "reading": "Revirement net : la loi Belloubet de 2019, votée sous son gouvernement, a rendu impossibles les peines fermes de moins d'un mois et imposé d'aménager celles de moins de six mois (Public Sénat, 10 octobre 2024). Il promet aujourd'hui la prison courte dès le premier délit. Son plan prison de 2018 visait 7 000 places d'ici 2022 (Public Sénat, 12 septembre 2018) ; il en annonce 30 000, sans coût ni calendrier sur sa page."
+    },
+    "immigration": {
+      "measures": [
+        {
+          "title": "Immigration légale divisée par deux",
+          "text": "La ramener « au niveau d'il y a 15 ans », avec des quotas pour choisir l'immigration de travail.",
+          "source": "Programme 2027, Immigration",
+          "url": "https://www.edouardphilippe.fr/programme/immigration"
+        },
+        {
+          "title": "Moratoire sur le regroupement familial",
+          "text": "Regroupement familial suspendu pendant toute la durée du quinquennat.",
+          "source": "Programme 2027, Immigration",
+          "url": "https://www.edouardphilippe.fr/programme/immigration"
+        },
+        {
+          "title": "Dénoncer l'accord franco-algérien de 1968",
+          "text": "Mettre fin aux règles plus favorables accordées aux Algériens pour venir et s'installer en France.",
+          "source": "Programme 2027, Immigration",
+          "url": "https://www.edouardphilippe.fr/programme/immigration"
+        },
+        {
+          "title": "Double peine et aides sociales",
+          "text": "Rétablir la double peine : l'étranger condamné pour un délit serait expulsé et perdrait ses aides ; les aides versées aux étrangers seraient alignées sur la moyenne européenne.",
+          "source": "Programme 2027, Immigration",
+          "url": "https://www.edouardphilippe.fr/programme/immigration"
+        },
+        {
+          "title": "Asile restreint, Mayotte en exception",
+          "text": "Liste des pays sûrs votée chaque année par le Parlement, fin de l'asile à vie, demandes d'asile suspendues à Mayotte et en Guyane pendant le quinquennat, droit du sol suspendu à Mayotte.",
+          "source": "Programme 2027, Immigration",
+          "url": "https://www.edouardphilippe.fr/programme/immigration"
+        }
+      ],
+      "reading": "L'objectif est chiffré par rapport à un point de départ élevé : 384 230 premiers titres de séjour en 2025, en hausse de 11,2 % (Public Sénat, 27 janvier 2026). À Matignon, la tendance n'a pas été inversée : 274 676 titres délivrés en 2019 selon le ministère de l'Intérieur, dans une hausse continue depuis dix ans (franceinfo, 1er septembre 2021). Il exclut de revenir sur le droit du sol, hors Mayotte."
+    },
+    "economie": {
+      "measures": [
+        {
+          "title": "Règle d'or et déficit sous 2,5 %",
+          "text": "Une règle d'or inscrite dans la Constitution par référendum dès le début du quinquennat ; déficit sous 2,5 % du PIB en fin de mandat, soit près de 150 milliards d'économies, pour moitié sur les dépenses sociales.",
+          "source": "Programme 2027, Finances publiques",
+          "url": "https://www.edouardphilippe.fr/programme/comptes-publics"
+        },
+        {
+          "title": "250 000 postes de fonctionnaires en moins",
+          "text": "Un départ à la retraite sur trois non remplacé dans les fonctions de bureau ; une trentaine d'agences fusionnées, supprimées ou privatisées, dont France Travail (privatisée) et le CESE (supprimé).",
+          "source": "Programme 2027, Finances publiques",
+          "url": "https://www.edouardphilippe.fr/programme/comptes-publics"
+        },
+        {
+          "title": "Sortir des 35 heures",
+          "text": "Temps de travail fixé par accord d'entreprise ; heures au-delà de 35 heures sans impôt ni cotisations salariales, et sans cotisations patronales au-delà de la 37e. Plus de 1 000 euros par an pour un salarié au Smic qui travaille deux heures de plus par semaine.",
+          "source": "Programme 2027, Travail et salaires",
+          "url": "https://www.edouardphilippe.fr/programme/travail"
+        },
+        {
+          "title": "Chômage limité à 12 mois",
+          "text": "Indemnisation ramenée de 18 à 12 mois pour les moins de 50 ans ; nombre d'allocataires du RSA réduit de 30 %.",
+          "source": "Programme 2027, Finances publiques",
+          "url": "https://www.edouardphilippe.fr/programme/comptes-publics"
+        },
+        {
+          "title": "Trois jours de carence pour tous",
+          "text": "Trois jours de carence pour les arrêts maladie, dans le privé comme dans le public.",
+          "source": "Programme 2027, Travail et salaires",
+          "url": "https://www.edouardphilippe.fr/programme/travail"
+        }
+      ],
+      "reading": "Les 120 000 suppressions de postes promises en 2017 n'ont pas eu lieu sous son gouvernement : l'objectif pour l'État est passé de 50 000 à 10 500, avec 47 suppressions nettes au budget 2020 (franceinfo, 26 septembre 2019), et il reconnaissait en mai 2019 des hausses d'effectifs dans plusieurs ministères (franceinfo). Les près de 150 milliards ne sont ventilés que par grandes masses, dont un quart attendu de la croissance."
+    },
+    "fiscalite": {
+      "measures": [
+        {
+          "title": "Aucun nouvel impôt pendant cinq ans",
+          "text": "Engagement de ne créer ni impôt ni norme nouvelle pendant le quinquennat.",
+          "source": "Programme 2027, Finances publiques",
+          "url": "https://www.edouardphilippe.fr/programme/comptes-publics"
+        },
+        {
+          "title": "50 milliards d'impôts de production en moins",
+          "text": "Baisse de 50 milliards d'euros des impôts de production, compensée par 50 milliards d'euros d'aides aux entreprises en moins.",
+          "source": "Programme 2027, Entreprises et industrie",
+          "url": "https://www.edouardphilippe.fr/programme/entreprises"
+        },
+        {
+          "title": "350 euros dès le premier enfant",
+          "text": "Allocation familiale unique de 350 euros par mois dès le premier enfant, dégressive avec le revenu ; pas d'impôt sur le revenu pour les classes moyennes pendant les trois premières années de l'enfant.",
+          "source": "Programme 2027, Famille",
+          "url": "https://www.edouardphilippe.fr/programme/famille"
+        },
+        {
+          "title": "Plus de « frais de notaire » avant 35 ans",
+          "text": "Exonération de droits de mutation pour le premier achat de résidence principale des moins de 35 ans, soit 7 000 euros pour un bien de 100 000 euros.",
+          "source": "Programme 2027, Logement",
+          "url": "https://www.edouardphilippe.fr/programme/logement"
+        }
+      ],
+      "reading": "À Matignon, son gouvernement a dû suspendre le 4 décembre 2018, face aux gilets jaunes, la hausse de la taxe sur les carburants prévue au 1er janvier (franceinfo). Le pacte de 50 milliards est neutre sur le papier, mais sa page ne dit pas quelles aides aux entreprises disparaîtraient ; l'allocation de 350 euros et l'exonération d'impôt des jeunes parents n'y sont pas chiffrées."
+    },
+    "retraites": {
+      "measures": [
+        {
+          "title": "65 ans et 45 ans de cotisation",
+          "text": "Âge de départ porté progressivement à 65 ans et durée de cotisation à 45 ans en moins de dix ans, sans hausse des cotisations ni baisse des pensions.",
+          "source": "Programme 2027, Retraites",
+          "url": "https://www.edouardphilippe.fr/programme/retraites"
+        },
+        {
+          "title": "Départs anticipés maintenus",
+          "text": "Un Français sur trois partirait avant 65 ans : 55 ans en situation de handicap, 60 ans en incapacité permanente, 62 ans en invalidité, carrières longues maintenues, pénibilité négociée avec les partenaires sociaux.",
+          "source": "Programme 2027, Retraites",
+          "url": "https://www.edouardphilippe.fr/programme/retraites"
+        },
+        {
+          "title": "Capitalisation pour tous",
+          "text": "Capitalisation collective généralisée à tous les salariés et plan d'épargne retraite ouvert à chaque Français, avec 500 euros versés par l'État dès le premier emploi.",
+          "source": "Programme 2027, Retraites",
+          "url": "https://www.edouardphilippe.fr/programme/retraites"
+        },
+        {
+          "title": "Les partenaires sociaux aux commandes",
+          "text": "Gestion du système confiée aux partenaires sociaux une fois l'équilibre retrouvé.",
+          "source": "Programme 2027, Retraites",
+          "url": "https://www.edouardphilippe.fr/programme/retraites"
+        }
+      ],
+      "reading": "À Matignon, il défendait un âge d'équilibre de 64 ans en 2027, retiré le 11 janvier 2020 face à la CFDT (Public Sénat), avant de faire passer sa réforme par le 49.3 avec un âge légal maintenu à 62 ans (franceinfo, 1er mars 2020). Il promet désormais 65 ans ; sa page ne chiffre ni le rendement de la réforme ni le coût des 500 euros versés à chaque nouvel actif."
+    },
+    "energie": {
+      "measures": [
+        {
+          "title": "14 nouveaux réacteurs",
+          "text": "Lancer 8 EPR en plus des 6 déjà prévus, et développer les renouvelables « là où elles sont efficaces ».",
+          "source": "Programme 2027, Énergie",
+          "url": "https://www.edouardphilippe.fr/programme/energie"
+        },
+        {
+          "title": "Électrifier pour sortir du pétrole et du gaz",
+          "text": "Électrification massive des usages et prix du carbone renforcé aux frontières de l'Europe pour protéger les industries qui décarbonent.",
+          "source": "Programme 2027, Énergie",
+          "url": "https://www.edouardphilippe.fr/programme/energie"
+        },
+        {
+          "title": "Fret ferroviaire à 20 %",
+          "text": "Porter la part du fret ferroviaire à 20 % en fin de quinquennat, contre moins de 10 % aujourd'hui.",
+          "source": "Programme 2027, Énergie",
+          "url": "https://www.edouardphilippe.fr/programme/energie"
+        },
+        {
+          "title": "Un plan géothermie et biométhane",
+          "text": "Un « plan Messmer des énergies de la Terre » avec les collectivités et les agriculteurs.",
+          "source": "Programme 2027, Énergie",
+          "url": "https://www.edouardphilippe.fr/programme/energie"
+        }
+      ],
+      "reading": "Revirement daté : en février 2020, sous son gouvernement, le premier réacteur de Fessenheim était arrêté et la fermeture de 14 réacteurs sur 58 programmée d'ici 2035 (franceinfo, 19 février 2020). Il propose aujourd'hui 14 nouveaux réacteurs, sans coût ni calendrier sur sa page."
+    },
+    "education": {
+      "measures": [
+        {
+          "title": "+20 % pour les professeurs",
+          "text": "Hausse moyenne de 20 % du salaire des enseignants pendant le quinquennat.",
+          "source": "Programme 2027, École",
+          "url": "https://www.edouardphilippe.fr/programme/ecole"
+        },
+        {
+          "title": "Des écoles publiques autonomes",
+          "text": "Nouveau statut pour les établissements volontaires, libres d'adapter méthodes, horaires et organisation des classes, et d'avancer la rentrée d'une à deux semaines pour les élèves qui en ont besoin.",
+          "source": "Programme 2027, École",
+          "url": "https://www.edouardphilippe.fr/programme/ecole"
+        },
+        {
+          "title": "Moins d'élèves par classe",
+          "text": "Classes réduites en maternelle et en primaire, apprentissage de la lecture dès la maternelle et soutien scolaire universel.",
+          "source": "Programme 2027, École",
+          "url": "https://www.edouardphilippe.fr/programme/ecole"
+        },
+        {
+          "title": "Retour des écoles normales",
+          "text": "Recréer des écoles normales plus exigeantes sur les savoirs fondamentaux et ouvrir le métier à des professionnels venus d'ailleurs.",
+          "source": "Programme 2027, École",
+          "url": "https://www.edouardphilippe.fr/programme/ecole"
+        },
+        {
+          "title": "Sélection à l'université",
+          "text": "Assumer une sélection à l'entrée de l'université.",
+          "source": "LCP, 18 novembre 2026",
+          "url": "https://lcp.fr/actualites/presidentielle-2027-edouard-philippe-promet-des-reformes-radicales-pour-relancer-sa"
+        }
+      ],
+      "reading": "Les priorités sont claires, mais ni la hausse de 20 % des salaires ni la baisse des effectifs par classe ne sont chiffrées sur sa page, alors que le même programme supprime 250 000 postes de fonctionnaires et vise près de 150 milliards d'économies."
+    },
+    "europe": {
+      "measures": [
+        {
+          "title": "Des armes « made in Europe »",
+          "text": "Au moins 1 % du PIB de chaque État de l'Union consacré à des équipements militaires fabriqués en Europe, par une préférence européenne en matière d'armements.",
+          "source": "Programme 2027, Défense",
+          "url": "https://www.edouardphilippe.fr/programme/defense"
+        },
+        {
+          "title": "L'Ukraine dans l'OTAN",
+          "text": "Soutien plein à l'Ukraine, qui « a vocation à intégrer l'OTAN ».",
+          "source": "Programme 2027, Défense",
+          "url": "https://www.edouardphilippe.fr/programme/defense"
+        },
+        {
+          "title": "Un « verrou Schengen »",
+          "text": "Aucun État ne pourrait régulariser massivement au-delà d'un seuil fixé en commun sans l'accord de ses partenaires.",
+          "source": "Programme 2027, Immigration",
+          "url": "https://www.edouardphilippe.fr/programme/immigration"
+        },
+        {
+          "title": "Protéger le marché face à la Chine",
+          "text": "Transferts de technologie, quotas de production et coentreprises exigés dans les secteurs stratégiques ; achèvement du marché unique par la suppression des spécifications nationales.",
+          "source": "Toute l'Europe, 1er décembre 2026",
+          "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-combative-d-edouard-philippe/"
+        }
+      ],
+      "reading": "Ligne européenne et atlantiste assumée, mais plusieurs mesures dépendent des partenaires : le verrou Schengen suppose de modifier le droit de l'Union (Toute l'Europe, 1er décembre 2026), et la règle du 1 % s'imposerait à tous les États membres."
+    }
+  },
+  "stances": [
+    {
+      "theme": "immigration",
+      "label": "Immigration divisée par deux",
+      "tone": "fort"
+    },
+    {
+      "theme": "retraites",
+      "label": "65 ans et capitalisation",
+      "tone": "fort"
+    },
+    {
+      "theme": "economie",
+      "label": "150 Md€ d'économies",
+      "tone": "fort"
+    },
+    {
+      "theme": "justice",
+      "label": "Peines planchers, fin du JAP",
+      "tone": "fort"
+    },
+    {
+      "theme": "energie",
+      "label": "14 nouveaux EPR",
+      "tone": "fort"
+    },
+    {
+      "theme": "europe",
+      "label": "Européen et atlantiste",
+      "tone": "modere"
+    }
+  ],
+  "tag": "Édouard Philippe",
+  "sources": [
+    {
+      "label": "Programme 2027, « Avec Édouard » (thématiques)",
+      "url": "https://www.edouardphilippe.fr/programme"
+    },
+    {
+      "label": "Public Sénat, présentation du programme, 18 novembre 2026",
+      "url": "https://www.publicsenat.fr/actualites/politique/capitalisation-suppression-de-250-000-postes-de-fonctionnaires-autonomie-des-ecoles-fin-des-35-heures-aides-pour-les-familles-edouard-philippe-presente-son-projet-massif-et"
+    },
+    {
+      "label": "LCP, présentation du programme, 18 novembre 2026",
+      "url": "https://lcp.fr/actualites/presidentielle-2027-edouard-philippe-promet-des-reformes-radicales-pour-relancer-sa"
+    },
+    {
+      "label": "Toute l'Europe, 1er décembre 2026",
+      "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-combative-d-edouard-philippe/"
+    },
+    {
+      "label": "franceinfo, L'Heure de vérité, 8 octobre 2026",
+      "url": "https://www.franceinfo.fr/politique/edouard-philippe/immigration-retraites-allocations-familiales-parcoursup-ce-qu-il-faut-retenir-de-l-interview-d-edouard-philippe-dans-l-emission-l-heure-de-verite_8228416.html"
+    },
+    {
+      "label": "franceinfo, déclaration de candidature, 3 septembre 2024",
+      "url": "https://www.franceinfo.fr/politique/edouard-philippe/l-ancien-premier-ministre-edouard-philippe-annonce-etre-candidat-a-la-prochaine-election-presidentielle_6761212.html"
+    },
+    {
+      "label": "LCP, réélection au Havre, 22 mars 2026",
+      "url": "https://lcp.fr/actualites/municipales-edouard-philippe-reelu-maire-du-havre-434013"
+    },
+    {
+      "label": "Assemblée nationale, fiche de député",
+      "url": "https://www.assemblee-nationale.fr/dyn/deputes/PA345619"
+    },
+    {
+      "label": "franceinfo, loi anticasseurs censurée, 4 avril 2019",
+      "url": "https://www.franceinfo.fr/societe/loi-anti-casseurs/loi-anti-casseurs-le-conseil-constitutionnel-censure-l-article-permettant-des-interdictions-administratives-de-manifester_3265603.html"
+    },
+    {
+      "label": "Public Sénat, loi Belloubet et courtes peines, 10 octobre 2024",
+      "url": "https://www.publicsenat.fr/actualites/politique/bruno-retailleau-favorable-aux-courtes-peines-de-prison-ce-nest-pas-une-solution-magique"
+    },
+    {
+      "label": "Public Sénat, plan prison, 12 septembre 2018",
+      "url": "https://www.publicsenat.fr/actualites/politique/avec-son-plan-prison-belloubet-vise-une-reduction-de-la-population-carcerale"
+    },
+    {
+      "label": "Public Sénat, titres de séjour 2025",
+      "url": "https://www.publicsenat.fr/actualites/societe/immigration-titres-de-sejour-en-nette-hausse-et-regularisations-en-baisse-sur-lannee-2025"
+    },
+    {
+      "label": "franceinfo, titres de séjour 2019, 1er septembre 2021",
+      "url": "https://www.franceinfo.fr/monde/europe/migrants/titres-de-sejour-demandes-d-asile-les-chiffres-avances-par-eric-ciotti-sur-l-immigration-sont-ils-exacts_4755241.html"
+    },
+    {
+      "label": "franceinfo, budget 2020 et fonction publique, 26 septembre 2019",
+      "url": "https://www.franceinfo.fr/economie/emploi/recherche-d-emploi/fonction-publique/budget-de-l-etat-2020-le-gouvernement-revoit-ses-objectifs-a-la-baisse-seulement-47-postes-de-la-fonction-publique-d-etat-seront-supprimes_3633707.html"
+    },
+    {
+      "label": "franceinfo, effectifs de fonctionnaires, 16 mai 2019",
+      "url": "https://www.franceinfo.fr/economie/emploi/recherche-d-emploi/fonction-publique/video-il-y-a-des-priorites-des-urgences-edouard-philippe-reconnait-avoir-augmente-les-effectifs-de-fonctionnaires_3445849.html"
+    },
+    {
+      "label": "franceinfo, moratoire sur la taxe carburants, 4 décembre 2018",
+      "url": "https://www.franceinfo.fr/economie/transports/gilets-jaunes/gilets-jaunes-le-gouvernement-va-annoncer-un-moratoire-sur-la-hausse-de-la-taxe-sur-les-carburants_3083957.html"
+    },
+    {
+      "label": "Public Sénat, retrait de l'âge pivot, 11 janvier 2020",
+      "url": "https://www.publicsenat.fr/actualites/politique/retraites-l-executif-retire-l-age-pivot-de-64-ans-les-opposants-dans-la-rue-149041"
+    },
+    {
+      "label": "franceinfo, réforme des retraites et 49.3, 1er mars 2020",
+      "url": "https://www.franceinfo.fr/economie/retraite/reforme-des-retraites/reforme-des-retraites-ce-que-contient-le-texte-du-gouvernement-apres-l-activation-du-49-3_3847515.html"
+    },
+    {
+      "label": "franceinfo, Fessenheim et 14 réacteurs, 19 février 2020",
+      "url": "https://www.franceinfo.fr/environnement/energie/nucleaire/nucleaire-la-mise-a-l-arret-de-14-reacteurs-programmee-d-ici-2035_3833041.html"
+    }
+  ],
+  "updatedAt": "2026-12-11"
+}
