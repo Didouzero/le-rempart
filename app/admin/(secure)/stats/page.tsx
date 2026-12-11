@@ -45,6 +45,21 @@ function sum(rows: GscRow[]) {
   return { clicks, impressions, ctr: impressions ? clicks / impressions : 0, position: impressions ? weighted / impressions : 0 };
 }
 
+/** Taux de clic : écart en points (4,8 % contre 7 % = « −2,2 pts »), pas en pourcentage relatif. */
+function pointsChange(now: number, before: number, ok: boolean) {
+  if (!ok) return null;
+  const pts = (now - before) * 100;
+  return { text: `${pts > 0 ? "+" : "−"}${Math.abs(pts).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} pt`, good: pts >= 0 };
+}
+
+/** Position : plus petit = mieux. On dit « gain » ou « recul » en places. */
+function placesChange(now: number, before: number, ok: boolean) {
+  if (!ok) return null;
+  const diff = before - now; // positif = on remonte
+  const abs = Math.abs(diff).toLocaleString("fr-FR", { maximumFractionDigits: 1 });
+  return { text: `${diff >= 0 ? "gain" : "recul"} de ${abs} place${Math.abs(diff) >= 2 ? "s" : ""}`, good: diff >= 0 };
+}
+
 /* ——— Petits blocs de mise en page ——— */
 
 function Section({ id, title, note, children }: { id: string; title: string; note?: string; children: React.ReactNode }) {
@@ -69,15 +84,23 @@ function Card({ title, note, children }: { title?: string; note?: string; childr
   );
 }
 
-function Tile({ label, value, sub, delta, betterWhenLower }: {
+function Tile({ label, value, sub, delta, betterWhenLower, change }: {
   label: string;
   value: string;
   sub?: string;
   delta?: number | null;
   betterWhenLower?: boolean;
+  /** Évolution déjà rédigée (ex. « recul de 1,4 place »), à la place du pourcentage. */
+  change?: { text: string; good: boolean } | null;
 }) {
   let deltaEl = null;
-  if (delta !== undefined && delta !== null && Number.isFinite(delta)) {
+  if (change) {
+    deltaEl = (
+      <span className={`text-sm font-semibold ${change.good ? "text-[#006c10]" : "text-[#c22d2e]"}`}>
+        {change.good ? "▲" : "▼"} {change.text}
+      </span>
+    );
+  } else if (delta !== undefined && delta !== null && Number.isFinite(delta)) {
     const good = betterWhenLower ? delta < 0 : delta > 0;
     deltaEl = (
       <span className={`text-sm font-semibold ${good ? "text-[#006c10]" : "text-[#c22d2e]"}`}>
@@ -347,12 +370,17 @@ export default async function AdminStatsPage() {
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <Tile label="Clics · 28 jours" value={n(g28.clicks)} delta={ratio(g28.clicks, gPrev.clicks)} sub="vs 28 jours précédents" />
               <Tile label="Impressions · 28 jours" value={n(g28.impressions)} delta={ratio(g28.impressions, gPrev.impressions)} />
-              <Tile label="Taux de clic" value={pct(g28.ctr)} delta={ratio(g28.ctr, gPrev.ctr)} />
+              <Tile
+                label="Taux de clic"
+                value={pct(g28.ctr)}
+                sub={gPrev.impressions ? `contre ${pct(gPrev.ctr)} avant` : undefined}
+                change={pointsChange(g28.ctr, gPrev.ctr, gPrev.impressions > 0)}
+              />
               <Tile
                 label="Position moyenne"
                 value={g28.position.toLocaleString("fr-FR", { maximumFractionDigits: 1 })}
-                delta={ratio(g28.position, gPrev.position)}
-                betterWhenLower
+                sub={gPrev.impressions ? `contre ${gPrev.position.toLocaleString("fr-FR", { maximumFractionDigits: 1 })} avant · 1 = premier résultat` : "1 = premier résultat"}
+                change={placesChange(g28.position, gPrev.position, gPrev.impressions > 0)}
               />
             </div>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
