@@ -47,7 +47,8 @@ export function NewsletterNudge({ target = ".article-dropcap" }: { target?: stri
     if (end && io) io.observe(end);
 
     const onScroll = () => {
-      if (shown || endVisible) return;
+      // Pas tant que le bandeau cookies attend une réponse : les deux se chevaucheraient.
+      if (shown || endVisible || document.querySelector('[role="dialog"][aria-label="Cookies"]')) return;
       const rect = body.getBoundingClientRect();
       const read = window.innerHeight - rect.top;
       if (read < rect.height * 0.5) return;
