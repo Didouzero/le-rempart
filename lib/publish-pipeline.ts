@@ -95,14 +95,22 @@ export async function publishFacebookForArticle(input: {
       }),
       new Promise<never>((_, reject) =>
         setTimeout(
-          () => reject(new Error("Timeout post Facebook (45s)")),
-          45_000,
+          () => reject(new Error("Timeout post Facebook (150s)")),
+          150_000,
         ),
       ),
     ]);
 
     facebook.postId = feed.postId;
-    await input.notify(`✅ Post Facebook publié.\nID : ${feed.postId}`);
+    await input.notify(
+      `✅ Post Facebook publié.\nID : ${feed.postId}${
+        feed.recovered === "found"
+          ? "\n(Coupure réseau : réponse perdue, post retrouvé sur la Page.)"
+          : feed.recovered === "retry"
+            ? "\n(Coupure réseau : absent de la Page, publié au 2e envoi.)"
+            : ""
+      }`,
+    );
 
     try {
       const commented = await commentArticleLinkOnPost({
@@ -121,7 +129,7 @@ export async function publishFacebookForArticle(input: {
       facebook.commentOk = false;
       await input.notify(
         `❌ Commentaire lien : échec\n${
-          commentErr instanceof Error ? commentErr.message : "erreur"
+          formatFacebookError(commentErr)
         }`,
       );
     }
@@ -150,7 +158,7 @@ export async function publishFacebookForArticle(input: {
       facebook.storyId = null;
       await input.notify(
         `❌ Story Facebook : échec\n${
-          storyErr instanceof Error ? storyErr.message : "erreur"
+          formatFacebookError(storyErr)
         }`,
       );
     }
@@ -496,7 +504,15 @@ export async function publishFacebookOnlyPipeline(input: {
     commentLink: "",
     image: input.image,
   });
-  await input.notify(`✅ Post Facebook publié.\nID : ${feed.postId}`);
+  await input.notify(
+      `✅ Post Facebook publié.\nID : ${feed.postId}${
+        feed.recovered === "found"
+          ? "\n(Coupure réseau : réponse perdue, post retrouvé sur la Page.)"
+          : feed.recovered === "retry"
+            ? "\n(Coupure réseau : absent de la Page, publié au 2e envoi.)"
+            : ""
+      }`,
+    );
   try {
     const storyId = await publishFacebookStory({
       imageUrl: "",

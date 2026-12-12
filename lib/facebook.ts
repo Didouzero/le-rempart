@@ -40,7 +40,36 @@ export function formatFacebookError(err: unknown): string {
     if (err.subcode != null) bits.push(`subcode=${err.subcode}`);
     return bits.join(" | ");
   }
-  return err instanceof Error ? err.message : String(err);
+  if (err instanceof Error) {
+    // undici : « fetch failed » cache la vraie cause (DNS, connexion coupée…) dans err.cause.
+    const cause = (err as Error & { cause?: unknown }).cause as
+      | { code?: string; message?: string }
+      | undefined;
+    const detail = [cause?.code, cause?.message].filter(Boolean).join(" ");
+    const base =
+      err.name === "TimeoutError" || err.name === "AbortError"
+        ? "délai dépassé (pas de réponse de Facebook)"
+        : err.message;
+    return detail && !base.includes(detail) ? `${base} (${detail})` : base;
+  }
+  return String(err);
+}
+
+/**
+ * Erreur réseau (aucune réponse exploitable de Facebook) : on ne sait pas
+ * si la requête est arrivée. À distinguer d'un refus Graph, qui est certain.
+ */
+export function isFacebookNetworkError(err: unknown): boolean {
+  if (err instanceof FacebookGraphError) return false;
+  if (!(err instanceof Error)) return false;
+  return (
+    err.name === "TimeoutError" ||
+    err.name === "AbortError" ||
+    err.name === "SyntaxError" || // page HTML 5xx au lieu du JSON Graph
+    /fetch failed|network|socket|ECONNRESET|ETIMEDOUT|EAI_AGAIN|ENOTFOUND|terminated/i.test(
+      `${err.message} ${String((err as Error & { cause?: unknown }).cause ?? "")}`,
+    )
+  );
 }
 
 /** Blocage anti-spam / rate-limit : ne pas enchaîner d'autres tentatives. */
@@ -64,6 +93,19 @@ export function isFacebookActionBlocked(err: unknown): boolean {
 }
 
 async function graphJson<T>(url: string, init?: RequestInit): Promise<T> {
+  // Lecture (GET) : sans effet de bord, on peut réessayer sur une coupure réseau.
+  const isRead = !init?.method || init.method.toUpperCase() === "GET";
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await graphJsonOnce<T>(url, init);
+    } catch (err) {
+      if (!isRead || attempt >= 3 || !isFacebookNetworkError(err)) throw err;
+      await new Promise((r) => setTimeout(r, 2_000 * attempt));
+    }
+  }
+}
+
+async function graphJsonOnce<T>(url: string, init?: RequestInit): Promise<T> {
   const res = await fetch(url, {
     ...init,
     signal: init?.signal ?? AbortSignal.timeout(22_000),
@@ -408,12 +450,49 @@ async function publishFeedWithPhoto(input: {
  * Publie le post Page (créative + caption) en UN seul appel Graph.
  * Pas de cascade multi-méthodes : chaque retry compte pour l'anti-spam Meta (code 368).
  */
+/**
+ * Après une coupure réseau pendant la publication : cherche sur la Page un post
+ * créé depuis `since` avec la même légende. Facebook peut mettre quelques
+ * secondes à l'afficher, d'où plusieurs lectures espacées.
+ */
+async function findRecentPostByCaption(input: {
+  pageId: string;
+  token: string;
+  caption: string;
+  since: number;
+}): Promise<string | null> {
+  const norm = (t: string) => t.replace(/\s+/g, " ").trim();
+  const want = norm(input.caption);
+  const sinceSec = Math.floor(input.since / 1000) - 120;
+  for (let i = 0; i < 4; i++) {
+    await new Promise((r) => setTimeout(r, i === 0 ? 3_000 : 5_000));
+    try {
+      const feed = await graphJson<{
+        data?: { id: string; message?: string; created_time?: string }[];
+      }>(
+        `${GRAPH}/${input.pageId}/posts?fields=id,message,created_time&limit=5&since=${sinceSec}&access_token=${encodeURIComponent(input.token)}`,
+      );
+      const hit = feed.data?.find((p) => p.message && norm(p.message) === want);
+      if (hit) return hit.id;
+    } catch {
+      /* lecture ratée : nouvel essai */
+    }
+  }
+  return null;
+}
+
 export async function publishFacebookFeedPost(input: {
   imageUrl: string;
   caption: string;
   commentLink: string;
   image?: { buffer: Buffer; mime: string };
-}): Promise<{ postId: string; pageId: string; token: string }> {
+}): Promise<{
+  postId: string;
+  pageId: string;
+  token: string;
+  /** "found" : réponse perdue, post retrouvé sur la Page ; "retry" : publié au 2e envoi. */
+  recovered?: "found" | "retry";
+}> {
   const page = await resolvePagePublishToken();
   const { prepareFacebookImage } = await import("@/lib/fb-image");
 
@@ -431,15 +510,40 @@ export async function publishFacebookFeedPost(input: {
     form.append("published", "true");
     form.append("access_token", page.token);
 
-    const photo = await graphJson<{ id: string; post_id?: string }>(
-      `${GRAPH}/${page.pageId}/photos`,
-      { method: "POST", body: form },
-    );
-    return {
-      postId: photo.post_id || `${page.pageId}_${photo.id}`,
-      pageId: page.pageId,
-      token: page.token,
-    };
+    // Publication : jamais de nouvel envoi à l'aveugle. Sur une coupure réseau,
+    // le post a pu partir (réponse perdue) : on regarde d'abord la Page.
+    const startedAt = Date.now();
+    for (let attempt = 1; ; attempt++) {
+      try {
+        const photo = await graphJson<{ id: string; post_id?: string }>(
+          `${GRAPH}/${page.pageId}/photos`,
+          { method: "POST", body: form },
+        );
+        return {
+          postId: photo.post_id || `${page.pageId}_${photo.id}`,
+          pageId: page.pageId,
+          token: page.token,
+          recovered: attempt > 1 ? "retry" : undefined,
+        };
+      } catch (err) {
+        if (!isFacebookNetworkError(err)) throw err;
+        const found = await findRecentPostByCaption({
+          pageId: page.pageId,
+          token: page.token,
+          caption: input.caption,
+          since: startedAt,
+        });
+        if (found) {
+          return {
+            postId: found,
+            pageId: page.pageId,
+            token: page.token,
+            recovered: "found",
+          };
+        }
+        if (attempt >= 2) throw err;
+      }
+    }
   }
 
   // Fallback image absente : URL → unpublished + feed (2 appels max)

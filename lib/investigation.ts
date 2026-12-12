@@ -29,7 +29,7 @@ import { utf8Text, utf8TextOrNull } from "@/lib/utf8";
 import { withTimeout } from "@/lib/with-timeout";
 
 export const INVESTIGATION_COMMENT_PREFIX =
-  "notre enquête complète est disponible pour nos abonnés Rempart+ juste ici : 👉";
+  "Notre enquête complète est disponible pour nos abonnés Rempart+ juste ici : 👉";
 
 async function uniqueDossierSlug(title: string): Promise<string> {
   const base = slugify(title);
@@ -119,13 +119,21 @@ export async function publishInvestigationFacebook(input: {
       }),
       new Promise<never>((_, reject) =>
         setTimeout(
-          () => reject(new Error("Timeout post Facebook (45s)")),
-          45_000,
+          () => reject(new Error("Timeout post Facebook (150s)")),
+          150_000,
         ),
       ),
     ]);
 
-    await notify(`✅ Post Facebook publié.\nID : ${feed.postId}`);
+    await notify(
+      `✅ Post Facebook publié.\nID : ${feed.postId}${
+        feed.recovered === "found"
+          ? "\n(Coupure réseau : réponse perdue, post retrouvé sur la Page.)"
+          : feed.recovered === "retry"
+            ? "\n(Coupure réseau : absent de la Page, publié au 2e envoi.)"
+            : ""
+      }`,
+    );
 
     const commentBody = `${INVESTIGATION_COMMENT_PREFIX} ${articleWww}`;
     try {
@@ -145,7 +153,7 @@ export async function publishInvestigationFacebook(input: {
       console.error("investigation fb comment", commentErr);
       await notify(
         `❌ Commentaire lien : échec\n${
-          commentErr instanceof Error ? commentErr.message : "erreur"
+          formatFacebookError(commentErr)
         }`,
       );
     }
@@ -171,7 +179,7 @@ export async function publishInvestigationFacebook(input: {
       console.error("investigation fb story", storyErr);
       await notify(
         `❌ Story Facebook : échec\n${
-          storyErr instanceof Error ? storyErr.message : "erreur"
+          formatFacebookError(storyErr)
         }`,
       );
     }

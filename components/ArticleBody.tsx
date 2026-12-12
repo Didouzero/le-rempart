@@ -271,7 +271,8 @@ function splitTrailingNotes(markdown: string): [string, string] {
 }
 
 /** Encadré : « > [!encadre] Titre » puis des lignes « > texte » (sans ligne vide). */
-const BOX_BLOCK = /^>\s*\[!encadre\]\s*(.*)$/i;
+// Tolère « [ ! encadre] » : la typographie française ajoute parfois des espaces.
+const BOX_BLOCK = /^>\s*\[\s*!\s*encadre\s*\]\s*(.*)$/i;
 
 function BoxAside({ block }: { block: string }) {
   const lines = block.split("\n");

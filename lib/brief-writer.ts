@@ -1048,7 +1048,7 @@ export function articleIssues(a: { title: string; excerpt: string; content: stri
     ...a.content
       .split(/\n{2,}/)
       // Titres, tableaux et encadrés ne sont pas des paragraphes.
-      .filter((p) => !/^(#|\||>\s*\[!encadre\])/i.test(p.trim()))
+      .filter((p) => !/^(#|\||>\s*\[\s*!\s*encadre\s*\])/i.test(p.trim()))
       .map(countWords),
   );
   if (longest > PARAGRAPH_MAX_WORDS) {
