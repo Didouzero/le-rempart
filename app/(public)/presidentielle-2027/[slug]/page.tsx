@@ -51,7 +51,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const f = ficheFor(slug);
   if (!f) return {};
   return buildPageMetadata({
-    title: title(f),
+    // Formulé comme la recherche (« programme Mélenchon 2027 ») et sous 60 caractères : sans le
+    // suffixe du site, que Google affiche déjà à part.
+    title: `Programme de ${f.name} 2027 : ses mesures clés`,
+    absoluteTitle: true,
     description: f.standfirst,
     path: candidatePath(f.slug),
     ogType: "article",

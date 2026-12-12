@@ -18,6 +18,7 @@ const DESCRIPTION =
 
 export const metadata: Metadata = buildPageMetadata({
   title: TITLE,
+  absoluteTitle: true,
   description: DESCRIPTION,
   path: ELECTION.path,
 });

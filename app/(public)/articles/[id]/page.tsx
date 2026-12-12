@@ -33,6 +33,7 @@ import {
 } from "@/lib/seo";
 import { hostedIllustrationSize } from "@/lib/illustration-size";
 import { articleTags, tagPath, type TagWithCount } from "@/lib/tags";
+import { CandidateProgramLinks } from "@/components/presidentielle/CandidateProgramLinks";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -296,6 +297,7 @@ export default async function ArticlePage({ params }: Props) {
           />
         </div>
         <footer className="mt-12 space-y-8">
+          <CandidateProgramLinks slugs={tags.map((t) => t.slug)} title={article.title} />
           <TagChips tags={tags} label="Sujets de l'article" />
 
           <div className="space-y-4">

@@ -28,10 +28,12 @@ function texts(theme: string) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { theme } = await params;
   if (!isThemeKey(theme)) return {};
-  const { title, description } = texts(theme);
+  const { meta, description } = texts(theme);
+  // Titre court, formulé comme la recherche : « immigration programme candidats 2027 ».
+  const title = `${meta.label} : les programmes des candidats en 2027`;
   // Tant que moins de deux candidats sont couverts, la page n'a rien à comparer : hors index.
   const thin = !comparableThemes().some((t) => t.key === theme);
-  return buildPageMetadata({ title, description, path: themePath(theme), noIndex: thin });
+  return buildPageMetadata({ title, absoluteTitle: true, description, path: themePath(theme), noIndex: thin });
 }
 
 export default async function ThemePage({ params }: Props) {

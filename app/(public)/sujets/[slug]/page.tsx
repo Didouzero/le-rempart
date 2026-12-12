@@ -5,6 +5,7 @@ import { TAG_CHIP } from "@/components/ArticleMeta";
 import { notFound } from "next/navigation";
 import type { TagKind } from "@prisma/client";
 import { ArticleCard } from "@/components/ArticleCard";
+import { CandidateProgramLinks } from "@/components/presidentielle/CandidateProgramLinks";
 import { DossierCard } from "@/components/DossierCard";
 import { JsonLd } from "@/components/JsonLd";
 import { articlePublicPath } from "@/lib/article-url";
@@ -229,6 +230,9 @@ export default async function SujetPage({ params }: Props) {
           Toute l&apos;actualité sur {tag.name} dans Le Rempart : {count} article
           {count > 1 ? "s" : ""}, du plus récent au plus ancien.
         </p>
+        <div className="mt-6 max-w-2xl">
+          <CandidateProgramLinks slugs={[tag.slug]} max={1} />
+        </div>
       </header>
 
       {dossiers.length > 0 ? (

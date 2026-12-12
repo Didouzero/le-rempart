@@ -1506,6 +1506,19 @@ a:hover .pres-face {
   border-color: #ffbd59;
   transform: translateY(-2px);
 }
+/* Renvoi vers la fiche programme d'un candidat (sous un article, sur une page sujet). */
+.pres-program-link {
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--card);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.pres-program-link:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-soft);
+}
 .pres-theme-tile {
   display: block;
   height: 100%;
