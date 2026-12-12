@@ -24,10 +24,10 @@
   },
   "standfirst": "L'ancien Premier ministre de Jacques Chirac, candidat depuis le 20 novembre 2026, promet le retour de l'ISF, un « big bang » fiscal à neuf impôts et des référendums précédés d'un an de débat, retraites comprises.",
   "brief": [
-    "**Retour de l'ISF** au barème de 2016 dans un impôt unique sur le patrimoine, et droits de succession portés à 50 puis 60 % au-delà d'un million d'euros.",
-    "**200 milliards de cotisations basculés sur la CSG** en dix ans, pour 200 euros de salaire net mensuel moyen en plus à terme.",
-    "**Carburant encadré entre 1,75 et 2,50 euros le litre** par le jeu des accises, l'électricité vendue près de son coût de production français.",
-    "**Retraite à points sans âge légal**, chacun partant quand il le souhaite, décidée par référendum en avril 2028."
+    "**Retour de l'ISF** Un impôt unique sur le patrimoine reprendrait le barème de 2016, et les droits de succession monteraient à 50 puis 60 % au-delà d'un million d'euros.",
+    "**200 milliards de cotisations reportés sur la CSG** Ce transfert, étalé sur dix ans, augmenterait à terme le salaire net mensuel moyen de 200 euros.",
+    "**Carburant entre 1,75 et 2,50 euros le litre** Le prix serait encadré par le jeu des accises, et l'électricité vendue près de son coût de production français.",
+    "**Retraite à points sans âge légal** Chacun partirait quand il le souhaite, et la réforme serait soumise à référendum en avril 2028."
   ],
   "themes": {
     "fiscalite": {
@@ -1156,5 +1156,5 @@
       "url": "https://fr.wikipedia.org/wiki/Dominique_de_Villepin"
     }
   ],
-  "updatedAt": "2026-12-11"
+  "updatedAt": "2026-12-12"
 }

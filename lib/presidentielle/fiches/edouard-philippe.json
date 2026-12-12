@@ -24,10 +24,10 @@
   },
   "standfirst": "L'ancien Premier ministre d'Emmanuel Macron, candidat depuis septembre 2024, promet des réformes « radicales » : retraite à 65 ans, sortie des 35 heures, 250 000 postes de fonctionnaires en moins et immigration légale divisée par deux.",
   "brief": [
-    "**Retraite à 65 ans** et 45 ans de cotisation en moins de dix ans, avec une capitalisation collective pour tous les salariés.",
-    "**Diviser par deux l'immigration légale**, avec un moratoire sur le regroupement familial pendant tout le quinquennat.",
-    "**Sortir des 35 heures** : temps de travail fixé par accord d'entreprise, heures au-delà de 35 heures sans impôt ni cotisations salariales.",
-    "**250 000 postes de fonctionnaires en moins** et près de 150 milliards d'économies pour ramener le déficit sous 2,5 % du PIB."
+    "**Retraite à 65 ans** L'âge légal et 45 ans de cotisation seraient atteints en moins de dix ans, avec une capitalisation collective pour tous les salariés.",
+    "**Immigration légale divisée par deux** Le regroupement familial serait suspendu pendant tout le quinquennat.",
+    "**Fin des 35 heures** Le temps de travail serait fixé par accord d'entreprise, et les heures au-delà de 35 heures exonérées d'impôt et de cotisations salariales.",
+    "**250 000 fonctionnaires de moins** Avec près de 150 milliards d'euros d'économies, le déficit repasserait sous 2,5 % du PIB."
   ],
   "themes": {
     "securite": {
@@ -1244,5 +1244,5 @@
       "url": "https://www.sudradio.fr/societe/presidentielle-edouard-philippe-le-pari-de-la-verite-livre-pour-rebondir"
     }
   ],
-  "updatedAt": "2026-12-11"
+  "updatedAt": "2026-12-12"
 }

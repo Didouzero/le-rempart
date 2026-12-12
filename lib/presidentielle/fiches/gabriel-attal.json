@@ -24,10 +24,10 @@
   },
   "standfirst": "L'ancien Premier ministre d'Emmanuel Macron promet de rompre avec le modèle qu'il a géré : CSG supprimée sur les salaires, fin de l'âge légal de la retraite, immigration à points et zéro déficit en 2037.",
   "brief": [
-    "**Supprimer la CSG sur les salaires** dès l'été 2027, jusqu'à 270 euros nets de plus par mois.",
-    "**Zéro déficit public en 2037**, avec 150 milliards d'euros d'économies, dont deux tiers sur les dépenses sociales, et aucune hausse d'impôt.",
-    "**Une immigration à points**, inspirée du Canada, avec des quotas votés tous les deux ans et une « préférence travail » dans la Constitution.",
-    "**Le brevet obligatoire pour entrer au lycée** et moins de vingt élèves par classe en primaire d'ici cinq ans."
+    "**Fin de la CSG sur les salaires** Dès l'été 2027, les salariés gagneraient jusqu'à 270 euros nets de plus par mois.",
+    "**Zéro déficit en 2037** Il prévoit 150 milliards d'euros d'économies, aux deux tiers sur les dépenses sociales, sans hausse d'impôt.",
+    "**Une immigration à points** Sur le modèle canadien, des quotas seraient votés tous les deux ans et une « préférence travail » inscrite dans la Constitution.",
+    "**Le brevet obligatoire pour entrer au lycée** En primaire, les classes passeraient sous vingt élèves d'ici cinq ans."
   ],
   "themes": {
     "securite": {
@@ -1078,5 +1078,5 @@
       "url": "https://attalpresident.fr/programme/france-puissante/en-finir-avec-l-impunite"
     }
   ],
-  "updatedAt": "2026-12-11"
+  "updatedAt": "2026-12-12"
 }

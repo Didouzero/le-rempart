@@ -24,10 +24,10 @@
   },
   "standfirst": "Le maire de Cannes, candidat de Nouvelle Énergie depuis le 31 mars, porte une ligne libérale assumée : 200 milliards d'économies par an à terme, dont 60 % rendus en salaire net, retraite à 65 ans et libre choix de l'école.",
   "brief": [
-    "**Rendre 120 milliards en salaire net** : 60 % des 200 milliards d'économies annuelles visées en fin de mandat, soit 400 euros nets par mois à terme selon lui.",
-    "**Diviser par huit les titres de séjour** et mettre fin à la nationalité automatique des enfants nés en France de parents étrangers.",
-    "**Retraite à 65 ans** dans l'immédiat, puis une pension de base par répartition complétée par la capitalisation obligatoire.",
-    "**Supprimer la carte scolaire** et créer un « crédit scolarité » qui suit l'élève dans le public comme dans le privé."
+    "**120 milliards rendus en salaire net** C'est 60 % des 200 milliards d'économies annuelles visées en fin de mandat, soit 400 euros nets par mois à terme selon lui.",
+    "**Huit fois moins de titres de séjour** Les enfants nés en France de parents étrangers ne deviendraient plus Français automatiquement.",
+    "**Retraite à 65 ans, puis capitalisation** L'âge passerait à 65 ans dans l'immédiat, puis la pension de base par répartition serait complétée par une capitalisation obligatoire.",
+    "**Fin de la carte scolaire** Un « crédit scolarité » suivrait l'élève, dans le public comme dans le privé."
   ],
   "themes": {
     "economie": {
@@ -1006,5 +1006,5 @@
       "url": "https://www.unenouvelleenergie.fr/grand-oral-du-tourisme-david-lisnard-veut-liberer-les-entreprises-et-renforcer-lattractivite-de-la-france/"
     }
   ],
-  "updatedAt": "2026-12-11"
+  "updatedAt": "2026-12-12"
 }

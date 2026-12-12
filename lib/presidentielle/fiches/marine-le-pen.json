@@ -24,10 +24,10 @@
   },
   "standfirst": "Dans l'attente de la Cour de cassation sur son éligibilité, elle fait campagne sur un référendum sur l'immigration, le retour de la retraite entre 60 et 62 ans et 140 milliards d'euros d'économies.",
   "brief": [
-    "**Référendum sur l'immigration** fondé sur l'article 11, avec la priorité nationale inscrite dans la Constitution.",
-    "**Retraite entre 60 et 62 ans** selon l'âge du premier emploi, réforme Borne abrogée au 1er janvier 2028.",
-    "**140 milliards d'euros d'économies nettes** d'ici 2032 et 30 milliards de baisses d'impôts sur le quinquennat.",
-    "**TVA à 5,5 %** au lieu de 20 % sur l'électricité, le gaz, le fioul et les carburants."
+    "**Référendum sur l'immigration** Il passerait par l'article 11 de la Constitution pour y inscrire la priorité nationale.",
+    "**Retraite entre 60 et 62 ans** L'âge de départ dépendrait de celui du premier emploi, et la réforme Borne serait abrogée au 1er janvier 2028.",
+    "**140 milliards d'euros d'économies nettes** Elles seraient réalisées d'ici 2032, avec 30 milliards de baisses d'impôts sur le quinquennat.",
+    "**TVA à 5,5 % sur l'énergie** Ce taux remplacerait celui de 20 % sur l'électricité, le gaz, le fioul et les carburants."
   ],
   "themes": {
     "immigration": {
@@ -685,5 +685,5 @@
       "url": "https://www.planetegrandesecoles.com/budget-marine-le-pen-2027-mesures-contre-budget-rn"
     }
   ],
-  "updatedAt": "2026-12-11"
+  "updatedAt": "2026-12-12"
 }
