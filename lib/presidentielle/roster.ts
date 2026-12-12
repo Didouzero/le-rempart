@@ -61,6 +61,12 @@ export const ROSTER: RosterEntry[] = [
   { slug: "juan-branco", name: "Juan Branco", party: "Les Ruches", family: "Divers", status: "Candidat déclaré", main: false },
   { slug: "francis-lalanne", name: "Francis Lalanne", party: "Sans étiquette", family: "Divers", status: "Candidat déclaré", main: false },
   { slug: "sylvain-durif", name: "Sylvain Durif", party: "Sans étiquette", family: "Divers", status: "Candidat déclaré", main: false },
+  { slug: "clara-egger", name: "Clara Egger", party: "Solution démocratique", family: "Divers", status: "Candidate déclarée", main: false },
+  { slug: "mira-markovic", name: "Mira Markovic", party: "Parti animaliste", family: "Divers", status: "Candidate déclarée", main: false },
+  { slug: "antoine-mikolajczak", name: "Antoine Mikolajczak", party: "Équinoxe", family: "Divers", status: "Candidat déclaré", main: false },
+  { slug: "benoit-mathieu", name: "Benoît Mathieu", party: "Sans étiquette", family: "Divers", status: "Candidat déclaré", main: false },
+  { slug: "manolo-mlekuz", name: "Manolo Mlekuz", party: "Trajectoire", family: "Divers", status: "Candidat déclaré", main: false },
+  { slug: "jean-francois-legendre", name: "Jean-François Legendre", party: "À nous maintenant", family: "Divers", status: "Candidat déclaré", main: false },
 ];
 
 /** Fiches complètes, chargées depuis lib/presidentielle/fiches. */

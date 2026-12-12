@@ -6,7 +6,7 @@ export const ELECTION = {
   secondRound: "2027-05-02",
   sponsorshipDeadline: "2027-03-12",
   /** Date à laquelle la liste des candidats a été relue. */
-  rosterCheckedOn: "2026-12-11",
+  rosterCheckedOn: "2026-12-12",
 } as const;
 
 export function candidatePath(slug: string): string {
