@@ -120,7 +120,7 @@ export default async function ElectionPage() {
                   )}
                   {count ? (
                     <span className="font-display absolute bottom-2 left-2 rounded bg-[#0a0a0a]/80 px-2 py-0.5 text-[0.72rem] tracking-[0.1em] text-[#ffbd59] uppercase backdrop-blur">
-                      {count} mesures
+                      {count} mesures clés
                     </span>
                   ) : (
                     <span className="font-display absolute bottom-2 left-2 rounded bg-[#ffbd59] px-2 py-0.5 text-[0.72rem] tracking-[0.1em] text-[#141210] uppercase">
