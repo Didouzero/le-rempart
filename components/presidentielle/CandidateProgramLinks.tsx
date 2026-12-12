@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CandidateFace } from "@/components/presidentielle/CandidatePhoto";
-import { candidatePath } from "@/lib/presidentielle/election";
+import { candidatePath, deName } from "@/lib/presidentielle/election";
 import { ficheFor } from "@/lib/presidentielle/roster";
 
 /**
@@ -47,7 +47,7 @@ export function CandidateProgramLinks({
                 Présidentielle 2027
               </span>
               <span className="font-headline block text-[1.05rem] leading-tight text-ink">
-                Le programme de {f.name}
+                Le programme {deName(f.name)}
               </span>
               <span className="mt-0.5 block text-[0.82rem] text-muted">
                 {count} mesures clés, thème par thème{" "}

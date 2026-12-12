@@ -8,7 +8,7 @@ import { MeasureList } from "@/components/presidentielle/MeasureList";
 import { ThemeIcon } from "@/components/presidentielle/ThemeIcon";
 import { articlePublicPath } from "@/lib/article-url";
 import { articlesForTags } from "@/lib/presidentielle/articles";
-import { candidatePath, ELECTION, themePath } from "@/lib/presidentielle/election";
+import { candidatePath, ELECTION, themePath, deName } from "@/lib/presidentielle/election";
 import { FICHES, ficheFor } from "@/lib/presidentielle/roster";
 import { stripCitations, THEMES, themeMeta, type ThemeKey } from "@/lib/presidentielle/themes";
 import type { CandidateFiche } from "@/lib/presidentielle/types";
@@ -53,7 +53,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return buildPageMetadata({
     // Formulé comme la recherche (« programme Mélenchon 2027 ») et sous 60 caractères : sans le
     // suffixe du site, que Google affiche déjà à part.
-    title: `Programme de ${f.name} 2027 : ses mesures clés`,
+    title: `Programme ${deName(f.name)} 2027 : ses mesures clés`,
     absoluteTitle: true,
     description: f.standfirst,
     path: candidatePath(f.slug),

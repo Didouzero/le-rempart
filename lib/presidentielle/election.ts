@@ -16,3 +16,8 @@ export function candidatePath(slug: string): string {
 export function themePath(theme: string): string {
   return `${ELECTION.path}/programmes/${theme}`;
 }
+
+/** « de Marine Le Pen », « d'Éric Zemmour » : l'élision devant une voyelle. */
+export function deName(name: string): string {
+  return /^[AEIOUYÉÈÊÀÂÎÔ]/i.test(name) ? `d'${name}` : `de ${name}`;
+}
