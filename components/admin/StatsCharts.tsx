@@ -214,7 +214,8 @@ export function AutoRefresh({ seconds = 30, renderedAt }: { seconds?: number; re
 }
 
 export type StackSeries = { key: string; label: string; color: string };
-export type StackColumn = { label: string; values: Record<string, number>; tip?: string };
+/** `ghost` : valeur de comparaison (ex. la même heure la veille), dessinée en barre fantôme derrière la colonne. */
+export type StackColumn = { label: string; values: Record<string, number>; tip?: string; ghost?: number };
 
 /** Colonnes empilées (une couleur par série), légende et infobulle détaillée au survol. */
 export function StackedColumnChart({
@@ -223,23 +224,28 @@ export function StackedColumnChart({
   height = 220,
   every = 1,
   title,
+  ghostLabel = "Hier à la même heure",
 }: {
   columns: StackColumn[];
   series: StackSeries[];
   height?: number;
   every?: number;
   title: string;
+  ghostLabel?: string;
 }) {
   const [hover, setHover] = useState<number | null>(null);
   const totals = columns.map((c) => series.reduce((a, s) => a + (c.values[s.key] ?? 0), 0));
-  const max = niceMax(Math.max(...totals, 0));
+  const hasGhost = columns.some((c) => (c.ghost ?? 0) > 0);
+  const max = niceMax(Math.max(...totals, ...columns.map((c) => c.ghost ?? 0), 0));
   const plotH = height - PAD.top - PAD.bottom;
   const step = (W - PAD.left - PAD.right) / Math.max(columns.length, 1);
   const barW = Math.max(step - 2, 1);
   const used = series.filter((s) => columns.some((c) => (c.values[s.key] ?? 0) > 0));
+  const ghostFill = "color-mix(in srgb, var(--muted) 14%, transparent)";
+  const ghostStroke = "color-mix(in srgb, var(--muted) 70%, transparent)";
   return (
     <div>
-      {used.length > 0 && (
+      {(used.length > 0 || hasGhost) && (
         <ul className="mb-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
           {used.map((s) => (
             <li key={s.key} className="flex items-center gap-1.5">
@@ -247,6 +253,15 @@ export function StackedColumnChart({
               {s.label}
             </li>
           ))}
+          {hasGhost && (
+            <li className="flex items-center gap-1.5">
+              <span
+                className="inline-block h-2.5 w-2.5 rounded-sm border border-dashed"
+                style={{ background: ghostFill, borderColor: ghostStroke }}
+              />
+              {ghostLabel}
+            </li>
+          )}
         </ul>
       )}
       <div className="relative">
@@ -261,6 +276,22 @@ export function StackedColumnChart({
               return (
                 <g key={i} onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)}>
                   <rect x={PAD.left + step * i} y={PAD.top} width={step} height={plotH} fill="transparent" />
+                  {(c.ghost ?? 0) > 0 && (() => {
+                    const gh = ((c.ghost ?? 0) / max) * plotH;
+                    const gy = PAD.top + plotH - gh;
+                    const r = Math.min(4, barW / 2, gh);
+                    // Barre fantôme : contour pointillé et fond léger, derrière la colonne du jour.
+                    return (
+                      <path
+                        d={`M${x + 0.5},${PAD.top + plotH} V${gy + r} Q${x + 0.5},${gy + 0.5} ${x + r},${gy + 0.5} H${x + barW - r} Q${x + barW - 0.5},${gy + 0.5} ${x + barW - 0.5},${gy + r} V${PAD.top + plotH}`}
+                        fill={ghostFill}
+                        stroke={ghostStroke}
+                        strokeWidth={1}
+                        strokeDasharray="3 2"
+                        opacity={hover === null || hover === i ? 1 : 0.6}
+                      />
+                    );
+                  })()}
                   {segs.map(({ s, v }, j) => {
                     const h = (v / max) * plotH;
                     y -= h;
@@ -284,7 +315,7 @@ export function StackedColumnChart({
             })}
           </Frame>
         </svg>
-        {hover !== null && columns[hover] && totals[hover] > 0 && (
+        {hover !== null && columns[hover] && (totals[hover] > 0 || (columns[hover].ghost ?? 0) > 0) && (
           <div
             className="pointer-events-none absolute top-0 -translate-x-1/2 rounded-md border border-rule bg-card px-3 py-2 text-xs shadow-sm"
             style={{
@@ -305,6 +336,18 @@ export function StackedColumnChart({
                   <span className="tabular-nums">{fmt(columns[hover].values[s.key] ?? 0)}</span>
                 </p>
               ))}
+            {columns[hover].ghost !== undefined && (
+              <p className="mt-1 flex items-center justify-between gap-4 whitespace-nowrap border-t border-rule pt-1 text-muted">
+                <span className="flex items-center gap-1.5">
+                  <span
+                    className="inline-block h-2 w-2 rounded-sm border border-dashed"
+                    style={{ background: ghostFill, borderColor: ghostStroke }}
+                  />
+                  {ghostLabel}
+                </span>
+                <span className="tabular-nums">{fmt(columns[hover].ghost ?? 0)}</span>
+              </p>
+            )}
           </div>
         )}
       </div>

@@ -335,7 +335,7 @@ export default async function AdminStatsPage() {
           />
           <Tile label="Pages vues aujourd'hui" value={n(todaySum.pageViews)} />
         </div>
-        <Card title="Visites heure par heure" note="Aujourd'hui, visites commencées dans l'heure, par provenance. Survoler une colonne pour le détail.">
+        <Card title="Visites heure par heure" note="Aujourd'hui, visites commencées dans l'heure, par provenance ; en pointillé, la même heure hier. Survoler une colonne pour le détail.">
           <StackedColumnChart
             title="Visites par heure et par provenance aujourd'hui"
             every={2}
@@ -343,12 +343,13 @@ export default async function AdminStatsPage() {
               ...AUDIENCE_SOURCES.map((key) => ({ key, label: SOURCE_LABEL[key], color: SOURCE_COLOR[key] })),
               { key: "inconnue", label: "Provenance non enregistrée", color: UNKNOWN_SOURCE_COLOR },
             ]}
-            columns={hoursToday.map((h) => {
+            columns={hoursToday.map((h, i) => {
               const known = Object.values(h.bySource).reduce((a, v) => a + (v ?? 0), 0);
               return {
                 label: `${h.hour}h`,
                 values: { ...h.bySource, inconnue: Math.max(h.visits - known, 0) },
                 tip: `${h.hour}h–${h.hour + 1}h : ${n(h.visits)} visites, ${n(h.pageViews)} pages vues`,
+                ghost: hoursYesterday[i]?.visits ?? 0,
               };
             })}
           />
