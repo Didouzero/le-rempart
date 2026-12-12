@@ -75,15 +75,15 @@ export default async function ElectionPage() {
             Comparer les programmes, thème par thème
           </h2>
           <p className="mt-1 text-muted">Ce que propose chaque candidat, côte à côte.</p>
-          <ul className="mt-5 grid grid-cols-1 gap-2.5 min-[420px]:grid-cols-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-5">
+          <ul className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-5">
             {themes.map((t) => {
               const count = Object.values(FICHES).filter((f) => f.themes[t.key]?.measures?.length).length;
               return (
                 <li key={t.key}>
-                  <Link href={themePath(t.key)} className="pres-theme-tile flex items-center gap-3 sm:flex-col sm:justify-center sm:gap-0 sm:text-center">
+                  <Link href={themePath(t.key)} className="pres-theme-tile flex flex-col items-center justify-center text-center">
                     <ThemeIcon theme={t.key} size={46} />
                     <span>
-                      <span className="block font-headline text-[1.05rem] font-bold sm:mt-3 sm:text-[1.1rem]">{t.label}</span>
+                      <span className="block font-headline mt-2.5 text-[1.05rem] font-bold sm:mt-3 sm:text-[1.1rem]">{t.label}</span>
                       <span className="mt-0.5 block text-[0.78rem] text-muted">{count} candidats</span>
                     </span>
                   </Link>
