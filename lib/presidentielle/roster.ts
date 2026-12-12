@@ -60,6 +60,7 @@ export const ROSTER: RosterEntry[] = [
   { slug: "selma-labib", name: "Selma Labib", party: "NPA-Révolutionnaires", family: "Extrême gauche", status: "Candidate déclarée", main: false },
   { slug: "juan-branco", name: "Juan Branco", party: "Les Ruches", family: "Divers", status: "Candidat déclaré", main: false },
   { slug: "francis-lalanne", name: "Francis Lalanne", party: "Sans étiquette", family: "Divers", status: "Candidat déclaré", main: false },
+  { slug: "sylvain-durif", name: "Sylvain Durif", party: "Sans étiquette", family: "Divers", status: "Candidat déclaré", main: false },
 ];
 
 /** Fiches complètes, chargées depuis lib/presidentielle/fiches. */
