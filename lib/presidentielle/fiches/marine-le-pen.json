@@ -12,10 +12,15 @@
     "url": "https://www.rts.ch/info/monde/2026/article/marine-le-pen-sera-candidate-a-la-presidentielle-de-2027-29297057.html"
   },
   "photo": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Marine_Le_Pen_2025_%28cropped%29.jpg/1280px-Marine_Le_Pen_2025_%28cropped%29.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Marine_Le_Pen_2025_(cropped).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Cumbre_de_Madrid_8_de_Febrero_-_54314871995.jpg/1280px-Cumbre_de_Madrid_8_de_Febrero_-_54314871995.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Cumbre_de_Madrid_8_de_Febrero_-_54314871995.jpg",
     "credit": "Vox España / Wikimedia Commons, CC0 1.0",
-    "fit": "contain"
+    "ratio": 1.5,
+    "focus": {
+      "x": 0.48,
+      "y": 0.25,
+      "h": 0.25
+    }
   },
   "standfirst": "Dans l'attente de la Cour de cassation sur son éligibilité, elle fait campagne sur un référendum sur l'immigration, le retour de la retraite entre 60 et 62 ans et 140 milliards d'euros d'économies.",
   "brief": [

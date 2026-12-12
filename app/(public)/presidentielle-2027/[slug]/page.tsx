@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CandidatePhoto } from "@/components/presidentielle/CandidatePhoto";
 import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import { JsonLd } from "@/components/JsonLd";
@@ -115,12 +116,9 @@ export default async function CandidatePage({ params }: Props) {
           </div>
           {f.photo ? (
             <figure className="w-24 sm:w-40 md:w-56">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={f.photo.url}
-                alt={`Portrait de ${f.name}`}
-                className="aspect-[4/5] w-full rounded-[var(--radius)] border border-white/10 object-cover object-top"
-              />
+              <div className="aspect-[4/5] w-full overflow-hidden rounded-[var(--radius)] border border-white/10">
+                <CandidatePhoto photo={f.photo} alt={`Portrait de ${f.name}`} aspect={4 / 5} target={0.2} eyeY={0.34} lazy={false} />
+              </div>
               <figcaption className="mt-1 text-[0.62rem] leading-tight text-white/45 sm:text-[0.7rem]">
                 Photo : <a href={f.photo.page} rel="noopener" target="_blank" className="text-white/55">{f.photo.credit}</a>
               </figcaption>

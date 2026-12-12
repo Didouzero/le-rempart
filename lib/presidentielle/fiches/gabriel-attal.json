@@ -12,10 +12,15 @@
     "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-gabriel-attal-officialise-sa-candidature-en-aveyron"
   },
   "photo": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Gabriel_Attal_in_2026.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Gabriel_Attal_in_2026.jpg",
-    "credit": "Stenbocki maja / Wikimedia Commons, CC BY 4.0",
-    "fit": "contain"
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Handshake_between_Gabriel_Attal%2C_Secretary-General_of_the_French_political_party_Renaissance_%26_Wopke_Hoekstra%2C_European_Commissioner_-_2026.jpg/1280px-Handshake_between_Gabriel_Attal%2C_Secretary-General_of_the_French_political_party_Renaissance_%26_Wopke_Hoekstra%2C_European_Commissioner_-_2026.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Handshake_between_Gabriel_Attal,_Secretary-General_of_the_French_political_party_Renaissance_%26_Wopke_Hoekstra,_European_Commissioner_-_2026.jpg",
+    "credit": "Geoffroy Van der Hasselt / Union européenne / Wikimedia Commons, CC BY 4.0",
+    "ratio": 1.5001,
+    "focus": {
+      "x": 0.365,
+      "y": 0.36,
+      "h": 0.1
+    }
   },
   "standfirst": "L'ancien Premier ministre d'Emmanuel Macron promet de rompre avec le modèle qu'il a géré : CSG supprimée sur les salaires, fin de l'âge légal de la retraite, immigration à points et zéro déficit en 2037.",
   "brief": [

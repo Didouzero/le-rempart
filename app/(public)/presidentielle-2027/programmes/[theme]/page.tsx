@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CandidateFace } from "@/components/presidentielle/CandidatePhoto";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { MeasureList } from "@/components/presidentielle/MeasureList";
@@ -76,8 +77,7 @@ export default async function ThemePage({ params }: Props) {
                 <li key={f!.slug}>
                   <a href={`#${f!.slug}`} className="pres-glance">
                     {f!.photo ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={f!.photo.url} alt="" loading="lazy" className="h-11 w-11 shrink-0 rounded-full object-cover object-top" />
+                      <CandidateFace photo={f!.photo} className="h-11 w-11 shrink-0" />
                     ) : (
                       <span className="pres-monogram h-11 w-11 shrink-0 rounded-full text-sm">
                         {f!.name.split(" ").map((w) => w[0]).filter((c) => /[A-ZÉ]/.test(c)).slice(0, 2).join("")}
@@ -108,8 +108,7 @@ export default async function ThemePage({ params }: Props) {
               <section key={f!.slug} id={f!.slug} className="pres-card scroll-mt-24 px-5 pt-5 pb-4 sm:px-6">
                 <div className="flex flex-wrap items-center gap-3">
                   {f!.photo ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={f!.photo.url} alt="" className="h-14 w-14 rounded-full object-cover object-top" />
+                    <CandidateFace photo={f!.photo} className="h-14 w-14 shrink-0" />
                   ) : null}
                   <div>
                     <h2 className="font-headline text-[1.4rem] leading-tight">

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRightIcon } from "@/components/ArrowRightIcon";
+import { CandidateFace } from "@/components/presidentielle/CandidatePhoto";
 import { CountdownDays } from "@/components/presidentielle/CountdownDays";
 import { candidatePath, ELECTION } from "@/lib/presidentielle/election";
 import { FICHES, ROSTER } from "@/lib/presidentielle/roster";
@@ -100,13 +101,7 @@ export function ElectionHero({ cta = false }: { cta?: boolean }) {
           const fiche = FICHES[r.slug];
           const photo = fiche?.photo ?? r.photo;
           const face = photo ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={photo.url}
-              alt=""
-              loading="lazy"
-              className="h-full w-full object-cover object-top"
-            />
+            <CandidateFace photo={photo} className="h-full w-full" />
           ) : (
             <span className="font-headline text-lg text-[#ffbd59]">
               {initials(r.name)}

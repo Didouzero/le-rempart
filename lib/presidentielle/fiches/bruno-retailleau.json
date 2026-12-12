@@ -12,10 +12,15 @@
     "url": "https://lcp.fr/actualites/presidentielle-bruno-retailleau-choisi-comme-candidat-officiel-des-republicains-435440"
   },
   "photo": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Bruno_Retailleau_-_Ministre_de_l%27Int%C3%A9rieur_fran%C3%A7ais_%28cropped%29.jpg/1280px-Bruno_Retailleau_-_Ministre_de_l%27Int%C3%A9rieur_fran%C3%A7ais_%28cropped%29.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Bruno_Retailleau_-_Ministre_de_l%27Int%C3%A9rieur_fran%C3%A7ais_(cropped).jpg",
-    "credit": "Anthonymontardyfr / Wikimedia Commons, CC BY 4.0",
-    "fit": "contain"
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/2025-12-11_20-26-14_BRetailleau-Belfort.jpg/1280px-2025-12-11_20-26-14_BRetailleau-Belfort.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:2025-12-11_20-26-14_BRetailleau-Belfort.jpg",
+    "credit": "Thomas Bresson / Wikimedia Commons, CC BY 4.0",
+    "ratio": 1.4993,
+    "focus": {
+      "x": 0.535,
+      "y": 0.17,
+      "h": 0.2
+    }
   },
   "standfirst": "L'ancien ministre de l'Intérieur, désigné par 73,8 % des adhérents LR, mise sur le référendum : fin du droit du sol, Constitution au-dessus du droit européen, aides sociales plafonnées et 197 milliards d'économies.",
   "brief": [

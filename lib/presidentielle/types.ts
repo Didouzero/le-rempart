@@ -15,8 +15,19 @@ export type CandidateFiche = {
   status: string;
   declaredOn?: string;
   declaredSource?: { label: string; url: string } | null;
-  /** fit « contain » : portrait serré, montré en entier sur un fond flou plutôt que rogné. */
-  photo?: { url: string; page: string; credit: string; fit?: "contain" } | null;
+  /**
+   * Photo en plan large : `ratio` (largeur / hauteur de l'image) et `focus`, centre du visage
+   * (x, y) et hauteur du visage (h), en fractions de l'image. Sans `focus`, repli : `fit`
+   * « contain » montre un portrait serré en entier sur un fond flou.
+   */
+  photo?: {
+    url: string;
+    page: string;
+    credit: string;
+    fit?: "contain";
+    ratio?: number;
+    focus?: { x: number; y: number; h: number };
+  } | null;
   standfirst: string;
   brief: string[];
   themes: Partial<Record<ThemeKey, ThemeBlock>>;

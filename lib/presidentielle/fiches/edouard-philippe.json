@@ -12,9 +12,15 @@
     "url": "https://www.franceinfo.fr/politique/edouard-philippe/l-ancien-premier-ministre-edouard-philippe-annonce-etre-candidat-a-la-prochaine-election-presidentielle_6761212.html"
   },
   "photo": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Edouard_Philippe_en_2025.png/1280px-Edouard_Philippe_en_2025.png",
-    "page": "https://commons.wikimedia.org/wiki/File:Edouard_Philippe_en_2025.png",
-    "credit": "Maxime Davaine / Wikimedia Commons, CC BY 4.0"
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/%C3%89douard_Philippe_-_2021_%2851560524221%29.jpg/1280px-%C3%89douard_Philippe_-_2021_%2851560524221%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:%C3%89douard_Philippe_-_2021_(51560524221).jpg",
+    "credit": "Jérémy Barande / Wikimedia Commons, CC BY-SA 2.0",
+    "ratio": 1.4999,
+    "focus": {
+      "x": 0.55,
+      "y": 0.22,
+      "h": 0.25
+    }
   },
   "standfirst": "L'ancien Premier ministre d'Emmanuel Macron, candidat depuis septembre 2024, promet des réformes « radicales » : retraite à 65 ans, sortie des 35 heures, 250 000 postes de fonctionnaires en moins et immigration légale divisée par deux.",
   "brief": [

@@ -12,10 +12,15 @@
     "url": "https://lcp.fr/actualites/presidentielle-2027-dominique-de-villepin-officiellement-candidat-a-l-elysee-445372"
   },
   "photo": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Dominique_de_Villepin_20100330_Salon_du_livre_de_Paris_2_cropped.jpg/1280px-Dominique_de_Villepin_20100330_Salon_du_livre_de_Paris_2_cropped.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Dominique_de_Villepin_20100330_Salon_du_livre_de_Paris_2_cropped.jpg",
-    "credit": "Georges Seguin (Okki) / Wikimedia Commons, CC BY-SA 3.0",
-    "fit": "contain"
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Launch_Republique_Solidaire_2010-06-19_n02.jpg/1280px-Launch_Republique_Solidaire_2010-06-19_n02.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Launch_Republique_Solidaire_2010-06-19_n02.jpg",
+    "credit": "Marie-Lan Nguyen / Wikimedia Commons, CC BY 2.5",
+    "ratio": 1.5002,
+    "focus": {
+      "x": 0.705,
+      "y": 0.28,
+      "h": 0.15
+    }
   },
   "standfirst": "L'ancien Premier ministre de Jacques Chirac, candidat depuis le 20 novembre 2026, promet le retour de l'ISF, un « big bang » fiscal à neuf impôts et des référendums précédés d'un an de débat, retraites comprises.",
   "brief": [

@@ -12,10 +12,15 @@
     "url": "https://lcp.fr/actualites/primaire-socialiste-raphael-glucksmann-qui-l-emporte-des-le-1er-tour-designe-candidat-de"
   },
   "photo": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/6/63/Glucksmann_2026_cropped.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Glucksmann_2026_cropped.jpg",
-    "credit": "Port!mimi!able / Wikimedia Commons, CC BY-SA 4.0",
-    "fit": "contain"
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Rapha%C3%ABl_Glucksmann-1040795.jpg/1280px-Rapha%C3%ABl_Glucksmann-1040795.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Rapha%C3%ABl_Glucksmann-1040795.jpg",
+    "credit": "Harald Krichel / Wikimedia Commons, CC BY-SA 4.0",
+    "ratio": 1.3332,
+    "focus": {
+      "x": 0.52,
+      "y": 0.38,
+      "h": 0.45
+    }
   },
   "standfirst": "Désigné par la primaire PS-Place publique avec 66,17 % des voix, l'eurodéputé promet 200 milliards pour une « révolution écologique », la taxation des méga-héritages et la proportionnelle, en rupture affichée avec LFI.",
   "brief": [

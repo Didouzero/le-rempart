@@ -12,9 +12,15 @@
     "url": "https://www.sudradio.fr/societe/eric-zemmour-annonce-sa-candidature-a-la-presidentielle-pour-conserver-une-france-francaise"
   },
   "photo": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/%C3%89ric_zemmour_2023.jpg/1280px-%C3%89ric_zemmour_2023.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:%C3%89ric_zemmour_2023.jpg",
-    "credit": "ManoSolo13241324 / Wikimedia Commons, CC BY-SA 4.0"
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Cl%C3%B4ture_%2852073706157%29.jpg/1280px-Cl%C3%B4ture_%2852073706157%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Cl%C3%B4ture_(52073706157).jpg",
+    "credit": "Anh De France / Wikimedia Commons, CC BY 2.0",
+    "ratio": 1.5834,
+    "focus": {
+      "x": 0.535,
+      "y": 0.42,
+      "h": 0.1
+    }
   },
   "standfirst": "Deuxième candidature après 7,07 % en 2022 : deux millions d'immigrés en moins en cinq ans, 280 milliards d'euros de dépenses publiques en moins et la retraite à 65 ans, avec une part de capitalisation.",
   "brief": [

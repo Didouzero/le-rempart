@@ -12,10 +12,15 @@
     "url": "https://lcp.fr/actualites/presidentielle-jean-luc-melenchon-officialise-sa-candidature-pour-2027-435851"
   },
   "photo": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Jean_Luc_M%C3%A9lenchon_en_mai_2026-_55261894422_%28cropped%29.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Jean_Luc_M%C3%A9lenchon_en_mai_2026-_55261894422_(cropped).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Jean_Luc_M%C3%A9lenchon_en_mai_2026-_55261894422.jpg/1280px-Jean_Luc_M%C3%A9lenchon_en_mai_2026-_55261894422.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Jean_Luc_M%C3%A9lenchon_en_mai_2026-_55261894422.jpg",
     "credit": "jlm2017.fr / Wikimedia Commons, CC BY 4.0",
-    "fit": "contain"
+    "ratio": 1.4998,
+    "focus": {
+      "x": 0.51,
+      "y": 0.37,
+      "h": 0.18
+    }
   },
   "standfirst": "Quatrième candidature à l'Élysée : un programme de 1 069 mesures qui met l'écologie en tête, financé par une hausse massive des impôts sur le patrimoine et assumant de désobéir aux traités européens.",
   "brief": [
