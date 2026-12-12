@@ -14,7 +14,13 @@
   "photo": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Fabien_Roussel_au_40e_Congr%C3%A8s_du_PCF_%C3%A0_Lille.jpg/1280px-Fabien_Roussel_au_40e_Congr%C3%A8s_du_PCF_%C3%A0_Lille.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Fabien_Roussel_au_40e_Congr%C3%A8s_du_PCF_%C3%A0_Lille.jpg",
-    "credit": "NakaraZn / Wikimedia Commons, CC0 1.0"
+    "credit": "NakaraZn / Wikimedia Commons, CC0 1.0",
+    "ratio": 1.4988,
+    "focus": {
+      "x": 0.53,
+      "y": 0.29,
+      "h": 0.25
+    }
   },
   "standfirst": "Deuxième candidature du communiste, maintenue contre Mélenchon : un Smic à 2 200 euros brut, la retraite à 60 ans, TotalEnergies nationalisée et un nucléaire relancé, financés par 80 milliards d'impôts nouveaux par an.",
   "brief": [

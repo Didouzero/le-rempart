@@ -78,7 +78,7 @@ export function CandidatePhoto({
 export function CandidateFace({ photo, className = "" }: { photo: Photo; className?: string }) {
   return (
     <span className={`block overflow-hidden rounded-full ${className}`}>
-      <CandidatePhoto photo={photo} alt="" aspect={1} target={0.5} eyeY={0.46} />
+      <CandidatePhoto photo={photo} alt="" aspect={1} target={0.36} eyeY={0.43} />
     </span>
   );
 }
