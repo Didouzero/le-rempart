@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import type { TagKind } from "@prisma/client";
 import { ArticleCard } from "@/components/ArticleCard";
 import { CandidateProgramLinks } from "@/components/presidentielle/CandidateProgramLinks";
+import { SUJET_INTROS } from "@/lib/sujets-intros";
 import { DossierCard } from "@/components/DossierCard";
 import { JsonLd } from "@/components/JsonLd";
 import { articlePublicPath } from "@/lib/article-url";
@@ -148,10 +149,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!tag) return { title: "Sujet introuvable" };
   const count = tag._count.articles;
   const latest = tag.articles[0]?.article;
+  const intro = SUJET_INTROS[tag.slug];
   const description = truncate(
-    `Toute l'actualité sur ${tag.name} dans Le Rempart : ${count} article${count > 1 ? "s" : ""}${
-      latest ? `, dont « ${latest.title} »` : ""
-    }.`,
+    intro ??
+      `Toute l'actualité sur ${tag.name} dans Le Rempart : ${count} article${count > 1 ? "s" : ""}${
+        latest ? `, dont « ${latest.title} »` : ""
+      }.`,
     158,
   );
   return buildPageMetadata({
@@ -226,6 +229,9 @@ export default async function SujetPage({ params }: Props) {
         </p>
         <h1 className="font-headline mt-2 text-4xl sm:text-5xl">{capitalized(tag.name)}</h1>
         <div className="gold-rule animate-line-grow mt-3 max-w-xs" />
+        {SUJET_INTROS[tag.slug] ? (
+          <p className="mt-4 max-w-2xl text-base leading-relaxed">{SUJET_INTROS[tag.slug]}</p>
+        ) : null}
         <p className="mt-4 max-w-2xl text-base text-muted">
           Toute l&apos;actualité sur {tag.name} dans Le Rempart : {count} article
           {count > 1 ? "s" : ""}, du plus récent au plus ancien.
