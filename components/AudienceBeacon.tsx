@@ -5,7 +5,7 @@ import { useEffect } from "react";
 
 /**
  * Mesure d'audience interne, sans cookie : une page vue à chaque changement de page,
- * et la provenance (référent) pour la première page de la session seulement.
+ * et la provenance (référent) avec la page d'arrivée pour la première page de la session seulement.
  */
 export function AudienceBeacon() {
   const pathname = usePathname();
@@ -27,7 +27,7 @@ export function AudienceBeacon() {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(
-        isNewVisit ? { n: 1, r: document.referrer, u: utm } : { n: 0 },
+        isNewVisit ? { n: 1, r: document.referrer, u: utm, p: pathname } : { n: 0 },
       ),
       keepalive: true,
     }).catch(() => {});

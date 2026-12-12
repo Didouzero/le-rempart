@@ -6,6 +6,8 @@
  *   aud:JOUR:pv              pages vues
  *   aud:JOUR:visit:SOURCE    visites (première page d'une session), par provenance
  *   aud:JOUR:a:NUMÉRO        lectures d'un article (une par session)
+ *   aud:JOUR:land:SOURCE:PAGE  visites par provenance et page d'arrivée (article, dossier,
+ *                            espace présidentielle) : quels contenus Google, les IA… amènent
  *   aud:JOUR:h:HH:pv|v       pages vues et visites par heure (graphique du jour)
  *   aud:JOUR:h:HH:vs:SOURCE  visites par heure et par provenance
  *   aud:live:MINUTE:pv|v     pages vues et visites par minute (direct), effacées après 2 h
@@ -102,14 +104,31 @@ export function parisHour(d: Date = new Date()): string {
 
 const minuteOf = (t: number) => Math.floor(t / 60_000);
 
+/**
+ * Page d'arrivée retenue pour le comptage par provenance : seulement les contenus
+ * (articles, dossiers, espace présidentielle), sous une forme courte et bornée.
+ */
+export function landingKey(pathname: string): string | null {
+  const path = pathname.split(/[?#]/)[0]!.replace(/\/+$/, "");
+  const art = path.match(/^\/articles\/(\d{1,6})(?:[/-]|$)/);
+  if (art) return `a${art[1]}`;
+  const dos = path.match(/^\/dossiers\/(\d{1,6})$/);
+  if (dos) return `d${dos[1]}`;
+  if (path === "/presidentielle-2027") return "p";
+  const pres = path.match(/^\/presidentielle-2027\/((?:programmes\/)?[a-z0-9-]{1,60})$/);
+  if (pres) return `p/${pres[1]}`;
+  return null;
+}
+
 /** Une page vue ; `source` seulement pour la première page d'une session. */
-export async function recordPageView(source: AudienceSource | null): Promise<void> {
+export async function recordPageView(source: AudienceSource | null, landing: string | null = null): Promise<void> {
   const now = new Date();
   const day = parisDay(now);
   const hour = `${PREFIX}${day}:h:${parisHour(now)}`;
   const live = `${PREFIX}live:${minuteOf(now.getTime())}`;
   const keys = [`${PREFIX}${day}:pv`, `${hour}:pv`, `${live}:pv`];
   if (source) keys.push(`${PREFIX}${day}:visit:${source}`, `${hour}:v`, `${hour}:vs:${source}`, `${live}:v`);
+  if (source && landing) keys.push(`${PREFIX}${day}:land:${source}:${landing}`);
   await bump(keys);
 }
 
@@ -124,6 +143,8 @@ export type AudienceSummary = {
   visits: number;
   bySource: Array<{ source: AudienceSource; label: string; visits: number }>;
   topArticles: Array<{ publicId: number; reads: number }>;
+  /** Pages d'arrivée par provenance (clé courte : a583, d15, p/programmes/immigration…). */
+  landings: Partial<Record<AudienceSource, Array<{ page: string; visits: number }>>>;
 };
 
 /** Totaux sur des jours donnés (AAAA-MM-JJ, heure de Paris). */
@@ -135,6 +156,7 @@ export async function audienceSummary(days: string[], topLimit = 10): Promise<Au
   let pageViews = 0;
   const sources = new Map<string, number>();
   const articles = new Map<number, number>();
+  const landings = new Map<string, Map<string, number>>();
   for (const { key, value } of rows) {
     const n = Number(value) || 0;
     const parts = key.split(":"); // aud, jour, type, …
@@ -143,6 +165,10 @@ export async function audienceSummary(days: string[], topLimit = 10): Promise<Au
     else if (parts[2] === "a") {
       const id = Number(parts[3]);
       if (Number.isInteger(id)) articles.set(id, (articles.get(id) ?? 0) + n);
+    } else if (parts[2] === "land" && parts[3] && parts[4]) {
+      const bySrc = landings.get(parts[3]) ?? new Map<string, number>();
+      bySrc.set(parts[4], (bySrc.get(parts[4]) ?? 0) + n);
+      landings.set(parts[3], bySrc);
     }
   }
   const bySource = AUDIENCE_SOURCES.map((source) => ({
@@ -161,6 +187,17 @@ export async function audienceSummary(days: string[], topLimit = 10): Promise<Au
       .sort((a, b) => b[1] - a[1])
       .slice(0, topLimit)
       .map(([publicId, reads]) => ({ publicId, reads })),
+    landings: Object.fromEntries(
+      [...landings.entries()]
+        .filter(([src]) => (AUDIENCE_SOURCES as readonly string[]).includes(src))
+        .map(([src, pages]) => [
+          src,
+          [...pages.entries()]
+            .sort((a, b) => b[1] - a[1])
+            .slice(0, topLimit)
+            .map(([page, visits]) => ({ page, visits })),
+        ]),
+    ),
   };
 }
 
