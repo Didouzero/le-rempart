@@ -1314,34 +1314,33 @@ a:hover .media-frame::after {
   font-family: var(--font-headline);
   font-weight: 700;
 }
-.pres-more-summary {
-  display: inline-flex;
+/* Déplier la suite d'une liste : une ligne discrète sur toute la largeur, une seule flèche. */
+.pres-more-toggle {
+  display: flex;
+  width: 100%;
   align-items: center;
-  gap: 0.4rem;
-  margin: 0.4rem 0 0.2rem;
-  padding: 0.35rem 0.9rem;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+  padding: 0.8rem 1rem;
+  border: 0;
+  border-top: 1px solid var(--rule);
+  background: transparent;
   cursor: pointer;
-  list-style: none;
   font-family: var(--font-display);
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--accent);
+  transition: background-color 0.25s, color 0.25s;
 }
-.pres-more-summary::-webkit-details-marker {
-  display: none;
+.pres-more-toggle:hover {
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+  color: var(--gold, var(--accent));
 }
-.pres-more-summary::after {
-  content: "▾";
-  font-size: 0.9em;
-}
-.pres-more[open] .pres-more-summary::after {
-  content: "▴";
-}
-.pres-more-summary:hover {
-  border-color: var(--accent);
+.pres-more-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 /* Mesure numérotée : le rang dit l'importance. */
