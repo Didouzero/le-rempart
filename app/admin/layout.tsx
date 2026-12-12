@@ -17,9 +17,9 @@ export default function AdminRootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  // L'admin reste en thème clair, quel que soit le réglage du visiteur.
+  // L'admin suit le thème du site : mode nuit par défaut, mode jour au choix (bouton lune/soleil).
   return (
-    <div data-theme="light" className="min-h-screen bg-paper text-ink">
+    <div className="min-h-screen bg-paper text-ink">
       {children}
     </div>
   );

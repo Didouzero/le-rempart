@@ -163,7 +163,7 @@ export function ArticleEditor({ mode, articleId, initial }: ArticleEditorProps) 
 
   return (
     <div className="space-y-8">
-      <div className="space-y-4 rounded-lg border border-rule bg-white p-5">
+      <div className="space-y-4 rounded-lg border border-rule bg-card p-5">
         <h2 className="font-display text-xl">Source</h2>
         <label className="block text-sm font-semibold">
           Titre
@@ -195,7 +195,7 @@ export function ArticleEditor({ mode, articleId, initial }: ArticleEditorProps) 
         </label>
       </div>
 
-      <div className="space-y-4 rounded-lg border border-rule bg-white p-5">
+      <div className="space-y-4 rounded-lg border border-rule bg-card p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="font-display text-xl">Article</h2>
           <span className="text-sm capitalize text-muted">Statut : {status}</span>

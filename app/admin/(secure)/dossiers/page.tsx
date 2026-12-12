@@ -59,11 +59,11 @@ export default async function AdminDossiersPage() {
       </p>
 
       {dossiers.length === 0 ? (
-        <p className="mt-8 rounded-lg border border-rule bg-white px-4 py-10 text-center text-muted">
+        <p className="mt-8 rounded-lg border border-rule bg-card px-4 py-10 text-center text-muted">
           Aucune enquête. Lance-en une depuis Telegram avec /enquete.
         </p>
       ) : (
-        <div className="mt-8 overflow-x-auto rounded-lg border border-rule bg-white">
+        <div className="mt-8 overflow-x-auto rounded-lg border border-rule bg-card">
           <table className="w-full min-w-[640px] text-left text-sm">
             <thead className="border-b border-rule bg-rule/40">
               <tr>

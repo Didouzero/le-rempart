@@ -87,7 +87,7 @@ function Section({ id, title, note, children }: { id: string; title: string; not
 
 function Card({ title, note, children }: { title?: string; note?: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-lg border border-rule bg-white px-5 py-4">
+    <div className="rounded-lg border border-rule bg-card px-5 py-4">
       {title && <h3 className="text-sm font-semibold">{title}</h3>}
       {note && <p className="mt-0.5 text-xs text-muted">{note}</p>}
       <div className={title ? "mt-3" : ""}>{children}</div>
@@ -120,7 +120,7 @@ function Tile({ label, value, sub, delta, betterWhenLower, change }: {
     );
   }
   return (
-    <div className="rounded-lg border border-rule bg-white px-5 py-4">
+    <div className="rounded-lg border border-rule bg-card px-5 py-4">
       <p className="text-xs uppercase tracking-[0.14em] text-muted">{label}</p>
       <p className="font-display mt-2 flex items-baseline gap-3 text-4xl">
         {value} {deltaEl}
@@ -147,7 +147,7 @@ function Bars({ rows }: { rows: Array<{ label: string; value: number; color: str
               {r.detail ? ` · ${r.detail}` : ""}
             </span>
           </div>
-          <div className="mt-1 h-2 rounded-full bg-[#f1efea]">
+          <div className="mt-1 h-2 rounded-full bg-rule">
             <div className="h-2 rounded-full" style={{ width: `${(r.value / max) * 100}%`, background: r.color }} />
           </div>
         </li>
@@ -316,7 +316,7 @@ export default async function AdminStatsPage() {
             ["#lecture", "Lecture"],
             ["#conversion", "Inscriptions"],
           ].map(([href, label]) => (
-            <a key={href} href={href} className="rounded-full border border-rule bg-white px-3 py-1 hover:no-underline">
+            <a key={href} href={href} className="rounded-full border border-rule bg-card px-3 py-1 hover:no-underline">
               {label}
             </a>
           ))}

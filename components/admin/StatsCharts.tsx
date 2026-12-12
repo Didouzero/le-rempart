@@ -73,7 +73,7 @@ function Tooltip({ x, text }: { x: number; text: string }) {
   const left = `${Math.min(Math.max((x / W) * 100, 8), 92)}%`;
   return (
     <div
-      className="pointer-events-none absolute top-0 -translate-x-1/2 whitespace-nowrap rounded-md border border-rule bg-white px-2.5 py-1.5 text-xs shadow-sm"
+      className="pointer-events-none absolute top-0 -translate-x-1/2 whitespace-nowrap rounded-md border border-rule bg-card px-2.5 py-1.5 text-xs shadow-sm"
       style={{ left, color: CHART.ink }}
     >
       {text}
@@ -286,7 +286,7 @@ export function StackedColumnChart({
         </svg>
         {hover !== null && columns[hover] && totals[hover] > 0 && (
           <div
-            className="pointer-events-none absolute top-0 -translate-x-1/2 rounded-md border border-rule bg-white px-3 py-2 text-xs shadow-sm"
+            className="pointer-events-none absolute top-0 -translate-x-1/2 rounded-md border border-rule bg-card px-3 py-2 text-xs shadow-sm"
             style={{
               left: `${Math.min(Math.max(((PAD.left + step * hover + step / 2) / W) * 100, 12), 88)}%`,
               color: CHART.ink,
@@ -341,7 +341,7 @@ export function RangeLineChart({
             onClick={() => setRange(r)}
             aria-pressed={range === r}
             className={`rounded-full border px-3 py-1 text-xs transition ${
-              range === r ? "border-ink bg-ink text-paper" : "border-rule bg-white text-muted hover:border-ink/40"
+              range === r ? "border-ink bg-ink text-paper" : "border-rule bg-card text-muted hover:border-ink/40"
             }`}
           >
             {r} jours

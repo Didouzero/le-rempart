@@ -145,7 +145,7 @@ export function DossierEditor({ dossierId, initial }: DossierEditorProps) {
   }
 
   return (
-    <div className="space-y-4 rounded-lg border border-rule bg-white p-5">
+    <div className="space-y-4 rounded-lg border border-rule bg-card p-5">
       <p className="text-sm text-muted">
         Lien public :{" "}
         <a href={`/dossiers/${initial.publicId}`} className="underline">

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 export default function AdminSecureLayout({
   children,
@@ -33,6 +34,7 @@ export default function AdminSecureLayout({
             <Link href="/admin/abonnes">Abonnés</Link>
             <Link href="/admin/stats">Stats</Link>
             <Link href="/admin/new">Nouveau</Link>
+            <ThemeToggle className="text-white/85 hover:text-white" />
             <form action="/api/admin/logout" method="POST">
               <button
                 type="submit"

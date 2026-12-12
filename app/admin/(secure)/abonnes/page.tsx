@@ -58,14 +58,14 @@ export default async function AdminAbonnesPage() {
       </div>
 
       <section className="grid gap-4 sm:grid-cols-2">
-        <div className="rounded-lg border border-rule bg-white px-5 py-4">
+        <div className="rounded-lg border border-rule bg-card px-5 py-4">
           <p className="text-xs uppercase tracking-[0.14em] text-muted">
             Newsletter gratuite
           </p>
           <p className="font-display mt-2 text-4xl">{newsletter.length}</p>
           <p className="mt-1 text-sm text-muted">mails actifs (non désabonnés)</p>
         </div>
-        <div className="rounded-lg border border-rule bg-white px-5 py-4">
+        <div className="rounded-lg border border-rule bg-card px-5 py-4">
           <p className="text-xs uppercase tracking-[0.14em] text-muted">
             Rempart+ actifs
           </p>
@@ -78,7 +78,7 @@ export default async function AdminAbonnesPage() {
 
       <section>
         <h2 className="font-display text-xl">Brief du matin</h2>
-        <div className="mt-3 overflow-x-auto rounded-lg border border-rule bg-white">
+        <div className="mt-3 overflow-x-auto rounded-lg border border-rule bg-card">
           <table className="w-full min-w-[480px] text-left text-sm">
             <thead className="border-b border-rule bg-rule/40">
               <tr>
@@ -104,7 +104,7 @@ export default async function AdminAbonnesPage() {
 
       <section>
         <h2 className="font-display text-xl">Rempart+</h2>
-        <div className="mt-3 overflow-x-auto rounded-lg border border-rule bg-white">
+        <div className="mt-3 overflow-x-auto rounded-lg border border-rule bg-card">
           <table className="w-full min-w-[520px] text-left text-sm">
             <thead className="border-b border-rule bg-rule/40">
               <tr>
