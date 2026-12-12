@@ -108,11 +108,13 @@ export default async function ElectionPage() {
               <>
                 <div className="relative aspect-[4/3] overflow-hidden">
                   {photo ? (
-                    <CandidatePhoto
-                      photo={photo}
-                      alt={`Portrait de ${r.name}`}
-                      className="transition-transform duration-500 group-hover:scale-[1.04]"
-                    />
+                    <span className={`block h-full w-full ${fiche ? "" : "grayscale brightness-75"}`}>
+                      <CandidatePhoto
+                        photo={photo}
+                        alt={`Portrait de ${r.name}`}
+                        className="transition-transform duration-500 group-hover:scale-[1.04]"
+                      />
+                    </span>
                   ) : (
                     <div className="pres-monogram h-full w-full text-4xl">{initials(r.name)}</div>
                   )}
@@ -120,7 +122,11 @@ export default async function ElectionPage() {
                     <span className="font-display absolute bottom-2 left-2 rounded bg-[#0a0a0a]/80 px-2 py-0.5 text-[0.72rem] tracking-[0.1em] text-[#ffbd59] uppercase backdrop-blur">
                       {count} mesures
                     </span>
-                  ) : null}
+                  ) : (
+                    <span className="font-display absolute bottom-2 left-2 rounded bg-[#ffbd59] px-2 py-0.5 text-[0.72rem] tracking-[0.1em] text-[#141210] uppercase">
+                      Fiche à venir
+                    </span>
+                  )}
                 </div>
                 <div className="px-3.5 pt-3 pb-3.5 sm:px-4">
                   <p className="font-headline text-[1.08rem] leading-tight font-bold sm:text-[1.2rem]">{r.name}</p>
@@ -128,7 +134,7 @@ export default async function ElectionPage() {
                   <p
                     className={`font-display mt-2.5 text-[0.76rem] tracking-[0.12em] uppercase ${fiche ? "text-accent" : "text-muted"}`}
                   >
-                    {fiche ? "Son programme →" : "Fiche en préparation"}
+                    {fiche ? "Son programme →" : r.status}
                   </p>
                 </div>
               </>

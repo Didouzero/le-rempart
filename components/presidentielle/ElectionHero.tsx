@@ -109,12 +109,18 @@ export function ElectionHero({ cta = false }: { cta?: boolean }) {
           );
           const body = (
             <>
-              <span className="pres-face">{face}</span>
+              <span className={`pres-face ${fiche ? "" : "pres-face-pending"}`}>{face}</span>
               <span className="mt-1.5 block w-[4.8rem] text-center text-[0.72rem] leading-tight text-white/85">
                 {r.name.split(" ").slice(-1)[0] === "Pen"
                   ? "Le Pen"
                   : r.name.replace(/^\S+\s/, "")}
               </span>
+              {fiche ? null : (
+                // Pas encore de fiche : le visage est éteint et le dit en toutes lettres.
+                <span className="font-display mt-0.5 block text-center text-[0.6rem] tracking-[0.12em] text-[#ffbd59] uppercase">
+                  À venir
+                </span>
+              )}
             </>
           );
           return (
@@ -128,10 +134,7 @@ export function ElectionHero({ cta = false }: { cta?: boolean }) {
                   {body}
                 </Link>
               ) : (
-                <span
-                  className="block opacity-60"
-                  title={`${r.name} : fiche en préparation`}
-                >
+                <span className="block" title={`${r.name} : fiche à venir`}>
                   {body}
                 </span>
               )}
