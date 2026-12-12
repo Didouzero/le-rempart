@@ -68,6 +68,7 @@ export const ROSTER: RosterEntry[] = [
   { slug: "manolo-mlekuz", name: "Manolo Mlekuz", party: "Trajectoire", family: "Divers", status: "Candidat déclaré", main: false },
   { slug: "jean-francois-legendre", name: "Jean-François Legendre", party: "À nous maintenant", family: "Divers", status: "Candidat déclaré", main: false },
   { slug: "sonni-baramoto", name: "Sonni Baramoto", party: "Nous le Peuple Nous la France", family: "Divers", status: "Candidat déclaré", main: false },
+  { slug: "erwan-rohou", name: "Erwan Rohou", party: "Mouvement écologiste indépendant", family: "Divers", status: "Candidat déclaré", main: false },
 ];
 
 /** Fiches complètes, chargées depuis lib/presidentielle/fiches. */
