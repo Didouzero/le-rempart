@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { ArrowRightIcon } from "@/components/ArrowRightIcon";
 import { AdSlot } from "@/components/AdSlot";
 import { CoverImg } from "@/components/CoverImg";
+import { ElectionHero } from "@/components/presidentielle/ElectionHero";
 import { JsonLd } from "@/components/JsonLd";
 import { PublishedAt } from "@/components/PublishedAt";
 import { RempartPlusOffer } from "@/components/RempartPlusOffer";
@@ -381,26 +381,10 @@ export async function FrontPage() {
         </div>
       )}
 
-      <form action="/" method="get" role="search" className="mt-12 flex items-center gap-2 border-y border-rule py-4">
-        <label htmlFor="home-search" className="sr-only">
-          Rechercher dans les articles
-        </label>
-        <input
-          id="home-search"
-          name="q"
-          type="search"
-          placeholder="Rechercher un article…"
-          className="min-w-0 flex-1 border border-rule bg-transparent px-3 py-2 text-[0.98rem]"
-        />
-        <button
-          type="submit"
-          aria-label="Lancer la recherche"
-          title="Rechercher"
-          className="group h-11 w-11 inline-flex shrink-0 items-center justify-center rounded-lg border border-accent/60 bg-ink text-accent btn-ink transition duration-300 hover:border-accent hover:text-gold"
-        >
-          <ArrowRightIcon className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-0.5" />
-        </button>
-      </form>
+      {/* Présidentielle 2027 : l'accès à l'espace candidats, sous l'actualité du jour. */}
+      <div className="mt-12">
+        <ElectionHero cta />
+      </div>
 
       {sections
         .filter((s) => s.items.length > 0)

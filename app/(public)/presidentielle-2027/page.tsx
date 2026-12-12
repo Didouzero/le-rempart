@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArticleCard } from "@/components/ArticleCard";
 import { JsonLd } from "@/components/JsonLd";
 import { CandidatePhoto } from "@/components/presidentielle/CandidatePhoto";
-import { CountdownDays } from "@/components/presidentielle/CountdownDays";
+import { ElectionHero } from "@/components/presidentielle/ElectionHero";
 import { ThemeIcon } from "@/components/presidentielle/ThemeIcon";
 import { articlesForTags } from "@/lib/presidentielle/articles";
 import { candidatePath, ELECTION, themePath } from "@/lib/presidentielle/election";
@@ -27,13 +27,6 @@ const longDate = (iso: string) =>
     new Date(`${iso}T12:00:00Z`),
   );
 
-const shortDate = (iso: string) =>
-  new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${iso}T12:00:00Z`));
-
-function daysUntil(iso: string): number {
-  return Math.ceil((Date.parse(`${iso}T06:00:00Z`) - Date.now()) / 86_400_000);
-}
-
 function initials(name: string): string {
   return name
     .split(/[\s-]+/)
@@ -49,7 +42,6 @@ export default async function ElectionPage() {
   const themes = comparableThemes();
   // Articles d'un candidat, ou du sujet « Présidentielle 2027 » lui-même.
   const articles = await articlesForTags([...ROSTER.map((r) => r.slug), "presidentielle-2027"], 6);
-  const days = daysUntil(ELECTION.firstRound);
 
   return (
     <div className="mx-auto max-w-6xl animate-fade-up">
@@ -75,77 +67,7 @@ export default async function ElectionPage() {
       />
 
       {/* Ouverture : le compte à rebours et les visages, tout de suite. */}
-      <header className="pres-hero marble-band relative overflow-hidden rounded-[var(--radius)] px-5 pt-7 pb-6 text-white sm:px-8 sm:pt-9">
-        <div className="grid items-end gap-6 lg:grid-cols-[1fr_auto]">
-          <div>
-            <p className="pres-kicker !text-[#ffbd59]">Élection présidentielle 2027</p>
-            <h1 className="font-headline mt-3 text-[2.1rem] leading-[1.05] text-white sm:text-[3.2rem]">
-              Les candidats et leurs programmes
-            </h1>
-            <p className="mt-3 max-w-2xl text-[1.02rem] leading-relaxed text-white/75 sm:text-[1.1rem]">
-              Qui se présente, ce que chacun propose, ce que les programmes ne disent pas. Des fiches tenues à jour
-              jusqu&apos;au second tour.
-            </p>
-          </div>
-          <div className="flex flex-col gap-4 lg:items-end lg:gap-2 lg:text-right">
-            <p className="leading-none">
-              <span className="font-display block whitespace-nowrap text-[3.4rem] leading-none text-[#ffbd59] sm:text-[4.6rem]">
-                J-<CountdownDays date={ELECTION.firstRound} initial={days} />
-              </span>
-              <span className="font-display mt-1 block text-[0.8rem] tracking-[0.16em] text-white/70 uppercase">
-                avant le premier tour
-              </span>
-            </p>
-            <dl className="grid w-full grid-cols-3 gap-3 border-t border-white/10 pt-3 text-left text-[0.78rem] text-white/70 lg:w-auto lg:border-0 lg:pt-0 lg:text-right">
-              {[
-                ["Parrainages", shortDate(ELECTION.sponsorshipDeadline)],
-                ["1er tour", shortDate(ELECTION.firstRound)],
-                ["2e tour", shortDate(ELECTION.secondRound)],
-              ].map(([label, value]) => (
-                <div key={label}>
-                  <dt className="font-display tracking-[0.08em]">{label}</dt>
-                  <dd className="font-headline mt-0.5 whitespace-nowrap text-[1rem] font-bold text-white">{value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </div>
-
-        {/* Trombinoscope : un accès direct à chaque fiche. */}
-        <ul className="pres-faces mt-7 flex gap-3 overflow-x-auto pb-1 lg:justify-between lg:gap-0 lg:overflow-visible">
-          {main.map((r) => {
-            const fiche = FICHES[r.slug];
-            const photo = fiche?.photo ?? r.photo;
-            const face = photo ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={photo.url} alt="" loading="lazy" className="h-full w-full object-cover object-top" />
-            ) : (
-              <span className="font-headline text-lg text-[#ffbd59]">{initials(r.name)}</span>
-            );
-            const body = (
-              <>
-                <span className="pres-face">{face}</span>
-                <span className="mt-1.5 block w-[4.8rem] text-center text-[0.72rem] leading-tight text-white/85">
-                  {r.name.split(" ").slice(-1)[0] === "Pen" ? "Le Pen" : r.name.replace(/^\S+\s/, "")}
-                </span>
-              </>
-            );
-            return (
-              <li key={r.slug} className="shrink-0">
-                {fiche ? (
-                  <Link href={candidatePath(r.slug)} className="group block no-underline hover:no-underline" title={r.name}>
-                    {body}
-                  </Link>
-                ) : (
-                  <span className="block opacity-60" title={`${r.name} : fiche en préparation`}>
-                    {body}
-                  </span>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-      </header>
+      <ElectionHero />
 
       {themes.length ? (
         <section className="pt-10" aria-labelledby="comparer">
