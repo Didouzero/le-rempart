@@ -8,7 +8,7 @@
  */
 export const SUJET_INTROS: Record<string, string> = {
   "jean-luc-melenchon":
-    "Jean-Luc Mélenchon, fondateur de La France insoumise, est candidat à l'élection présidentielle de 2027, sa quatrième après 2012, 2017 et 2022, où il avait manqué le second tour avec 21,95 % des voix. Le Rempart suit sa campagne, ses alliances à gauche, ses sorties sur la police, les médias et la « créolisation », et les polémiques qui entourent son mouvement.",
+    "Jean-Luc Mélenchon, fondateur de La France insoumise, est candidat à l'élection présidentielle de 2027, sa quatrième après 2012, 2017 et 2022, où il avait manqué le second tour avec 21,95 % des voix. Depuis décembre 2026, Les Écologistes soutiennent sa candidature. Le Rempart suit sa campagne, ses alliances à gauche, ses sorties sur la police, les médias et la « créolisation », et les polémiques qui entourent son mouvement.",
   "la-france-insoumise":
     "La France insoumise (LFI), le mouvement fondé en 2016 par Jean-Luc Mélenchon, compte des dizaines de députés à l'Assemblée nationale et dirige depuis 2026 plusieurs villes de Seine-Saint-Denis, dont Saint-Denis et La Courneuve. Le Rempart suit ses députés, ses maires, son boycott de certains médias et la campagne présidentielle de son candidat.",
   "bally-bagayoko":
@@ -30,7 +30,7 @@ export const SUJET_INTROS: Record<string, string> = {
   "marine-le-pen":
     "Marine Le Pen, figure historique du Rassemblement national, est candidate déclarée à l'élection présidentielle de 2027, après avoir atteint le second tour en 2017 et en 2022 face à Emmanuel Macron. Le Rempart suit sa campagne, ses propositions, dont un référendum sur l'immigration, ses échanges avec ses adversaires et les réactions qu'elle suscite à gauche.",
   "marine-tondelier":
-    "Marine Tondelier, secrétaire nationale des Écologistes depuis 2022, prétend à l'élection présidentielle de 2027, sous réserve du vote des adhérents de son parti. En novembre 2026, elle s'est dite prête à une coalition autour de Jean-Luc Mélenchon. Le Rempart suit ses propositions, ses prises de position contre le RN et les tiraillements de la gauche.",
+    "Marine Tondelier, secrétaire nationale des Écologistes depuis 2022, a renoncé à l'élection présidentielle de 2027 le 13 décembre 2026, après le vote de ses adhérents pour un accord de coalition avec La France insoumise. Son parti soutient désormais Jean-Luc Mélenchon. Le Rempart suit ses propositions, ses prises de position contre le RN et les tiraillements de la gauche.",
   "edouard-philippe":
     "Édouard Philippe, Premier ministre d'Emmanuel Macron de 2017 à 2020, maire du Havre et président d'Horizons, est candidat à l'élection présidentielle de 2027. Le Rempart suit sa campagne, ses réunions publiques, sa rivalité avec Gabriel Attal pour l'héritage de la majorité présidentielle et ses échanges avec Marine Le Pen.",
   "teddy-riner":
