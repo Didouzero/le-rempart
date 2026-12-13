@@ -22,7 +22,7 @@
       "h": 0.18
     }
   },
-  "standfirst": "Quatrième candidature à l'Élysée : un programme de 1 069 mesures qui met l'écologie en tête, financé par une hausse massive des impôts sur le patrimoine et assumant de désobéir aux traités européens.",
+  "standfirst": "Quatrième candidature à l'Élysée : un programme de 1 069 mesures qui met l'écologie en tête, financé par une hausse massive des impôts sur le patrimoine et prévoyant de déroger aux règles européennes.",
   "brief": [
     "**Smic à 1 700 euros nets** Il serait relevé dès l'arrivée au pouvoir, et les salaires indexés sur l'inflation.",
     "**Retraite à 62 ans, puis 60 ans** La réforme de 2023 serait abrogée, puis le départ à 60 ans à taux plein se ferait à terme après 40 annuités.",
@@ -497,10 +497,10 @@
     "europe": {
       "measures": [
         {
-          "title": "Désobéissance aux règles bloquantes",
-          "text": "Appliquer le programme « même si cela n'est pas permis par les traités », en désobéissant aux règles européennes chaque fois que nécessaire, sans sortir ni de l'Union ni de la zone euro.",
-          "source": "L'Avenir en commun, éd. 2027, partie 6, chap. 1",
-          "url": "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre1"
+          "title": "Dérogations temporaires aux règles de l'UE",
+          "text": "Prendre, « quand nécessaire », des décisions « temporairement dérogatoires aux règles européennes » lorsqu'elles bloquent les engagements écologiques et sociaux, « dans le respect de l'État de droit », sans sortir ni de l'Union ni de la zone euro.",
+          "source": "Accord de coalition LFI-Les Écologistes (30/11/2026), validé par les adhérents le 13/12/2026, détaillé par LCP le 1/12/2026",
+          "url": "https://lcp.fr/actualites/presidentielle-legislatives-ukraine-6e-republique-ce-que-contient-l-accord-entre-les"
         },
         {
           "title": "Moratoire voté par le Parlement",
@@ -515,10 +515,10 @@
           "url": "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre1"
         },
         {
-          "title": "Sortie de l'Otan",
-          "text": "Se retirer immédiatement du commandement intégré de l'Otan, puis, par étapes, de l'organisation elle-même.",
-          "source": "L'Avenir en commun, éd. 2027, partie 6, chap. 2",
-          "url": "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre2"
+          "title": "Sortie graduelle de l'Otan",
+          "text": "Quitter l'Otan « graduellement », en commençant par le commandement intégré, une sortie soumise à un vote de l'Assemblée nationale.",
+          "source": "Accord de coalition LFI-Les Écologistes (30/11/2026), validé par les adhérents le 13/12/2026, détaillé par LCP le 1/12/2026",
+          "url": "https://lcp.fr/actualites/presidentielle-legislatives-ukraine-6e-republique-ce-que-contient-l-accord-entre-les"
         },
         {
           "title": "Fin des 3 %, BCE sous contrôle",
@@ -563,10 +563,10 @@
           "url": "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre2"
         },
         {
-          "title": "Ukraine : frontières soumises au vote",
-          "text": "Rechercher un cessez-le-feu, le retrait des troupes russes et des négociations ; toute modification des frontières devrait être validée par un vote des populations concernées.",
-          "source": "L'Avenir en commun, éd. 2027, partie 6, chap. 2",
-          "url": "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre2"
+          "title": "Ukraine : soutien armé, frontières intangibles",
+          "text": "Réaffirmer « l'intangibilité des frontières reconnues par le droit international » et soutenir l'Ukraine tant que la guerre dure, par une aide financière et des livraisons d'armes ; tout accord de paix devra être accepté « selon des modalités définies par le peuple ukrainien ».",
+          "source": "Accord de coalition LFI-Les Écologistes (30/11/2026), validé par les adhérents le 13/12/2026, détaillé par LCP le 1/12/2026",
+          "url": "https://lcp.fr/actualites/presidentielle-legislatives-ukraine-6e-republique-ce-que-contient-l-accord-entre-les"
         },
         {
           "title": "Pôle public de l'armement",
@@ -617,7 +617,7 @@
           "url": "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre3"
         }
       ],
-      "reading": "Le financement direct des États par la BCE est interdit par l'article 123 du traité sur le fonctionnement de l'UE : le programme le reconnaît en proposant de modifier ce traité, ce qui exige l'unanimité des Vingt-Sept, tandis que la suspension unilatérale de règles exposerait la France à des procédures d'infraction. Il promet de rester dans l'euro tout en refusant les règles qui l'encadrent, et de bâtir une défense souveraine tout en quittant l'Otan et en rejetant l'objectif de 5 % du PIB, sans fixer de budget militaire. Le projet d'accord avec Les Écologistes du 30 novembre 2026 abandonne déjà le mot « désobéissance » au profit de dérogations négociées et conditionne la sortie de l'Otan : le cap européen n'est pas fixé."
+      "reading": "Le financement direct des États par la BCE est interdit par l'article 123 du traité sur le fonctionnement de l'UE : le programme le reconnaît en proposant de modifier ce traité, ce qui exige l'unanimité des Vingt-Sept, tandis que la suspension unilatérale de règles exposerait la France à des procédures d'infraction. Il promet de rester dans l'euro tout en refusant les règles qui l'encadrent, et de bâtir une défense souveraine tout en quittant l'Otan et en rejetant l'objectif de 5 % du PIB, sans fixer de budget militaire. L'accord avec Les Écologistes, validé le 13 décembre 2026, remplace la « désobéissance » du programme par des dérogations « temporaires » et étale la sortie de l'Otan, sans dire lequel des deux textes prévaut."
     },
     "immigration": {
       "measures": [
@@ -1239,7 +1239,7 @@
     },
     {
       "theme": "europe",
-      "label": "Désobéissance en négociation",
+      "label": "Dérogations temporaires UE",
       "tone": "flou"
     },
     {
@@ -1288,5 +1288,5 @@
       "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-en-confrontation-de-jean-luc-melenchon/"
     }
   ],
-  "updatedAt": "2026-12-12"
+  "updatedAt": "2026-12-13"
 }

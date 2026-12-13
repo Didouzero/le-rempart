@@ -29,21 +29,6 @@ export const ROSTER: RosterEntry[] = [
   { slug: "gabriel-attal", name: "Gabriel Attal", party: "Renaissance", family: "Centre", status: "Candidat déclaré", main: true },
   { slug: "bernard-cazeneuve", name: "Bernard Cazeneuve", party: "La Convention", family: "Gauche", status: "Candidature non officialisée", main: true },
   { slug: "raphael-glucksmann", name: "Raphaël Glucksmann", party: "Place publique", family: "Gauche", status: "Vainqueur de la primaire", main: true },
-  {
-    slug: "marine-tondelier",
-    name: "Marine Tondelier",
-    party: "Les Écologistes",
-    family: "Écologistes",
-    status: "Sous réserve du vote des adhérents",
-    main: true,
-    photo: {
-      url: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/20210819_tondelier.m_5686.jpg/1280px-20210819_tondelier.m_5686.jpg",
-      page: "https://commons.wikimedia.org/wiki/File:20210819_tondelier.m_5686.jpg",
-      credit: "Greenbox / Wikimedia Commons, CC BY-SA 4.0",
-      ratio: 4276 / 2856,
-      focus: { x: 0.42, y: 0.4, h: 0.4 },
-    },
-  },
   { slug: "fabien-roussel", name: "Fabien Roussel", party: "Parti communiste français", family: "Gauche", status: "Candidat déclaré", main: true },
   { slug: "jean-luc-melenchon", name: "Jean-Luc Mélenchon", party: "La France insoumise", family: "Gauche radicale", status: "Candidat déclaré", main: true },
 
