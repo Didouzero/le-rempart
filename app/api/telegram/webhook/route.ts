@@ -79,6 +79,7 @@ import {
   handleVeilleApprovalCommand,
   handleVeilleCallback,
 } from "@/lib/veille/approve";
+import { handlePisteCallback } from "@/lib/pistes";
 
 export const runtime = "nodejs";
 // Recherche + rédaction Kimi (flash puis article) + Facebook : plusieurs minutes.
@@ -609,6 +610,7 @@ async function processUpdate(update: TelegramUpdate): Promise<void> {
       );
       return;
     }
+    if (await handlePisteCallback(data, chatId, cq.id)) return;
     const handled = await handleVeilleCallback(data, chatId, cq.id);
     if (!handled) {
       await telegramAnswerCallbackQuery(cq.id);
