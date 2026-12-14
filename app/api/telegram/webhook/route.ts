@@ -72,9 +72,11 @@ import {
   telegramAnswerCallbackQuery,
   telegramDownloadFile,
   telegramDownloadUtf8Text,
+  telegramEditMessageText,
   telegramSendMessage,
   type TelegramUpdate,
 } from "@/lib/telegram";
+import { revalidateArticle } from "@/lib/revalidate-article";
 import {
   handleVeilleApprovalCommand,
   handleVeilleCallback,
@@ -116,6 +118,21 @@ function categoryKeyboard() {
   const buttons = ARTICLE_CATEGORIES.map((key) => ({
     text: CATEGORY_META[key].label,
     callback_data: `cat:${key}`,
+  }));
+  return {
+    inline_keyboard: [
+      buttons.slice(0, 3),
+      buttons.slice(3),
+      [{ text: "🤖 Claude choisit", callback_data: "cat:auto" }],
+    ],
+  };
+}
+
+/** Après publication : la rubrique retenue par Claude, cochée, et un bouton par rubrique pour la changer. */
+function articleCategoryKeyboard(publicId: number, current: string) {
+  const buttons = ARTICLE_CATEGORIES.map((key) => ({
+    text: `${key === current ? "✅ " : ""}${CATEGORY_META[key].label}`,
+    callback_data: `artcat:${publicId}:${key}`,
   }));
   return { inline_keyboard: [buttons.slice(0, 3), buttons.slice(3)] };
 }
@@ -285,6 +302,7 @@ async function routeSubject(
     headline: subject,
     subject,
     category: draft.category,
+    autoCategory: draft.autoCategory,
   };
   if (await isMacOnline(chatId)) {
     const job = newClaudeJob({ ...fields, state: "writing" });
@@ -487,12 +505,34 @@ async function handleClaudeJob(
         : "Validé. Je publie ce texte sur le site et Facebook.",
     );
     await deletePublishDraft(chatId);
+    // Rubrique laissée à Claude : celle qu'il a donnée, à défaut le classement automatique.
+    const chosen = job.autoCategory && job.category && isArticleCategory(job.category) ? job.category : null;
+    let result;
     try {
-      await publishReadyArticlePipeline({ ...draftMedia(chatId, draft), ready });
+      result = await publishReadyArticlePipeline({
+        ...draftMedia(chatId, draft),
+        ...(chosen ? { category: chosen } : {}),
+        ready,
+      });
     } catch (err) {
       await restorePublishDraft(draft);
       await saveClaudeJob(job);
       throw err;
+    }
+    const publicId = result?.article?.publicId;
+    if (job.autoCategory && publicId) {
+      const category =
+        chosen ??
+        (await prisma.article.findUnique({ where: { publicId }, select: { category: true } }).catch(() => null))
+          ?.category;
+      if (category) {
+        const reason = job.categoryReason?.trim();
+        await notifyQuietly(
+          chatId,
+          `📂 Rubrique ${chosen ? "choisie par Claude" : "choisie par le site"} : ${CATEGORY_META[category].label}${reason ? ` — ${reason}` : ""}.\nTouche un bouton pour la changer.`,
+          { reply_markup: articleCategoryKeyboard(publicId, category) },
+        );
+      }
     }
     return;
   }
@@ -595,6 +635,47 @@ async function processUpdate(update: TelegramUpdate): Promise<void> {
     }
 
     const data = cq.data || "";
+    const artcat = data.match(/^artcat:(\d{1,7}):([a-z]+)$/);
+    if (artcat) {
+      const publicId = Number(artcat[1]);
+      const key = artcat[2]!;
+      if (!isArticleCategory(key)) {
+        await telegramAnswerCallbackQuery(cq.id, "Rubrique inconnue");
+        return;
+      }
+      const updated = await prisma.article
+        .update({ where: { publicId }, data: { category: key } })
+        .catch(() => null);
+      if (!updated) {
+        await telegramAnswerCallbackQuery(cq.id, "Article introuvable");
+        return;
+      }
+      revalidateArticle(publicId);
+      await telegramAnswerCallbackQuery(cq.id, `Rubrique : ${CATEGORY_META[key].label}`);
+      if (cq.message?.message_id) {
+        await telegramEditMessageText(
+          chatId,
+          cq.message.message_id,
+          `📂 Rubrique : ${CATEGORY_META[key].label} (changée par toi).`,
+          { reply_markup: articleCategoryKeyboard(publicId, key) },
+        ).catch(() => {});
+      }
+      return;
+    }
+    if (data === "cat:auto") {
+      const draft = await getActivePublishDraft(chatId);
+      if (!draft) {
+        await telegramAnswerCallbackQuery(cq.id, "Brouillon expiré : renvoie la créative");
+        return;
+      }
+      await setPublishDraftCategory(chatId, "auto");
+      await telegramAnswerCallbackQuery(cq.id, "Claude choisira la rubrique");
+      await telegramSendMessage(
+        chatId,
+        `Rubrique : Claude la choisit et te la donne à la publication, avec un bouton pour la changer.\n\n${SUBJECT_QUESTION}`,
+      );
+      return;
+    }
     if (data.startsWith("cat:")) {
       const key = data.slice(4);
       const draft = await getActivePublishDraft(chatId);
@@ -1390,7 +1471,7 @@ async function processUpdate(update: TelegramUpdate): Promise<void> {
       return;
     }
 
-    if (draft && !draft.category) {
+    if (draft && !draft.category && !draft.autoCategory) {
       await telegramSendMessage(chatId, CATEGORY_QUESTION, {
         reply_markup: categoryKeyboard(),
       });
@@ -1449,8 +1530,8 @@ async function processUpdate(update: TelegramUpdate): Promise<void> {
 }
 
 /** Message d'avancement facultatif : une coupure réseau vers Telegram n'arrête pas la publication. */
-async function notifyQuietly(chatId: number, text: string): Promise<void> {
-  await telegramSendMessage(chatId, text).catch((err) =>
+async function notifyQuietly(chatId: number, text: string, extra?: Record<string, unknown>): Promise<void> {
+  await telegramSendMessage(chatId, text, extra).catch((err) =>
     console.error("message Telegram non envoyé", err),
   );
 }

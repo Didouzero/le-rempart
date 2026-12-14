@@ -19,6 +19,8 @@ export type PublishDraftRecord = {
   coverImageData: Buffer | null;
   coverCaption: string | null;
   category: ArticleCategory | null;
+  /** L'éditeur a laissé Claude choisir la rubrique (« auto » en base). */
+  autoCategory: boolean;
   createdAt: Date;
 };
 
@@ -51,6 +53,7 @@ function toRecord(row: {
     coverCaption: row.coverCaption ?? null,
     category:
       row.category && isArticleCategory(row.category) ? row.category : null,
+    autoCategory: row.category === "auto",
     createdAt: row.createdAt,
   };
 }
@@ -214,7 +217,7 @@ export async function setPublishDraftCaption(
 /** Rubrique choisie avec les boutons du bot. */
 export async function setPublishDraftCategory(
   chatId: number,
-  category: ArticleCategory,
+  category: ArticleCategory | "auto",
 ): Promise<PublishDraftRecord | null> {
   try {
     const row = await prisma.publishDraft.update({

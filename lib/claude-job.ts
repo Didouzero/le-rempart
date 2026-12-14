@@ -26,6 +26,10 @@ export type ClaudeJob = {
   headline: string;
   subject: string;
   category: string | null;
+  /** Rubrique laissée au choix de Claude : il la donne avec submit_article. */
+  autoCategory?: boolean;
+  /** Raison du choix de Claude, en une ligne. */
+  categoryReason?: string;
   /** Absent pour un article, la forme des suivis déjà en base. */
   kind?: "enquete" | "flash";
   /** Enquête : créative et illustration, demandées après le « ok » du bilan. */
@@ -130,7 +134,9 @@ export function newArticleMessage(
     ...(siteOnly
       ? ["Article pour le site seul, sans Facebook : écris quand même un flash court, le contrôle l'exige, il ne sera pas publié."]
       : []),
-    `Rubrique : ${categoryLabel}`,
+    job.autoCategory
+      ? "Rubrique : à choisir par toi selon la partie « Rubrique » de la méthode rediger-article. Donne-la dans submit_article (rubrique et rubrique_raison)."
+      : `Rubrique : ${categoryLabel}`,
     "Sujet donné par l'éditeur :",
     job.subject,
     "",
@@ -212,6 +218,7 @@ export async function loadClaudeJob(chatId: number): Promise<StoredClaudeJob | n
 }
 
 export function newClaudeJob(input: {
+  autoCategory?: boolean;
   chatId: number;
   state: ClaudeJobState;
   headline: string;
