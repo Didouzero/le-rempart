@@ -13,6 +13,8 @@
  *   aud:live:MINUTE:pv|v     pages vues et visites par minute (direct), effacées après 2 h
  *   aud:JOUR:ev:NOM          événements comptés (ex. bandeau newsletter affiché)
  *   aud:JOUR:nl:SOURCE       inscriptions à la newsletter, par emplacement
+ *   aud:JOUR:pvs:SOURCE      pages vues, rangées selon la provenance de la visite
+ *   aud:JOUR:deep:SOURCE     visites allées au-delà de la première page (inverse du rebond)
  */
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
@@ -120,8 +122,20 @@ export function landingKey(pathname: string): string | null {
   return null;
 }
 
-/** Une page vue ; `source` seulement pour la première page d'une session. */
-export async function recordPageView(source: AudienceSource | null, landing: string | null = null): Promise<void> {
+export function isAudienceSource(s: unknown): s is AudienceSource {
+  return typeof s === "string" && (AUDIENCE_SOURCES as readonly string[]).includes(s);
+}
+
+/**
+ * Une page vue ; `source` seulement pour la première page d'une session. `visitSource` est la
+ * provenance de la visite en cours (pages vues par provenance) et `deep` marque la deuxième page
+ * de la visite (visite qui n'a pas rebondi).
+ */
+export async function recordPageView(
+  source: AudienceSource | null,
+  landing: string | null = null,
+  visit: { visitSource?: AudienceSource | null; deep?: boolean } = {},
+): Promise<void> {
   const now = new Date();
   const day = parisDay(now);
   const hour = `${PREFIX}${day}:h:${parisHour(now)}`;
@@ -129,6 +143,11 @@ export async function recordPageView(source: AudienceSource | null, landing: str
   const keys = [`${PREFIX}${day}:pv`, `${hour}:pv`, `${live}:pv`];
   if (source) keys.push(`${PREFIX}${day}:visit:${source}`, `${hour}:v`, `${hour}:vs:${source}`, `${live}:v`);
   if (source && landing) keys.push(`${PREFIX}${day}:land:${source}:${landing}`);
+  const src = source ?? visit.visitSource ?? null;
+  if (src) {
+    keys.push(`${PREFIX}${day}:pvs:${src}`);
+    if (visit.deep) keys.push(`${PREFIX}${day}:deep:${src}`);
+  }
   await bump(keys);
 }
 
@@ -273,7 +292,14 @@ export async function dailyCounts(days: string[]): Promise<Array<{ day: string; 
 }
 
 /** Événements comptés côté navigateur, liste fermée. */
-export const AUDIENCE_EVENTS = ["nl-banner"] as const;
+export const CONSENT_EVENTS = [
+  "consent-shown",
+  "consent-accept",
+  "consent-refuse",
+  "consent-partial",
+  "consent-leave",
+] as const;
+export const AUDIENCE_EVENTS = ["nl-banner", ...CONSENT_EVENTS] as const;
 export type AudienceEvent = (typeof AUDIENCE_EVENTS)[number];
 
 export async function recordEvent(name: AudienceEvent): Promise<void> {
@@ -301,6 +327,45 @@ export async function conversionCounts(
     if (!slot) continue;
     const bucket = kind === "ev" ? slot.events : slot.signups;
     bucket[name] = (bucket[name] ?? 0) + (Number(value) || 0);
+  }
+  return [...map.values()].sort((a, b) => a.day.localeCompare(b.day));
+}
+
+export type EngagementDay = {
+  day: string;
+  /** Par provenance : visites, pages vues, visites allées au-delà d'une page. */
+  bySource: Partial<Record<AudienceSource, { visits: number; pageViews: number; deep: number }>>;
+  /** Bandeau de consentement : affiché, accepté, refusé, personnalisé, quitté sans choisir. */
+  consent: Record<(typeof CONSENT_EVENTS)[number], number>;
+};
+
+/** Rebond, pages par visite et choix du bandeau, jour par jour (du plus ancien au plus récent). */
+export async function engagementCounts(days: string[]): Promise<EngagementDay[]> {
+  const rows = await prisma.appSetting.findMany({
+    where: {
+      OR: days.flatMap((d) =>
+        ["visit", "pvs", "deep", "ev:consent-"].map((k) => ({ key: { startsWith: `${PREFIX}${d}:${k}` } })),
+      ),
+    },
+    select: { key: true, value: true },
+  });
+  const emptyConsent = () =>
+    Object.fromEntries(CONSENT_EVENTS.map((e) => [e, 0])) as EngagementDay["consent"];
+  const map = new Map(days.map((day) => [day, { day, bySource: {}, consent: emptyConsent() } as EngagementDay]));
+  for (const { key, value } of rows) {
+    const [, day, kind, name] = key.split(":");
+    const slot = map.get(day);
+    if (!slot) continue;
+    const v = Number(value) || 0;
+    if (kind === "ev") {
+      if ((CONSENT_EVENTS as readonly string[]).includes(name)) slot.consent[name as keyof EngagementDay["consent"]] += v;
+      continue;
+    }
+    if (!isAudienceSource(name)) continue;
+    const s = (slot.bySource[name] ??= { visits: 0, pageViews: 0, deep: 0 });
+    if (kind === "visit") s.visits += v;
+    else if (kind === "pvs") s.pageViews += v;
+    else if (kind === "deep") s.deep += v;
   }
   return [...map.values()].sort((a, b) => a.day.localeCompare(b.day));
 }

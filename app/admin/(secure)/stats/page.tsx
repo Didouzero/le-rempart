@@ -4,6 +4,7 @@ import {
   audienceSummary,
   conversionCounts,
   dailyCounts,
+  engagementCounts,
   hourlyCounts,
   lastDays,
   liveCounts,
@@ -37,6 +38,9 @@ const SIGNUP_COLOR: Record<string, string> = {
 };
 
 
+
+/** Premier jour complet du suivi du rebond par provenance. */
+const ENGAGEMENT_START = "2026-12-15";
 
 const nf = new Intl.NumberFormat("fr-FR");
 const n = (v: number) => nf.format(Math.round(v));
@@ -219,6 +223,7 @@ export default async function AdminStatsPage() {
         readGa4Kpi(),
         readAdsenseKpi(),
         conversionCounts(lastDays(7, 1)),
+        engagementCounts(lastDays(14)),
         prisma.newsletterSubscriber.findMany({
           where: { createdAt: { gte: new Date(now.getTime() - 31 * 86_400_000) } },
           select: { createdAt: true, source: true },
@@ -244,7 +249,7 @@ export default async function AdminStatsPage() {
       </div>
     );
   }
-  const [live5, live30, hoursToday, hoursYesterday, todaySum, week, daily, gsc, ga4, ads, conv7, recentSubs, activeSubs, recentMembers, activeMembers] = data;
+  const [live5, live30, hoursToday, hoursYesterday, todaySum, week, daily, gsc, ga4, ads, conv7, engagement, recentSubs, activeSubs, recentMembers, activeMembers] = data;
 
   // Titres des articles cités (compteur interne, Google, GA4).
   const ids = new Set<number>(week.topArticles.map((a) => a.publicId));
@@ -313,6 +318,48 @@ export default async function AdminStatsPage() {
       };
     })
     .slice(-48);
+
+  // Rebond et bandeau de consentement (compteurs ajoutés le 14/12/2026 en fin d'après-midi).
+  const dailyByDay = new Map(daily.map((d) => [d.day, d]));
+  const bounce = (s?: { visits: number; deep: number }) =>
+    s && s.visits >= 5 ? pct(1 - Math.min(s.deep, s.visits) / s.visits, 0) : "—";
+  const engagementRows = [...engagement]
+    .reverse()
+    .filter((e) => (dailyByDay.get(e.day)?.visits ?? 0) > 0)
+    .map((e) => {
+      const d = dailyByDay.get(e.day)!;
+      const tracked = e.day >= ENGAGEMENT_START;
+      const all = Object.values(e.bySource).reduce(
+        (a, s) => ({ visits: a.visits + s.visits, deep: a.deep + s.deep }),
+        { visits: 0, deep: 0 },
+      );
+      return [
+        e.day === today ? "Aujourd'hui" : shortDay(e.day),
+        n(d.visits),
+        (d.pageViews / d.visits).toLocaleString("fr-FR", { maximumFractionDigits: 2 }),
+        tracked ? bounce(all) : "—",
+        tracked ? bounce(e.bySource.google) : "—",
+        tracked ? bounce(e.bySource.facebook) : "—",
+        tracked ? bounce(e.bySource.direct) : "—",
+      ];
+    });
+  const consent7 = engagement.slice(-7).reduce(
+    (a, e) => {
+      for (const [k, v] of Object.entries(e.consent)) a[k] = (a[k] ?? 0) + v;
+      return a;
+    },
+    {} as Record<string, number>,
+  );
+  const cShown = consent7["consent-shown"] ?? 0;
+  const cAnswered = (consent7["consent-accept"] ?? 0) + (consent7["consent-refuse"] ?? 0) + (consent7["consent-partial"] ?? 0);
+  const cLeft = consent7["consent-leave"] ?? 0;
+  const consentTiles: Array<[string, number]> = [
+    ["Acceptent", consent7["consent-accept"] ?? 0],
+    ["Refusent", consent7["consent-refuse"] ?? 0],
+    ["Personnalisent", consent7["consent-partial"] ?? 0],
+    ["Quittent sans choisir", cLeft],
+    ["Lisent sans choisir", Math.max(0, cShown - cAnswered - cLeft)],
+  ];
 
   const googleShare = week.visits
     ? (week.bySource.find((s) => s.source === "google")?.visits ?? 0) / week.visits
@@ -499,6 +546,38 @@ export default async function AdminStatsPage() {
             )}
           </Card>
         </div>
+        <Card
+          title="Rebond et lecture par visite"
+          note="Rebond : part des visites qui s'arrêtent à la première page. Pages par visite depuis le 11/12, rebond par provenance à partir du 15/12. Compteur interne, sans cookie : le bandeau ne le fausse pas."
+        >
+          <Table
+            head={["Jour", "Visites", "Pages / visite", "Rebond", "Google", "Facebook", "Direct"]}
+            align={["l", "r", "r", "r", "r", "r", "r"]}
+            rows={engagementRows}
+          />
+        </Card>
+        <Card
+          title="Bandeau de consentement"
+          note="7 derniers jours, aujourd'hui compris, depuis le 14/12/2026. Un visiteur compte une fois par visite. « Quittent sans choisir » : partis du site le bandeau encore affiché."
+        >
+          {cShown ? (
+            <dl className="grid grid-cols-2 gap-4 text-sm sm:grid-cols-3 lg:grid-cols-6">
+              <div>
+                <dt className="text-xs uppercase tracking-[0.1em] text-muted">Affiché</dt>
+                <dd className="font-display mt-1 text-2xl">{n(cShown)}</dd>
+              </div>
+              {consentTiles.map(([label, v]) => (
+                <div key={label}>
+                  <dt className="text-xs uppercase tracking-[0.1em] text-muted">{label}</dt>
+                  <dd className="font-display mt-1 text-2xl">{pct(v / cShown, 0)}</dd>
+                  <dd className="text-xs text-muted">{n(v)}</dd>
+                </div>
+              ))}
+            </dl>
+          ) : (
+            <p className="text-sm text-muted">Premiers chiffres dans la journée.</p>
+          )}
+        </Card>
       </Section>
 
       <Section

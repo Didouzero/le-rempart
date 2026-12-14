@@ -1,5 +1,13 @@
 import { NextResponse } from "next/server";
-import { AUDIENCE_EVENTS, classifySource, landingKey, recordEvent, recordPageView, type AudienceEvent } from "@/lib/audience";
+import {
+  AUDIENCE_EVENTS,
+  classifySource,
+  isAudienceSource,
+  landingKey,
+  recordEvent,
+  recordPageView,
+  type AudienceEvent,
+} from "@/lib/audience";
 
 const BOT = /bot|crawl|spider|slurp|facebookexternalhit|preview|headless|lighthouse|python|curl|wget/i;
 
@@ -12,7 +20,7 @@ export async function POST(req: Request) {
     return new NextResponse(null, { status: 204 });
   }
   const body = (await req.json().catch(() => null)) as
-    | { n?: unknown; r?: unknown; u?: unknown; e?: unknown; p?: unknown }
+    | { n?: unknown; r?: unknown; u?: unknown; e?: unknown; p?: unknown; s?: unknown; d?: unknown }
     | null;
   if (typeof body?.e === "string") {
     if ((AUDIENCE_EVENTS as readonly string[]).includes(body.e)) {
@@ -24,10 +32,15 @@ export async function POST(req: Request) {
   const referrer = typeof body?.r === "string" ? body.r.slice(0, 300) : "";
   const utm = typeof body?.u === "string" ? body.u.slice(0, 50) : "";
   const landing = isNewVisit && typeof body?.p === "string" ? landingKey(body.p.slice(0, 200)) : null;
+  const source = isNewVisit ? classifySource(referrer, utm) : null;
   try {
-    await recordPageView(isNewVisit ? classifySource(referrer, utm) : null, landing);
+    await recordPageView(source, landing, {
+      visitSource: isAudienceSource(body?.s) ? body.s : null,
+      deep: body?.d === 1,
+    });
   } catch (err) {
     console.error("audience", err);
   }
-  return new NextResponse(null, { status: 204 });
+  // La provenance est renvoyée au navigateur, qui la rappelle aux pages suivantes de la visite.
+  return source ? NextResponse.json({ s: source }) : new NextResponse(null, { status: 204 });
 }
