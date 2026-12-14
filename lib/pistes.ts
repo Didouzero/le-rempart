@@ -107,7 +107,7 @@ export async function handlePisteCallback(
   await telegramAnswerCallbackQuery(callbackId, "Claude rédige");
   await telegramSendMessage(
     chatId,
-    `✍️ Claude rédige « ${piste.title} ». Tu recevras le texte prêt ici ; la photo, c’est toi qui la choisis.`,
+    `✍️ Claude rédige « ${piste.title} ». Avec ta photo du bureau. Le lien arrive ici.`,
   );
   return true;
 }
