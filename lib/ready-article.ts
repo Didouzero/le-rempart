@@ -80,6 +80,13 @@ export function finishReadyInvestigation(ready: ReadyArticle) {
       `l'enquête fait ${words} mots, il en faut au moins ${ARTICLE_LENGTH.investigationMinWords}`,
     );
   }
+  if (words > ARTICLE_LENGTH.investigationHardMaxWords) {
+    issues.push(
+      `l'enquête fait ${words} mots, ${ARTICLE_LENGTH.investigationHardMaxWords} au plus : resserre (viser ${ARTICLE_LENGTH.investigationTargetMin} à ${ARTICLE_LENGTH.investigationTargetMax})`,
+    );
+  }
+  const sub = (done.finished.content.match(/^### /gm) || []).length;
+  if (sub > 4) issues.push(`${sub} sous-intertitres ###, 4 au plus : garde 5 à 6 parties ## qui portent chacune une révélation`);
   return { ...done, issues };
 }
 

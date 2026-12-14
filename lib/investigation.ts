@@ -213,7 +213,7 @@ export async function draftInvestigationArticle(input: {
   const urls = extractAllHttpUrls(prompt);
 
   await notify(
-    `Sujet retenu : ${subject}\nEnquête longue (dossier payant, 4000 mots visés) : recherche + rédaction exhaustive.`,
+    `Sujet retenu : ${subject}\nEnquête Rempart+ (dossier payant, 2 000 à 2 500 mots, lisible en 10 minutes) : recherche solide, récit resserré.`,
   );
 
   const scraped = await scrapeInvestigationSources(urls.slice(0, 4), notify);

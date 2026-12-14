@@ -256,6 +256,50 @@ function BoxAside({ block }: { block: string }) {
   );
 }
 
+/**
+ * Graphique en barres : « > [!graphique] Titre » puis une ligne « > Repère | valeur » par barre,
+ * et pour finir, éventuellement, « > Source : … ». La valeur s'affiche telle qu'écrite
+ * (« 67,9 », « 15,6 M€ ») ; seul son nombre sert à la longueur de la barre.
+ */
+const CHART_BLOCK = /^>\s*\[\s*!\s*graphique\s*\]\s*(.*)$/i;
+
+function parseChartNumber(v: string): number {
+  const n = Number(v.replace(/\s|\u202f|\u00a0/g, "").replace(",", ".").replace(/[^\d.-]/g, ""));
+  return Number.isFinite(n) ? n : 0;
+}
+
+function ChartFigure({ block }: { block: string }) {
+  const lines = block.split("\n");
+  const title = lines[0]!.match(CHART_BLOCK)?.[1]?.trim() || "";
+  const rows = lines.slice(1).map((l) => l.replace(/^>\s?/, "").trim()).filter(Boolean);
+  const source = rows.find((r) => /^source\s*:/i.test(r));
+  const bars = rows
+    .filter((r) => r !== source && r.includes("|"))
+    .map((r) => {
+      const [label, value] = r.split("|").map((x) => x.trim());
+      return { label: label || "", value: value || "", n: parseChartNumber(value || "") };
+    });
+  if (!bars.length) return <BoxAside block={block.replace(CHART_BLOCK, "> [!encadre] $1")} />;
+  const max = Math.max(...bars.map((b) => Math.abs(b.n)), 1);
+  return (
+    <figure className="prose-chart" aria-label={title || "Graphique"}>
+      {title ? <figcaption className="prose-chart-title">{title}</figcaption> : null}
+      <ul className="prose-chart-bars">
+        {bars.map((b, i) => (
+          <li key={i}>
+            <span className="prose-chart-label">{b.label}</span>
+            <span className="prose-chart-track">
+              <span className="prose-chart-bar" style={{ width: `${Math.max(2, (Math.abs(b.n) / max) * 100)}%` }} />
+            </span>
+            <span className="prose-chart-value">{b.value}</span>
+          </li>
+        ))}
+      </ul>
+      {source ? <p className="prose-chart-source">{source}</p> : null}
+    </figure>
+  );
+}
+
 /** Paragraphe « **À lire aussi :** [titre](/articles/12) · [titre](/articles/34) ». */
 const READ_ALSO_BLOCK = /^\*\*À lire aussi\s*:\*\*(.+)$/;
 
@@ -283,10 +327,11 @@ function ProseBlock({ source }: { source: string }) {
   if (!source.trim()) return null;
   // Le paragraphe « À lire aussi » devient un encadré ; le reste est du Markdown.
   const blocks = source.split(/\n{2,}/);
-  const parts: Array<{ md?: string; readAlso?: string; box?: string }> = [];
+  const parts: Array<{ md?: string; readAlso?: string; box?: string; chart?: string }> = [];
   for (const block of blocks) {
     const m = block.trim().match(READ_ALSO_BLOCK);
     if (m) parts.push({ readAlso: m[1]! });
+    else if (CHART_BLOCK.test(block.trim().split("\n")[0]!)) parts.push({ chart: block.trim() });
     else if (BOX_BLOCK.test(block.trim().split("\n")[0]!)) parts.push({ box: block.trim() });
     else if (parts.length && parts[parts.length - 1]!.md !== undefined)
       parts[parts.length - 1]!.md += `\n\n${block}`;
@@ -297,6 +342,8 @@ function ProseBlock({ source }: { source: string }) {
       {parts.map((part, i) =>
         part.readAlso !== undefined ? (
           <ReadAlsoBox key={i} line={part.readAlso} />
+        ) : part.chart !== undefined ? (
+          <ChartFigure key={i} block={part.chart} />
         ) : part.box !== undefined ? (
           <BoxAside key={i} block={part.box} />
         ) : (
