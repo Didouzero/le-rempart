@@ -46,6 +46,15 @@ function title(f: CandidateFiche) {
   return `${f.name} : son programme pour la présidentielle 2027`;
 }
 
+/**
+ * Description autonome (balise meta et JSON-LD) : le chapô de la fiche ne nomme pas le candidat
+ * (« L'ancien Premier ministre… »), or c'est ce texte que Google affiche sous le lien et que les IA
+ * citent seul. On le fait précéder du nom, du parti et de l'élection.
+ */
+function description(f: CandidateFiche) {
+  return `Présidentielle 2027, ${f.name} (${f.party}). ${f.standfirst}`;
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const f = ficheFor(slug);
@@ -55,7 +64,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // suffixe du site, que Google affiche déjà à part.
     title: `Programme ${deName(f.name)} 2027 : ses mesures clés`,
     absoluteTitle: true,
-    description: f.standfirst,
+    description: description(f),
     path: candidatePath(f.slug),
     ogType: "article",
     image: f.photo?.url ?? null,
@@ -83,7 +92,7 @@ export default async function CandidatePage({ params }: Props) {
           "@type": "ProfilePage",
           url,
           name: title(f),
-          description: f.standfirst,
+          description: description(f),
           dateModified: f.updatedAt,
           inLanguage: "fr-FR",
           publisher: { "@id": ORGANIZATION_ID },
