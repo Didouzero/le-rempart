@@ -358,7 +358,7 @@ export default async function AdminStatsPage() {
     ["Refusent", consent7["consent-refuse"] ?? 0],
     ["Personnalisent", consent7["consent-partial"] ?? 0],
     ["Quittent sans choisir", cLeft],
-    ["Lisent sans choisir", Math.max(0, cShown - cAnswered - cLeft)],
+    ["Sans suite mesurée", Math.max(0, cShown - cAnswered - cLeft)],
   ];
 
   const googleShare = week.visits
@@ -558,7 +558,7 @@ export default async function AdminStatsPage() {
         </Card>
         <Card
           title="Bandeau de consentement"
-          note="7 derniers jours, aujourd'hui compris, depuis le 14/12/2026. Un visiteur compte une fois par visite. « Quittent sans choisir » : partis du site le bandeau encore affiché."
+          note="7 derniers jours, aujourd'hui compris, depuis le 14/12/2026. Un visiteur compte une fois par visite. « Quittent sans choisir » : partis du site le bandeau encore affiché. « Sans suite mesurée » : visiteurs encore devant le bandeau, ou départ que le téléphone n'a pas signalé (appli fermée en arrière-plan)."
         >
           {cShown ? (
             <dl className="grid grid-cols-2 gap-4 text-sm sm:grid-cols-3 lg:grid-cols-6">

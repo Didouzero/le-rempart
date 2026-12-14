@@ -1,3 +1,4 @@
+import { AdAnchor } from "@/components/AdAnchor";
 import { AdsenseAuto } from "@/components/AdSlot";
 import { AudienceBeacon } from "@/components/AudienceBeacon";
 import { ElectionBand } from "@/components/presidentielle/ElectionBand";
@@ -35,6 +36,9 @@ export default function PublicLayout({
         <SiteFooter />
         <BackToTop />
         <AdsenseAuto />
+        <AdAnchor />
+        {/* Le bas de page reste lisible au-dessus de l'ancre. */}
+        <div aria-hidden style={{ height: "var(--ancre-h, 0px)" }} />
       </div>
     </PlusProvider>
   );

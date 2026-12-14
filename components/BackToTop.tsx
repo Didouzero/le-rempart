@@ -30,7 +30,7 @@ export function BackToTop() {
       style={{
         position: "fixed",
         right: "max(1rem, env(safe-area-inset-right, 0px))",
-        bottom: "max(1rem, env(safe-area-inset-bottom, 0px))",
+        bottom: "calc(max(1rem, env(safe-area-inset-bottom, 0px)) + var(--ancre-h, 0px))",
         zIndex: 10050,
       }}
       className={`back-to-top flex h-11 w-11 items-center justify-center rounded-lg border border-accent/60 bg-ink text-accent btn-ink shadow-[0_8px_24px_rgba(0,0,0,0.45)] transition-all duration-300 ease-out hover:border-accent hover:text-gold ${
