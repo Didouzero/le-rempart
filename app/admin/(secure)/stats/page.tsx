@@ -298,7 +298,7 @@ export default async function AdminStatsPage() {
   const ratio = (a: number, b: number) => (b ? a / b - 1 : null);
   const gToday = gDaily.find((d) => d.date === today);
   const gYesterday = gDaily.find((d) => d.date === yesterday);
-  const gHours = (gsc?.hourly ?? []).slice(-36);
+  const gHours = (gsc?.hourly ?? []).slice(-48);
 
   // AdSense : gain ajouté d'une heure à l'autre, d'après les cumuls du jour relevés par le VPS.
   const adsSnaps = ads?.hourly ?? [];
@@ -312,7 +312,7 @@ export default async function AdminStatsPage() {
         pageViews: Math.max(0, h.pageViews - (sameDay ? prev.pageViews : 0)),
       };
     })
-    .slice(-36);
+    .slice(-48);
 
   const googleShare = week.visits
     ? (week.bySource.find((s) => s.source === "google")?.visits ?? 0) / week.visits
@@ -542,7 +542,7 @@ export default async function AdminStatsPage() {
                 sub={`${n((gsc.surfaces.googleNews?.impressions ?? 0) + (gsc.surfaces.news?.impressions ?? 0))} impressions`}
               />
             </div>
-            <Card title="Clics Google heure par heure" note="Les 36 dernières heures publiées par Google (heure de Paris).">
+            <Card title="Clics Google heure par heure" note="Les 48 dernières heures publiées par Google (heure de Paris).">
               <ColumnChart
                 title="Clics Google par heure"
                 color={CHART.google}
