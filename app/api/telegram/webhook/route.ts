@@ -79,7 +79,7 @@ import {
   handleVeilleApprovalCommand,
   handleVeilleCallback,
 } from "@/lib/veille/approve";
-import { handlePisteCallback } from "@/lib/pistes";
+import { handlePisteCallback, handlePistePhoto } from "@/lib/pistes";
 
 export const runtime = "nodejs";
 // Recherche + rédaction Kimi (flash puis article) + Facebook : plusieurs minutes.
@@ -1054,6 +1054,18 @@ async function processUpdate(update: TelegramUpdate): Promise<void> {
     }
 
     const manualCaption = (message.caption || "").trim();
+
+    // Photo (et légende) en réponse au message « 📝 Article prêt » d'une piste de la veille.
+    if (
+      await handlePistePhoto({
+        chatId,
+        replyToId: message.reply_to_message?.message_id,
+        fileId,
+        caption: manualCaption,
+      })
+    ) {
+      return;
+    }
 
     // ── /repost : nouvelle créative, puis flash collé tel quel ──
     {

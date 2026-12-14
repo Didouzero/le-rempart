@@ -214,6 +214,7 @@ export type TelegramUpdate = {
     text?: string;
     caption?: string;
     chat: { id: number; type: string };
+    reply_to_message?: { message_id: number };
     from?: {
       id: number;
       username?: string;

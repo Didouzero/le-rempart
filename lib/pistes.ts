@@ -6,7 +6,14 @@
  */
 import { prisma } from "@/lib/prisma";
 import { isMacOnline, sendToClaude } from "@/lib/claude-job";
-import { telegramAnswerCallbackQuery, telegramSendMessage } from "@/lib/telegram";
+import { isArticleCategory } from "@/lib/categories";
+import { publishReadyArticlePipeline, telegramNotifier } from "@/lib/publish-pipeline";
+import { finishReadyArticle, parseReadyArticle } from "@/lib/ready-article";
+import {
+  telegramAnswerCallbackQuery,
+  telegramDownloadFile,
+  telegramSendMessage,
+} from "@/lib/telegram";
 
 export type Piste = {
   id: string;
@@ -19,8 +26,14 @@ export type Piste = {
   sourceName?: string;
   category?: string;
   createdAt: string;
-  status: "pending" | "writing" | "rejected";
+  status: "pending" | "writing" | "rejected" | "photo" | "publishing" | "published";
   decidedAt?: string;
+  /** Rempli par tools/pistes/ready.mjs quand l'article est prêt et attend la photo de l'éditeur. */
+  text?: string;
+  readyTitle?: string;
+  askMessageId?: number;
+  readyAt?: string;
+  url?: string;
 };
 
 const key = (id: string) => `piste:${id}`;
@@ -107,7 +120,96 @@ export async function handlePisteCallback(
   await telegramAnswerCallbackQuery(callbackId, "Claude rédige");
   await telegramSendMessage(
     chatId,
-    `✍️ Claude rédige « ${piste.title} ». Avec ta photo du bureau. Le lien arrive ici.`,
+    `✍️ Claude rédige « ${piste.title} ». Quand il est prêt, je te demande ta photo et sa légende.`,
   );
+  return true;
+}
+
+/**
+ * Photo de l'éditeur en réponse au message « 📝 Article prêt » (tools/pistes/ready.mjs) :
+ * publie l'article de la piste sur le site seul avec cette photo et sa légende, telles quelles.
+ * Renvoie false si le message ne répond pas à une piste en attente de photo.
+ */
+export async function handlePistePhoto(input: {
+  chatId: number;
+  replyToId?: number;
+  fileId: string | null;
+  caption: string;
+}): Promise<boolean> {
+  const { chatId, replyToId, fileId, caption } = input;
+  if (!replyToId) return false;
+  const row = await prisma.appSetting.findFirst({
+    where: { key: { startsWith: "piste:" }, value: { contains: `"askMessageId":${replyToId},` } },
+  });
+  if (!row) return false;
+  let piste: Piste;
+  try {
+    piste = JSON.parse(row.value) as Piste;
+  } catch {
+    return false;
+  }
+  if (piste.askMessageId !== replyToId) return false;
+  if (piste.status === "published") {
+    await telegramSendMessage(chatId, `Cet article est déjà publié : ${piste.url ?? ""}`.trim());
+    return true;
+  }
+  if (piste.status === "publishing") {
+    await telegramSendMessage(chatId, "Publication déjà en cours.");
+    return true;
+  }
+  if (piste.status !== "photo" || !piste.text) return false;
+  if (!fileId) {
+    await telegramSendMessage(chatId, "J’attends la photo, avec sa légende dans la description de la photo.");
+    return true;
+  }
+  if (!caption) {
+    await telegramSendMessage(
+      chatId,
+      "Il manque la légende : renvoie la photo en réponse au message « Article prêt », avec la description et le crédit dans la description de la photo.",
+    );
+    return true;
+  }
+
+  const ready = parseReadyArticle(piste.text);
+  const { issues } = finishReadyArticle(ready);
+  if (issues.length) {
+    await telegramSendMessage(chatId, `❌ Texte à corriger avant publication : ${issues.join(" ; ")}`);
+    return true;
+  }
+  if (!(await setStatus(piste.id, row.value, piste, "publishing"))) {
+    await telegramSendMessage(chatId, "Publication déjà en cours.");
+    return true;
+  }
+  const publishingRaw = (await prisma.appSetting.findUnique({ where: { key: key(piste.id) } }))?.value;
+
+  try {
+    const image = await telegramDownloadFile(fileId);
+    const result = await publishReadyArticlePipeline({
+      ready,
+      headline: ready.title,
+      // Image Facebook vide : la chaîne publie sur le site seulement.
+      image: { buffer: Buffer.alloc(0), mime: "image/jpeg" },
+      coverImage: image,
+      coverCaption: caption,
+      category: piste.category && isArticleCategory(piste.category) ? piste.category : undefined,
+      notify: telegramNotifier(chatId),
+    });
+    await prisma.appSetting.update({
+      where: { key: key(piste.id) },
+      data: { value: JSON.stringify({ ...piste, status: "published", url: result.article.url }) },
+    });
+    await telegramSendMessage(chatId, `✅ Publié sur le site : ${result.article.title}\n${result.article.url}`);
+  } catch (err) {
+    if (publishingRaw) {
+      await prisma.appSetting.updateMany({
+        where: { key: key(piste.id), value: publishingRaw },
+        data: { value: JSON.stringify({ ...piste, status: "photo" }) },
+      });
+    }
+    await telegramSendMessage(
+      chatId,
+      `❌ Publication impossible : ${err instanceof Error ? err.message : String(err)}\nRenvoie la photo en réponse au message « Article prêt » pour réessayer.`,
+    );
+  }
   return true;
 }
