@@ -6,13 +6,14 @@
  */
 import { prisma } from "@/lib/prisma";
 import { isMacOnline, sendToClaude } from "@/lib/claude-job";
-import { isArticleCategory } from "@/lib/categories";
+import { ARTICLE_CATEGORIES, CATEGORY_META, isArticleCategory } from "@/lib/categories";
 import { publishReadyArticlePipeline, telegramNotifier } from "@/lib/publish-pipeline";
 import { finishReadyArticle, parseReadyArticle } from "@/lib/ready-article";
 import {
   telegramAnswerCallbackQuery,
   telegramDeleteMessage,
   telegramDownloadFile,
+  telegramEditMessageText,
   telegramRemoveButtons,
   telegramSendMessage,
 } from "@/lib/telegram";
@@ -77,6 +78,87 @@ export function pisteMessage(p: Piste): string {
     .join("\n");
 }
 
+/**
+ * Message « 📝 Article prêt » : rubrique retenue, boutons pour la changer, demande de photo.
+ * tools/pistes/ready.mjs envoie le même texte et les mêmes boutons : changer les deux ensemble.
+ */
+export function pisteReadyText(title: string, category?: string): string {
+  const rubrique =
+    category && isArticleCategory(category)
+      ? `Rubrique : ${CATEGORY_META[category].short}. Touche un bouton pour la changer.`
+      : "Rubrique : choisie par le site à la publication. Touche un bouton pour la fixer.";
+  return [
+    `📝 Article prêt : ${title}`,
+    "",
+    rubrique,
+    "",
+    "Glisse ta photo ici, avec sa légende (description et crédit) écrite dans la description de la photo. Je publie aussitôt sur le site seul.",
+  ].join("\n");
+}
+
+/** Boutons `piste:rub:<id>:<rubrique>`, la rubrique retenue cochée. */
+export function pisteReadyKeyboard(id: string, category?: string) {
+  const button = (c: (typeof ARTICLE_CATEGORIES)[number]) => ({
+    text: `${c === category ? "✓ " : ""}${CATEGORY_META[c].short}`,
+    callback_data: `piste:rub:${id}:${c}`,
+  });
+  return {
+    inline_keyboard: [ARTICLE_CATEGORIES.slice(0, 3).map(button), ARTICLE_CATEGORIES.slice(3).map(button)],
+  };
+}
+
+/** Bouton de rubrique sous « 📝 Article prêt » : change la rubrique tant que la photo n'est pas arrivée. */
+async function handlePisteRubrique(
+  id: string,
+  category: string,
+  chatId: number,
+  callbackId: string,
+  messageId?: number,
+): Promise<void> {
+  if (!isArticleCategory(category)) {
+    await telegramAnswerCallbackQuery(callbackId, "Rubrique inconnue");
+    return;
+  }
+  const loaded = await loadPiste(id);
+  if (!loaded) {
+    await telegramAnswerCallbackQuery(callbackId, "Piste introuvable");
+    return;
+  }
+  const { piste, raw } = loaded;
+  if (piste.status === "published" || piste.status === "publishing") {
+    await telegramAnswerCallbackQuery(
+      callbackId,
+      piste.status === "published" ? "Article déjà publié" : "Publication en cours",
+    );
+    if (messageId && piste.status === "published") await telegramRemoveButtons(chatId, messageId);
+    return;
+  }
+  if (piste.status !== "photo" || !piste.text) {
+    await telegramAnswerCallbackQuery(callbackId, "Cet article n'attend plus sa photo");
+    return;
+  }
+  const label = CATEGORY_META[category].short;
+  if (piste.category === category) {
+    await telegramAnswerCallbackQuery(callbackId, `Déjà en ${label}`);
+    return;
+  }
+  const { count } = await prisma.appSetting.updateMany({
+    where: { key: key(id), value: raw },
+    data: { value: JSON.stringify({ ...piste, category }) },
+  });
+  if (count !== 1) {
+    await telegramAnswerCallbackQuery(callbackId, "Réessaie dans un instant");
+    return;
+  }
+  await telegramAnswerCallbackQuery(callbackId, `Rubrique : ${label}`);
+  const target = messageId ?? piste.askMessageId;
+  if (target) {
+    await telegramEditMessageText(chatId, target, pisteReadyText(piste.readyTitle || piste.title, category), {
+      reply_markup: pisteReadyKeyboard(id, category),
+    });
+  }
+}
+
 /** Boutons `piste:go:<id>` et `piste:no:<id>`. Renvoie false si ce n'est pas une piste. */
 export async function handlePisteCallback(
   data: string,
@@ -84,6 +166,11 @@ export async function handlePisteCallback(
   callbackId: string,
   messageId?: number,
 ): Promise<boolean> {
+  const rub = data.match(/^piste:rub:([A-Za-z0-9_-]{4,40}):([a-z]+)$/);
+  if (rub) {
+    await handlePisteRubrique(rub[1], rub[2], chatId, callbackId, messageId);
+    return true;
+  }
   const m = data.match(/^piste:(go|no):([A-Za-z0-9_-]{4,40})$/);
   if (!m) return false;
   const [, action, id] = m;
@@ -267,6 +354,8 @@ export async function handlePistePhoto(input: {
       where: { key: key(piste.id) },
       data: { value: JSON.stringify({ ...piste, status: "published", url: result.article.url }) },
     });
+    // Rubrique fixée : les boutons du message « Article prêt » n'ont plus lieu d'être.
+    if (piste.askMessageId) await telegramRemoveButtons(chatId, piste.askMessageId);
     await telegramSendMessage(chatId, `✅ Publié sur le site : ${result.article.title}\n${result.article.url}`);
   } catch (err) {
     if (publishingRaw) {

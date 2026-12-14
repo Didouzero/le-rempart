@@ -140,6 +140,30 @@ export async function telegramRemoveButtons(chatId: number, messageId: number): 
   if (!data.ok) console.error("telegramRemoveButtons failed", data.description || res.status);
 }
 
+/** Réécrit le texte (et les boutons) d'un message déjà envoyé. Un texte inchangé compte comme réussi. */
+export async function telegramEditMessageText(
+  chatId: number,
+  messageId: number,
+  text: string,
+  extra?: Record<string, unknown>,
+): Promise<boolean> {
+  const res = await fetch(`${TELEGRAM_API}/bot${getToken()}/editMessageText`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      chat_id: chatId,
+      message_id: messageId,
+      text,
+      disable_web_page_preview: true,
+      ...extra,
+    }),
+  });
+  const data = (await res.json().catch(() => ({}))) as { ok?: boolean; description?: string };
+  if (data.ok || /not modified/i.test(data.description || "")) return true;
+  console.error("telegramEditMessageText failed", data.description || res.status);
+  return false;
+}
+
 export async function telegramGetFileUrl(fileId: string): Promise<string> {
   const token = getToken();
   const res = await fetch(
