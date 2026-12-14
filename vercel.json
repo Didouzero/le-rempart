@@ -8,5 +8,8 @@
       "path": "/api/cron/newsletter",
       "schedule": "0 5 * * *"
     }
+  ],
+  "regions": [
+    "cdg1"
   ]
 }
