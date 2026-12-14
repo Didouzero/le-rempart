@@ -1,5 +1,5 @@
 /**
- * Résumés Search Console et GA4 poussés en base par le VPS (tools/seo/kpi-push.mjs,
+ * Résumés Search Console, GA4 et AdSense poussés en base par le VPS (tools/seo/kpi-push.mjs,
  * toutes les 15 minutes), lus par la page Statistiques de l'admin.
  */
 import { prisma } from "@/lib/prisma";
@@ -31,6 +31,18 @@ export type Ga4Kpi = {
   devices: Array<Ga4Row & { deviceCategory: string }>;
 };
 
+export type AdsenseRow = { earnings: number; pageViews: number; rpm: number; impressions: number; clicks: number };
+
+export type AdsenseKpi = {
+  updatedAt: string;
+  currency: string;
+  today: AdsenseRow;
+  yesterday: AdsenseRow;
+  last7: AdsenseRow;
+  last30: AdsenseRow;
+  daily: Array<AdsenseRow & { date: string }>;
+};
+
 async function read<T>(key: string): Promise<T | null> {
   const row = await prisma.appSetting.findUnique({ where: { key } });
   if (!row) return null;
@@ -43,6 +55,7 @@ async function read<T>(key: string): Promise<T | null> {
 
 export const readGscKpi = () => read<GscKpi>("kpi:gsc");
 export const readGa4Kpi = () => read<Ga4Kpi>("kpi:ga4");
+export const readAdsenseKpi = () => read<AdsenseKpi>("kpi:adsense");
 
 /** Numéro d'article d'une URL ou d'un chemin « /articles/583 ». */
 export function articleIdFromPath(pathOrUrl: string): number | null {

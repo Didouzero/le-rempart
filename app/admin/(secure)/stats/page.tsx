@@ -12,7 +12,7 @@ import {
   AUDIENCE_SOURCES,
   SOURCE_LABEL,
 } from "@/lib/audience";
-import { articleIdFromPath, readGa4Kpi, readGscKpi, type GscRow } from "@/lib/kpi";
+import { articleIdFromPath, readAdsenseKpi, readGa4Kpi, readGscKpi, type GscRow } from "@/lib/kpi";
 import { AutoRefresh, ColumnChart, RangeLineChart, StackedColumnChart } from "@/components/admin/StatsCharts";
 import { CHART, SOURCE_COLOR, UNKNOWN_SOURCE_COLOR } from "@/lib/chart-colors";
 
@@ -46,6 +46,8 @@ const shortDay = (iso: string) => {
   const [, m, d] = iso.split("-");
   return `${Number(d)}/${Number(m)}`;
 };
+const euro = (v: number) =>
+  v.toLocaleString("fr-FR", { style: "currency", currency: "EUR", minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const timeFr = (d: Date) =>
   d.toLocaleTimeString("fr-FR", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit" });
 
@@ -215,6 +217,7 @@ export default async function AdminStatsPage() {
         dailyCounts(lastDays(180)),
         readGscKpi(),
         readGa4Kpi(),
+        readAdsenseKpi(),
         conversionCounts(lastDays(7, 1)),
         prisma.newsletterSubscriber.findMany({
           where: { createdAt: { gte: new Date(now.getTime() - 31 * 86_400_000) } },
@@ -241,7 +244,7 @@ export default async function AdminStatsPage() {
       </div>
     );
   }
-  const [live5, live30, hoursToday, hoursYesterday, todaySum, week, daily, gsc, ga4, conv7, recentSubs, activeSubs, recentMembers, activeMembers] = data;
+  const [live5, live30, hoursToday, hoursYesterday, todaySum, week, daily, gsc, ga4, ads, conv7, recentSubs, activeSubs, recentMembers, activeMembers] = data;
 
   // Titres des articles cités (compteur interne, Google, GA4).
   const ids = new Set<number>(week.topArticles.map((a) => a.publicId));
@@ -311,6 +314,7 @@ export default async function AdminStatsPage() {
         <nav className="flex flex-wrap gap-2 text-sm">
           {[
             ["#direct", "En direct"],
+            ["#revenus", "Revenus"],
             ["#audience", "Audience"],
             ["#google", "Google"],
             ["#lecture", "Lecture"],
@@ -370,6 +374,59 @@ export default async function AdminStatsPage() {
           <Card title="D'où viennent les lecteurs aujourd'hui">
             <Bars rows={todaySum.bySource.map((s) => ({ label: s.label, value: s.visits, color: SOURCE_COLOR[s.source] }))} />
           </Card>
+        )}
+      </Section>
+
+      <Section
+        id="revenus"
+        title="Revenus publicitaires"
+        note={
+          ads
+            ? `Google AdSense, mis à jour à ${timeFr(new Date(ads.updatedAt))}. Les montants du jour sont des estimations de Google, avec quelques heures de retard.`
+            : "Google AdSense : pas encore de chiffres reçus du VPS."
+        }
+      >
+        {ads ? (
+          <>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <Tile
+                label="Aujourd'hui"
+                value={euro(ads.today.earnings)}
+                sub={`${n(ads.today.pageViews)} pages vues · RPM ${euro(ads.today.rpm)}`}
+              />
+              <Tile
+                label="Hier"
+                value={euro(ads.yesterday.earnings)}
+                sub={`${n(ads.yesterday.pageViews)} pages vues · RPM ${euro(ads.yesterday.rpm)}`}
+              />
+              <Tile
+                label="7 derniers jours"
+                value={euro(ads.last7.earnings)}
+                sub={`${n(ads.last7.clicks)} clics · RPM ${euro(ads.last7.rpm)}`}
+              />
+              <Tile
+                label="30 derniers jours"
+                value={euro(ads.last30.earnings)}
+                sub={`${n(ads.last30.clicks)} clics · RPM ${euro(ads.last30.rpm)}`}
+              />
+            </div>
+            {ads.daily.length > 1 && (
+              <Card title="Revenus par jour">
+                <ColumnChart
+                  title="Revenus AdSense par jour"
+                  color={CHART.audience}
+                  every={Math.max(1, Math.ceil(ads.daily.length / 10))}
+                  points={ads.daily.map((d) => ({
+                    label: shortDay(d.date),
+                    value: d.earnings,
+                    tip: `${shortDay(d.date)} : ${euro(d.earnings)}, ${n(d.pageViews)} pages vues, ${n(d.clicks)} clics`,
+                  }))}
+                />
+              </Card>
+            )}
+          </>
+        ) : (
+          <p className="text-sm text-muted">Les chiffres arrivent avec le prochain passage du VPS (toutes les 15 minutes).</p>
         )}
       </Section>
 

@@ -12,6 +12,12 @@ const PAD = { top: 12, right: 12, bottom: 26, left: 44 };
 
 function niceMax(v: number): number {
   // Au moins 2 : avec des petits nombres entiers, la graduation du milieu reste un entier.
+  // Montants sous 1 (revenus en euros) : graduation fine plutôt qu'un plafond à 2.
+  if (v > 0 && v < 1 && !Number.isInteger(v)) {
+    const q = 10 ** Math.floor(Math.log10(v));
+    const m = v / q;
+    return (m <= 2 ? 2 : m <= 5 ? 5 : 10) * q;
+  }
   if (v <= 2) return 2;
   const p = 10 ** Math.floor(Math.log10(v));
   const n = v / p;
@@ -45,7 +51,7 @@ function Frame({
           <g key={t}>
             <line x1={PAD.left} x2={W - PAD.right} y1={y} y2={y} stroke={t === 0 ? CHART.axis : CHART.grid} />
             <text x={PAD.left - 8} y={y + 4} textAnchor="end" fontSize="11" fill={CHART.muted}>
-              {t.toLocaleString("fr-FR", { maximumFractionDigits: 1 })}
+              {t.toLocaleString("fr-FR", { maximumFractionDigits: t < 1 ? 2 : 1 })}
             </text>
           </g>
         );
