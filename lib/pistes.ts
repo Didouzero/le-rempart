@@ -133,30 +133,91 @@ export async function handlePisteCallback(
   return true;
 }
 
+/** Une photo sans réponse ne vaut que pour un article prêt depuis moins de 24 h. */
+const LATEST_PHOTO_WINDOW_MS = 24 * 60 * 60 * 1000;
+
+/** Pistes qui attendent la photo de l'éditeur, la plus récente d'abord. */
+async function pistesAwaitingPhoto(): Promise<{ row: { key: string; value: string }; piste: Piste }[]> {
+  const rows = await prisma.appSetting.findMany({
+    where: { key: { startsWith: "piste:" }, value: { contains: `"status":"photo"` } },
+    select: { key: true, value: true },
+  });
+  const found: { row: { key: string; value: string }; piste: Piste }[] = [];
+  for (const row of rows) {
+    try {
+      const piste = JSON.parse(row.value) as Piste;
+      const readyAt = piste.readyAt ? Date.parse(piste.readyAt) : NaN;
+      if (
+        piste.status === "photo" &&
+        piste.text &&
+        Number.isFinite(readyAt) &&
+        Date.now() - readyAt < LATEST_PHOTO_WINDOW_MS
+      ) {
+        found.push({ row, piste });
+      }
+    } catch {
+      // ligne illisible : ignorée
+    }
+  }
+  return found.sort((a, b) => Date.parse(b.piste.readyAt!) - Date.parse(a.piste.readyAt!));
+}
+
 /**
- * Photo de l'éditeur en réponse au message « 📝 Article prêt » (tools/pistes/ready.mjs) :
- * publie l'article de la piste sur le site seul avec cette photo et sa légende, telles quelles.
- * Renvoie false si le message ne répond pas à une piste en attente de photo.
+ * Photo de l'éditeur pour une piste dont l'article est prêt (message « 📝 Article prêt »,
+ * tools/pistes/ready.mjs) : publie l'article sur le site seul avec cette photo et sa légende,
+ * telles quelles.
+ *
+ * La piste se trouve par la réponse au message « Article prêt ». Sans réponse (photo glissée
+ * dans la conversation), une photo légendée vaut pour l'article qui attend sa photo, si
+ * `allowLatest` (aucun autre envoi en cours : créative, /repost, article confié à Claude).
+ * S'il y en a plusieurs, l'éditeur doit répondre au bon message.
+ * Renvoie false si la photo ne concerne aucune piste.
  */
 export async function handlePistePhoto(input: {
   chatId: number;
   replyToId?: number;
   fileId: string | null;
   caption: string;
+  allowLatest?: boolean;
 }): Promise<boolean> {
-  const { chatId, replyToId, fileId, caption } = input;
-  if (!replyToId) return false;
-  const row = await prisma.appSetting.findFirst({
-    where: { key: { startsWith: "piste:" }, value: { contains: `"askMessageId":${replyToId},` } },
-  });
-  if (!row) return false;
-  let piste: Piste;
-  try {
-    piste = JSON.parse(row.value) as Piste;
-  } catch {
-    return false;
+  const { chatId, replyToId, fileId, caption, allowLatest } = input;
+
+  let row: { key: string; value: string } | null = null;
+  let piste: Piste | null = null;
+  if (replyToId) {
+    row = await prisma.appSetting.findFirst({
+      where: { key: { startsWith: "piste:" }, value: { contains: `"askMessageId":${replyToId},` } },
+      select: { key: true, value: true },
+    });
+    if (row) {
+      try {
+        piste = JSON.parse(row.value) as Piste;
+      } catch {
+        piste = null;
+      }
+      if (piste?.askMessageId !== replyToId) piste = null;
+    }
   }
-  if (piste.askMessageId !== replyToId) return false;
+  if (!piste) {
+    // Une photo sans légende reste une créative (flux habituel du bot).
+    if (!allowLatest || !fileId || !caption) return false;
+    const waiting = await pistesAwaitingPhoto();
+    if (!waiting.length) return false;
+    if (waiting.length > 1) {
+      await telegramSendMessage(
+        chatId,
+        [
+          "Plusieurs articles attendent leur photo :",
+          ...waiting.map((w) => `• ${w.piste.readyTitle || w.piste.title}`),
+          "",
+          "Renvoie la photo en réponse au message « Article prêt » du bon article (appui long › Répondre).",
+        ].join("\n"),
+      );
+      return true;
+    }
+    ({ row, piste } = waiting[0]);
+  }
+  if (!row || !piste) return false;
   if (piste.status === "published") {
     await telegramSendMessage(chatId, `Cet article est déjà publié : ${piste.url ?? ""}`.trim());
     return true;
