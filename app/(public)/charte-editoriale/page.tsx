@@ -96,7 +96,8 @@ const SECTIONS: Section[] = [
     id: "independance",
     title: "Indépendance et financement",
     paragraphs: [
-      "Aucun parti, aucun groupe de presse, aucun actionnaire ne décide de ce que nous publions. Le Rempart vit de l'abonnement Rempart+ et, selon les périodes, de la publicité. Quand des contenus sponsorisés apparaissent sur le site, ils sont signalés comme tels et ne sont jamais mêlés à nos articles.",
+      "Aucun parti, aucun groupe de presse, aucun actionnaire ne décide de ce que nous publions. Le Rempart vit de l'abonnement Rempart+ et de la publicité.",
+      "Les publicités sont fournies par Google AdSense et signalées comme telles. Ni Google ni les annonceurs n'ont la main sur nos sujets ou nos textes. Les abonnés Rempart+ ne voient aucune publicité.",
     ],
   },
 ];
