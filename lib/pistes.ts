@@ -11,7 +11,9 @@ import { publishReadyArticlePipeline, telegramNotifier } from "@/lib/publish-pip
 import { finishReadyArticle, parseReadyArticle } from "@/lib/ready-article";
 import {
   telegramAnswerCallbackQuery,
+  telegramDeleteMessage,
   telegramDownloadFile,
+  telegramRemoveButtons,
   telegramSendMessage,
 } from "@/lib/telegram";
 
@@ -80,6 +82,7 @@ export async function handlePisteCallback(
   data: string,
   chatId: number,
   callbackId: string,
+  messageId?: number,
 ): Promise<boolean> {
   const m = data.match(/^piste:(go|no):([A-Za-z0-9_-]{4,40})$/);
   if (!m) return false;
@@ -101,6 +104,10 @@ export async function handlePisteCallback(
   if (action === "no") {
     await setStatus(id, raw, piste, "rejected");
     await telegramAnswerCallbackQuery(callbackId, "Piste écartée");
+    // La piste écartée disparaît de la conversation (ou perd au moins ses boutons).
+    if (messageId && !(await telegramDeleteMessage(chatId, messageId))) {
+      await telegramRemoveButtons(chatId, messageId);
+    }
     return true;
   }
 
@@ -118,6 +125,7 @@ export async function handlePisteCallback(
   }
   await sendToClaude(pisteMessage(piste));
   await telegramAnswerCallbackQuery(callbackId, "Claude rédige");
+  if (messageId) await telegramRemoveButtons(chatId, messageId);
   await telegramSendMessage(
     chatId,
     `✍️ Claude rédige « ${piste.title} ». Quand il est prêt, je te demande ta photo et sa légende.`,

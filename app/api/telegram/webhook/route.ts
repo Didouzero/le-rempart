@@ -610,7 +610,7 @@ async function processUpdate(update: TelegramUpdate): Promise<void> {
       );
       return;
     }
-    if (await handlePisteCallback(data, chatId, cq.id)) return;
+    if (await handlePisteCallback(data, chatId, cq.id, cq.message?.message_id)) return;
     const handled = await handleVeilleCallback(data, chatId, cq.id);
     if (!handled) {
       await telegramAnswerCallbackQuery(cq.id);

@@ -117,6 +117,29 @@ export async function telegramAnswerCallbackQuery(
   }
 }
 
+/** Supprime un message du bot (best effort : Telegram refuse au-delà de 48 h). */
+export async function telegramDeleteMessage(chatId: number, messageId: number): Promise<boolean> {
+  const res = await fetch(`${TELEGRAM_API}/bot${getToken()}/deleteMessage`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ chat_id: chatId, message_id: messageId }),
+  });
+  const data = (await res.json().catch(() => ({}))) as { ok?: boolean; description?: string };
+  if (!data.ok) console.error("telegramDeleteMessage failed", data.description || res.status);
+  return Boolean(data.ok);
+}
+
+/** Retire les boutons d'un message du bot. */
+export async function telegramRemoveButtons(chatId: number, messageId: number): Promise<void> {
+  const res = await fetch(`${TELEGRAM_API}/bot${getToken()}/editMessageReplyMarkup`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ chat_id: chatId, message_id: messageId, reply_markup: { inline_keyboard: [] } }),
+  });
+  const data = (await res.json().catch(() => ({}))) as { ok?: boolean; description?: string };
+  if (!data.ok) console.error("telegramRemoveButtons failed", data.description || res.status);
+}
+
 export async function telegramGetFileUrl(fileId: string): Promise<string> {
   const token = getToken();
   const res = await fetch(
