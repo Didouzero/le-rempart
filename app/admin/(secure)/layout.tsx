@@ -15,13 +15,19 @@ export default function AdminSecureLayout({
             href="/admin"
             className="flex items-center gap-3 no-underline hover:no-underline"
           >
-            <Image
-              src="/logo.png"
-              alt="Le Rempart"
-              width={140}
-              height={56}
-              className="h-auto w-[120px]"
-            />
+            <span className="flex flex-col items-center">
+              <Image
+                src="/logo-wordmark.png"
+                alt="Le Rempart"
+                width={791}
+                height={127}
+                className="h-auto w-[9.5rem]"
+                priority
+              />
+              <span className="font-tagline mt-1 pl-[0.2em] text-[0.58rem] tracking-[0.2em] text-white/75">
+                Le média de droite assumé
+              </span>
+            </span>
             <span className="hidden text-sm tracking-wide text-white/70 sm:inline">
               Administration
             </span>

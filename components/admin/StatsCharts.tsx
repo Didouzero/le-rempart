@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Children, useEffect, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 
 import { CHART } from "@/lib/chart-colors";
@@ -403,6 +403,59 @@ export function RangeLineChart({
       ) : (
         <p className="py-8 text-center text-sm text-muted">Pas encore assez de jours pour tracer une courbe.</p>
       )}
+    </div>
+  );
+}
+
+const TAB_KEY = "rempart-admin-stats-tab";
+
+/**
+ * Onglets de la page Statistiques : une rubrique à la fois, sans changer d'adresse.
+ * L'onglet choisi est gardé pour la session (rechargement, retour sur la page).
+ */
+export function StatsTabs({ tabs, children }: { tabs: Array<{ id: string; label: string }>; children: ReactNode }) {
+  const panels = Children.toArray(children);
+  const [active, setActive] = useState(tabs[0]?.id);
+  useEffect(() => {
+    try {
+      const saved = sessionStorage.getItem(TAB_KEY);
+      if (saved && tabs.some((t) => t.id === saved)) setActive(saved);
+    } catch {}
+  }, [tabs]);
+  const choose = (id: string) => {
+    setActive(id);
+    try {
+      sessionStorage.setItem(TAB_KEY, id);
+    } catch {}
+    window.scrollTo({ top: 0 });
+  };
+  return (
+    <div className="space-y-8">
+      <div
+        role="tablist"
+        aria-label="Rubriques des statistiques"
+        className="sticky top-0 z-10 -mx-1 flex flex-wrap gap-2 bg-paper/95 px-1 py-2 backdrop-blur"
+      >
+        {tabs.map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            role="tab"
+            aria-selected={active === t.id}
+            onClick={() => choose(t.id)}
+            className={`rounded-full border px-4 py-1.5 text-sm transition ${
+              active === t.id ? "border-ink bg-ink text-paper" : "border-rule bg-card text-muted hover:border-ink/40 hover:text-ink"
+            }`}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+      {panels.map((panel, i) => (
+        <div key={tabs[i]?.id ?? i} role="tabpanel" hidden={tabs[i]?.id !== active}>
+          {panel}
+        </div>
+      ))}
     </div>
   );
 }

@@ -41,6 +41,8 @@ export type AdsenseKpi = {
   last7: AdsenseRow;
   last30: AdsenseRow;
   daily: Array<AdsenseRow & { date: string }>;
+  /** Cumul du jour relevé chaque heure par le VPS (« AAAA-MM-JJTHH », heure de Paris). */
+  hourly?: Array<{ hour: string; earnings: number; pageViews: number; clicks: number }>;
 };
 
 async function read<T>(key: string): Promise<T | null> {

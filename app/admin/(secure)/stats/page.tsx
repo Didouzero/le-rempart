@@ -13,7 +13,7 @@ import {
   SOURCE_LABEL,
 } from "@/lib/audience";
 import { articleIdFromPath, readAdsenseKpi, readGa4Kpi, readGscKpi, type GscRow } from "@/lib/kpi";
-import { AutoRefresh, ColumnChart, RangeLineChart, StackedColumnChart } from "@/components/admin/StatsCharts";
+import { AutoRefresh, ColumnChart, RangeLineChart, StackedColumnChart, StatsTabs } from "@/components/admin/StatsCharts";
 import { CHART, SOURCE_COLOR, UNKNOWN_SOURCE_COLOR } from "@/lib/chart-colors";
 
 export const dynamic = "force-dynamic";
@@ -300,6 +300,20 @@ export default async function AdminStatsPage() {
   const gYesterday = gDaily.find((d) => d.date === yesterday);
   const gHours = (gsc?.hourly ?? []).slice(-36);
 
+  // AdSense : gain ajouté d'une heure à l'autre, d'après les cumuls du jour relevés par le VPS.
+  const adsSnaps = ads?.hourly ?? [];
+  const adsHours = adsSnaps
+    .map((h, i) => {
+      const prev = adsSnaps[i - 1];
+      const sameDay = prev && prev.hour.slice(0, 10) === h.hour.slice(0, 10);
+      return {
+        hour: h.hour,
+        earnings: Math.max(0, h.earnings - (sameDay ? prev.earnings : 0)),
+        pageViews: Math.max(0, h.pageViews - (sameDay ? prev.pageViews : 0)),
+      };
+    })
+    .slice(-36);
+
   const googleShare = week.visits
     ? (week.bySource.find((s) => s.source === "google")?.visits ?? 0) / week.visits
     : 0;
@@ -311,21 +325,18 @@ export default async function AdminStatsPage() {
         <p className="text-sm text-muted">
           <AutoRefresh renderedAt={timeFr(now)} />
         </p>
-        <nav className="flex flex-wrap gap-2 text-sm">
-          {[
-            ["#direct", "En direct"],
-            ["#revenus", "Revenus"],
-            ["#audience", "Audience"],
-            ["#google", "Google"],
-            ["#lecture", "Lecture"],
-            ["#conversion", "Inscriptions"],
-          ].map(([href, label]) => (
-            <a key={href} href={href} className="rounded-full border border-rule bg-card px-3 py-1 hover:no-underline">
-              {label}
-            </a>
-          ))}
-        </nav>
       </header>
+
+      <StatsTabs
+        tabs={[
+          { id: "direct", label: "En direct" },
+          { id: "revenus", label: "Revenus" },
+          { id: "audience", label: "Audience" },
+          { id: "google", label: "Google" },
+          { id: "lecture", label: "Lecture" },
+          { id: "conversion", label: "Inscriptions" },
+        ]}
+      >
 
       <Section id="direct" title="En direct" note="Compteur interne du site : tous les visiteurs, sans cookie.">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -410,20 +421,42 @@ export default async function AdminStatsPage() {
                 sub={`${n(ads.last30.clicks)} clics · RPM ${euro(ads.last30.rpm)}`}
               />
             </div>
-            {ads.daily.length > 1 && (
-              <Card title="Revenus par jour">
+            <Card
+              title="Revenus heure par heure"
+              note="AdSense ne détaille pas les heures : le VPS relève le cumul du jour toutes les 15 minutes, et chaque colonne montre ce qui s'est ajouté pendant l'heure. Google publie ses chiffres avec retard : une colonne reflète l'heure du relevé, pas l'heure exacte des pubs vues."
+            >
+              {adsHours.length > 1 ? (
                 <ColumnChart
-                  title="Revenus AdSense par jour"
+                  title="Revenus AdSense par heure"
                   color={CHART.audience}
-                  every={Math.max(1, Math.ceil(ads.daily.length / 10))}
-                  points={ads.daily.map((d) => ({
-                    label: shortDay(d.date),
-                    value: d.earnings,
-                    tip: `${shortDay(d.date)} : ${euro(d.earnings)}, ${n(d.pageViews)} pages vues, ${n(d.clicks)} clics`,
-                  }))}
+                  every={3}
+                  points={adsHours.map((h) => {
+                    const [d, hh] = h.hour.split("T");
+                    return {
+                      label: `${Number(hh)}h`,
+                      value: h.earnings,
+                      tip: `${shortDay(d)} ${Number(hh)}h : +${euro(h.earnings)}, +${n(h.pageViews)} pages vues`,
+                    };
+                  })}
                 />
-              </Card>
-            )}
+              ) : (
+                <p className="py-8 text-center text-sm text-muted">Les relevés horaires commencent : la courbe se remplit au fil des heures.</p>
+              )}
+            </Card>
+            <Card title="Revenus par jour">
+              <RangeLineChart
+                title="Revenus AdSense par jour"
+                color={CHART.audience}
+                ranges={[30, 90, 180]}
+                initial={30}
+                emptyNote="Les pubs ne tournent que depuis le 14/12/2026."
+                points={ads.daily.map((d) => ({
+                  label: shortDay(d.date),
+                  value: d.earnings,
+                  tip: `${shortDay(d.date)} : ${euro(d.earnings)}, ${n(d.pageViews)} pages vues, ${n(d.clicks)} clics`,
+                }))}
+              />
+            </Card>
           </>
         ) : (
           <p className="text-sm text-muted">Les chiffres arrivent avec le prochain passage du VPS (toutes les 15 minutes).</p>
@@ -685,6 +718,7 @@ export default async function AdminStatsPage() {
           </Card>
         </div>
       </Section>
+      </StatsTabs>
     </div>
   );
 }
