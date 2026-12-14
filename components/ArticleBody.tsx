@@ -1,15 +1,12 @@
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import type { ReactNode } from "react";
-import { MgidInArticle } from "@/components/MgidInArticle";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
 
 type ArticleBodyProps = {
   content: string;
   /** Insère le CTA newsletter juste avant le dernier paragraphe. */
   showNewsletterCta?: boolean;
-  /** Widget MGID In-Article mobile après le 3e paragraphe. */
-  showInArticleAd?: boolean;
 };
 
 /**
@@ -230,36 +227,6 @@ function MarkdownChunk({ source }: { source: string }) {
   );
 }
 
-/** Titres / filets : ne comptent pas comme paragraphes pour l’insertion MGID. */
-function isHeadingOrRule(block: string): boolean {
-  return /^(#{1,6}\s|---+$|\*\*\*+$)/.test(block);
-}
-
-/** Coupe après le n-ième paragraphe (hors titres), s’il reste du texte après. */
-function splitAfterNthParagraph(
-  markdown: string,
-  n: number,
-): [string, string] {
-  const blocks = markdown
-    .split(/\n{2,}/)
-    .map((block) => block.trim())
-    .filter(Boolean);
-  if (blocks.length < 2) return [markdown, ""];
-
-  let paragraphs = 0;
-  let cut = -1;
-  for (let i = 0; i < blocks.length; i += 1) {
-    if (isHeadingOrRule(blocks[i]!)) continue;
-    paragraphs += 1;
-    if (paragraphs === n) {
-      cut = i + 1;
-      break;
-    }
-  }
-  if (cut < 0 || cut >= blocks.length) return [markdown, ""];
-  return [blocks.slice(0, cut).join("\n\n"), blocks.slice(cut).join("\n\n")];
-}
-
 /**
  * Sépare la fin de l'article (section « Sources », crédit d'illustration) du texte :
  * la newsletter se place juste après le texte, avant ces annexes.
@@ -343,30 +310,16 @@ function ProseBlock({ source }: { source: string }) {
 export function ArticleBody({
   content,
   showNewsletterCta = true,
-  showInArticleAd = false,
 }: ArticleBodyProps) {
   const [md, notes] = splitTrailingNotes(
     autolinkBareUrls(markStandaloneVideos(content)),
   );
 
-  let lead = "";
-  let remaining = md;
-  let insertAd = false;
-  if (showInArticleAd) {
-    const [before, after] = splitAfterNthParagraph(md, 3);
-    if (after) {
-      lead = before;
-      remaining = after;
-      insertAd = true;
-    }
-  }
 
   // La newsletter vient après le texte : elle ne coupe plus la fin de l'article.
   return (
     <>
-      {insertAd ? <ProseBlock source={lead} /> : null}
-      {insertAd ? <MgidInArticle /> : null}
-      <ProseBlock source={remaining} />
+      <ProseBlock source={md} />
       {showNewsletterCta ? <NewsletterSignup source="article-end" /> : null}
       {notes ? <ProseBlock source={notes} /> : null}
     </>

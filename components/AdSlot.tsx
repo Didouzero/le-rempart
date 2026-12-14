@@ -1,43 +1,27 @@
-import { HideForPlus } from "@/components/PlusProvider";
-import { ADS_PAUSED } from "@/lib/mgid";
+"use client";
 
-type AdSlotProps = {
-  slot: string;
-  className?: string;
-};
+import Script from "next/script";
+import { usePlusStatus } from "@/components/PlusProvider";
 
-/** Pubs visibles seulement quand AdSense est explicitement activé. */
-export function adsEnabled(): boolean {
-  if (ADS_PAUSED) return false;
-  return process.env.NEXT_PUBLIC_ADSENSE_ENABLED === "true";
-}
+/** Compte AdSense du Rempart (identifiant public, le même que dans ads.txt). */
+export const ADSENSE_CLIENT =
+  process.env.NEXT_PUBLIC_ADSENSE_CLIENT?.trim() || "ca-pub-4084740211919633";
 
 /**
- * Emplacement AdSense (conservé pour un retour éventuel).
- * Masqué si Rempart+ actif, ou si AdSense désactivé.
+ * Annonces automatiques Google AdSense : Google place lui-même les pubs, réglées
+ * depuis le compte AdSense. Jamais pour les abonnés Rempart+ : le script ne se
+ * charge qu'une fois leur statut connu.
  */
-export function AdSlot({ slot, className = "" }: AdSlotProps) {
-  const client = process.env.NEXT_PUBLIC_ADSENSE_CLIENT?.trim();
-  if (!adsEnabled() || !client) {
-    return null;
-  }
+export function AdsenseAuto() {
+  const { plus, ready } = usePlusStatus();
+  if (!ready || plus) return null;
   return (
-    <HideForPlus>
-      <aside
-        className={`my-8 min-h-[90px] w-full ${className}`}
-        aria-label="Publicité"
-        data-ad-client={client}
-        data-ad-slot={slot}
-      >
-        <ins
-          className="adsbygoogle"
-          style={{ display: "block", width: "100%", minHeight: 90 }}
-          data-ad-client={client}
-          data-ad-slot={slot}
-          data-ad-format="auto"
-          data-full-width-responsive="true"
-        />
-      </aside>
-    </HideForPlus>
+    <Script
+      id="adsense-auto"
+      async
+      strategy="afterInteractive"
+      crossOrigin="anonymous"
+      src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
+    />
   );
 }

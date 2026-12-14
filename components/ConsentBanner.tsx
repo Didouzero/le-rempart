@@ -10,7 +10,7 @@ import {
   type ConsentChoice,
 } from "@/lib/consent";
 
-/** Vrai quand le visiteur a accepté les cookies (Taboola ne se charge qu'à cette condition). */
+/** Vrai quand le visiteur a accepté les cookies. */
 export function useConsentGranted(): boolean {
   const [granted, setGranted] = useState(false);
   useEffect(() => {

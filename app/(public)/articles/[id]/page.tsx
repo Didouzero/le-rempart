@@ -2,12 +2,10 @@ import type { Metadata } from "next";
 import { cache } from "react";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
-import { AdSlot } from "@/components/AdSlot";
 import { ArticleBody } from "@/components/ArticleBody";
 import { Caption, captionText } from "@/components/CoverCaption";
 import { CoverImg } from "@/components/CoverImg";
 import { JsonLd } from "@/components/JsonLd";
-import { NativeAdsRail } from "@/components/NativeAdsRail";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { ArticleViewBeacon } from "@/components/ArticleViewBeacon";
 import { NewsletterNudge } from "@/components/NewsletterNudge";
@@ -293,7 +291,6 @@ export default async function ArticlePage({ params }: Props) {
           <ArticleBody
             content={article.content}
             showNewsletterCta
-            showInArticleAd
           />
         </div>
         <footer className="mt-12 space-y-8">
@@ -314,9 +311,6 @@ export default async function ArticlePage({ params }: Props) {
       {/* Nos articles d'abord, les contenus sponsorisés ensuite. */}
       <RelatedArticles articles={related} />
 
-      <AdSlot slot="article-bottom" />
-
-      <NativeAdsRail />
     </article>
   );
 }

@@ -1,4 +1,3 @@
-import { AdSlot } from "@/components/AdSlot";
 import { ArticleCard } from "@/components/ArticleCard";
 import { ListPageHeader } from "@/components/ArticleSearch";
 import { CategoryTiles } from "@/components/CategoryTiles";
@@ -65,7 +64,6 @@ export async function HomeFeed({
   return (
     <div>
       {!q && page === 1 ? <JsonLd data={websiteJsonLd()} /> : null}
-      <AdSlot slot="home-below-header" />
 
       <ListPageHeader
         kicker="Fil d'actualité"

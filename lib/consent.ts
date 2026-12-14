@@ -1,6 +1,6 @@
 /**
  * Consentement aux cookies, géré par le site (bandeau maison) :
- * mesure d'audience (Google Analytics via Consent Mode v2). MGID n'en dépend pas.
+ * mesure d'audience (Google Analytics via Consent Mode v2).
  * Le choix est gardé 6 mois sur l'appareil, puis le bandeau revient.
  */
 export const CONSENT_STORAGE_KEY = "rempart-consent";
@@ -44,7 +44,8 @@ export function saveConsent(choice: ConsentChoice) {
 /**
  * Consent Mode v2, exécuté dans le <head> avant Tag Manager et GA4 :
  * tout est refusé, sauf la mesure d'audience si le visiteur l'a acceptée
- * il y a moins de 6 mois. Aucune publicité Google n'est utilisée.
+ * il y a moins de 6 mois. Les cookies publicitaires restent toujours refusés :
+ * AdSense ne sert alors que des publicités non personnalisées.
  */
 export const CONSENT_DEFAULT_SCRIPT = `window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}

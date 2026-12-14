@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { AdSlot } from "@/components/AdSlot";
 import { CoverImg } from "@/components/CoverImg";
 import { ElectionHero } from "@/components/presidentielle/ElectionHero";
 import { JsonLd } from "@/components/JsonLd";
@@ -357,7 +356,6 @@ export async function FrontPage() {
         <span aria-hidden className="h-3.5 w-px bg-accent/60" />
         <span className="text-gold">Édition du jour</span>
       </p>
-      <AdSlot slot="home-below-header" />
       <TrendingBar tags={trending} />
 
       {!lead ? (

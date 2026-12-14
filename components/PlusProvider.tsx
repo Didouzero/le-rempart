@@ -9,7 +9,7 @@ import {
 } from "react";
 import { PLUS_HINT_COOKIE } from "@/lib/plus-hint";
 
-const PlusContext = createContext(false);
+const PlusContext = createContext({ plus: false, ready: false });
 const LAST_CHECK_KEY = "rempart_plus_checked_at";
 const CHECK_INTERVAL_MS = 24 * 60 * 60 * 1000;
 
@@ -31,29 +31,41 @@ function dailyCheckDue(): boolean {
  * page ; les autres une fois par jour, pour rattraper une session sans témoin.
  */
 export function PlusProvider({ children }: { children: ReactNode }) {
-  const [plus, setPlus] = useState(false);
+  // ready : le statut est connu (vérifié, ou aucune vérification à faire). Les pubs l'attendent.
+  const [state, setState] = useState({ plus: false, ready: false });
 
   useEffect(() => {
     const hinted = document.cookie
       .split("; ")
       .some((c) => c.startsWith(`${PLUS_HINT_COOKIE}=`) && c.length > PLUS_HINT_COOKIE.length + 1);
-    if (!hinted && !dailyCheckDue()) return;
+    if (!hinted && !dailyCheckDue()) {
+      setState({ plus: false, ready: true });
+      return;
+    }
     let cancelled = false;
     fetch("/api/plus/status", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
       .then((data: { plus?: boolean } | null) => {
-        if (!cancelled && data?.plus) setPlus(true);
+        if (!cancelled) setState({ plus: Boolean(data?.plus), ready: true });
       })
-      .catch(() => {});
+      // Statut inconnu : par prudence, pas de pub pour un visiteur peut-être abonné.
+      .catch(() => {
+        if (!cancelled) setState({ plus: hinted, ready: true });
+      });
     return () => {
       cancelled = true;
     };
   }, []);
 
-  return <PlusContext.Provider value={plus}>{children}</PlusContext.Provider>;
+  return <PlusContext.Provider value={state}>{children}</PlusContext.Provider>;
 }
 
 export function usePlus(): boolean {
+  return useContext(PlusContext).plus;
+}
+
+/** Statut Rempart+ et s'il est déjà connu. */
+export function usePlusStatus(): { plus: boolean; ready: boolean } {
   return useContext(PlusContext);
 }
 

@@ -133,10 +133,12 @@ export default function ConfidentialitePage() {
         transmises.
       </p>
       <p>
-        Les publicités et contenus sponsorisés de MGID s&apos;affichent pour
-        tous les visiteurs, quel que soit leur choix dans le bandeau, et MGID
-        peut déposer ses propres cookies. Seuls les abonnés Rempart+ connectés
-        ne voient pas de publicité.
+        Le Site affiche des publicités fournies par Google AdSense (Google
+        Ireland Ltd). Le Site ne demande pas votre accord pour les cookies
+        publicitaires : Google est informé de ce refus par défaut et ne peut
+        afficher que des publicités non personnalisées, sans cookie
+        publicitaire. Les abonnés Rempart+ connectés ne voient aucune
+        publicité.
       </p>
       <p>
         Refuser est aussi simple qu&apos;accepter, et sans conséquence sur
@@ -153,7 +155,7 @@ export default function ConfidentialitePage() {
         <li>le prestataire de base de données (Neon) ;</li>
         <li>
           des prestataires techniques : envoi d&apos;e-mails (Resend), paiement
-          (Stripe), mesure d&apos;audience (Google) et publicité (MGID) ;
+          (Stripe), mesure d&apos;audience et publicité (Google) ;
         </li>
         <li>
           pour la rédaction interne uniquement : Telegram et des services
