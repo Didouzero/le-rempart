@@ -112,7 +112,8 @@ export default function ConfidentialitePage() {
       <p>
         La mesure d&apos;audience, assurée par Google Analytics et Google Tag
         Manager (Google Ireland Ltd), n&apos;est utilisée qu&apos;avec votre
-        accord, donné par le bandeau affiché à votre première visite. Tant que
+        accord, donné dans le bandeau de consentement affiché à votre première
+        visite, fourni par Google. Tant que
         vous n&apos;avez pas accepté, aucun cookie Google n&apos;est déposé ;
         seuls des signaux anonymes, sans cookie, sont transmis pour estimer la
         fréquentation.
@@ -134,18 +135,20 @@ export default function ConfidentialitePage() {
       </p>
       <p>
         Le Site affiche des publicités fournies par Google AdSense (Google
-        Ireland Ltd). Le Site ne demande pas votre accord pour les cookies
-        publicitaires : Google est informé de ce refus par défaut et ne peut
-        afficher que des publicités non personnalisées, sans cookie
-        publicitaire. Les abonnés Rempart+ connectés ne voient aucune
-        publicité.
+        Ireland Ltd) et ses partenaires, dont la liste figure dans le bandeau.
+        Le bandeau vous demande votre accord pour des publicités
+        personnalisées. Si vous refusez, ou tant que vous n&apos;avez pas fait
+        de choix, Google n&apos;affiche que des publicités limitées, sans
+        cookie publicitaire ni profil. Les abonnés Rempart+ connectés ne voient
+        ni publicité ni bandeau, et aucun cookie de mesure n&apos;est alors
+        déposé.
       </p>
       <p>
         Refuser est aussi simple qu&apos;accepter, et sans conséquence sur
         l&apos;accès aux articles. Vous pouvez changer d&apos;avis à tout
         moment via le lien « Gérer les cookies » en bas de chaque page. Votre
-        choix est conservé 6 mois sur votre appareil, puis le bandeau vous est
-        de nouveau présenté.
+        choix est conservé sur votre appareil, puis le bandeau vous est de
+        nouveau présenté.
       </p>
 
       <h2>6. Destinataires et sous-traitants</h2>

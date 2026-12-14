@@ -2,7 +2,6 @@ import { AdsenseAuto } from "@/components/AdSlot";
 import { AudienceBeacon } from "@/components/AudienceBeacon";
 import { ElectionBand } from "@/components/presidentielle/ElectionBand";
 import { BackToTop } from "@/components/BackToTop";
-import { ConsentBanner } from "@/components/ConsentBanner";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
 import { NavigationProgress } from "@/components/NavigationProgress";
@@ -35,7 +34,6 @@ export default function PublicLayout({
         </div>
         <SiteFooter />
         <BackToTop />
-        <ConsentBanner />
         <AdsenseAuto />
       </div>
     </PlusProvider>
