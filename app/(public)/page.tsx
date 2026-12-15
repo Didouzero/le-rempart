@@ -8,7 +8,8 @@ import {
 
 // Servie depuis le cache CDN, rafraîchie chaque minute et à chaque publication.
 // « /?page=… » et « /?q=… » sont réécrites vers /accueil par le middleware.
-export const revalidate = 60;
+// Rafraîchi à chaque publication (revalidateArticle) ; sinon tous les quarts d'heure.
+export const revalidate = 900;
 
 export const metadata: Metadata = buildPageMetadata({
   title: SITE_DEFAULT_TITLE,

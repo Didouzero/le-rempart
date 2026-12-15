@@ -11,7 +11,8 @@ type Props = {
  * Première page de la rubrique, en cache CDN (régénérée toutes les minutes).
  * Pagination et recherche : le middleware réécrit vers /rubriques-liste/[slug].
  */
-export const revalidate = 60;
+// Rafraîchi à chaque publication (revalidateArticle) ; sinon tous les quarts d'heure.
+export const revalidate = 900;
 
 export function generateStaticParams() {
   return ARTICLE_CATEGORIES.map((slug) => ({ slug }));

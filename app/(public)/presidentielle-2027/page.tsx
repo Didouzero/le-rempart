@@ -10,7 +10,7 @@ import { candidatePath, ELECTION, themePath } from "@/lib/presidentielle/electio
 import { comparableThemes, FICHES, ROSTER } from "@/lib/presidentielle/roster";
 import { absoluteUrl, breadcrumbJsonLd, buildPageMetadata, collectionPageJsonLd } from "@/lib/seo";
 
-export const revalidate = 600;
+export const revalidate = 3600;
 
 const longDate = (iso: string) =>
   new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(

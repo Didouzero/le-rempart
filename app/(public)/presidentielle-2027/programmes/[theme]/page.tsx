@@ -12,7 +12,7 @@ import { breadcrumbJsonLd, buildPageMetadata, collectionPageJsonLd } from "@/lib
 
 type Props = { params: Promise<{ theme: string }> };
 
-export const revalidate = 600;
+export const revalidate = 3600;
 
 export function generateStaticParams() {
   return THEMES.map((t) => ({ theme: t.key }));

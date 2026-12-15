@@ -23,7 +23,7 @@ import { TAG_INDEX_MIN_ARTICLES, tagPath } from "@/lib/tags";
 type Props = { params: Promise<{ slug: string }> };
 
 // En cache CDN, régénérée toutes les 10 minutes : un nouvel article y apparaît vite.
-export const revalidate = 600;
+export const revalidate = 21600;
 
 export function generateStaticParams() {
   return [];

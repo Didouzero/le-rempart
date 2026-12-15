@@ -39,7 +39,8 @@ type Props = {
 
 // Servie depuis le cache CDN : régénérée toutes les 5 minutes, ou aussitôt après
 // une publication ou une correction (lib/revalidate-article.ts).
-export const revalidate = 300;
+// Rafraîchi à chaque publication ou correction (revalidateArticle) ; sinon une fois par jour.
+export const revalidate = 86400;
 
 /** Aucune page générée au build : chaque article est mis en cache à sa première visite. */
 export function generateStaticParams() {
