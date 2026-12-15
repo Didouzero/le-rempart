@@ -7,9 +7,10 @@
  *   npx tsx scripts/seo-edit.ts --revert <sauvegarde.json>    # remet titres et chapôs d'avant
  *
  * changements.json : [{ "publicId": 332, "title": "…", "excerpt": "…" (facultatif), "raison": "…" }]
- * La page article est en cache 5 minutes (revalidate = 300) : le changement s'y voit ensuite.
+ * Après l'écriture, les pages sont rafraîchies aussitôt (scripts/revalidate-site.ts), puis IndexNow.
  */
 import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from "fs";
+import { revalidateSite } from "./revalidate-site";
 
 for (const line of readFileSync(".env", "utf8").split("\n")) {
   const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*"?(.*?)"?\s*$/);
@@ -73,6 +74,7 @@ async function main() {
         console.log(`#${b.publicId} remis : ${b.title}`);
       }
       appendFileSync(`${SEO_DIR}/journal.jsonl`, JSON.stringify({ at: new Date().toISOString(), revert: args[1], ids: backup.map((b) => b.publicId) }) + "\n");
+      console.log(await revalidateSite(backup.map((b) => b.publicId)));
       console.log(`IndexNow : ${await indexNow(backup.map((b) => b.publicId))}`);
       return;
     }
@@ -118,6 +120,7 @@ async function main() {
       );
     }
     console.log(`\n${changes.length} article(s) mis à jour. Sauvegarde : ${backup}`);
+    console.log(await revalidateSite(changes.map((c) => c.publicId)));
     console.log(`IndexNow : ${await indexNow(changes.map((c) => c.publicId))}`);
   } finally {
     await prisma.$disconnect();
