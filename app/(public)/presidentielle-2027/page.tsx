@@ -12,9 +12,15 @@ import { absoluteUrl, breadcrumbJsonLd, buildPageMetadata, collectionPageJsonLd 
 
 export const revalidate = 600;
 
-const TITLE = "Présidentielle 2027 : les candidats et leurs programmes";
-const DESCRIPTION =
-  "Tous les candidats à l'élection présidentielle de 2027, leurs programmes thème par thème (sécurité, immigration, impôts, retraites, énergie) et les dates clés de la campagne.";
+const longDate = (iso: string) =>
+  new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(
+    new Date(`${iso}T12:00:00Z`),
+  );
+
+// Titre calqué sur les recherches (« liste candidats présidentielle 2027 ») ;
+// description autonome, citable seule (nombre, date de relecture, thèmes).
+const TITLE = "Liste des candidats à la présidentielle 2027 et leurs programmes";
+const DESCRIPTION = `Les ${ROSTER.length} candidats à l'élection présidentielle de 2027 recensés au ${longDate(ELECTION.rosterCheckedOn)}, de Marine Le Pen à Jean-Luc Mélenchon, et leurs programmes comparés thème par thème : sécurité, immigration, impôts, retraites, énergie.`;
 
 export const metadata: Metadata = buildPageMetadata({
   title: TITLE,
@@ -22,11 +28,6 @@ export const metadata: Metadata = buildPageMetadata({
   description: DESCRIPTION,
   path: ELECTION.path,
 });
-
-const longDate = (iso: string) =>
-  new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(
-    new Date(`${iso}T12:00:00Z`),
-  );
 
 function initials(name: string): string {
   return name
