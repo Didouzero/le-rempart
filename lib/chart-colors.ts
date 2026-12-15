@@ -18,6 +18,7 @@ export const SOURCE_COLOR = {
   facebook: "#f47230",
   x: "#00b894",
   telegram: "#f2a600",
+  newsletter: "#c22f4a",
   ia: "#ee7fac",
   "autres-moteurs": "#008a17",
   "autres-sites": "#6a4ce2",

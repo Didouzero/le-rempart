@@ -27,6 +27,7 @@ export const AUDIENCE_SOURCES = [
   "facebook",
   "x",
   "telegram",
+  "newsletter",
   "ia",
   "autres-moteurs",
   "autres-sites",
@@ -39,6 +40,7 @@ export const SOURCE_LABEL: Record<AudienceSource, string> = {
   facebook: "Facebook / Instagram",
   x: "X",
   telegram: "Telegram",
+  newsletter: "Newsletter",
   ia: "IA (ChatGPT, Perplexity…)",
   "autres-moteurs": "Autres moteurs",
   "autres-sites": "Autres sites",
@@ -56,6 +58,7 @@ export function classifySource(referrer: string, utm = ""): AudienceSource {
     if (/facebook|fb|instagram|meta/.test(u)) return "facebook";
     if (/^x$|twitter/.test(u)) return "x";
     if (/telegram/.test(u)) return "telegram";
+    if (/newsletter|e-?mail|courriel/.test(u)) return "newsletter";
     if (/chatgpt|openai|perplexity|claude|gemini|copilot/.test(u)) return "ia";
   }
   let host = "";
