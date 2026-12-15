@@ -459,3 +459,34 @@ export function StatsTabs({ tabs, children }: { tabs: Array<{ id: string; label:
     </div>
   );
 }
+
+/** Bouton « Ne pas me compter » : l'appareil de l'éditeur sort du compteur interne (localStorage). */
+export function SkipMyVisits() {
+  const KEY = "rempart-ne-pas-compter";
+  const [skipped, setSkipped] = useState<boolean | null>(null);
+  useEffect(() => {
+    try {
+      setSkipped(localStorage.getItem(KEY) === "1");
+    } catch {
+      setSkipped(false);
+    }
+  }, []);
+  if (skipped === null) return null;
+  const toggle = () => {
+    try {
+      if (skipped) localStorage.removeItem(KEY);
+      else localStorage.setItem(KEY, "1");
+      setSkipped(!skipped);
+    } catch {}
+  };
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      className={`rounded-full border px-3 py-1 text-xs ${skipped ? "border-accent text-accent" : "border-rule text-muted hover:text-ink"}`}
+      title="Réglage propre à cet appareil et à ce navigateur"
+    >
+      {skipped ? "✓ Mes visites ne sont pas comptées sur cet appareil" : "Ne pas compter mes visites sur cet appareil"}
+    </button>
+  );
+}

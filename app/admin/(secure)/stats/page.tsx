@@ -14,7 +14,7 @@ import {
   SOURCE_LABEL,
 } from "@/lib/audience";
 import { articleIdFromPath, readAdsenseKpi, readGa4Kpi, readGscKpi, type GscRow } from "@/lib/kpi";
-import { AutoRefresh, ColumnChart, RangeLineChart, StackedColumnChart, StatsTabs } from "@/components/admin/StatsCharts";
+import { AutoRefresh, ColumnChart, RangeLineChart, SkipMyVisits, StackedColumnChart, StatsTabs } from "@/components/admin/StatsCharts";
 import { CHART, SOURCE_COLOR, UNKNOWN_SOURCE_COLOR } from "@/lib/chart-colors";
 
 export const dynamic = "force-dynamic";
@@ -372,6 +372,7 @@ export default async function AdminStatsPage() {
         <p className="text-sm text-muted">
           <AutoRefresh renderedAt={timeFr(now)} />
         </p>
+        <SkipMyVisits />
       </header>
 
       <StatsTabs

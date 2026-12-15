@@ -16,6 +16,20 @@ const sessionSet = (k: string, v: string) => {
   } catch {}
 };
 
+/** Appareil de l'éditeur : jamais compté (réglé depuis les statistiques de l'admin, ou ?ne-pas-me-compter=1). */
+export const SKIP_KEY = "rempart-ne-pas-compter";
+
+function isSkippedDevice(): boolean {
+  try {
+    const flag = new URLSearchParams(window.location.search).get("ne-pas-me-compter");
+    if (flag === "1") localStorage.setItem(SKIP_KEY, "1");
+    if (flag === "0") localStorage.removeItem(SKIP_KEY);
+    return localStorage.getItem(SKIP_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
 function sendEvent(e: string, beacon = false) {
   const body = JSON.stringify({ e });
   if (beacon && navigator.sendBeacon?.("/api/audience", body)) return;
@@ -83,9 +97,11 @@ function watchConsent() {
 export function AudienceBeacon() {
   const pathname = usePathname();
   useEffect(() => {
+    if (isSkippedDevice()) return;
     watchConsent();
   }, []);
   useEffect(() => {
+    if (isSkippedDevice()) return;
     const isNewVisit = !sessionGet("rempart-visite");
     if (isNewVisit) sessionSet("rempart-visite", "1");
     const pages = isNewVisit ? 1 : Number(sessionGet("rempart-pages") || "1") + 1;

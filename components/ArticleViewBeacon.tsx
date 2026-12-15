@@ -7,6 +7,8 @@ export function ArticleViewBeacon({ publicId }: { publicId: number }) {
   useEffect(() => {
     const key = `rempart-vu-${publicId}`;
     try {
+      // Appareil de l'éditeur (voir AudienceBeacon) : pas compté.
+      if (localStorage.getItem("rempart-ne-pas-compter") === "1") return;
       if (sessionStorage.getItem(key)) return;
       sessionStorage.setItem(key, "1");
     } catch {
