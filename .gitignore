@@ -41,3 +41,5 @@ next-env.d.ts
 zevq.jpeg
 zqhvd.jpeg
 tmp/
+.env.neon-*
+.env.local.neon-*
