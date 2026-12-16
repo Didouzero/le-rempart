@@ -271,6 +271,18 @@ export default async function AdminStatsPage() {
 
   const visitsSoFarYesterday = hoursYesterday.slice(0, hourNow + 1).reduce((a, h) => a + h.visits, 0);
   const firstDay = daily.findIndex((d) => d.visits > 0);
+
+  // RPM réel : revenus rapportés à toutes les pages vues du compteur interne (AdSense ne voit pas
+  // les pages bloquées par un bloqueur de pub ou quittées sans consentement, et les remonte en retard).
+  const pagesByDay = new Map(daily.map((d) => [d.day, d.pageViews]));
+  pagesByDay.set(today, hoursToday.reduce((a, h) => a + h.pageViews, 0));
+  const adsStart = ads?.daily.find((d) => d.earnings > 0)?.date ?? today;
+  const sitePages = (days: string[]) => days.filter((d) => d >= adsStart).reduce((a, d) => a + (pagesByDay.get(d) ?? 0), 0);
+  const rpmLine = (earnings: number, days: string[], googleRpm: number) => {
+    const pages = sitePages(days);
+    const real = pages ? (earnings / pages) * 1000 : null;
+    return `${n(pages)} pages vues · RPM réel ${real === null ? "—" : euro(real)} (AdSense ${euro(googleRpm)})`;
+  };
   const dailyShown = firstDay === -1 ? [] : daily.slice(firstDay);
 
   // Conversion : inscriptions newsletter (fiches abonnés) et Rempart+.
@@ -441,7 +453,7 @@ export default async function AdminStatsPage() {
         title="Revenus publicitaires"
         note={
           ads
-            ? `Google AdSense, mis à jour à ${timeFr(new Date(ads.updatedAt))}. Les montants du jour sont des estimations de Google, avec quelques heures de retard.`
+            ? `Google AdSense, mis à jour à ${timeFr(new Date(ads.updatedAt))}. Les montants du jour sont des estimations de Google, avec quelques heures de retard. Le RPM réel divise les revenus par toutes les pages vues du compteur du site ; celui d'AdSense ne compte que les pages où Google a vu sa pub (sans bloqueurs ni départs avant le consentement), il est donc plus flatteur.`
             : "Google AdSense : pas encore de chiffres reçus du VPS."
         }
       >
@@ -451,22 +463,22 @@ export default async function AdminStatsPage() {
               <Tile
                 label="Aujourd'hui"
                 value={euro(ads.today.earnings)}
-                sub={`${n(ads.today.pageViews)} pages vues · RPM ${euro(ads.today.rpm)}`}
+                sub={rpmLine(ads.today.earnings, [today], ads.today.rpm)}
               />
               <Tile
                 label="Hier"
                 value={euro(ads.yesterday.earnings)}
-                sub={`${n(ads.yesterday.pageViews)} pages vues · RPM ${euro(ads.yesterday.rpm)}`}
+                sub={rpmLine(ads.yesterday.earnings, [yesterday], ads.yesterday.rpm)}
               />
               <Tile
                 label="7 derniers jours"
                 value={euro(ads.last7.earnings)}
-                sub={`${n(ads.last7.clicks)} clics · RPM ${euro(ads.last7.rpm)}`}
+                sub={rpmLine(ads.last7.earnings, lastDays(7), ads.last7.rpm)}
               />
               <Tile
                 label="30 derniers jours"
                 value={euro(ads.last30.earnings)}
-                sub={`${n(ads.last30.clicks)} clics · RPM ${euro(ads.last30.rpm)}`}
+                sub={rpmLine(ads.last30.earnings, lastDays(30), ads.last30.rpm)}
               />
             </div>
             <Card
