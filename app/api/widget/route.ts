@@ -35,6 +35,8 @@ export async function GET() {
     pageViews: hours.reduce((a, h) => a + h.pageViews, 0),
     subscribers,
     subscribersToday: todaySubs,
+    // Pages vues heure par heure (0 à 23 h, heure de Paris), pour le graphique de la journée.
+    hours: hours.map((h) => h.pageViews),
   };
   return NextResponse.json(body, {
     headers: { "Cache-Control": "public, s-maxage=120, stale-while-revalidate=60" },
