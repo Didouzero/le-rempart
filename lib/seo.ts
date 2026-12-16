@@ -148,6 +148,10 @@ export function organizationJsonLd() {
       "https://x.com/rempart_media",
     ].filter(Boolean),
     foundingDate: "2025",
+    // Lève l'homonymie avec d'autres titres « Le Rempart » (hebdo de Windsor, Ontario) : média français, en français.
+    foundingLocation: { "@type": "Place", name: "Paris, France" },
+    areaServed: { "@type": "Country", name: "France" },
+    knowsLanguage: "fr-FR",
     description: SITE_DESCRIPTION,
     founder: { "@id": AUTHOR_ID },
     // Politiques éditoriales lues par Google pour juger un éditeur de presse (Google Actualités).

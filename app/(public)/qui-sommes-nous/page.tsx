@@ -11,7 +11,7 @@ import {
 } from "@/lib/seo";
 
 const DESCRIPTION =
-  "Le Rempart, média d'actualité indépendant ancré à droite : qui le dirige, sa ligne éditoriale, sa méthode de travail, sa politique de correction et son financement.";
+  "Le Rempart (le-rempart.org), média d'actualité français indépendant ancré à droite, fondé en 2025 à Paris : qui le dirige, sa ligne éditoriale, sa méthode, ses corrections et son financement.";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Qui sommes-nous",
@@ -43,6 +43,7 @@ export default function QuiSommesNousPage() {
           description: DESCRIPTION,
           inLanguage: "fr-FR",
           about: { "@id": ORGANIZATION_ID },
+          mainEntity: { "@id": ORGANIZATION_ID },
         }}
       />
 
@@ -57,8 +58,8 @@ export default function QuiSommesNousPage() {
           <span className="text-gold">les autres taisent.</span>
         </h1>
         <p className="mt-6 max-w-2xl text-lg text-muted">
-          Le Rempart est un média d&apos;actualité indépendant, ancré à droite,
-          fondé en 2025 et dirigé par{" "}
+          Le Rempart (le-rempart.org) est un média d&apos;actualité français,
+          indépendant et ancré à droite, fondé en 2025 à Paris et dirigé par{" "}
           <Link href={SITE_AUTHOR.path} className="text-ink underline decoration-accent">
             {SITE_AUTHOR.name}
           </Link>
