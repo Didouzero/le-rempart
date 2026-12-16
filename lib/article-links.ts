@@ -10,6 +10,18 @@ import { outletFromUrl } from "@/lib/flash-info";
 // L'adresse peut contenir une paire de parenthèses (ex. « …-(dont-une-peine)-… »).
 const MD_LINK = /\[([^\]\n]+)\]\(((?:[^()\s]|\([^()\s]*\))+)\)/g;
 const SOURCES_HEADING = "## Sources";
+// Photo dans le texte : ![légende](url "Crédit"), à laisser intacte (ni filtrage ni typographie).
+const MD_IMAGE = /!\[[^\]\n]*\]\((?:[^()\n]|\([^()\n]*\))+\)/g;
+
+/** Met les photos de côté le temps d'une transformation, puis les remet telles quelles. */
+function keepImages(markdown: string, fix: (text: string) => string): string {
+  const images: string[] = [];
+  const masked = markdown.replace(MD_IMAGE, (full) => {
+    images.push(full);
+    return `\u0001${images.length - 1}\u0001`;
+  });
+  return fix(masked).replace(/\u0001\s*(\d+)\s*\u0001/g, (_m, i) => images[Number(i)]!);
+}
 
 export type LinkPolicy = {
   /** URLs de sources réellement lues. */
@@ -41,14 +53,14 @@ function isVideoEmbed(text: string, href: string): boolean {
 
 /** Garde les liens autorisés (internes normalisés en /articles/ID), retire les autres. */
 export function enforceLinks(markdown: string, policy: LinkPolicy): string {
-  return markdown.replace(MD_LINK, (full, text: string, href: string) => {
+  return keepImages(markdown, (md) => md.replace(MD_LINK, (full, text: string, href: string) => {
     const id = internalId(href);
     if (id !== null) {
       return policy.internal.has(id) ? `[${text}](${articlePublicPath(id)})` : text;
     }
     if (isVideoEmbed(text, href)) return full;
     return policy.external.has(href) && !isSocialUrl(href) ? full : text;
-  });
+  }));
 }
 
 export function countLinks(markdown: string): { external: number; internal: number } {
@@ -69,6 +81,10 @@ export function outsideLinkTargets(
   markdown: string,
   fix: (text: string) => string,
 ): string {
+  return keepImages(markdown, (md) => maskLinkTargets(md, fix));
+}
+
+function maskLinkTargets(markdown: string, fix: (text: string) => string): string {
   const targets: string[] = [];
   const masked = markdown.replace(MD_LINK, (_full, text: string, href: string) => {
     targets.push(href);
