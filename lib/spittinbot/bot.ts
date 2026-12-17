@@ -12,6 +12,7 @@ import {
   ALL_MASK,
   type PlatformKey,
   type PlatformResult,
+  collectWarnings,
   describeResults,
   maskToPlatforms,
   platformLabel,
@@ -246,6 +247,9 @@ async function publish(chatId: number, statusId: number, video: TgMessage, title
     }
 
     let res = body.results ? describeResults(body.results, platforms) : {};
+    // avertissements d'Upload-Post (ex. couverture TikTok ignorée) : affichés à la fin, la publication passe quand même
+    const warns = new Set(collectWarnings(body));
+    const warnText = () => (warns.size ? "\n\nℹ️ " + [...warns].join("\nℹ️ ") : "");
     const rid = String(body.request_id || requestId);
     const t0 = Date.now();
     const done = () => platforms.every((p) => res[p] && res[p]!.ok !== null);
@@ -253,6 +257,7 @@ async function publish(chatId: number, statusId: number, video: TgMessage, title
       await new Promise((ok) => setTimeout(ok, 8000));
       const st = await uploadPostStatus(rid);
       res = describeResults(st.results, platforms);
+      for (const w of collectWarnings(st)) warns.add(w);
       const prog = st.total ? `Progression : ${st.completed ?? 0}/${st.total}\n` : "";
       await status(prog + resultsText(res, platforms));
       if (st.status === "completed" || st.status === "failed") {
@@ -263,11 +268,11 @@ async function publish(chatId: number, statusId: number, video: TgMessage, title
 
     const failed = platforms.filter((p) => !res[p]?.ok);
     if (failed.length === 0) {
-      await status(resultsText(res, platforms) + "\n\n✅ Publié partout !");
+      await status(resultsText(res, platforms) + "\n\n✅ Publié partout !" + warnText());
     } else if (failed.every((p) => !res[p] || res[p]!.ok === null)) {
-      await status(resultsText(res, platforms) + "\n\n⏳ Toujours en cours côté Upload-Post — vérifie ton tableau de bord.");
+      await status(resultsText(res, platforms) + "\n\n⏳ Toujours en cours côté Upload-Post — vérifie ton tableau de bord." + warnText());
     } else {
-      await status(resultsText(res, platforms) + "\n\n⚠️ Certaines plateformes ont échoué.", retry(failed));
+      await status(resultsText(res, platforms) + "\n\n⚠️ Certaines plateformes ont échoué." + warnText(), retry(failed));
     }
   } catch (e) {
     console.error("spittinbot publish error", e);

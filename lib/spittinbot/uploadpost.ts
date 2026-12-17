@@ -40,6 +40,9 @@ export type PlatformResult = { ok: boolean | null; text: string };
 
 export const DEFAULT_HASHTAGS = "#clash #débat #politique #actu";
 
+/** Instant de la vidéo pris comme couverture sur TikTok et Instagram (ms). YouTube choisit déjà bien tout seul. */
+export const VIGNETTE_MS = 1000;
+
 function hashtags(): string {
   return (process.env.SPITTIN_HASHTAGS || DEFAULT_HASHTAGS).trim();
 }
@@ -76,11 +79,13 @@ export async function uploadPostPublish(opts: {
   if (opts.platforms.includes("tiktok")) {
     form.append("tiktok_title", caption.slice(0, 2200));
     form.append("privacy_level", "PUBLIC_TO_EVERYONE");
+    form.append("cover_timestamp", String(VIGNETTE_MS)); // couverture : l'image à 1 s, pas la toute première
   }
   if (opts.platforms.includes("instagram")) {
     form.append("instagram_title", caption.slice(0, 2200));
     form.append("media_type", "REELS");
     form.append("share_to_feed", "true");
+    form.append("thumb_offset", String(VIGNETTE_MS)); // couverture : l'image à 1 s, pas la toute première
   }
   if (opts.platforms.includes("facebook")) {
     const pageId = process.env.SPITTIN_FB_PAGE_ID;
@@ -119,6 +124,30 @@ export async function uploadPostStatus(requestId: string): Promise<Record<string
   } catch {
     return { status: "unknown" };
   }
+}
+
+/**
+ * Avertissements d'Upload-Post (ex. champ ignoré parce que la connexion TikTok n'a pas la « capability »),
+ * à la racine de la réponse ou dans le résultat d'une plateforme. La publication, elle, passe quand même.
+ */
+export function collectWarnings(body: Record<string, unknown> | undefined): string[] {
+  const out: string[] = [];
+  const add = (w: unknown, where?: string) => {
+    for (const x of Array.isArray(w) ? w : w ? [w] : []) {
+      const s = typeof x === "string" ? x : JSON.stringify(x);
+      if (s) out.push(((where ? `${where} : ` : "") + s).slice(0, 250));
+    }
+  };
+  if (!body) return out;
+  add(body.warnings);
+  const r = body.results;
+  const items: Record<string, unknown>[] = Array.isArray(r)
+    ? (r as Record<string, unknown>[])
+    : r && typeof r === "object"
+      ? Object.entries(r as Record<string, unknown>).map(([k, v]) => ({ platform: k, ...(v && typeof v === "object" ? v : {}) }))
+      : [];
+  for (const it of items) add(it?.warnings, it?.platform ? platformLabel(String(it.platform)) : undefined);
+  return [...new Set(out)];
 }
 
 const PENDING = new Set(["queued", "processing", "retryable", "pending", "in_progress"]);
