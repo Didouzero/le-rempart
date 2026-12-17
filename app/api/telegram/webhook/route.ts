@@ -1136,12 +1136,13 @@ async function processUpdate(update: TelegramUpdate): Promise<void> {
 
     const manualCaption = (message.caption || "").trim();
 
-    // Photo (et légende) d'une piste de la veille : en réponse au message « 📝 Article prêt »,
-    // ou glissée telle quelle si aucun autre envoi n'attend une image (créative, /repost,
-    // article confié à Claude) : la photo légendée va alors à l'article qui attend sa photo.
+    // Photo (et légende) ou créative d'une piste de la veille : en réponse au message
+    // « 📝 Article prêt », ou glissée telle quelle si aucun autre envoi n'attend une image
+    // (créative, /repost, article confié à Claude) : la photo légendée va alors à l'article
+    // qui attend sa photo, l'image sans légende à celui qui attend sa créative (Site + FB).
     const replyToId = message.reply_to_message?.message_id;
     let allowLatestPiste = false;
-    if (fileId && manualCaption && !replyToId) {
+    if (fileId && !replyToId) {
       const { getRepostSession } = await import("@/lib/article-repost");
       allowLatestPiste =
         !(await getActivePublishDraft(chatId)) &&

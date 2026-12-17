@@ -537,5 +537,7 @@ function hostOf(url: string): string {
 
 /** Notifier un chat Telegram (helper pour pipeline). */
 export function telegramNotifier(chatId: number): PipelineNotify {
-  return (text) => telegramSendMessage(chatId, text);
+  return async (text) => {
+    await telegramSendMessage(chatId, text);
+  };
 }

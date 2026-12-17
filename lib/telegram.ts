@@ -35,8 +35,8 @@ export async function telegramSendMessage(
   chatId: number,
   text: string,
   extra?: Record<string, unknown>,
-): Promise<void> {
-  if (!chatId) return;
+): Promise<{ messageId?: number }> {
+  if (!chatId) return {};
   const token = getToken();
   const res = await fetch(`${TELEGRAM_API}/bot${token}/sendMessage`, {
     method: "POST",
@@ -48,10 +48,11 @@ export async function telegramSendMessage(
       ...extra,
     }),
   });
-  const data = (await res.json()) as { ok?: boolean; description?: string };
+  const data = (await res.json()) as { ok?: boolean; description?: string; result?: { message_id?: number } };
   if (!res.ok || !data.ok) {
     console.error("telegramSendMessage failed", data.description || res.status);
   }
+  return { messageId: data.result?.message_id };
 }
 
 export async function telegramSendPhoto(
