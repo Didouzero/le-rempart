@@ -15,6 +15,8 @@
  *   aud:JOUR:nl:SOURCE       inscriptions à la newsletter, par emplacement
  *   aud:JOUR:pvs:SOURCE      pages vues, rangées selon la provenance de la visite
  *   aud:JOUR:deep:SOURCE     visites allées au-delà de la première page (inverse du rebond)
+ *   aud:JOUR:bot:NOM         pages demandées par un robot de moteur ou d'IA (GPTBot, ChatGPT-User…),
+ *                            comptées par le middleware (voir lib/ai-bots.ts)
  */
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
@@ -152,6 +154,26 @@ export async function recordPageView(
     if (visit.deep) keys.push(`${PREFIX}${day}:deep:${src}`);
   }
   await bump(keys);
+}
+
+/** Une page demandée par un robot de moteur ou d'IA (total par jour et par robot). */
+export async function recordBotHit(bot: string): Promise<void> {
+  await bump([`${PREFIX}${parisDay()}:bot:${bot}`]);
+}
+
+/** Passages des robots par jour : { jour: { robot: n } }. */
+export async function botCounts(days: string[]): Promise<Record<string, Record<string, number>>> {
+  const rows = await prisma.appSetting.findMany({
+    where: { OR: days.map((d) => ({ key: { startsWith: `${PREFIX}${d}:bot:` } })) },
+    select: { key: true, value: true },
+  });
+  const out: Record<string, Record<string, number>> = {};
+  for (const { key, value } of rows) {
+    const [, day, , bot] = key.split(":");
+    if (!day || !bot) continue;
+    (out[day] ??= {})[bot] = Number(value) || 0;
+  }
+  return out;
 }
 
 /** Une lecture d'article (une par session), gardée pour l'historique. */

@@ -1,8 +1,22 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextFetchEvent, NextRequest, NextResponse } from "next/server";
+import { matchAiBot } from "@/lib/ai-bots";
 import { authCookie, verifySessionToken } from "@/lib/auth";
 
-export async function middleware(request: NextRequest) {
+export async function middleware(request: NextRequest, event: NextFetchEvent) {
   const { pathname, searchParams } = request.nextUrl;
+
+  // Robots des moteurs et des IA : un total par jour, compté en tâche de fond (la page n'attend pas).
+  const bot = matchAiBot(request.headers.get("user-agent"));
+  const botKey = process.env.REVALIDATE_SECRET?.trim();
+  if (bot && botKey) {
+    event.waitUntil(
+      fetch(new URL("/api/bots", request.url), {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-bot-key": botKey },
+        body: JSON.stringify({ b: bot }),
+      }).catch(() => undefined),
+    );
+  }
 
   // L'accueil (page 1) est en cache CDN ; pagination et recherche passent par /accueil.
   if (pathname === "/") {
@@ -66,6 +80,25 @@ export async function middleware(request: NextRequest) {
   return NextResponse.next();
 }
 
+// Le dernier motif n'appelle le middleware que pour les robots listés dans lib/ai-bots.ts
+// (filtre sur l'agent utilisateur évalué par Vercel avant toute exécution) : aucun coût pour les lecteurs.
 export const config = {
-  matcher: ["/", "/rubriques/:slug", "/auteurs/dimitri-scudo", "/admin/:path*", "/api/admin/:path*"],
+  matcher: [
+    "/",
+    "/rubriques/:slug",
+    "/auteurs/dimitri-scudo",
+    "/admin/:path*",
+    "/api/admin/:path*",
+    {
+      source: "/((?!_next|api|favicon).*)",
+      has: [
+        {
+          type: "header",
+          key: "user-agent",
+          value:
+            ".*(GPTBot|OAI-SearchBot|ChatGPT-User|PerplexityBot|Perplexity-User|ClaudeBot|Claude-SearchBot|Claude-User|bingbot|Applebot|meta-externalagent|MistralAI-User).*",
+        },
+      ],
+    },
+  ],
 };
