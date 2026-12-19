@@ -13,7 +13,9 @@ export async function middleware(request: NextRequest, event: NextFetchEvent) {
       fetch(new URL("/api/bots", request.url), {
         method: "POST",
         headers: { "content-type": "application/json", "x-bot-key": botKey },
-        body: JSON.stringify({ b: bot }),
+        // Robots « -User » (lecture pour répondre à quelqu'un) : on transmet aussi le chemin, réduit
+        // côté serveur à une clé de contenu courte (article, dossier, présidentielle).
+        body: JSON.stringify(bot.endsWith("-User") ? { b: bot, p: pathname } : { b: bot }),
       }).catch(() => undefined),
     );
   }

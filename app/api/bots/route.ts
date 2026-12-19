@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { isAiBot } from "@/lib/ai-bots";
-import { recordBotHit } from "@/lib/audience";
+import { landingKey, recordBotHit } from "@/lib/audience";
 
 /**
  * Appelé par le middleware, en tâche de fond, quand un robot de moteur ou d'IA demande une page.
@@ -11,10 +11,12 @@ export async function POST(req: Request) {
   if (!secret || req.headers.get("x-bot-key") !== secret) {
     return new NextResponse(null, { status: 401 });
   }
-  const body = (await req.json().catch(() => null)) as { b?: unknown } | null;
+  const body = (await req.json().catch(() => null)) as { b?: unknown; p?: unknown } | null;
   if (!isAiBot(body?.b)) return new NextResponse(null, { status: 400 });
+  const page =
+    body.b.endsWith("-User") && typeof body.p === "string" && body.p.length < 300 ? landingKey(body.p) : null;
   try {
-    await recordBotHit(body.b);
+    await recordBotHit(body.b, page);
   } catch (err) {
     console.error("bots", err);
   }

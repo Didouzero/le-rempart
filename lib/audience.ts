@@ -17,6 +17,8 @@
  *   aud:JOUR:deep:SOURCE     visites allées au-delà de la première page (inverse du rebond)
  *   aud:JOUR:bot:NOM         pages demandées par un robot de moteur ou d'IA (GPTBot, ChatGPT-User…),
  *                            comptées par le middleware (voir lib/ai-bots.ts)
+ *   aud:JOUR:botp:NOM:PAGE   pages de contenu lues par un robot « -User » (ChatGPT-User, Claude-User…),
+ *                            même clé courte que landingKey : quelles pages les IA lisent pour répondre
  */
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
@@ -156,9 +158,35 @@ export async function recordPageView(
   await bump(keys);
 }
 
-/** Une page demandée par un robot de moteur ou d'IA (total par jour et par robot). */
-export async function recordBotHit(bot: string): Promise<void> {
-  await bump([`${PREFIX}${parisDay()}:bot:${bot}`]);
+/** Une page demandée par un robot de moteur ou d'IA (total par jour et par robot, et par page pour les « -User »). */
+export async function recordBotHit(bot: string, page: string | null = null): Promise<void> {
+  const day = parisDay();
+  const keys = [`${PREFIX}${day}:bot:${bot}`];
+  if (page) keys.push(`${PREFIX}${day}:botp:${bot}:${page}`);
+  await bump(keys);
+}
+
+/** Pages de contenu lues par les robots « -User » sur les jours donnés, des plus lues aux moins lues. */
+export async function botPages(
+  days: string[],
+  limit = 20,
+): Promise<Array<{ page: string; hits: number; bots: Record<string, number> }>> {
+  const rows = await prisma.appSetting.findMany({
+    where: { OR: days.map((d) => ({ key: { startsWith: `${PREFIX}${d}:botp:` } })) },
+    select: { key: true, value: true },
+  });
+  const pages = new Map<string, { page: string; hits: number; bots: Record<string, number> }>();
+  for (const { key, value } of rows) {
+    const [, , , bot, ...rest] = key.split(":");
+    const page = rest.join(":");
+    if (!bot || !page) continue;
+    const n = Number(value) || 0;
+    const entry = pages.get(page) ?? { page, hits: 0, bots: {} };
+    entry.hits += n;
+    entry.bots[bot] = (entry.bots[bot] ?? 0) + n;
+    pages.set(page, entry);
+  }
+  return [...pages.values()].sort((a, b) => b.hits - a.hits).slice(0, limit);
 }
 
 /** Passages des robots par jour : { jour: { robot: n } }. */
