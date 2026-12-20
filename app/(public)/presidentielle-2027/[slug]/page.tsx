@@ -157,6 +157,12 @@ export default async function CandidatePage({ params }: Props) {
             </div>
           ))}
         </dl>
+        {/* Date de mise à jour visible dès le haut de la fiche : les IA et les lecteurs vérifient la fraîcheur avant de citer. */}
+        <p className="mt-4 text-[0.85rem] text-white/60">
+          {/^[AEIOUYÉÈÊÂÎÔÛ]/i.test(f.name) ? "Programme d’" : "Programme de "}
+          {f.name} pour la présidentielle 2027 : fiche mise à jour le{" "}
+          <time dateTime={f.updatedAt}>{longDate(f.updatedAt)}</time>.
+        </p>
       </header>
 
       <nav
