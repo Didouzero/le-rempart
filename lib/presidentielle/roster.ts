@@ -27,7 +27,6 @@ export const ROSTER: RosterEntry[] = [
   { slug: "dominique-de-villepin", name: "Dominique de Villepin", party: "La France humaniste", family: "Divers", status: "Candidat déclaré", main: true },
   { slug: "edouard-philippe", name: "Édouard Philippe", party: "Horizons", family: "Centre droit", status: "Candidat déclaré", main: true },
   { slug: "gabriel-attal", name: "Gabriel Attal", party: "Renaissance", family: "Centre", status: "Candidat déclaré", main: true },
-  { slug: "bernard-cazeneuve", name: "Bernard Cazeneuve", party: "La Convention", family: "Gauche", status: "Candidature non officialisée", main: true },
   { slug: "raphael-glucksmann", name: "Raphaël Glucksmann", party: "Place publique", family: "Gauche", status: "Vainqueur de la primaire", main: true },
   { slug: "fabien-roussel", name: "Fabien Roussel", party: "Parti communiste français", family: "Gauche", status: "Candidat déclaré", main: true },
   { slug: "jean-luc-melenchon", name: "Jean-Luc Mélenchon", party: "La France insoumise", family: "Gauche radicale", status: "Candidat déclaré", main: true },
