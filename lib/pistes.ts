@@ -251,7 +251,7 @@ const LATEST_PHOTO_WINDOW_MS = 24 * 60 * 60 * 1000;
 
 /** Pistes qui attendent la photo (ou la créative) de l'éditeur, la plus récente d'abord. */
 async function pistesAwaiting(
-  status: "photo" | "creative",
+  status: "photo" | "creative" | "writing",
 ): Promise<{ row: { key: string; value: string }; piste: Piste }[]> {
   const rows = await prisma.appSetting.findMany({
     where: { key: { startsWith: "piste:" }, value: { contains: `"status":"${status}"` } },
@@ -261,10 +261,10 @@ async function pistesAwaiting(
   for (const row of rows) {
     try {
       const piste = JSON.parse(row.value) as Piste;
-      const readyAt = piste.readyAt ? Date.parse(piste.readyAt) : NaN;
+      const readyAt = Date.parse(piste.readyAt || piste.decidedAt || "");
       if (
         piste.status === status &&
-        piste.text &&
+        (piste.text || status === "writing") &&
         Number.isFinite(readyAt) &&
         Date.now() - readyAt < LATEST_PHOTO_WINDOW_MS
       ) {
@@ -274,7 +274,8 @@ async function pistesAwaiting(
       // ligne illisible : ignorée
     }
   }
-  return found.sort((a, b) => Date.parse(b.piste.readyAt!) - Date.parse(a.piste.readyAt!));
+  const at = (p: Piste) => Date.parse(p.readyAt || p.decidedAt || "");
+  return found.sort((a, b) => at(b.piste) - at(a.piste));
 }
 
 /**
@@ -320,6 +321,8 @@ export async function handlePistePhoto(input: {
     // sans légende à l'article qui attend sa créative ; sinon, flux habituel du bot.
     if (!allowLatest || !fileId) return false;
     const waiting = await pistesAwaiting(caption ? "photo" : "creative");
+    // Créative envoyée pendant que Claude rédige un « Site + FB » : gardée d'avance.
+    if (!waiting.length && !caption) return keepEarlyCreative(chatId, fileId);
     if (!waiting.length) return false;
     if (waiting.length > 1) {
       await telegramSendMessage(
@@ -434,5 +437,25 @@ async function receivePisteCreative(chatId: number, raw: string, piste: Piste, f
     return true;
   }
   if (piste.askMessageId && askMessageId) await telegramRemoveButtons(chatId, piste.askMessageId);
+  return true;
+}
+
+/**
+ * Image sans légende glissée pendant que Claude rédige une piste « Site + FB » sans créative :
+ * c'est sa créative, gardée d'avance ; tools/pistes/ready.mjs ne demandera alors que la photo.
+ */
+async function keepEarlyCreative(chatId: number, fileId: string): Promise<boolean> {
+  const writing = (await pistesAwaiting("writing")).filter((w) => w.piste.social && !w.piste.creativeFileId);
+  if (writing.length !== 1) return false;
+  const { row, piste } = writing[0];
+  const { count } = await prisma.appSetting.updateMany({
+    where: { key: row.key, value: row.value },
+    data: { value: JSON.stringify({ ...piste, creativeFileId: fileId }) },
+  });
+  if (count !== 1) return false;
+  await telegramSendMessage(
+    chatId,
+    `🖼 Créative gardée pour « ${piste.title} ». Quand l'article sera prêt, je te demanderai seulement la photo et sa légende.`,
+  );
   return true;
 }
