@@ -7,7 +7,7 @@ import { ElectionHero } from "@/components/presidentielle/ElectionHero";
 import { ThemeIcon } from "@/components/presidentielle/ThemeIcon";
 import { articlesForTags } from "@/lib/presidentielle/articles";
 import { candidatePath, ELECTION, themePath } from "@/lib/presidentielle/election";
-import { comparableThemes, FICHES, ROSTER } from "@/lib/presidentielle/roster";
+import { comparableThemes, FICHES, ROSTER, WITHDRAWN_FICHES } from "@/lib/presidentielle/roster";
 import { absoluteUrl, breadcrumbJsonLd, buildPageMetadata, collectionPageJsonLd } from "@/lib/seo";
 
 export const revalidate = 3600;
@@ -169,6 +169,21 @@ export default async function ElectionPage() {
             </li>
           ))}
         </ul>
+        {Object.keys(WITHDRAWN_FICHES).length ? (
+          <p className="mt-4 text-sm">
+            <span className="font-semibold">Ont renoncé :</span>{" "}
+            {Object.values(WITHDRAWN_FICHES).map((f, i) => (
+              <span key={f.slug}>
+                {i ? ", " : ""}
+                <Link href={candidatePath(f.slug)}>{f.name}</Link>
+                {f.withdrawn?.supports && FICHES[f.withdrawn.supports]
+                  ? ` (soutient ${FICHES[f.withdrawn.supports]!.name})`
+                  : ""}
+              </span>
+            ))}
+            .
+          </p>
+        ) : null}
         <p className="mt-4 text-sm text-muted">
           Liste relue le {longDate(ELECTION.rosterCheckedOn)} d&apos;après les candidatures annoncées publiquement. La
           liste officielle sera arrêtée par le Conseil constitutionnel après la clôture des parrainages, le{" "}

@@ -9,7 +9,7 @@ import { ThemeIcon } from "@/components/presidentielle/ThemeIcon";
 import { articlePublicPath } from "@/lib/article-url";
 import { articlesForTags } from "@/lib/presidentielle/articles";
 import { candidatePath, ELECTION, themePath, deName } from "@/lib/presidentielle/election";
-import { FICHES, ficheFor } from "@/lib/presidentielle/roster";
+import { FICHES, ficheFor, WITHDRAWN_FICHES } from "@/lib/presidentielle/roster";
 import { stripCitations, THEMES, themeMeta, type ThemeKey } from "@/lib/presidentielle/themes";
 import type { CandidateFiche } from "@/lib/presidentielle/types";
 import { absoluteUrl, breadcrumbJsonLd, buildPageMetadata, ORGANIZATION_ID } from "@/lib/seo";
@@ -20,7 +20,7 @@ type Props = { params: Promise<{ slug: string }> };
 export const revalidate = 3600;
 
 export function generateStaticParams() {
-  return Object.keys(FICHES).map((slug) => ({ slug }));
+  return [...Object.keys(FICHES), ...Object.keys(WITHDRAWN_FICHES)].map((slug) => ({ slug }));
 }
 
 const longDate = (iso?: string) =>
@@ -52,6 +52,8 @@ function title(f: CandidateFiche) {
  * citent seul. On le fait précéder du nom, du parti et de l'élection.
  */
 function description(f: CandidateFiche) {
+  if (f.seoDescription) return f.seoDescription;
+  if (f.withdrawn) return `Présidentielle 2027, ${f.name} (${f.party}). ${f.withdrawn.text}`;
   return `Présidentielle 2027, ${f.name} (${f.party}). ${f.standfirst}`;
 }
 
@@ -62,7 +64,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return buildPageMetadata({
     // Formulé comme la recherche (« programme Mélenchon 2027 ») et sous 60 caractères : sans le
     // suffixe du site, que Google affiche déjà à part.
-    title: `Programme ${deName(f.name)} 2027 : ses mesures clés`,
+    title: f.seoTitle || `Programme ${deName(f.name)} 2027 : ses mesures clés`,
     absoluteTitle: true,
     description: description(f),
     path: candidatePath(f.slug),
@@ -164,6 +166,26 @@ export default async function CandidatePage({ params }: Props) {
           <time dateTime={f.updatedAt}>{longDate(f.updatedAt)}</time>.
         </p>
       </header>
+
+      {f.withdrawn ? (
+        <aside className="mt-5 rounded-[var(--radius)] border-l-4 border-[#ffbd59] bg-[#ffbd59]/10 px-5 py-4" role="note">
+          <p className="font-display text-[0.78rem] tracking-[0.14em] text-ink uppercase">
+            Candidature abandonnée le {longDate(f.withdrawn.on)}
+          </p>
+          <p className="mt-1.5 leading-relaxed text-ink">{f.withdrawn.text}</p>
+          <p className="mt-2 text-[0.92rem]">
+            {f.withdrawn.supports && FICHES[f.withdrawn.supports] ? (
+              <>
+                <Link href={candidatePath(f.withdrawn.supports)}>
+                  Le programme {deName(FICHES[f.withdrawn.supports]!.name)}
+                </Link>
+                {" · "}
+              </>
+            ) : null}
+            <Link href={ELECTION.path}>Tous les candidats à la présidentielle 2027</Link>
+          </p>
+        </aside>
+      ) : null}
 
       <nav
         aria-label="Thèmes du programme"

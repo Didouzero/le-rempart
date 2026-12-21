@@ -56,13 +56,6 @@ const nextConfig: NextConfig = {
         destination: "/",
         permanent: true,
       },
-      {
-        // Fiches de candidats retirés du roster (Cazeneuve soutient Glucksmann, 18/12/2026),
-        // encore connues de Google : renvoyer vers la liste des candidats plutôt qu'une 404.
-        source: "/presidentielle-2027/:slug(bernard-cazeneuve)",
-        destination: "/presidentielle-2027",
-        permanent: true,
-      },
     ];
   },
 };

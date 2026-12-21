@@ -5,7 +5,7 @@
  */
 import { THEMES } from "@/lib/presidentielle/themes";
 import type { CandidateFiche } from "@/lib/presidentielle/types";
-import allFiches from "@/lib/presidentielle/fiches/index";
+import allFiches, { withdrawnFiches } from "@/lib/presidentielle/fiches/index";
 
 export type RosterEntry = {
   slug: string;
@@ -58,8 +58,11 @@ export const ROSTER: RosterEntry[] = [
 /** Fiches complètes, chargées depuis lib/presidentielle/fiches. */
 export const FICHES: Record<string, CandidateFiche> = allFiches;
 
+/** Fiches des candidats qui ont renoncé : en ligne, mais hors liste et comparatifs. */
+export const WITHDRAWN_FICHES: Record<string, CandidateFiche> = withdrawnFiches;
+
 export function ficheFor(slug: string): CandidateFiche | null {
-  return FICHES[slug] ?? null;
+  return FICHES[slug] ?? WITHDRAWN_FICHES[slug] ?? null;
 }
 
 export function rosterEntry(slug: string): RosterEntry | null {

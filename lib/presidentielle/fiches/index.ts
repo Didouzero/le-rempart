@@ -3,6 +3,7 @@
  * « A. veille/presidentielle/FORMAT.md », plus "updatedAt"), puis l'importer ci-dessous.
  */
 import type { CandidateFiche } from "@/lib/presidentielle/types";
+import bernardCazeneuve from "./bernard-cazeneuve.json";
 import fabienRoussel from "./fabien-roussel.json";
 import dominiqueDeVillepin from "./dominique-de-villepin.json";
 import edouardPhilippe from "./edouard-philippe.json";
@@ -28,3 +29,11 @@ const fiches: Record<string, CandidateFiche> = {
 };
 
 export default fiches;
+
+/**
+ * Candidats qui ont renoncé (champ `withdrawn` rempli) : fiche toujours en ligne, hors de la
+ * liste et des comparatifs. Un retrait déplace la fiche ici au lieu de la supprimer.
+ */
+export const withdrawnFiches: Record<string, CandidateFiche> = {
+  "bernard-cazeneuve": bernardCazeneuve as CandidateFiche,
+};

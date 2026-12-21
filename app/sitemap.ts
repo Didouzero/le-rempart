@@ -9,7 +9,7 @@ import { prisma, withDbTimeout } from "@/lib/prisma";
 import { dossierPath } from "@/lib/seo";
 import { prismaTagSitemapRows } from "@/lib/tags";
 import { candidatePath, ELECTION, themePath } from "@/lib/presidentielle/election";
-import { comparableThemes, FICHES } from "@/lib/presidentielle/roster";
+import { comparableThemes, FICHES, WITHDRAWN_FICHES } from "@/lib/presidentielle/roster";
 
 /** Rafraîchit le sitemap au plus toutes les heures. */
 export const revalidate = 3600;
@@ -140,6 +140,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(`${f.updatedAt}T12:00:00Z`),
       changeFrequency: "weekly" as const,
       priority: 0.7,
+    })),
+    ...Object.values(WITHDRAWN_FICHES).map((f) => ({
+      url: `${base}${candidatePath(f.slug)}`,
+      lastModified: new Date(`${f.updatedAt}T12:00:00Z`),
+      changeFrequency: "monthly" as const,
+      priority: 0.4,
     })),
     ...comparableThemes().map((t) => ({
       url: `${base}${themePath(t.key)}`,

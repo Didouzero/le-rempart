@@ -37,4 +37,12 @@ export type CandidateFiche = {
   notes?: string;
   /** Date de dernière mise à jour de la fiche (AAAA-MM-JJ). */
   updatedAt: string;
+  /**
+   * Candidat qui a renoncé : sa fiche reste en ligne (les recherches sur son nom y arrivent),
+   * avec un encadré en tête, mais il sort de la liste et des comparatifs. Voir fiches/index.ts.
+   */
+  withdrawn?: { on: string; text: string; supports?: string };
+  /** Titre et description propres à Google, quand le modèle commun ne convient pas. */
+  seoTitle?: string;
+  seoDescription?: string;
 };
