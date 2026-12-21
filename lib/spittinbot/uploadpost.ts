@@ -100,11 +100,22 @@ export async function uploadPostPublish(opts: {
     opts.filename,
   );
 
-  const res = await fetch(`${UP_BASE}/upload`, {
-    method: "POST",
-    headers: { Authorization: `Apikey ${apiKey()}`, "Idempotency-Key": opts.requestId },
-    body: form,
-  });
+  // Une coupure réseau pendant l'envoi : on réessaie une fois avec la même clé d'idempotence (pas de double publication).
+  let res: Response | undefined;
+  for (let essai = 1; !res; essai++) {
+    try {
+      res = await fetch(`${UP_BASE}/upload`, {
+        method: "POST",
+        headers: { Authorization: `Apikey ${apiKey()}`, "Idempotency-Key": opts.requestId },
+        body: form,
+      });
+    } catch (e) {
+      console.error(`spittinbot upload network error (essai ${essai})`, e);
+      if (essai >= 2) throw new Error("connexion coupée pendant l'envoi à Upload-Post — vérifie ton tableau de bord Upload-Post avant de réessayer (la vidéo a peut-être été publiée)");
+      await new Promise((ok) => setTimeout(ok, 5000));
+    }
+  }
+  if (!res) throw new Error("Upload-Post injoignable");
   let body: Record<string, unknown>;
   try {
     body = (await res.json()) as Record<string, unknown>;
@@ -115,10 +126,17 @@ export async function uploadPostPublish(opts: {
 }
 
 export async function uploadPostStatus(requestId: string): Promise<Record<string, unknown>> {
-  const res = await fetch(
-    `${UP_BASE}/uploadposts/status?request_id=${encodeURIComponent(requestId)}`,
-    { headers: { Authorization: `Apikey ${apiKey()}` }, cache: "no-store" },
-  );
+  let res: Response;
+  try {
+    res = await fetch(
+      `${UP_BASE}/uploadposts/status?request_id=${encodeURIComponent(requestId)}`,
+      { headers: { Authorization: `Apikey ${apiKey()}` }, cache: "no-store" },
+    );
+  } catch (e) {
+    // coupure réseau passagère pendant le suivi : on retentera au tour suivant
+    console.error("spittinbot status network error", e);
+    return { status: "unknown" };
+  }
   try {
     return (await res.json()) as Record<string, unknown>;
   } catch {

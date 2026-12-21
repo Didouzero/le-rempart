@@ -53,11 +53,18 @@ function token(): string {
 }
 
 async function tg(method: string, payload: Record<string, unknown>): Promise<Record<string, unknown> | null> {
-  const res = await fetch(`${TG}/bot${token()}/${method}`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
-  });
+  let res: Response;
+  try {
+    res = await fetch(`${TG}/bot${token()}/${method}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+  } catch (e) {
+    // coupure réseau passagère : on ne casse pas la publication pour un message Telegram raté
+    console.error(`spittinbot ${method} network error`, e);
+    return null;
+  }
   const data = (await res.json().catch(() => ({}))) as { ok?: boolean; description?: string; result?: Record<string, unknown> };
   if (!data.ok && !String(data.description).includes("message is not modified")) {
     console.error(`spittinbot ${method} failed`, data.description || res.status);
@@ -256,7 +263,7 @@ async function publish(chatId: number, statusId: number, video: TgMessage, title
     while (!done() && Date.now() - t0 < 12 * 60 * 1000) {
       await new Promise((ok) => setTimeout(ok, 8000));
       const st = await uploadPostStatus(rid);
-      res = describeResults(st.results, platforms);
+      if (st.results) res = describeResults(st.results, platforms); // réponse vide (coupure réseau) : on garde le dernier état connu
       for (const w of collectWarnings(st)) warns.add(w);
       const prog = st.total ? `Progression : ${st.completed ?? 0}/${st.total}\n` : "";
       await status(prog + resultsText(res, platforms));
