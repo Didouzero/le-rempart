@@ -1,67 +1,62 @@
 /**
- * Envoi direct vers Instagram (API officielle, « Instagram Login »), sans Upload-Post.
+ * Envoi direct vers Instagram (API officielle de Meta, « Unified Login »), sans Upload-Post.
  *
- * Connexion : /instagram dans Telegram -> lien Instagram -> app/api/spittinbot/instagram -> autorisation chiffrée en base.
- * L'autorisation dure 60 jours et se prolonge toute seule à chaque publication.
- * Instagram vient chercher la vidéo lui-même : elle est servie à une adresse secrète et temporaire (app/spittinbot-video).
+ * Connexion : /instagram dans Telegram -> lien Meta -> app/api/spittinbot/instagram -> autorisation chiffrée en base.
+ * L'autorisation n'expire pas (réglage de l'application Meta « Spittinbot »).
  * Anti-doublon : le « conteneur » est enregistré AVANT la publication et ne peut être publié qu'une fois ;
  * « Réessayer » reprend ce conteneur au lieu d'en créer un deuxième.
  */
-import { randomBytes } from "node:crypto";
-import { prisma } from "@/lib/prisma";
 import { coffre } from "@/lib/spittinbot/coffre";
-import type { VideoRef } from "@/lib/spittinbot/telegram-video";
+import { faststart } from "@/lib/spittinbot/faststart";
 import { DEFAULT_HASHTAGS, VIGNETTE_MS } from "@/lib/spittinbot/uploadpost";
 
-const SITE = "https://www.le-rempart.org";
-export const IG_REDIRECT = `${SITE}/api/spittinbot/instagram`;
-const GRAPH = "https://graph.instagram.com";
-const API = `${GRAPH}/v27.0`;
-const SCOPES = ["instagram_business_basic", "instagram_business_content_publish"];
+export const IG_REDIRECT = "https://www.le-rempart.org/api/spittinbot/instagram";
+// identifiants publics de l'application Meta « Spittinbot » : seul le code secret est dans Vercel
+const APP_ID = "1474376941575813";
+const CONFIG_ID = "1553841279888082";
+const API = "https://graph.facebook.com/v27.0";
 const TOKEN_KEY = "spittinbot:instagram:token";
-const DAY = 86_400_000;
 
-const appId = () => (process.env.SPITTIN_IG_APP_ID || "").trim();
 const appSecret = () => (process.env.SPITTIN_IG_APP_SECRET || "").trim();
-export const igConfigured = () => Boolean(appId() && appSecret());
+export const igConfigured = () => Boolean(appSecret());
 
 const { save, read, makeState, checkState } = coffre(appSecret);
 export const igCheckState = checkState;
 
 type Json = Record<string, unknown>;
-type SavedToken = { token: string; userId: string; username: string; at: number; expiresAt: number };
+type SavedToken = { token: string; userId: string; username: string };
 
-const readToken = () => read<SavedToken>(TOKEN_KEY);
-export async function igAccount(): Promise<{ username: string; daysLeft: number } | null> {
-  const t = igConfigured() ? await readToken() : null;
-  return t && { username: t.username, daysLeft: (t.expiresAt - Date.now()) / DAY };
+/** Nom du compte connecté, ou null. */
+export async function igAccount(): Promise<string | null> {
+  return igConfigured() ? ((await read<SavedToken>(TOKEN_KEY))?.username ?? null) : null;
 }
 export const igConnected = async () => Boolean(await igAccount());
 
 // ------------------------------------------------------------------ appels
+const pause = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
+
 class IgError extends Error {
   constructor(message: string, readonly code?: number) {
     super(message);
   }
 }
 
-/** `what` décrit l'étape. Les adresses ne sont jamais recopiées dans les erreurs : elles peuvent contenir la clé. */
-async function call(what: string, url: string, init: RequestInit = {}): Promise<Json> {
+/** `what` décrit l'étape. L'adresse et la clé ne sont jamais recopiées dans les erreurs. */
+async function call(what: string, url: string, init: RequestInit = {}, ms = 60_000): Promise<Json> {
   let r: Response;
   try {
-    r = await fetch(url, { ...init, cache: "no-store", signal: AbortSignal.timeout(60_000) });
+    r = await fetch(url, { ...init, cache: "no-store", signal: AbortSignal.timeout(ms) });
   } catch {
     throw new Error(`${what} : Instagram ne répond pas`);
   }
   const body = ((await r.json().catch(() => ({}))) ?? {}) as Json;
-  if (!r.ok || body.error || body.error_type) {
-    const e = (body.error && typeof body.error === "object" ? body.error : body) as Json;
-    const msg = e.error_user_msg || e.message || e.error_message || `HTTP ${r.status}`;
-    if (Number(e.code) === 190) throw new IgError("connexion Instagram expirée : tape /instagram, puis Réessayer", 190);
-    throw new IgError(`${what} : ${String(msg).slice(0, 200)}`, Number(e.code) || undefined);
+  if (!r.ok || body.error || body.success === false) {
+    // rupload répond avec « debug_info », le reste avec « error »
+    const e = ((body.error && typeof body.error === "object" ? body.error : body.debug_info) ?? body) as Json;
+    if (Number(e.code) === 190) throw new IgError("connexion Instagram coupée : tape /instagram, puis Réessayer", 190);
+    throw new IgError(`${what} : ${String(e.error_user_msg || e.message || `HTTP ${r.status}`).slice(0, 200)}`, Number(e.code) || undefined);
   }
-  // certaines réponses sont rangées dans « data: [ … ] »
-  return Array.isArray(body.data) && body.data.length === 1 ? (body.data[0] as Json) : body;
+  return body;
 }
 
 const bearer = (token: string) => ({ Authorization: `Bearer ${token}` });
@@ -72,75 +67,35 @@ const post = (what: string, path: string, token: string, fields: Record<string, 
 // ------------------------------------------------------------------ connexion
 export function igAuthUrl(chatId: number): string {
   const q = new URLSearchParams({
-    client_id: appId(),
+    client_id: APP_ID,
+    config_id: CONFIG_ID,
     redirect_uri: IG_REDIRECT,
     response_type: "code",
-    scope: SCOPES.join(","),
     state: makeState(chatId),
   });
-  return `https://www.instagram.com/oauth/authorize?${q}`;
+  return `https://www.facebook.com/v27.0/dialog/oauth?${q}`;
 }
 
-/** Échange le code, prend une autorisation de 60 jours et l'enregistre. Renvoie le nom du compte. */
+/** Échange le code, vérifie qu'un seul compte est partagé et enregistre l'autorisation. Renvoie le nom du compte. */
 export async function igConnect(code: string): Promise<string> {
-  const first = await call("connexion refusée", "https://api.instagram.com/oauth/access_token", {
+  const t = await call("connexion refusée", `${API}/oauth/access_token`, {
     method: "POST",
-    body: new URLSearchParams({
-      client_id: appId(), client_secret: appSecret(), grant_type: "authorization_code", redirect_uri: IG_REDIRECT, code: code.replace(/#_$/, ""),
-    }),
+    body: new URLSearchParams({ client_id: APP_ID, client_secret: appSecret(), redirect_uri: IG_REDIRECT, code }),
   });
-  const granted = Array.isArray(first.permissions) ? first.permissions.map(String) : String(first.permissions ?? "").split(",").map((s) => s.trim());
-  if (!granted.includes("instagram_business_content_publish")) throw new Error("l'autorisation de publier n'a pas été cochée : recommence et accepte tout");
-  const long = await call("autorisation longue durée refusée", `${GRAPH}/access_token?${new URLSearchParams({
-    grant_type: "ig_exchange_token", client_secret: appSecret(), access_token: String(first.access_token),
-  })}`);
-  const token = String(long.access_token ?? "");
-  const me = await get("lecture du compte impossible", "me?fields=user_id,username", token);
-  if (!token || !me.user_id || !me.username) throw new Error("Instagram n'a pas renvoyé le compte, recommence");
-  await save(TOKEN_KEY, {
-    token, userId: String(me.user_id), username: String(me.username), at: Date.now(), expiresAt: Date.now() + Number(long.expires_in || 0) * 1000,
-  } satisfies SavedToken);
-  return String(me.username);
-}
-
-/** Autorisation en cours, prolongée de 60 jours si elle a plus d'un jour (minimum imposé par Instagram). */
-async function currentToken(): Promise<SavedToken> {
-  const t = await readToken();
-  if (!t) throw new Error("Instagram n'est pas connecté : tape /instagram");
-  if (t.expiresAt < Date.now()) throw new IgError("connexion Instagram expirée : tape /instagram, puis Réessayer", 190);
-  if (Date.now() - t.at < 1.1 * DAY) return t;
-  try {
-    const r = await call("prolongation", `${GRAPH}/refresh_access_token?${new URLSearchParams({ grant_type: "ig_refresh_token", access_token: t.token })}`);
-    if (!r.access_token || !Number(r.expires_in)) return t;
-    const next = { ...t, token: String(r.access_token), at: Date.now(), expiresAt: Date.now() + Number(r.expires_in) * 1000 };
-    await save(TOKEN_KEY, next);
-    return next;
-  } catch (e) {
-    console.error("spittinbot instagram refresh error", (e as Error).message);
-    return t; // encore valable : on retentera à la prochaine vidéo
+  const token = String(t.access_token ?? "");
+  if (!token) throw new Error("Meta n'a pas donné l'autorisation, recommence");
+  const list = await get("lecture du compte impossible", "me/assigned_instagram_accounts?fields=id,username", token);
+  const accounts = (Array.isArray(list.data) ? list.data : []) as { id: string; username?: string }[];
+  if (!accounts.length) throw new Error("aucun compte Instagram n'a été partagé : recommence et choisis le compte Spittinfakt");
+  if (accounts.length > 1) {
+    throw new Error(`plusieurs comptes ont été partagés (${accounts.map((a) => `@${a.username}`).join(", ")}) : recommence en cochant seulement Spittinfakt`);
   }
-}
-
-// ------------------------------------------------------------------ adresse temporaire de la vidéo
-const videoKey = (id: string) => `spittinbot:video:${id}`;
-type SharedVideo = VideoRef & { exp: number };
-
-/** Vidéo derrière une adresse temporaire, ou null si elle est inconnue ou périmée. */
-export async function igSharedVideo(id: string): Promise<VideoRef | null> {
-  if (!igConfigured() || !/^[A-Za-z0-9_-]{43}$/.test(id)) return null;
-  const v = await read<SharedVideo>(videoKey(id));
-  return v && v.exp > Date.now() ? v : null;
-}
-
-/** Vérifie que l'adresse répond avant de la donner à Instagram (et met la vidéo en mémoire côté site). */
-async function warmUp(url: string) {
-  for (let i = 1; ; i++) {
-    const r = await fetch(url, { headers: { Range: "bytes=0-0" }, cache: "no-store", signal: AbortSignal.timeout(120_000) }).catch(() => null);
-    await r?.arrayBuffer().catch(() => null);
-    if (r?.status === 206) return;
-    if (i >= 3) throw new Error(`la vidéo n'est pas lisible depuis le site (${r?.status ?? "coupure réseau"}), réessaie`);
-    await new Promise((ok) => setTimeout(ok, 3000));
-  }
+  const { id, username } = accounts[0];
+  // quota de publication : lisible seulement si l'autorisation de publier a été donnée
+  await get("autorisation de publier absente", `${id}/content_publishing_limit`, token);
+  const name = username || id;
+  await save(TOKEN_KEY, { token, userId: String(id), username: name } satisfies SavedToken);
+  return name;
 }
 
 // ------------------------------------------------------------------ envoi
@@ -159,49 +114,62 @@ async function waitReady(container: string, token: string): Promise<string> {
     } catch (e) {
       if ((e as IgError).code === 190 || ++failures > 5) throw e;
     }
-    await new Promise((ok) => setTimeout(ok, 6000));
+    await pause(6000);
   }
   return "IN_PROGRESS";
 }
 
+/** Ouvre un conteneur et y dépose le fichier. Rien n'est publié à ce stade. */
+async function upload(video: Buffer, title: string, userId: string, token: string): Promise<string> {
+  const tags = (process.env.SPITTIN_HASHTAGS || DEFAULT_HASHTAGS).trim();
+  const c = await post("Instagram refuse la vidéo", `${userId}/media`, token, {
+    media_type: "REELS",
+    upload_type: "resumable",
+    caption: `${title}\n\n${tags}`.slice(0, 2200),
+    share_to_feed: "true",
+    thumb_offset: String(VIGNETTE_MS), // couverture : l'image à 1 s, pas la toute première
+  });
+  if (!c.id) throw new Error("Instagram n'a pas ouvert l'envoi, réessaie");
+  await call(
+    "envoi du fichier",
+    `https://rupload.facebook.com/ig-api-upload/v27.0/${c.id}`,
+    {
+      method: "POST",
+      headers: { Authorization: `OAuth ${token}`, offset: "0", file_size: String(video.length), "Content-Type": "application/octet-stream" },
+      body: new Uint8Array(video),
+    },
+    240_000,
+  );
+  return String(c.id);
+}
+
 /** Publie en Reel. `ref` identifie le message Telegram : une même vidéo ne part jamais deux fois. */
-export async function igPublish(opts: { video: VideoRef; title: string; ref: string }): Promise<string> {
+export async function igPublish(opts: { video: Buffer; title: string; ref: string }): Promise<string> {
   const key = `spittinbot:instagram:envoi:${opts.ref}`;
   const saved = await read<SavedPost>(key);
   if (saved?.link) return saved.link;
-  const { token, userId } = await currentToken();
-  const id = randomBytes(32).toString("base64url");
-  let shared = false;
+  const account = await read<SavedToken>(TOKEN_KEY);
+  if (!account) throw new Error("Instagram n'est pas connecté : tape /instagram");
+  const { token, userId } = account;
+
   let container = saved?.container;
   let state = container ? await waitReady(container, token) : "";
-
-  try {
-    // deux essais : il arrive qu'Instagram rate la récupération du fichier. Rien n'est publié à ce stade.
-    for (let i = 0; i < 2 && !["FINISHED", "PUBLISHED", "IN_PROGRESS"].includes(state); i++) {
-      if (!shared) {
-        await save(videoKey(id), { ...opts.video, exp: Date.now() + 30 * 60_000 } satisfies SharedVideo);
-        shared = true;
-        await warmUp(`${SITE}/spittinbot-video/${id}`);
-      }
-      const tags = (process.env.SPITTIN_HASHTAGS || DEFAULT_HASHTAGS).trim();
-      const c = await post("Instagram refuse la vidéo", `${userId}/media`, token, {
-        media_type: "REELS",
-        video_url: `${SITE}/spittinbot-video/${id}`,
-        caption: `${opts.title}\n\n${tags}`.slice(0, 2200),
-        share_to_feed: "true",
-        thumb_offset: String(VIGNETTE_MS), // couverture : l'image à 1 s, pas la toute première
-      });
-      if (!c.id) throw new Error("Instagram n'a pas ouvert l'envoi, réessaie");
-      container = String(c.id);
-      await save(key, { container } satisfies SavedPost);
-      state = await waitReady(container, token);
+  let problem: unknown = new Error("Instagram n'a pas réussi à lire la vidéo, réessaie");
+  // deux essais : un envoi raté ne publie rien, on peut donc recommencer sans risque de doublon
+  for (let i = 0; i < 2 && !["FINISHED", "PUBLISHED", "IN_PROGRESS"].includes(state); i++) {
+    try {
+      container = await upload(faststart(opts.video), opts.title, userId, token);
+    } catch (e) {
+      if ((e as IgError).code === 190) throw e;
+      problem = e;
+      await pause(3000);
+      continue;
     }
-  } finally {
-    if (shared && state !== "IN_PROGRESS") await prisma.appSetting.delete({ where: { key: videoKey(id) } }).catch(() => {});
+    await save(key, { container } satisfies SavedPost);
+    state = await waitReady(container, token);
   }
-
-  if (!container || state === "IN_PROGRESS") throw new Error("Instagram prépare encore la vidéo. Appuie sur Réessayer dans quelques minutes : pas de doublon");
-  if (state !== "FINISHED" && state !== "PUBLISHED") throw new Error("Instagram n'a pas réussi à lire la vidéo, réessaie");
+  if (state === "IN_PROGRESS") throw new Error("Instagram prépare encore la vidéo. Appuie sur Réessayer dans quelques minutes : pas de doublon");
+  if (!container || (state !== "FINISHED" && state !== "PUBLISHED")) throw problem;
 
   let link = "publié";
   if (state === "FINISHED") {
@@ -211,7 +179,7 @@ export async function igPublish(opts: { video: VideoRef; title: string; ref: str
       if (p.permalink) link = String(p.permalink);
     } catch (e) {
       // réponse perdue en route ? Instagram dit si la vidéo est en ligne
-      await new Promise((ok) => setTimeout(ok, 5000));
+      await pause(5000);
       const s = await get("suivi", `${container}?fields=status_code`, token).catch(() => ({}) as Json);
       if (s.status_code !== "PUBLISHED") throw e;
     }

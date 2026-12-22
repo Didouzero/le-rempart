@@ -9,7 +9,7 @@
  */
 import { prisma } from "@/lib/prisma";
 import { igAccount, igAuthUrl, igConfigured, igConnected, igPublish } from "@/lib/spittinbot/instagram";
-import { downloadTelegramVideo, type VideoRef } from "@/lib/spittinbot/telegram-video";
+import { downloadBotMessageMedia } from "@/lib/spittinbot/mtproto";
 import {
   ALL_MASK,
   YOUTUBE_BIT,
@@ -26,6 +26,7 @@ import {
 import { ytAuthUrl, ytConfigured, ytConnected, ytDaysLeft, ytPublish } from "@/lib/spittinbot/youtube";
 
 const TG = "https://api.telegram.org";
+const BOT_API_FILE_LIMIT = 20 * 1024 * 1024;
 const TITLE_PREFIX = "🎬 ";
 const PLATFORMS_PREFIX = "Plateformes : ";
 const ASK_TITLE = "✍️ Et maintenant, donne-moi un titre :";
@@ -92,10 +93,18 @@ const edit = (chatId: number, messageId: number, text: string, keyboard?: unknow
 const answer = (id: string, text?: string, alert = false) =>
   tg("answerCallbackQuery", { callback_query_id: id, text, show_alert: alert });
 
-function videoRef(m: TgMessage): VideoRef {
-  const file = m.video ?? m.document;
+async function downloadVideo(video: TgMessage): Promise<Buffer> {
+  const file = video.video ?? video.document;
   if (!file) throw new Error("Pas de vidéo dans le message d'origine");
-  return { messageId: m.message_id, fileId: file.file_id, fileSize: file.file_size };
+  if ((file.file_size ?? Infinity) <= BOT_API_FILE_LIMIT) {
+    const info = await tg("getFile", { file_id: file.file_id });
+    const path = info?.file_path as string | undefined;
+    if (path) {
+      const res = await fetch(`${TG}/file/bot${token()}/${path}`);
+      if (res.ok) return Buffer.from(await res.arrayBuffer());
+    }
+  }
+  return downloadBotMessageMedia(video.message_id);
 }
 
 // ------------------------------------------------------------------ vidéo en attente
@@ -216,12 +225,8 @@ async function processUpdate(update: TgUpdate): Promise<void> {
       return;
     }
     const compte = await igAccount();
-    const etat = !compte
-      ? "Instagram n'est pas encore connecté (il passe par Upload-Post)."
-      : compte.daysLeft > 0
-        ? `✅ Instagram est connecté : @${compte.username}.`
-        : "⚠️ La connexion Instagram a expiré.";
-    await send(chatId, `${etat}\n\nPour (re)connecter : ouvre le lien avec le bon compte Instagram et accepte tout. Il marche 30 minutes.`, {
+    const etat = compte ? `✅ Instagram est connecté : @${compte}.` : "Instagram n'est pas encore connecté (il passe par Upload-Post).";
+    await send(chatId, `${etat}\n\nPour (re)connecter : ouvre le lien, choisis l'entreprise Spittinfakt, uniquement le compte Instagram Spittinfakt, et accepte tout. Il marche 30 minutes.`, {
       reply_markup: { inline_keyboard: [[{ text: "🔗 Connecter Instagram", url: igAuthUrl(chatId) }]] },
     });
     return;
@@ -314,15 +319,14 @@ async function publish(chatId: number, statusId: number, video: TgMessage, title
   try {
     await status("⬇️ Récupération de la vidéo…");
     const ref = `${chatId}:${video.message_id}`;
-    const vref = videoRef(video);
     const igDirect = platforms.includes("instagram") && (await igConnected());
-    const buf = await downloadTelegramVideo(vref);
+    const buf = await downloadVideo(video);
     await status(`⬆️ Envoi (${(buf.length / 1048576).toFixed(1)} Mo)…`);
 
     // envois directs et Upload-Post en même temps : l'échec de l'un n'arrête pas les autres
     const envois: Partial<Record<PlatformKey, () => Promise<string>>> = {};
     if (platforms.includes("youtube")) envois.youtube = () => ytPublish({ video: buf, title, ref });
-    if (igDirect) envois.instagram = () => igPublish({ video: vref, title, ref });
+    if (igDirect) envois.instagram = () => igPublish({ video: buf, title, ref });
     const viaUp = platforms.filter((p) => !envois[p]);
     const direct: Partial<Record<PlatformKey, PlatformResult>> = {};
     const jobs = (Object.keys(envois) as PlatformKey[]).map(async (p) => {
