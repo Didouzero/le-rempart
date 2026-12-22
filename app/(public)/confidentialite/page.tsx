@@ -59,6 +59,11 @@ export default function ConfidentialitePage() {
           par Stripe : nous ne conservons pas vos numéros de carte ;
         </li>
         <li>
+          si vous résiliez et choisissez d&apos;y répondre : la raison de votre
+          départ, transmise à la rédaction par Telegram sans votre adresse
+          e-mail ;
+        </li>
+        <li>
           pour la rédaction interne uniquement : contenus et images transmis via
           nos outils de publication (par exemple Telegram), afin de publier des
           articles sur le Site et éventuellement sur notre Page Facebook.
@@ -163,7 +168,8 @@ export default function ConfidentialitePage() {
         <li>
           pour la rédaction interne uniquement : Telegram et des services
           d&apos;intelligence artificielle (Moonshot AI, Anthropic), qui ne
-          reçoivent pas les données de nos lecteurs ;
+          reçoivent pas les données de nos lecteurs, hormis la raison de
+          départ facultative citée au point 2 ;
         </li>
         <li>
           Meta Platforms, uniquement dans le cadre de la publication sur notre

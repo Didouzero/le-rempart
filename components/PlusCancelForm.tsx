@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { CancelReasonForm } from "@/components/CancelReasonForm";
 
 type Props = {
   /** Abonné reconnu (session ou lien reçu par e-mail) : il ne reste qu'à confirmer. */
@@ -66,10 +67,13 @@ export function PlusCancelForm({ email, token }: Props) {
     return (
       <div className="mt-8 flex max-w-md flex-col gap-3">
         {status === "ok" ? (
-          <p className="text-sm text-ink" role="status">
-            Votre résiliation est enregistrée. {message} Un e-mail de
-            confirmation vous a été envoyé.
-          </p>
+          <>
+            <p className="text-sm text-ink" role="status">
+              Votre résiliation est enregistrée. {message} Un e-mail de
+              confirmation vous a été envoyé.
+            </p>
+            <CancelReasonForm token={token} />
+          </>
         ) : (
           <>
             <p className="text-sm text-muted">Abonnement lié à : {email}</p>
