@@ -5,9 +5,9 @@ import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { MeasureList } from "@/components/presidentielle/MeasureList";
 import { ThemeIcon } from "@/components/presidentielle/ThemeIcon";
-import { candidatePath, ELECTION, themePath } from "@/lib/presidentielle/election";
+import { candidatePath, deName, ELECTION, themePath } from "@/lib/presidentielle/election";
 import { comparableThemes, FICHES, ROSTER } from "@/lib/presidentielle/roster";
-import { isThemeKey, stripCitations, themeMeta, THEMES } from "@/lib/presidentielle/themes";
+import { isThemeKey, stripCitations, type ThemeKey, themeMeta, THEMES } from "@/lib/presidentielle/themes";
 import { breadcrumbJsonLd, buildPageMetadata, collectionPageJsonLd } from "@/lib/seo";
 
 type Props = { params: Promise<{ theme: string }> };
@@ -18,19 +18,32 @@ export function generateStaticParams() {
   return THEMES.map((t) => ({ theme: t.key }));
 }
 
-function texts(theme: string) {
+const longDate = (iso: string) =>
+  new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T12:00:00Z`));
+
+/** Fiches qui ont des mesures sur ce thème, dans l'ordre de la liste des candidats. */
+function themeFiches(theme: ThemeKey) {
+  return ROSTER.map((r) => FICHES[r.slug]).filter((f) => f && f.themes[theme]?.measures?.length);
+}
+
+function texts(theme: ThemeKey) {
   const meta = themeMeta(theme)!;
-  const title = `${meta.label} : ce que proposent les candidats à la présidentielle 2027`;
-  const description = `Le programme de chaque candidat à la présidentielle 2027 sur ${meta.long}, mesure par mesure, avec notre lecture.`;
+  // Titre en forme de question, comme la recherche et les questions posées aux IA.
+  const title = `${meta.label} : que proposent les candidats à la présidentielle 2027 ?`;
+  const fiches = themeFiches(theme);
+  let description = `Le programme de chaque candidat à la présidentielle 2027 sur ${meta.long}, mesure par mesure, avec notre lecture.`;
+  if (fiches.length >= 2) {
+    const range = `${deName(fiches[0]!.name)} à ${fiches[fiches.length - 1]!.name}`.replace(/^d/, "D");
+    const updated = fiches.map((f) => f!.updatedAt).sort().at(-1)!;
+    description = `${range}, les propositions de ${fiches.length} candidats à la présidentielle 2027 sur ${meta.long}, comparées mesure par mesure. Dernière fiche mise à jour le ${longDate(updated)}.`;
+  }
   return { meta, title, description };
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { theme } = await params;
   if (!isThemeKey(theme)) return {};
-  const { meta, description } = texts(theme);
-  // Titre court, formulé comme la recherche : « immigration programme candidats 2027 ».
-  const title = `${meta.label} : les programmes des candidats en 2027`;
+  const { title, description } = texts(theme);
   // Tant que moins de deux candidats sont couverts, la page n'a rien à comparer : hors index.
   const thin = !comparableThemes().some((t) => t.key === theme);
   return buildPageMetadata({ title, absoluteTitle: true, description, path: themePath(theme), noIndex: thin });
@@ -40,8 +53,7 @@ export default async function ThemePage({ params }: Props) {
   const { theme } = await params;
   if (!isThemeKey(theme)) notFound();
   const { meta, title, description } = texts(theme);
-  // Même ordre que la liste des candidats.
-  const fiches = ROSTER.map((r) => FICHES[r.slug]).filter((f) => f && f.themes[theme]?.measures?.length);
+  const fiches = themeFiches(theme);
   const others = comparableThemes().filter((t) => t.key !== theme);
 
   return (
