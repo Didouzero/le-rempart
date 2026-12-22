@@ -36,7 +36,15 @@ function apiKey(): string {
   return k;
 }
 
-export type PlatformResult = { ok: boolean | null; text: string };
+/** `reporte` : Upload-Post renverra la vidéo tout seul, il ne faut surtout pas la renvoyer (doublon). */
+export type PlatformResult = { ok: boolean | null; text: string; reporte?: boolean };
+
+const heureParis = (d: unknown) => {
+  const t = new Date(String(d));
+  return isNaN(t.getTime())
+    ? ""
+    : t.toLocaleString("fr-FR", { timeZone: "Europe/Paris", weekday: "long", hour: "2-digit", minute: "2-digit" });
+};
 
 export const DEFAULT_HASHTAGS = "#clash #débat #politique #actu";
 
@@ -189,10 +197,14 @@ export function describeResults(
     if (!platforms.includes(p)) continue;
     const url = (it.url || it.post_url || "") as string;
     if (it.skipped) out[p] = { ok: false, text: `ignoré (${it.skip_reason ?? "non connecté"})` };
+    else if (it.success !== true && it.retry_at)
+      out[p] = { ok: false, reporte: true, text: `quota YouTube d'Upload-Post épuisé, ils la renverront tout seuls ${heureParis(it.retry_at)}. Ne la renvoie pas.` };
+    else if (it.success !== true && it.error_code === "youtube_project_daily_upload_limit")
+      out[p] = { ok: false, text: "pas publiée : quota YouTube d'Upload-Post épuisé pour aujourd'hui (ta chaîne n'y est pour rien). Poste-la à la main, ou réessaie demain après 9 h 15." };
     else if (it.success === true) out[p] = { ok: true, text: url || "publié" };
     else if (PENDING.has(String(it.status ?? ""))) out[p] = { ok: null, text: "en cours…" };
-    else if (it.success === false || it.error || it.status === "failed")
-      out[p] = { ok: false, text: String(it.error || it.message || "échec").slice(0, 200) };
+    else if (it.success === false || it.error || it.error_message || it.status === "failed")
+      out[p] = { ok: false, text: String(it.error || it.error_message || it.message || "échec").slice(0, 200) };
     else out[p] = { ok: null, text: "en cours…" };
   }
   return out;

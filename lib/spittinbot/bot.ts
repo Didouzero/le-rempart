@@ -301,12 +301,13 @@ async function publish(chatId: number, statusId: number, video: TgMessage, title
     }
 
     const failed = platforms.filter((p) => !res[p]?.ok);
+    const aRelancer = failed.filter((p) => !res[p]?.reporte); // déjà reprogrammée par Upload-Post : pas de bouton, sinon doublon
     if (failed.length === 0) {
       await status(resultsText(res, platforms) + "\n\n✅ Publié partout !" + warnText());
     } else if (failed.every((p) => !res[p] || res[p]!.ok === null)) {
       await status(resultsText(res, platforms) + "\n\n⏳ Toujours en cours côté Upload-Post — vérifie ton tableau de bord." + warnText());
     } else {
-      await status(resultsText(res, platforms) + "\n\n⚠️ Certaines plateformes ont échoué." + warnText(), retry(failed));
+      await status(resultsText(res, platforms) + "\n\n⚠️ Certaines plateformes ont échoué." + warnText(), aRelancer.length ? retry(aRelancer) : undefined);
     }
   } catch (e) {
     console.error("spittinbot publish error", e);
