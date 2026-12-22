@@ -182,7 +182,7 @@ async function processUpdate(update: TgUpdate): Promise<void> {
         "",
         "1) Envoie-moi la vidéo (en fichier 📎 → Fichier, pour garder la qualité)",
         "2) Je te demande le titre, tu l'envoies",
-        "3) Elle part sur YouTube, TikTok et Instagram",
+        "3) Elle part sur TikTok et Instagram (YouTube : à poster à la main)",
         "",
         "/annuler — oublier la vidéo en attente de titre",
       ].join("\n"),
