@@ -142,7 +142,10 @@ function cleanTitle(raw: string): string {
 }
 
 function isVideo(m: TgMessage): boolean {
-  return Boolean(m.video || (m.document && (m.document.mime_type ?? "").startsWith("video/")));
+  if (m.video) return true;
+  const d = m.document;
+  // Telegram n'étiquette pas toujours un fichier comme vidéo : on se fie aussi à l'extension
+  return Boolean(d && ((d.mime_type ?? "").startsWith("video/") || /\.(mp4|mov|m4v|webm|mkv)$/i.test(d.file_name ?? "")));
 }
 
 // ------------------------------------------------------------------ handlers
@@ -151,7 +154,21 @@ export function isAllowed(userId?: number): boolean {
   return Boolean(userId && ids.includes(userId));
 }
 
+/** Traite un message ; en cas d'erreur, le dit dans la conversation au lieu de rester muet. */
 export async function handleUpdate(update: TgUpdate): Promise<void> {
+  try {
+    await processUpdate(update);
+  } catch (e) {
+    console.error("spittinbot update error", e);
+    const from = update.callback_query?.from ?? update.message?.from;
+    const chatId = (update.callback_query?.message ?? update.message)?.chat.id;
+    if (chatId && isAllowed(from?.id)) {
+      await send(chatId, `⚠️ Erreur du bot : ${String((e as Error)?.message || e).slice(0, 300)}`);
+    }
+  }
+}
+
+async function processUpdate(update: TgUpdate): Promise<void> {
   if (update.callback_query) return handleCallback(update.callback_query);
   const m = update.message;
   if (!m || !isAllowed(m.from?.id)) return;
@@ -197,6 +214,11 @@ export async function handleUpdate(update: TgUpdate): Promise<void> {
       return;
     }
     await startPublish(video, cleanTitle(m.text));
+    return;
+  }
+
+  if (m.document) {
+    await send(chatId, `🤔 Je ne reconnais pas ce fichier comme une vidéo (${m.document.file_name ?? m.document.mime_type ?? "type inconnu"}). Envoie-moi un .mp4 ou un .mov.`);
   }
 }
 
