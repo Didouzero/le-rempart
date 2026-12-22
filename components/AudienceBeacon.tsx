@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
+import { SKIP_KEY } from "@/lib/audience-client";
 
 const sessionGet = (k: string) => {
   try {
@@ -16,8 +17,7 @@ const sessionSet = (k: string, v: string) => {
   } catch {}
 };
 
-/** Appareil de l'éditeur : jamais compté (réglé depuis les statistiques de l'admin, ou ?ne-pas-me-compter=1). */
-export const SKIP_KEY = "rempart-ne-pas-compter";
+export { SKIP_KEY };
 
 function isSkippedDevice(): boolean {
   try {

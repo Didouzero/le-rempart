@@ -24,6 +24,7 @@ const SIGNUP_LABEL: Record<string, string> = {
   "article-end": "Fin d'article",
   "article-banner": "Bandeau mi-article",
   "footer-bar": "Bas de page",
+  enquete: "Aperçu d'enquête",
   "article-before-last": "Avant-dernier paragraphe (ancien)",
   "article-mid": "Milieu d'article (ancien)",
   autre: "Autre",
@@ -32,6 +33,7 @@ const SIGNUP_COLOR: Record<string, string> = {
   "article-end": "#6a4ce2",
   "article-banner": "#00b894",
   "footer-bar": "#f2a600",
+  enquete: "#2f7de1",
   "article-before-last": "#ee7fac",
   "article-mid": "#008a17",
   autre: "#9a9a9a",
@@ -222,7 +224,7 @@ export default async function AdminStatsPage() {
         readGscKpi(),
         readGa4Kpi(),
         readAdsenseKpi(),
-        conversionCounts(lastDays(8)),
+        conversionCounts(lastDays(28)),
         engagementCounts(lastDays(14)),
         prisma.newsletterSubscriber.findMany({
           where: { createdAt: { gte: new Date(now.getTime() - 31 * 86_400_000) } },
@@ -249,7 +251,7 @@ export default async function AdminStatsPage() {
       </div>
     );
   }
-  const [live5, live30, hoursToday, hoursYesterday, todaySum, week, daily, gsc, ga4, ads, conv8, engagement, recentSubs, activeSubs, recentMembers, activeMembers] = data;
+  const [live5, live30, hoursToday, hoursYesterday, todaySum, week, daily, gsc, ga4, ads, conv28, engagement, recentSubs, activeSubs, recentMembers, activeMembers] = data;
 
   // Titres des articles cités (compteur interne, Google, GA4).
   const ids = new Set<number>(week.topArticles.map((a) => a.publicId));
@@ -297,10 +299,23 @@ export default async function AdminStatsPage() {
   const week7 = new Set(lastDays(7, 1));
   const signups7 = recentSubs.filter((x) => week7.has(parisDay(x.createdAt))).length;
   const signupsToday = recentSubs.filter((x) => parisDay(x.createdAt) === today).length;
-  const conv7 = conv8.filter((d) => d.day !== today);
+  const paying = recentMembers.filter((m) => m.status === "active" || m.status === "past_due");
+  // Même période que le comptage du parcours, qui commence le 22/12/2026.
+  const funnelStart = Math.max(now.getTime() - 28 * 86_400_000, Date.parse("2026-12-22T17:00:00Z"));
+  const paying28 = paying.filter((m) => m.createdAt.getTime() >= funnelStart).length;
+  const days8 = new Set(lastDays(8));
+  const conv7 = conv28.filter((d) => week7.has(d.day));
+  const step = (name: string) => conv28.reduce((a, d) => a + (d.events[name] ?? 0), 0);
+  const plusSteps = [
+    { label: "Encadré cliqué dans un article", value: step("enq-article") },
+    { label: "Encadré cliqué sur l'accueil", value: step("enq-accueil") },
+    { label: "Enquête ouverte (non-abonnés)", value: step("enq-vue") },
+    { label: "Page d'abonnement vue", value: step("abo-vue") },
+    { label: "Paiement commencé", value: step("abo-paiement") },
+    { label: "Nouveaux abonnés", value: paying28 },
+  ];
   const bannerShown7 = conv7.reduce((a, d) => a + (d.events["nl-banner"] ?? 0), 0);
   const bannerSignups7 = conv7.reduce((a, d) => a + (d.signups["article-banner"] ?? 0), 0);
-  const paying = recentMembers.filter((m) => m.status === "active" || m.status === "past_due");
   const members30 = paying.filter((m) => m.createdAt.getTime() > now.getTime() - 30 * 86_400_000);
   const memberOrigins = new Map<string, number>();
   for (const m of paying) {
@@ -368,7 +383,7 @@ export default async function AdminStatsPage() {
   const cLeft = consent7["consent-leave"] ?? 0;
   // Bouton clair / sombre : compté depuis le 22/12/2026, rapporté aux visites des mêmes jours.
   const themeDays = new Set(lastDays(7).filter((d) => d >= "2026-12-22"));
-  const themeCount = (e: string) => conv8.reduce((a, d) => a + (themeDays.has(d.day) ? (d.events[e] ?? 0) : 0), 0);
+  const themeCount = (e: string) => conv28.filter((d) => days8.has(d.day)).reduce((a, d) => a + (themeDays.has(d.day) ? (d.events[e] ?? 0) : 0), 0);
   const themeVisits = daily.reduce((a, d) => a + (themeDays.has(d.day) ? d.visits : 0), 0);
   const themeTiles: Array<[string, number]> = [
     ["Passent en clair", themeCount("theme-light")],
@@ -802,6 +817,16 @@ export default async function AdminStatsPage() {
               return { label: shortDay(d), values, tip: `${shortDay(d)} : ${n(total)} inscription${total > 1 ? "s" : ""}` };
             })}
           />
+        </Card>
+        <Card title="Parcours vers Rempart+" note="28 derniers jours, aujourd'hui compris. Comptage commencé le 22/12/2026, sans les abonnés ni l'appareil de l'éditeur.">
+          <dl className="grid grid-cols-2 gap-4 text-sm sm:grid-cols-3 lg:grid-cols-6">
+            {plusSteps.map((s) => (
+              <div key={s.label} className="flex flex-col justify-between">
+                <dt className="text-xs uppercase tracking-[0.1em] text-muted">{s.label}</dt>
+                <dd className="font-display mt-1 text-2xl">{n(s.value)}</dd>
+              </div>
+            ))}
+          </dl>
         </Card>
         <div className="grid gap-4 lg:grid-cols-2">
           <Card title="Bandeau à mi-article" note="7 derniers jours complets. Affiché au plus une fois par mois et par lecteur.">

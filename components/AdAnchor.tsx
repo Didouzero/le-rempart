@@ -1,8 +1,10 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ADSENSE_CLIENT } from "@/components/AdSlot";
 import { usePlusStatus } from "@/components/PlusProvider";
+import { isAdFree } from "@/lib/ad-free";
 
 /** Bloc AdSense « Ancre maison bas d'écran » (display, créé le 14/12/2026). */
 const ANCHOR_SLOT = "6797508793";
@@ -16,7 +18,12 @@ const RESERVED = 90;
  * de défilement, se ferme d'une croix pour le reste de la visite, disparaît si Google n'a
  * rien à afficher, et jamais pour les abonnés Rempart+.
  */
+/** Démontée sur les pages sans pub : une nouvelle bannière est demandée au retour sur une page normale. */
 export function AdAnchor() {
+  return isAdFree(usePathname()) ? null : <Anchor />;
+}
+
+function Anchor() {
   const { plus, ready } = usePlusStatus();
   const [closed, setClosed] = useState(true);
   const [scrolled, setScrolled] = useState(false);

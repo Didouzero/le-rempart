@@ -6,7 +6,8 @@ import { FormEvent, useState } from "react";
 type NewsletterSignupProps = {
   source?: string;
   compact?: boolean;
-  variant?: "default" | "footer";
+  /** inline : une ligne et le formulaire, sans cadre (aperçu d'enquête). */
+  variant?: "default" | "footer" | "inline";
 };
 
 export function NewsletterSignup({
@@ -114,6 +115,20 @@ export function NewsletterSignup({
       </Link>
     </p>
   );
+
+  if (variant === "inline") {
+    return (
+      <div className="text-left">
+        <p className="mb-3 text-sm leading-snug text-white/80">
+          Pas encore prêt ? Recevez gratuitement l&apos;actu en 10 points,
+          chaque matin à 7 heures.
+        </p>
+        {form}
+        {statusLine}
+        {notice}
+      </div>
+    );
+  }
 
   if (variant === "footer") {
     return (

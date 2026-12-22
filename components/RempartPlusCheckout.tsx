@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { FormEvent, useState } from "react";
 import { readVisit } from "@/components/VisitTracker";
+import { countEvent } from "@/lib/audience-client";
 
 type Props = {
   configured: boolean;
@@ -34,6 +35,7 @@ export function RempartPlusCheckout({ configured, status }: Props) {
         setBusy(false);
         return;
       }
+      countEvent("abo-paiement");
       window.location.href = data.url;
     } catch {
       setError("Erreur réseau.");

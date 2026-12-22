@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DossierPromo } from "@/components/DossierPromo";
 import { CoverImg } from "@/components/CoverImg";
 import { ElectionHero } from "@/components/presidentielle/ElectionHero";
 import { JsonLd } from "@/components/JsonLd";
@@ -13,6 +14,7 @@ import {
   categoryPath,
   type ArticleCategory,
 } from "@/lib/categories";
+import { latestDossier } from "@/lib/dossier-promo";
 import { formatPublishedAtTime } from "@/lib/format-published-at";
 import { mostReadPublicIds } from "@/lib/article-views";
 import { prisma, withDbTimeout } from "@/lib/prisma";
@@ -314,6 +316,9 @@ export async function FrontPage() {
   // Sujets du moment : une panne n'empêche pas l'accueil.
   const trending = await withDbTimeout(trendingTags(7, 10)).catch(() => []);
 
+  // Dernière enquête : une panne n'empêche pas l'accueil.
+  const dossier = await latestDossier().catch(() => null);
+
   // « Les plus lus » : 48 dernières heures. Une panne du compteur ne casse pas l'accueil.
   let mostRead: Item[] = [];
   try {
@@ -378,6 +383,13 @@ export async function FrontPage() {
           />
         </div>
       )}
+
+      {dossier ? (
+        <section className="mt-12" aria-label="Enquêtes">
+          <SectionHead title="Enquêtes" href="/rubriques/enquetes" />
+          <DossierPromo dossier={dossier} kicker="La dernière enquête · Rempart+" event="enq-accueil" large />
+        </section>
+      ) : null}
 
       {/* Présidentielle 2027 : l'accès à l'espace candidats, sous l'actualité du jour. */}
       <div className="mt-12">

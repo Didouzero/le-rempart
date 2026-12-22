@@ -6,6 +6,7 @@ import { ArticleBody } from "@/components/ArticleBody";
 import { Caption, captionText } from "@/components/CoverCaption";
 import { CoverImg } from "@/components/CoverImg";
 import { JsonLd } from "@/components/JsonLd";
+import { DossierPromo } from "@/components/DossierPromo";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { ArticleViewBeacon } from "@/components/ArticleViewBeacon";
 import { NewsletterNudge } from "@/components/NewsletterNudge";
@@ -20,6 +21,7 @@ import {
   type ArticleCategory,
 } from "@/lib/categories";
 import { prisma, withDbTimeout } from "@/lib/prisma";
+import { dossierForArticle } from "@/lib/dossier-promo";
 import { findRelatedArticles } from "@/lib/related-articles";
 import {
   absoluteUrl,
@@ -196,6 +198,11 @@ export default async function ArticlePage({ params }: Props) {
     tags = [];
   }
 
+  // Un article gratuit tiré d'une enquête la cite déjà : pas de second encadré.
+  const promo = /\/dossiers\/\d+/.test(article.content)
+    ? null
+    : await dossierForArticle(article.id).catch(() => null);
+
   const url = articlePublicUrl(article.publicId);
   const section = categoryLabel(article.category);
   const rubriquePath = categoryPath(article.category);
@@ -295,6 +302,13 @@ export default async function ArticlePage({ params }: Props) {
           />
         </div>
         <footer className="mt-12 space-y-8">
+          {promo ? (
+            <DossierPromo
+              dossier={promo.dossier}
+              kicker={promo.sameTopic ? "Notre enquête sur le sujet · Rempart+" : "L'enquête du Rempart · Rempart+"}
+              event="enq-article"
+            />
+          ) : null}
           <CandidateProgramLinks slugs={tags.map((t) => t.slug)} title={article.title} />
           <TagChips tags={tags} label="Sujets de l'article" />
 

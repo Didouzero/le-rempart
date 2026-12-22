@@ -354,7 +354,12 @@ export const CONSENT_EVENTS = [
 ] as const;
 /** Bouton clair / sombre : une fois par visite et par sens. */
 export const THEME_EVENTS = ["theme-light", "theme-dark"] as const;
-export const AUDIENCE_EVENTS = ["nl-banner", ...THEME_EVENTS, ...CONSENT_EVENTS] as const;
+/**
+ * Parcours Rempart+ (depuis le 22/12/2026), hors abonnés : clic sur l'encadré d'enquête d'un article
+ * ou de l'accueil, enquête ouverte, page d'abonnement vue, paiement commencé.
+ */
+export const PLUS_EVENTS = ["enq-article", "enq-accueil", "enq-vue", "abo-vue", "abo-paiement"] as const;
+export const AUDIENCE_EVENTS = ["nl-banner", ...PLUS_EVENTS, ...THEME_EVENTS, ...CONSENT_EVENTS] as const;
 export type AudienceEvent = (typeof AUDIENCE_EVENTS)[number];
 
 export async function recordEvent(name: AudienceEvent): Promise<void> {

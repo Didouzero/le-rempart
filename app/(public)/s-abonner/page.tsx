@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CountView } from "@/components/PlusTracking";
 import { RempartPlusOffer } from "@/components/RempartPlusOffer";
 import { hasActiveRempartPlus } from "@/lib/membership";
 import { buildPageMetadata } from "@/lib/seo";
@@ -28,6 +29,7 @@ export default async function SabonnerPage({ searchParams }: Props) {
 
   return (
     <div className="animate-fade-up">
+      {status || alreadyPlus ? null : <CountView event="abo-vue" />}
       <RempartPlusOffer
         alreadyPlus={alreadyPlus}
         status={status}

@@ -5,6 +5,8 @@ import { ArticleBody, headingId } from "@/components/ArticleBody";
 import { Caption, captionText } from "@/components/CoverCaption";
 import { CoverImg } from "@/components/CoverImg";
 import { JsonLd } from "@/components/JsonLd";
+import { NewsletterSignup } from "@/components/NewsletterSignup";
+import { CountView } from "@/components/PlusTracking";
 import { PlusSubscribeButton } from "@/components/PlusSubscribeButton";
 import { PremiumBanner } from "@/components/PremiumBanner";
 import { AuthorBox, Byline, readingMinutesOf, TagChips, wasUpdated } from "@/components/ArticleMeta";
@@ -213,6 +215,7 @@ export default async function DossierPage({ params }: Props) {
 
       {locked ? (
         <div>
+          <CountView event="enq-vue" />
           {crawler ? (
             <ArticleBody content={teaser} showNewsletterCta={false} />
           ) : (
@@ -251,6 +254,9 @@ export default async function DossierPage({ params }: Props) {
                   Connectez-vous avec votre e-mail
                 </Link>
               </p>
+              <div className="mx-auto mt-7 max-w-md border-t border-white/15 pt-5">
+                <NewsletterSignup source="enquete" variant="inline" />
+              </div>
             </div>
           </div>
         </div>
