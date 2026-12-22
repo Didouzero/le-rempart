@@ -13,11 +13,12 @@ export const PLATFORMS = [
 ] as const;
 
 export type PlatformKey = (typeof PLATFORMS)[number]["key"];
-// Le bot ne publie que sur TikTok et Instagram. Facebook : plus voulu. YouTube : posté à la main,
+// Plateformes que Upload-Post ne publie plus. Facebook : plus voulu. YouTube : envoyé en direct (youtube.ts),
 // le quota quotidien d'Upload-Post (partagé entre tous leurs clients) étant souvent épuisé.
-// Pour en remettre une, la retirer de cette liste.
 const DESACTIVEES: readonly string[] = ["facebook", "youtube"];
 export const ALL_MASK = PLATFORMS.filter((p) => !DESACTIVEES.includes(p.key)).reduce((m, p) => m | p.bit, 0);
+
+export const YOUTUBE_BIT = 1;
 
 export function maskToPlatforms(mask: number): PlatformKey[] {
   return PLATFORMS.filter((p) => mask & p.bit).map((p) => p.key);

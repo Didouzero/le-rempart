@@ -1,6 +1,7 @@
 /**
  * @spittinbot : on envoie une vidéo au bot, il demande le titre, puis la
- * publie sur YouTube Shorts, TikTok et Instagram via Upload-Post (Facebook désactivé).
+ * publie sur TikTok et Instagram via Upload-Post, et sur YouTube Shorts en direct (youtube.ts)
+ * dès que la chaîne est connectée avec /youtube.
  *
  * La vidéo en attente de titre est gardée dans AppSetting
  * (clé spittinbot:pending:<chatId>). Le message de suivi est envoyé en réponse
@@ -10,6 +11,7 @@ import { prisma } from "@/lib/prisma";
 import { downloadBotMessageMedia } from "@/lib/spittinbot/mtproto";
 import {
   ALL_MASK,
+  YOUTUBE_BIT,
   type PlatformKey,
   type PlatformResult,
   collectWarnings,
@@ -20,6 +22,7 @@ import {
   uploadPostPublish,
   uploadPostStatus,
 } from "@/lib/spittinbot/uploadpost";
+import { ytAuthUrl, ytConfigured, ytConnected, ytDaysLeft, ytPublish } from "@/lib/spittinbot/youtube";
 
 const TG = "https://api.telegram.org";
 const BOT_API_FILE_LIMIT = 20 * 1024 * 1024;
@@ -74,6 +77,8 @@ async function tg(method: string, payload: Record<string, unknown>): Promise<Rec
 
 const send = (chatId: number, text: string, extra: Record<string, unknown> = {}) =>
   tg("sendMessage", { chat_id: chatId, text, disable_web_page_preview: true, ...extra });
+
+export const notify = (chatId: number, text: string) => send(chatId, text);
 
 const edit = (chatId: number, messageId: number, text: string, keyboard?: unknown[][]) =>
   tg("editMessageText", {
@@ -182,11 +187,33 @@ async function processUpdate(update: TgUpdate): Promise<void> {
         "",
         "1) Envoie-moi la vidéo (en fichier 📎 → Fichier, pour garder la qualité)",
         "2) Je te demande le titre, tu l'envoies",
-        "3) Elle part sur TikTok et Instagram (YouTube : à poster à la main)",
+        (await ytConnected())
+          ? "3) Elle part sur YouTube, TikTok et Instagram"
+          : "3) Elle part sur TikTok et Instagram (YouTube : à poster à la main)",
         "",
         "/annuler — oublier la vidéo en attente de titre",
+        "/youtube — connecter la chaîne YouTube",
       ].join("\n"),
     );
+    return;
+  }
+
+  if (m.text?.startsWith("/youtube")) {
+    if (!ytConfigured()) {
+      await send(chatId, "⚙️ L'identifiant Google n'est pas encore installé sur le serveur.");
+      return;
+    }
+    const days = await ytDaysLeft();
+    const etat = !(await ytConnected())
+      ? "YouTube n'est pas encore connecté."
+      : days === null
+        ? "✅ YouTube est connecté."
+        : days > 0
+          ? `✅ YouTube est connecté, encore ${Math.floor(days)} jour(s).`
+          : "⚠️ La connexion YouTube a expiré.";
+    await send(chatId, `${etat}\n\nPour (re)connecter : ouvre le lien, choisis Spittinfakt et coche toutes les cases. Il marche 30 minutes.`, {
+      reply_markup: { inline_keyboard: [[{ text: "🔗 Connecter YouTube", url: ytAuthUrl(chatId) }]] },
+    });
     return;
   }
 
@@ -223,8 +250,9 @@ async function processUpdate(update: TgUpdate): Promise<void> {
 }
 
 async function startPublish(video: TgMessage, title: string) {
+  const mask = ALL_MASK | ((await ytConnected()) ? YOUTUBE_BIT : 0);
   const start = () =>
-    send(video.chat.id, statusText(title, ALL_MASK, "⏳ C'est parti…"), { reply_to_message_id: video.message_id });
+    send(video.chat.id, statusText(title, mask, "⏳ C'est parti…"), { reply_to_message_id: video.message_id });
   let status = await start();
   if (!status) {
     // premier message raté (coupure réseau) : on réessaie avant d'abandonner
@@ -233,21 +261,25 @@ async function startPublish(video: TgMessage, title: string) {
   }
   const statusId = Number(status?.message_id);
   if (!statusId) throw new Error("impossible d'afficher le suivi, rien n'a été publié. Renvoie la vidéo.");
-  await publish(video.chat.id, statusId, video, title, maskToPlatforms(ALL_MASK));
+  await publish(video.chat.id, statusId, video, title, maskToPlatforms(mask));
 }
 
 async function handleCallback(cq: NonNullable<TgUpdate["callback_query"]>): Promise<void> {
   if (!isAllowed(cq.from.id)) return void (await answer(cq.id, "Non autorisé"));
   const msg = cq.message;
   const data = cq.data ?? "";
-  if (!msg?.text || !data.startsWith("rt:")) return void (await answer(cq.id));
+  const m = /^(rt2?):(\d+)$/.exec(data);
+  if (!msg?.text || !m) return void (await answer(cq.id));
+  // anciens boutons « rt: » (avant l'envoi direct) : jamais YouTube, ces vidéos ont été postées à la main
+  const mask = m[1] === "rt" ? Number(m[2]) & ~YOUTUBE_BIT : Number(m[2]);
+  if (!mask) return void (await answer(cq.id, "Cette vidéo était à poster à la main sur YouTube.", true));
   const title = titleFromStatus(msg.text);
   const video = msg.reply_to_message;
   if (!title || !video || !isVideo(video)) {
     return void (await answer(cq.id, "Vidéo d'origine introuvable, renvoie-la.", true));
   }
   await answer(cq.id, "On réessaie 🔁");
-  await publish(msg.chat.id, msg.message_id, video, title, maskToPlatforms(Number(data.slice(3))));
+  await publish(msg.chat.id, msg.message_id, video, title, maskToPlatforms(mask));
 }
 
 // ------------------------------------------------------------------ publication
@@ -265,53 +297,80 @@ function resultsText(res: Partial<Record<PlatformKey, PlatformResult>>, platform
 async function publish(chatId: number, statusId: number, video: TgMessage, title: string, platforms: PlatformKey[]) {
   const mask = platformsToMask(platforms);
   const status = (footer: string, kb?: unknown[][]) => edit(chatId, statusId, statusText(title, mask, footer), kb);
-  const retry = (failed: PlatformKey[]) => [[{ text: "🔁 Réessayer", callback_data: `rt:${platformsToMask(failed)}` }]];
+  const retry = (failed: PlatformKey[]) => [[{ text: "🔁 Réessayer", callback_data: `rt2:${platformsToMask(failed)}` }]];
   const requestId = `tg-${chatId}-${video.message_id}-${Date.now()}`;
+  const viaUp = platforms.filter((p) => p !== "youtube");
+  const withYt = platforms.includes("youtube");
+  let res: Partial<Record<PlatformKey, PlatformResult>> = {};
+  const fail = (e: unknown): PlatformResult => ({ ok: false, text: String((e as Error)?.message || e).slice(0, 300) });
   try {
     await status("⬇️ Récupération de la vidéo…");
     const buf = await downloadVideo(video);
-    await status(`⬆️ Envoi à Upload-Post (${(buf.length / 1048576).toFixed(1)} Mo)…`);
-    const filename = video.document?.file_name || `spittinfakt-${video.message_id}.mp4`;
-    const { httpStatus, body } = await uploadPostPublish({ video: buf, filename, title, platforms, requestId });
-    console.log("spittinbot upload", httpStatus, JSON.stringify(body).slice(0, 1000));
-    if (!body.success) {
-      const err = String(body.message || body.error || JSON.stringify(body)).slice(0, 400);
-      await status(`⚠️ Upload-Post a refusé l'envoi (HTTP ${httpStatus}) :\n${err}`, retry(platforms));
-      return;
-    }
+    await status(`⬆️ Envoi (${(buf.length / 1048576).toFixed(1)} Mo)…`);
 
-    let res = body.results ? describeResults(body.results, platforms) : {};
+    // YouTube en direct et le reste via Upload-Post, en même temps : l'échec de l'un n'arrête pas l'autre
+    let yt: PlatformResult | undefined = withYt ? { ok: null, text: "envoi en cours…" } : undefined;
+    const ytJob = withYt
+      ? ytPublish({ video: buf, title, ref: `${chatId}:${video.message_id}` })
+          .then((url) => { yt = { ok: true, text: url }; })
+          .catch((e) => { console.error("spittinbot youtube error", e); yt = fail(e); })
+      : Promise.resolve();
+    const setUp = (r: Partial<Record<PlatformKey, PlatformResult>>) => { res = r; };
+    const all = () => (yt ? { ...res, youtube: yt } : res);
     // avertissements d'Upload-Post (ex. couverture TikTok ignorée) : affichés à la fin, la publication passe quand même
-    const warns = new Set(collectWarnings(body));
-    const warnText = () => (warns.size ? "\n\nℹ️ " + [...warns].join("\nℹ️ ") : "");
-    const rid = String(body.request_id || requestId);
-    const t0 = Date.now();
-    const done = () => platforms.every((p) => res[p] && res[p]!.ok !== null);
-    while (!done() && Date.now() - t0 < 12 * 60 * 1000) {
-      await new Promise((ok) => setTimeout(ok, 8000));
-      const st = await uploadPostStatus(rid);
-      if (st.results) res = describeResults(st.results, platforms); // réponse vide (coupure réseau) : on garde le dernier état connu
-      for (const w of collectWarnings(st)) warns.add(w);
-      const prog = st.total ? `Progression : ${st.completed ?? 0}/${st.total}\n` : "";
-      await status(prog + resultsText(res, platforms));
-      if (st.status === "completed" || st.status === "failed") {
-        for (const p of platforms) if (!res[p] || res[p]!.ok === null) res[p] = { ok: false, text: "pas de retour d'Upload-Post" };
-        break;
+    const warns = new Set<string>();
+
+    if (viaUp.length) {
+      try {
+        const filename = video.document?.file_name || `spittinfakt-${video.message_id}.mp4`;
+        const { httpStatus, body } = await uploadPostPublish({ video: buf, filename, title, platforms: viaUp, requestId });
+        console.log("spittinbot upload", httpStatus, JSON.stringify(body).slice(0, 1000));
+        if (!body.success) {
+          const err = String(body.message || body.error || JSON.stringify(body)).slice(0, 300);
+          throw new Error(`Upload-Post a refusé l'envoi (HTTP ${httpStatus}) : ${err}`);
+        }
+        if (body.results) setUp(describeResults(body.results, viaUp));
+        for (const w of collectWarnings(body)) warns.add(w);
+        const rid = String(body.request_id || requestId);
+        const t0 = Date.now();
+        const done = () => viaUp.every((p) => res[p] && res[p]!.ok !== null);
+        while (!done() && Date.now() - t0 < 10 * 60 * 1000) {
+          await new Promise((ok) => setTimeout(ok, 8000));
+          const st = await uploadPostStatus(rid);
+          if (st.results) setUp(describeResults(st.results, viaUp)); // réponse vide (coupure réseau) : on garde le dernier état connu
+          for (const w of collectWarnings(st)) warns.add(w);
+          await status(resultsText(all(), platforms));
+          if (st.status === "completed" || st.status === "failed") {
+            for (const p of viaUp) if (!res[p] || res[p]!.ok === null) res[p] = { ok: false, text: "pas de retour d'Upload-Post" };
+            break;
+          }
+        }
+      } catch (e) {
+        console.error("spittinbot upload-post error", e);
+        for (const p of viaUp) if (!res[p]?.ok) res[p] = fail(e);
       }
     }
-
-    const failed = platforms.filter((p) => !res[p]?.ok);
-    const aRelancer = failed.filter((p) => !res[p]?.reporte); // déjà reprogrammée par Upload-Post : pas de bouton, sinon doublon
-    if (failed.length === 0) {
-      await status(resultsText(res, platforms) + "\n\n✅ Publié partout !" + warnText());
-    } else if (failed.every((p) => !res[p] || res[p]!.ok === null)) {
-      await status(resultsText(res, platforms) + "\n\n⏳ Toujours en cours côté Upload-Post — vérifie ton tableau de bord." + warnText());
-    } else {
-      await status(resultsText(res, platforms) + "\n\n⚠️ Certaines plateformes ont échoué." + warnText(), aRelancer.length ? retry(aRelancer) : undefined);
+    if (withYt) {
+      await status(resultsText(all(), platforms));
+      await ytJob;
+      const days = await ytDaysLeft().catch(() => null);
+      if (days !== null && days < 2) warns.add("La connexion YouTube expire bientôt : tape /youtube pour la renouveler.");
     }
+
+    const final: Partial<Record<PlatformKey, PlatformResult>> = all();
+    const warnText = warns.size ? "\n\nℹ️ " + [...warns].join("\nℹ️ ") : "";
+    const pasOk = platforms.filter((p) => !final[p]?.ok);
+    const rates = platforms.filter((p) => final[p]?.ok === false);
+    // déjà reprogrammée par Upload-Post, ou encore en cours : pas de bouton, sinon doublon
+    const aRelancer = rates.filter((p) => !final[p]?.reporte);
+    const footer = pasOk.length === 0
+      ? "✅ Publié partout !"
+      : rates.length
+        ? "⚠️ Certaines plateformes ont échoué."
+        : "⏳ Toujours en cours côté Upload-Post — vérifie ton tableau de bord.";
+    await status(`${resultsText(final, platforms)}\n\n${footer}${warnText}`, aRelancer.length ? retry(aRelancer) : undefined);
   } catch (e) {
     console.error("spittinbot publish error", e);
     await status(`⚠️ Erreur : ${String((e as Error).message || e).slice(0, 300)}`, retry(platforms));
   }
 }
-
