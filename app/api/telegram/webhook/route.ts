@@ -82,6 +82,7 @@ import {
   handleVeilleCallback,
 } from "@/lib/veille/approve";
 import { handlePisteCallback, handlePistePhoto } from "@/lib/pistes";
+import { handleGratuitCallback } from "@/lib/gratuit";
 
 export const runtime = "nodejs";
 // Recherche + rédaction Kimi (flash puis article) + Facebook : plusieurs minutes.
@@ -692,6 +693,7 @@ async function processUpdate(update: TelegramUpdate): Promise<void> {
       return;
     }
     if (await handlePisteCallback(data, chatId, cq.id, cq.message?.message_id)) return;
+    if (await handleGratuitCallback(data, chatId, cq.id, cq.message?.message_id)) return;
     const handled = await handleVeilleCallback(data, chatId, cq.id);
     if (!handled) {
       await telegramAnswerCallbackQuery(cq.id);

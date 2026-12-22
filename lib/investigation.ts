@@ -18,6 +18,7 @@ import {
 import { prepareSiteIllustration } from "@/lib/illustration";
 import { resolveRelevantCoverUrl } from "@/lib/openverse";
 import { runEditorialPipeline } from "@/lib/pipeline/run-editorial-pipeline";
+import { requestGratuit } from "@/lib/gratuit";
 import { prisma } from "@/lib/prisma";
 import { finishReadyInvestigation, type ReadyArticle } from "@/lib/ready-article";
 import { absoluteUrl, dossierPath } from "@/lib/seo";
@@ -305,6 +306,7 @@ export async function persistNewInvestigationDossier(input: {
   cover?: { image: { buffer: Buffer; mime: string }; alt: string };
 }): Promise<{
   id: string;
+  publicId: number;
   slug: string;
   title: string;
   url: string;
@@ -351,6 +353,7 @@ export async function persistNewInvestigationDossier(input: {
   notifyIndexNow([dossierPath(created.publicId), "/rubriques/enquetes"]);
   return {
     id: created.id,
+    publicId: created.publicId,
     slug,
     title: input.title,
     url: absoluteUrl(dossierPath(created.publicId)),
@@ -437,6 +440,8 @@ export async function publishReadyInvestigation(input: {
     await setDossierTags(saved.id, ready.tags).catch((err) => console.error("sujets enquête", err));
   }
   await notify(`Enquête publiée (Rempart+).\n${saved.title}\n${saved.url}`);
+  // Article gratuit tiré de l'enquête : Claude le rédige, l'éditeur décide (lib/gratuit.ts).
+  await requestGratuit(saved.publicId).catch((err) => console.error("article gratuit", err));
   await publishInvestigationFacebook({
     ...finished,
     articleUrl: saved.url,
