@@ -421,6 +421,12 @@ body {
   border-radius: var(--radius);
 }
 
+/* Bandeau newsletter ouvert : le bouton « remonter » couvrirait sa croix. */
+:root[data-nl-nudge] .back-to-top {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
 .prose-article strong {
   font-weight: 700;
   color: var(--ink);

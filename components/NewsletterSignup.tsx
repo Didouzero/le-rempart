@@ -77,7 +77,7 @@ export function NewsletterSignup({
         className={
           variant === "footer"
             ? "min-w-0 flex-1 rounded-lg border border-white/20 bg-paper px-3 py-2.5 text-base text-ink outline-none placeholder:text-muted/70 focus:border-accent"
-            : "min-w-0 flex-[2] rounded-lg border border-white/20 bg-paper px-3 py-2 text-sm text-ink outline-none placeholder:text-muted/70 focus:border-accent"
+            : "min-w-0 flex-1 rounded-lg border border-white/20 bg-paper px-3 py-2.5 text-base text-ink outline-none placeholder:text-muted/70 focus:border-accent"
         }
       />
       <button
@@ -86,7 +86,7 @@ export function NewsletterSignup({
         className={
           variant === "footer"
             ? "font-display shrink-0 rounded-lg bg-accent px-5 py-2.5 text-sm tracking-[0.12em] text-ink transition hover:bg-accent-deep disabled:opacity-60"
-            : "font-display min-w-0 flex-1 rounded-lg bg-accent px-2 py-2 text-center text-[0.7rem] tracking-[0.1em] text-ink transition hover:bg-accent-deep disabled:opacity-60 sm:text-xs sm:tracking-[0.12em]"
+            : "font-display shrink-0 rounded-lg bg-accent px-4 py-2.5 text-center text-sm tracking-[0.08em] text-ink transition hover:bg-accent-deep disabled:opacity-60"
         }
       >
         {status === "loading" ? "…" : "Je m'inscris"}

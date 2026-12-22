@@ -1,15 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 
 /**
  * Bandeau discret d'inscription à la newsletter : il glisse en bas de l'écran quand le
  * lecteur a lu la moitié de l'article, au plus une fois par mois et par navigateur,
  * jamais pour un inscrit, et s'efface dès que l'encart de fin d'article est à l'écran.
+ * Il attend la réponse au bandeau cookies de Google et se pose au-dessus de l'ancre
+ * publicitaire (--ancre-h) : le 14/12/2026, elle recouvrait le champ e-mail sur téléphone.
  * Seule une date est gardée dans le navigateur (localStorage), rien n'est envoyé.
  */
-const SEEN_KEY = "rempart-nl-nudge";
+// « -2 » : les lecteurs qui ont eu le bandeau recouvert par la pub le revoient une fois.
+const SEEN_KEY = "rempart-nl-nudge-2";
 const SUBSCRIBED_KEY = "rempart-nl";
 const COOLDOWN_MS = 30 * 86_400_000;
 
@@ -23,12 +26,24 @@ function canShow(): boolean {
   }
 }
 
+type TcfApi = (cmd: string, version: number, cb: (data: { eventStatus?: string } | null, ok: boolean) => void) => void;
+
 export function NewsletterNudge({ target = ".article-dropcap" }: { target?: string }) {
   const [open, setOpen] = useState(false);
   const [closing, setClosing] = useState(false);
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "ok" | "error">("idle");
   const [message, setMessage] = useState("");
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  // Le bouton « remonter » s'efface tant que le bandeau est ouvert : il couvrait sa croix.
+  useEffect(() => {
+    if (!open) return;
+    document.documentElement.dataset.nlNudge = "1";
+    return () => {
+      delete document.documentElement.dataset.nlNudge;
+    };
+  }, [open]);
 
   useEffect(() => {
     if (!canShow()) return;
@@ -36,22 +51,35 @@ export function NewsletterNudge({ target = ".article-dropcap" }: { target?: stri
     if (!body) return;
     let shown = false;
     let endVisible = false;
+    let consentPending = false;
+    let stopped = false;
 
     const end = document.querySelector("[data-nl-signup]");
     const io = end
       ? new IntersectionObserver(([entry]) => {
           endVisible = entry.isIntersecting;
-          if (endVisible) setOpen(false);
+          // Jamais sous les doigts d'un lecteur en train d'écrire son adresse.
+          if (endVisible && !panelRef.current?.contains(document.activeElement)) setOpen(false);
         })
       : null;
     if (end && io) io.observe(end);
 
-    const onScroll = () => {
-      // Pas tant que le bandeau cookies attend une réponse : les deux se chevaucheraient.
-      if (shown || endVisible || document.querySelector('[role="dialog"][aria-label="Cookies"]')) return;
+    const ready = () => {
       const rect = body.getBoundingClientRect();
       const read = window.innerHeight - rect.top;
-      if (read < rect.height * 0.5) return;
+      // Pas tant que le bandeau cookies de Google attend une réponse : il couvre tout l'écran.
+      return !shown && !endVisible && !consentPending && read >= rect.height * 0.5;
+    };
+    // Une courte pause avant d'ouvrir : un défilement rapide jusqu'en bas ne consomme pas le mois.
+    let pause = 0;
+    const onScroll = () => {
+      if (pause || !ready()) return;
+      pause = window.setTimeout(() => {
+        pause = 0;
+        if (ready()) show();
+      }, 1200);
+    };
+    const show = () => {
       shown = true;
       setOpen(true);
       try {
@@ -66,7 +94,27 @@ export function NewsletterNudge({ target = ".article-dropcap" }: { target?: stri
       window.removeEventListener("scroll", onScroll);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
+
+    // Sans CMP (bloqueur de pub, abonné Rempart+), rien à attendre.
+    let tries = 0;
+    const timer = window.setInterval(() => {
+      const api = (window as Window & { __tcfapi?: TcfApi }).__tcfapi;
+      if (!api) {
+        if (++tries > 40) window.clearInterval(timer);
+        return;
+      }
+      window.clearInterval(timer);
+      api("addEventListener", 2, (data, ok) => {
+        if (stopped || !ok || !data) return;
+        consentPending = data.eventStatus === "cmpuishown";
+        if (!consentPending) onScroll();
+      });
+    }, 250);
+
     return () => {
+      stopped = true;
+      window.clearInterval(timer);
+      window.clearTimeout(pause);
       window.removeEventListener("scroll", onScroll);
       io?.disconnect();
     };
@@ -108,7 +156,9 @@ export function NewsletterNudge({ target = ".article-dropcap" }: { target?: stri
 
   return (
     <div
-      className={`fixed inset-x-3 bottom-3 z-40 mx-auto max-w-[34rem] transition-all duration-300 sm:bottom-5 ${
+      ref={panelRef}
+      style={{ bottom: "calc(0.75rem + env(safe-area-inset-bottom, 0px) + var(--ancre-h, 0px))" }}
+      className={`fixed inset-x-3 z-[10045] mx-auto max-w-[34rem] transition-all duration-300 ${
         closing ? "translate-y-4 opacity-0" : "animate-fade-up"
       }`}
       role="dialog"
@@ -119,7 +169,7 @@ export function NewsletterNudge({ target = ".article-dropcap" }: { target?: stri
           type="button"
           onClick={close}
           aria-label="Fermer"
-          className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full text-lg leading-none text-white/60 transition hover:bg-white/10 hover:text-white"
+          className="absolute right-1 top-1 flex h-10 w-10 items-center justify-center rounded-full text-xl leading-none text-white/60 transition hover:bg-white/10 hover:text-white"
         >
           ×
         </button>
@@ -134,7 +184,7 @@ export function NewsletterNudge({ target = ".article-dropcap" }: { target?: stri
               L&apos;actu en 10 points, chaque matin
             </p>
             <p className="mt-1 pr-6 text-sm leading-snug text-white/80">
-              Les infos essentielles de droite des dernières 24 heures, gratuit, dans votre boîte à 7 heures.
+              Gratuit, dans votre boîte à 7 heures.
             </p>
             <form onSubmit={onSubmit} className="mt-2.5 flex gap-2">
               <label className="sr-only" htmlFor="nl-nudge">
@@ -148,12 +198,12 @@ export function NewsletterNudge({ target = ".article-dropcap" }: { target?: stri
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="votre@email.fr"
-                className="min-w-0 flex-[2] rounded-lg border border-white/20 bg-paper px-3 py-2 text-sm text-ink outline-none placeholder:text-muted/70 focus:border-accent"
+                className="min-w-0 flex-1 rounded-lg border border-white/20 bg-paper px-3 py-2.5 text-base text-ink outline-none placeholder:text-muted/70 focus:border-accent"
               />
               <button
                 type="submit"
                 disabled={status === "loading"}
-                className="font-display min-w-0 flex-1 rounded-lg bg-accent px-2 py-2 text-center text-[0.72rem] tracking-[0.1em] text-ink transition hover:bg-accent-deep disabled:opacity-60 sm:text-xs"
+                className="font-display shrink-0 rounded-lg bg-accent px-4 py-2.5 text-center text-sm tracking-[0.08em] text-ink transition hover:bg-accent-deep disabled:opacity-60"
               >
                 {status === "loading" ? "…" : "Je m'inscris"}
               </button>
