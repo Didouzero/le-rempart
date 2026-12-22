@@ -4,7 +4,8 @@
  * seul de ses faits (méthode article-gratuit). tools/gratuit/ready.mjs le contrôle, le dépose
  * dans AppSetting (`gratuit:<numéro de l'enquête>`) et l'envoie à l'éditeur avec deux boutons :
  * « Publier demain » et « Non ». Un cron du VPS (tools/gratuit/publish.mjs) appelle ensuite
- * /api/jobs/gratuit, qui publie sur le site seul, avec la photo de l'enquête.
+ * /api/jobs/gratuit, qui publie sur le site seul, avec la photo de l'enquête,
+ * ou celle que l'éditeur a choisie pour l'article.
  */
 import { sendToClaude } from "@/lib/claude-job";
 import { isArticleCategory } from "@/lib/categories";
@@ -44,6 +45,18 @@ const STUCK_MS = 20 * 60 * 1000;
 const COPY_WINDOW_MS = 3 * 24 * 60 * 60 * 1000;
 
 const key = (dossier: number) => `${PREFIX}${dossier}`;
+
+/**
+ * Photo choisie par l'éditeur pour cet article, à la place de celle de l'enquête : clé
+ * `gratuit-photo:<enquête>`, JSON { mime, data (base64), caption }.
+ */
+async function getOwnPhoto(dossier: number) {
+  const row = await prisma.appSetting.findUnique({ where: { key: `gratuit-photo:${dossier}` } });
+  if (!row) return null;
+  const { mime, data, caption } = JSON.parse(row.value) as { mime: string; data: string; caption: string };
+  if (!mime || !data || !caption) throw new Error("la photo choisie pour cet article est incomplète");
+  return { cover: { buffer: Buffer.from(data, "base64"), mime }, caption };
+}
 
 type Row = { item: Gratuit; raw: string };
 
@@ -220,8 +233,9 @@ async function publishOne(row: Row, dryRun: boolean): Promise<string> {
       where: { title: finished.title, publishedAt: { gte: new Date(Date.now() - COPY_WINDOW_MS) } },
       select: { publicId: true },
     });
-    const cover = await getDossierCover(dossier.id);
-    const coverCaption = (await getDossierCoverAlt(dossier.id)) || item.caption;
+    const own = await getOwnPhoto(item.dossier);
+    const cover = own?.cover ?? (await getDossierCover(dossier.id));
+    const coverCaption = own?.caption ?? ((await getDossierCoverAlt(dossier.id)) || item.caption);
     if (!cover && !dossier.coverImageUrl) throw new Error("l'enquête n'a pas de photo");
     if (dryRun) return `${item.dossier} : prêt, « ${finished.title} », photo ${cover ? "enregistrée" : "par adresse"}, légende « ${coverCaption ?? ""} »`;
 
