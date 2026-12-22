@@ -1,14 +1,15 @@
 /**
  * @spittinbot : on envoie une vidéo au bot, il demande le titre, puis la
- * publie sur TikTok et Instagram via Upload-Post, et sur YouTube Shorts en direct (youtube.ts)
- * dès que la chaîne est connectée avec /youtube.
+ * publie : YouTube Shorts en direct (youtube.ts, connexion /youtube), Instagram en direct dès que le compte
+ * est connecté avec /instagram (instagram.ts, sinon via Upload-Post), TikTok via Upload-Post.
  *
  * La vidéo en attente de titre est gardée dans AppSetting
  * (clé spittinbot:pending:<chatId>). Le message de suivi est envoyé en réponse
  * à la vidéo : le bouton « Réessayer » la retrouve via reply_to_message.
  */
 import { prisma } from "@/lib/prisma";
-import { downloadBotMessageMedia } from "@/lib/spittinbot/mtproto";
+import { igAccount, igAuthUrl, igConfigured, igConnected, igPublish } from "@/lib/spittinbot/instagram";
+import { downloadTelegramVideo, type VideoRef } from "@/lib/spittinbot/telegram-video";
 import {
   ALL_MASK,
   YOUTUBE_BIT,
@@ -25,7 +26,6 @@ import {
 import { ytAuthUrl, ytConfigured, ytConnected, ytDaysLeft, ytPublish } from "@/lib/spittinbot/youtube";
 
 const TG = "https://api.telegram.org";
-const BOT_API_FILE_LIMIT = 20 * 1024 * 1024;
 const TITLE_PREFIX = "🎬 ";
 const PLATFORMS_PREFIX = "Plateformes : ";
 const ASK_TITLE = "✍️ Et maintenant, donne-moi un titre :";
@@ -92,18 +92,10 @@ const edit = (chatId: number, messageId: number, text: string, keyboard?: unknow
 const answer = (id: string, text?: string, alert = false) =>
   tg("answerCallbackQuery", { callback_query_id: id, text, show_alert: alert });
 
-async function downloadVideo(video: TgMessage): Promise<Buffer> {
-  const file = video.video ?? video.document;
+function videoRef(m: TgMessage): VideoRef {
+  const file = m.video ?? m.document;
   if (!file) throw new Error("Pas de vidéo dans le message d'origine");
-  if ((file.file_size ?? Infinity) <= BOT_API_FILE_LIMIT) {
-    const info = await tg("getFile", { file_id: file.file_id });
-    const path = info?.file_path as string | undefined;
-    if (path) {
-      const res = await fetch(`${TG}/file/bot${token()}/${path}`);
-      if (res.ok) return Buffer.from(await res.arrayBuffer());
-    }
-  }
-  return downloadBotMessageMedia(video.message_id);
+  return { messageId: m.message_id, fileId: file.file_id, fileSize: file.file_size };
 }
 
 // ------------------------------------------------------------------ vidéo en attente
@@ -193,6 +185,7 @@ async function processUpdate(update: TgUpdate): Promise<void> {
         "",
         "/annuler — oublier la vidéo en attente de titre",
         "/youtube — connecter la chaîne YouTube",
+        "/instagram — connecter le compte Instagram",
       ].join("\n"),
     );
     return;
@@ -213,6 +206,23 @@ async function processUpdate(update: TgUpdate): Promise<void> {
           : "⚠️ La connexion YouTube a expiré.";
     await send(chatId, `${etat}\n\nPour (re)connecter : ouvre le lien, choisis Spittinfakt et coche toutes les cases. Il marche 30 minutes.`, {
       reply_markup: { inline_keyboard: [[{ text: "🔗 Connecter YouTube", url: ytAuthUrl(chatId) }]] },
+    });
+    return;
+  }
+
+  if (m.text?.startsWith("/instagram")) {
+    if (!igConfigured()) {
+      await send(chatId, "⚙️ L'identifiant Instagram n'est pas encore installé sur le serveur. En attendant, Instagram passe par Upload-Post.");
+      return;
+    }
+    const compte = await igAccount();
+    const etat = !compte
+      ? "Instagram n'est pas encore connecté (il passe par Upload-Post)."
+      : compte.daysLeft > 0
+        ? `✅ Instagram est connecté : @${compte.username}.`
+        : "⚠️ La connexion Instagram a expiré.";
+    await send(chatId, `${etat}\n\nPour (re)connecter : ouvre le lien avec le bon compte Instagram et accepte tout. Il marche 30 minutes.`, {
+      reply_markup: { inline_keyboard: [[{ text: "🔗 Connecter Instagram", url: igAuthUrl(chatId) }]] },
     });
     return;
   }
@@ -299,24 +309,33 @@ async function publish(chatId: number, statusId: number, video: TgMessage, title
   const status = (footer: string, kb?: unknown[][]) => edit(chatId, statusId, statusText(title, mask, footer), kb);
   const retry = (failed: PlatformKey[]) => [[{ text: "🔁 Réessayer", callback_data: `rt2:${platformsToMask(failed)}` }]];
   const requestId = `tg-${chatId}-${video.message_id}-${Date.now()}`;
-  const viaUp = platforms.filter((p) => p !== "youtube");
-  const withYt = platforms.includes("youtube");
   let res: Partial<Record<PlatformKey, PlatformResult>> = {};
   const fail = (e: unknown): PlatformResult => ({ ok: false, text: String((e as Error)?.message || e).slice(0, 300) });
   try {
     await status("⬇️ Récupération de la vidéo…");
-    const buf = await downloadVideo(video);
+    const ref = `${chatId}:${video.message_id}`;
+    const vref = videoRef(video);
+    const igDirect = platforms.includes("instagram") && (await igConnected());
+    const buf = await downloadTelegramVideo(vref);
     await status(`⬆️ Envoi (${(buf.length / 1048576).toFixed(1)} Mo)…`);
 
-    // YouTube en direct et le reste via Upload-Post, en même temps : l'échec de l'un n'arrête pas l'autre
-    let yt: PlatformResult | undefined = withYt ? { ok: null, text: "envoi en cours…" } : undefined;
-    const ytJob = withYt
-      ? ytPublish({ video: buf, title, ref: `${chatId}:${video.message_id}` })
-          .then((url) => { yt = { ok: true, text: url }; })
-          .catch((e) => { console.error("spittinbot youtube error", e); yt = fail(e); })
-      : Promise.resolve();
+    // envois directs et Upload-Post en même temps : l'échec de l'un n'arrête pas les autres
+    const envois: Partial<Record<PlatformKey, () => Promise<string>>> = {};
+    if (platforms.includes("youtube")) envois.youtube = () => ytPublish({ video: buf, title, ref });
+    if (igDirect) envois.instagram = () => igPublish({ video: vref, title, ref });
+    const viaUp = platforms.filter((p) => !envois[p]);
+    const direct: Partial<Record<PlatformKey, PlatformResult>> = {};
+    const jobs = (Object.keys(envois) as PlatformKey[]).map(async (p) => {
+      direct[p] = { ok: null, text: "envoi en cours…" };
+      try {
+        direct[p] = { ok: true, text: await envois[p]!() };
+      } catch (e) {
+        console.error(`spittinbot ${p} error`, e);
+        direct[p] = fail(e);
+      }
+    });
     const setUp = (r: Partial<Record<PlatformKey, PlatformResult>>) => { res = r; };
-    const all = () => (yt ? { ...res, youtube: yt } : res);
+    const all = () => ({ ...res, ...direct });
     // avertissements d'Upload-Post (ex. couverture TikTok ignorée) : affichés à la fin, la publication passe quand même
     const warns = new Set<string>();
 
@@ -350,9 +369,11 @@ async function publish(chatId: number, statusId: number, video: TgMessage, title
         for (const p of viaUp) if (!res[p]?.ok) res[p] = fail(e);
       }
     }
-    if (withYt) {
+    if (jobs.length) {
       await status(resultsText(all(), platforms));
-      await ytJob;
+      await Promise.all(jobs);
+    }
+    if (platforms.includes("youtube")) {
       const days = await ytDaysLeft().catch(() => null);
       if (days !== null && days < 2) warns.add("La connexion YouTube expire bientôt : tape /youtube pour la renouveler.");
     }

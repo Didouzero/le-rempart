@@ -5,8 +5,7 @@
  * Anti-doublon : l'adresse de la session d'envoi est enregistrée AVANT le premier octet. « Réessayer » reprend
  * cette session (ou retrouve la vidéo déjà en ligne) au lieu d'en créer une deuxième.
  */
-import { createCipheriv, createDecipheriv, createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
-import { prisma } from "@/lib/prisma";
+import { coffre } from "@/lib/spittinbot/coffre";
 import { DEFAULT_HASHTAGS } from "@/lib/spittinbot/uploadpost";
 
 /** Chaîne Spittinfakt : toute autre chaîne est refusée. */
@@ -27,31 +26,8 @@ const clientId = () => (process.env.SPITTIN_YT_CLIENT_ID || "").trim();
 const clientSecret = () => (process.env.SPITTIN_YT_CLIENT_SECRET || "").trim();
 export const ytConfigured = () => Boolean(clientId() && clientSecret());
 
-// ------------------------------------------------------------------ rangement chiffré en base
-function secretKey(usage: string): Buffer {
-  return createHash("sha256").update(`${usage}:${clientSecret()}`).digest();
-}
-
-async function saveSecret(key: string, data: unknown) {
-  const iv = randomBytes(12);
-  const c = createCipheriv("aes-256-gcm", secretKey("stockage"), iv);
-  const enc = Buffer.concat([c.update(JSON.stringify(data), "utf8"), c.final()]);
-  const value = Buffer.concat([iv, c.getAuthTag(), enc]).toString("base64");
-  await prisma.appSetting.upsert({ where: { key }, create: { key, value }, update: { value } });
-}
-
-async function readSecret<T>(key: string): Promise<T | null> {
-  const row = await prisma.appSetting.findUnique({ where: { key } });
-  if (!row) return null;
-  try {
-    const raw = Buffer.from(row.value, "base64");
-    const d = createDecipheriv("aes-256-gcm", secretKey("stockage"), raw.subarray(0, 12));
-    d.setAuthTag(raw.subarray(12, 28));
-    return JSON.parse(Buffer.concat([d.update(raw.subarray(28)), d.final()]).toString("utf8")) as T;
-  } catch {
-    return null; // identifiant Google changé : il faut reconnecter
-  }
-}
+const { save: saveSecret, read: readSecret, makeState, checkState } = coffre(clientSecret);
+export const ytCheckState = checkState;
 
 type SavedToken = { refresh: string; expiresAt: number | null };
 
@@ -66,30 +42,17 @@ export async function ytDaysLeft(): Promise<number | null> {
 }
 
 // ------------------------------------------------------------------ connexion
-const sign = (payload: string) => createHmac("sha256", secretKey("etat")).update(payload).digest("base64url");
-
 export function ytAuthUrl(chatId: number): string {
-  const payload = `${chatId}.${Date.now() + 30 * 60_000}`;
   const q = new URLSearchParams({
     client_id: clientId(),
     redirect_uri: YT_REDIRECT,
     response_type: "code",
     scope: SCOPES.join(" "),
-    state: `${payload}.${sign(payload)}`,
+    state: makeState(chatId),
     access_type: "offline",
     prompt: "consent select_account",
   });
   return `https://accounts.google.com/o/oauth2/v2/auth?${q}`;
-}
-
-/** Vérifie que la réponse vient d'un lien donné par le bot il y a moins de 30 minutes. Renvoie la conversation. */
-export function ytCheckState(state: string): number | null {
-  const [chat, exp, sig, ...rest] = state.split(".");
-  if (!chat || !exp || !sig || rest.length) return null;
-  const good = Buffer.from(sign(`${chat}.${exp}`));
-  const got = Buffer.from(sig);
-  if (good.length !== got.length || !timingSafeEqual(good, got)) return null;
-  return Number(exp) > Date.now() ? Number(chat) : null;
 }
 
 type Json = Record<string, unknown>;
