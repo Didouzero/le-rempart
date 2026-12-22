@@ -1,12 +1,31 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { SKIP_KEY } from "@/components/AudienceBeacon";
 import { THEME_STORAGE_KEY } from "@/lib/theme";
 
 type Theme = "light" | "dark";
 
 /** Prévient les autres boutons de la page (en-tête fixe, menu mobile). */
 const THEME_EVENT = "rempart-theme-change";
+
+/** Compte le choix, sans rien garder sur le visiteur : une fois par visite et par sens, jamais dans l'admin. */
+function countChoice(next: Theme) {
+  if (window.location.pathname.startsWith("/admin")) return;
+  const e = `theme-${next}`;
+  try {
+    if (localStorage.getItem(SKIP_KEY) === "1" || sessionStorage.getItem(`rempart-${e}`)) return;
+    sessionStorage.setItem(`rempart-${e}`, "1");
+  } catch {
+    return;
+  }
+  fetch("/api/audience", {
+    method: "POST",
+    keepalive: true,
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ e }),
+  }).catch(() => {});
+}
 
 function currentTheme(): Theme {
   return document.documentElement.getAttribute("data-theme") === "light"
@@ -72,6 +91,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
 
   function toggle(event: React.MouseEvent<HTMLButtonElement>) {
     const next: Theme = currentTheme() === "dark" ? "light" : "dark";
+    countChoice(next);
     const root = document.documentElement;
     const reduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)",

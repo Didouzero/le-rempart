@@ -352,7 +352,9 @@ export const CONSENT_EVENTS = [
   "consent-partial",
   "consent-leave",
 ] as const;
-export const AUDIENCE_EVENTS = ["nl-banner", ...CONSENT_EVENTS] as const;
+/** Bouton clair / sombre : une fois par visite et par sens. */
+export const THEME_EVENTS = ["theme-light", "theme-dark"] as const;
+export const AUDIENCE_EVENTS = ["nl-banner", ...THEME_EVENTS, ...CONSENT_EVENTS] as const;
 export type AudienceEvent = (typeof AUDIENCE_EVENTS)[number];
 
 export async function recordEvent(name: AudienceEvent): Promise<void> {

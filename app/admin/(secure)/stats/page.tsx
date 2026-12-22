@@ -222,7 +222,7 @@ export default async function AdminStatsPage() {
         readGscKpi(),
         readGa4Kpi(),
         readAdsenseKpi(),
-        conversionCounts(lastDays(7, 1)),
+        conversionCounts(lastDays(8)),
         engagementCounts(lastDays(14)),
         prisma.newsletterSubscriber.findMany({
           where: { createdAt: { gte: new Date(now.getTime() - 31 * 86_400_000) } },
@@ -249,7 +249,7 @@ export default async function AdminStatsPage() {
       </div>
     );
   }
-  const [live5, live30, hoursToday, hoursYesterday, todaySum, week, daily, gsc, ga4, ads, conv7, engagement, recentSubs, activeSubs, recentMembers, activeMembers] = data;
+  const [live5, live30, hoursToday, hoursYesterday, todaySum, week, daily, gsc, ga4, ads, conv8, engagement, recentSubs, activeSubs, recentMembers, activeMembers] = data;
 
   // Titres des articles cités (compteur interne, Google, GA4).
   const ids = new Set<number>(week.topArticles.map((a) => a.publicId));
@@ -297,6 +297,7 @@ export default async function AdminStatsPage() {
   const week7 = new Set(lastDays(7, 1));
   const signups7 = recentSubs.filter((x) => week7.has(parisDay(x.createdAt))).length;
   const signupsToday = recentSubs.filter((x) => parisDay(x.createdAt) === today).length;
+  const conv7 = conv8.filter((d) => d.day !== today);
   const bannerShown7 = conv7.reduce((a, d) => a + (d.events["nl-banner"] ?? 0), 0);
   const bannerSignups7 = conv7.reduce((a, d) => a + (d.signups["article-banner"] ?? 0), 0);
   const paying = recentMembers.filter((m) => m.status === "active" || m.status === "past_due");
@@ -365,6 +366,14 @@ export default async function AdminStatsPage() {
   const cShown = consent7["consent-shown"] ?? 0;
   const cAnswered = (consent7["consent-accept"] ?? 0) + (consent7["consent-refuse"] ?? 0) + (consent7["consent-partial"] ?? 0);
   const cLeft = consent7["consent-leave"] ?? 0;
+  // Bouton clair / sombre : compté depuis le 22/12/2026, rapporté aux visites des mêmes jours.
+  const themeDays = new Set(lastDays(7).filter((d) => d >= "2026-12-22"));
+  const themeCount = (e: string) => conv8.reduce((a, d) => a + (themeDays.has(d.day) ? (d.events[e] ?? 0) : 0), 0);
+  const themeVisits = daily.reduce((a, d) => a + (themeDays.has(d.day) ? d.visits : 0), 0);
+  const themeTiles: Array<[string, number]> = [
+    ["Passent en clair", themeCount("theme-light")],
+    ["Passent en sombre", themeCount("theme-dark")],
+  ];
   const consentTiles: Array<[string, number]> = [
     ["Acceptent", consent7["consent-accept"] ?? 0],
     ["Refusent", consent7["consent-refuse"] ?? 0],
@@ -590,6 +599,20 @@ export default async function AdminStatsPage() {
           ) : (
             <p className="text-sm text-muted">Premiers chiffres dans la journée.</p>
           )}
+        </Card>
+        <Card
+          title="Mode clair ou sombre"
+          note="7 derniers jours, aujourd'hui compris, depuis le 22/12/2026. Le site s'ouvre en sombre. Clics sur le bouton, comptés une fois par visite et par sens, avec leur part des visites. Un lecteur qui garde le clair d'une visite à l'autre n'est compté que le jour où il l'a choisi."
+        >
+          <dl className="grid grid-cols-2 gap-4 text-sm sm:grid-cols-3">
+            {themeTiles.map(([label, v]) => (
+              <div key={label}>
+                <dt className="text-xs uppercase tracking-[0.1em] text-muted">{label}</dt>
+                <dd className="font-display mt-1 text-2xl">{n(v)}</dd>
+                <dd className="text-xs text-muted">{themeVisits ? `${pct(v / themeVisits, 1)} des visites` : "—"}</dd>
+              </div>
+            ))}
+          </dl>
         </Card>
       </Section>
 
