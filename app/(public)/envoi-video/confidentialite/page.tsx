@@ -19,7 +19,7 @@ export default function EnvoiVideoConfidentialitePage() {
       <p className="mt-4">
         Cette page concerne uniquement{" "}
         <Link href="/envoi-video">Envoi Droitocratie</Link>, l&apos;outil
-        interne qui met en ligne nos vidéos sur notre chaîne YouTube. Il utilise
+        interne qui met en ligne nos vidéos sur nos chaînes YouTube. Il utilise
         les services API YouTube. Les règles de Google s&apos;appliquent aussi :{" "}
         <a href="https://policies.google.com/privacy" rel="noopener noreferrer" target="_blank">
           règles de confidentialité de Google
@@ -38,7 +38,7 @@ export default function EnvoiVideoConfidentialitePage() {
       </ul>
       <p>
         L&apos;outil ne voit jamais le mot de passe du compte Google et ne
-        collecte aucune donnée sur les spectateurs de la chaîne.
+        collecte aucune donnée sur les spectateurs des chaînes.
       </p>
 
       <h2>Usage</h2>
@@ -50,10 +50,18 @@ export default function EnvoiVideoConfidentialitePage() {
 
       <h2>Conservation et partage</h2>
       <p>
-        La clé d&apos;autorisation et l&apos;historique des envois sont conservés
-        sur l&apos;ordinateur de l&apos;éditeur. Ils ne sont ni vendus, ni cédés.
-        L&apos;outil n&apos;échange ces données qu&apos;avec Google, pour
-        l&apos;envoi des vidéos. Un assistant d&apos;intelligence artificielle
+        Pour Droitocratie, la clé d&apos;autorisation et l&apos;historique des
+        envois sont conservés sur l&apos;ordinateur de l&apos;éditeur.
+      </p>
+      <p>
+        Pour Spittinfakt, les vidéos sont envoyées depuis Telegram. La clé
+        d&apos;autorisation est chiffrée et conservée dans la base de données du
+        site (Neon), hébergé par Vercel.
+      </p>
+      <p>
+        Ces données ne sont ni vendues, ni cédées. En dehors de ces prestataires,
+        l&apos;outil ne les échange qu&apos;avec Google, pour l&apos;envoi des
+        vidéos. Un assistant d&apos;intelligence artificielle
         (Anthropic), utilisé par l&apos;éditeur pour piloter l&apos;outil, peut
         voir le nom de la chaîne et les informations des vidéos envoyées.
       </p>

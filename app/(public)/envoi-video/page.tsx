@@ -6,7 +6,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "Envoi Droitocratie",
   description:
-    "Envoi Droitocratie : outil interne qui met en ligne nos vidéos sur notre chaîne YouTube.",
+    "Envoi Droitocratie : outil interne qui met en ligne nos vidéos sur nos chaînes YouTube.",
   path: "/envoi-video",
   noIndex: true,
 });
@@ -17,8 +17,8 @@ export default function EnvoiVideoPage() {
       <h1 className="font-headline text-3xl sm:text-4xl">Envoi Droitocratie</h1>
       <p className="mt-4">
         Envoi Droitocratie est un outil interne qui met en ligne nos vidéos sur
-        notre chaîne YouTube, Droitocratie. Il est réservé à l&apos;éditeur de
-        la chaîne : il n&apos;est ni vendu, ni proposé au public.
+        nos chaînes YouTube, Droitocratie et Spittinfakt. Il est réservé à
+        l&apos;éditeur de ces chaînes : il n&apos;est ni vendu, ni proposé au public.
       </p>
 
       <h2>Ce que fait l&apos;outil</h2>
@@ -36,7 +36,7 @@ export default function EnvoiVideoPage() {
 
       <h2>Accès au compte YouTube</h2>
       <p>
-        L&apos;outil utilise les services API YouTube. Il n&apos;accède à la
+        L&apos;outil utilise les services API YouTube. Il n&apos;accède à une
         chaîne qu&apos;après l&apos;autorisation donnée par son propriétaire sur
         la page de Google. En l&apos;utilisant, son utilisateur accepte les{" "}
         <a href="https://www.youtube.com/t/terms" rel="noopener noreferrer" target="_blank">
