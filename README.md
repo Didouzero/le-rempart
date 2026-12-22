@@ -91,7 +91,7 @@ Le token collé depuis **Graph API Explorer** expire en **1–2 heures**. Sans t
 3. Échange en **User Token long-lived** (~60 jours) — dans le navigateur ou curl :
 
 ```text
-GET https://graph.facebook.com/v21.0/oauth/access_token
+GET https://graph.facebook.com/v27.0/oauth/access_token
   ?grant_type=fb_exchange_token
   &client_id=APP_ID
   &client_secret=APP_SECRET
@@ -101,7 +101,7 @@ GET https://graph.facebook.com/v21.0/oauth/access_token
 4. Avec ce token long-lived, récupère le **Page Access Token** (celui-là ne expire en pratique pas tant que tu ne changes pas le mot de passe / les droits) :
 
 ```text
-GET https://graph.facebook.com/v21.0/me/accounts?access_token=USER_TOKEN_LONG_LIVED
+GET https://graph.facebook.com/v27.0/me/accounts?access_token=USER_TOKEN_LONG_LIVED
 ```
 
 Dans la réponse, prends `id` (Page ID) et `access_token` de la Page **Le Rempart**.

@@ -1,5 +1,5 @@
 import { SITE_DEFAULT_TITLE } from "@/lib/seo";
-const GRAPH = "https://graph.facebook.com/v21.0";
+const GRAPH = "https://graph.facebook.com/v27.0";
 
 function getPageConfig(): { pageId: string; token: string } | null {
   const pageId = process.env.FACEBOOK_PAGE_ID?.trim();
