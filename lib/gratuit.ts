@@ -206,7 +206,9 @@ export async function publishDueGratuits(input: { dryRun?: boolean; now?: Date }
     }
     const due = item.status === "scheduled" && Date.parse(item.publishAt || "") <= now;
     const stuck = item.status === "publishing" && now - Date.parse(item.startedAt || "") > STUCK_MS;
-    if (due || stuck) report.push(await publishOne({ item, raw: value }, Boolean(input.dryRun)));
+    // En répétition, un article programmé est contrôlé sans attendre son heure.
+    const rehearsal = Boolean(input.dryRun) && item.status === "scheduled";
+    if (due || stuck || rehearsal) report.push(await publishOne({ item, raw: value }, Boolean(input.dryRun)));
   }
   return report;
 }
