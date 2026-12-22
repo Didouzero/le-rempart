@@ -223,11 +223,16 @@ async function processUpdate(update: TgUpdate): Promise<void> {
 }
 
 async function startPublish(video: TgMessage, title: string) {
-  const status = await send(video.chat.id, statusText(title, ALL_MASK, "⏳ C'est parti…"), {
-    reply_to_message_id: video.message_id,
-  });
+  const start = () =>
+    send(video.chat.id, statusText(title, ALL_MASK, "⏳ C'est parti…"), { reply_to_message_id: video.message_id });
+  let status = await start();
+  if (!status) {
+    // premier message raté (coupure réseau) : on réessaie avant d'abandonner
+    await new Promise((ok) => setTimeout(ok, 3000));
+    status = await start();
+  }
   const statusId = Number(status?.message_id);
-  if (!statusId) return;
+  if (!statusId) throw new Error("impossible d'afficher le suivi, rien n'a été publié. Renvoie la vidéo.");
   await publish(video.chat.id, statusId, video, title, maskToPlatforms(ALL_MASK));
 }
 
