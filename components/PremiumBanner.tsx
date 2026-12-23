@@ -1,14 +1,18 @@
 import Link from "next/link";
 import { CrownIcon } from "@/components/BrandIcons";
+import { subscribePath } from "@/lib/seo";
 
 /** Bandeau d'en-tête des pages Rempart+ : on voit tout de suite qu'on est dans l'espace premium. */
 export function PremiumBanner({
   label,
   subscribed,
+  dossierId,
 }: {
   /** Ex. « Enquête exclusive », « Enquêtes & révélations ». */
   label: string;
   subscribed: boolean;
+  /** Enquête d'où part le lecteur, rappelée sur la page d'abonnement. */
+  dossierId?: number;
 }) {
   return (
     <div className="relative mb-8 overflow-hidden rounded-lg border border-accent/45 bg-ink px-4 py-3 text-paper shadow-[0_10px_30px_rgba(0,0,0,0.25)] sm:px-6 sm:py-4">
@@ -35,7 +39,7 @@ export function PremiumBanner({
           </span>
         ) : (
           <Link
-            href="/s-abonner"
+            href={subscribePath(dossierId)}
             className="inline-flex items-center gap-2 rounded-lg bg-accent px-3 py-1.5 font-display text-xs tracking-[0.16em] text-ink no-underline transition hover:bg-accent-deep hover:no-underline"
           >
             Réservé aux abonnés · S&apos;abonner

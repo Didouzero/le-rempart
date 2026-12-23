@@ -942,6 +942,9 @@ a:hover .media-frame::after {
   border-radius: var(--radius);
   background: color-mix(in srgb, var(--card) 75%, transparent);
 }
+.dossier-toc-rest {
+  margin: 2rem 0 1.25rem;
+}
 .dossier-toc-label {
   margin: 0 0 0.75rem;
   font-family: var(--font-display);

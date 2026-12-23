@@ -9,6 +9,7 @@ export const runtime = "nodejs";
 
 const bodySchema = z.object({
   email: z.string().email().max(200),
+  dossierId: z.number().int().positive().max(99999).optional(),
   visit: z
     .object({
       previousPath: z.string().max(300).nullish(),
@@ -41,7 +42,7 @@ export async function POST(req: Request) {
       mode: "subscription",
       customer_email: email,
       success_url: `${absoluteUrl("/api/subscribe/activate")}?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${absoluteUrl("/s-abonner")}?canceled=1`,
+      cancel_url: `${absoluteUrl("/s-abonner")}?canceled=1${parsed.data.dossierId ? `&enquete=${parsed.data.dossierId}` : ""}`,
       allow_promotion_codes: true,
       line_items: priceId
         ? [{ price: priceId, quantity: 1 }]

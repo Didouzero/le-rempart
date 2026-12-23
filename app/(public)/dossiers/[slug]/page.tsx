@@ -6,7 +6,7 @@ import { Caption, captionText } from "@/components/CoverCaption";
 import { CoverImg } from "@/components/CoverImg";
 import { JsonLd } from "@/components/JsonLd";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
-import { CountView } from "@/components/PlusTracking";
+import { CountSeen, CountView } from "@/components/PlusTracking";
 import { PlusSubscribeButton } from "@/components/PlusSubscribeButton";
 import { PremiumBanner } from "@/components/PremiumBanner";
 import { AuthorBox, Byline, readingMinutesOf, TagChips, wasUpdated } from "@/components/ArticleMeta";
@@ -14,7 +14,7 @@ import { ShareButtons } from "@/components/ShareButtons";
 import { GooglePreferredSource } from "@/components/GooglePreferredSource";
 import { SITE_AUTHOR } from "@/lib/authors";
 import { PREMIUM_CATEGORY } from "@/lib/categories";
-import { getDossierCoverAlt } from "@/lib/investigation-draft";
+import { getDossierCoverAlt, getDossierHook } from "@/lib/investigation-draft";
 import { isVerifiedGooglebot } from "@/lib/googlebot";
 import { hasActiveRempartPlus } from "@/lib/membership";
 import { prisma, withDbTimeout } from "@/lib/prisma";
@@ -135,6 +135,7 @@ export default async function DossierPage({ params }: Props) {
   const locked = dossier.membersOnly && !plus;
   // Googlebot vérifié lit la suite, balisée payante ; les visiteurs n'en reçoivent rien.
   const crawler = locked && (await isVerifiedGooglebot());
+  const hook = locked ? await getDossierHook(dossier.id).catch(() => null) : null;
   const { teaser, rest } = locked
     ? splitTeaser(dossier.content)
     : { teaser: dossier.content, rest: "" };
@@ -168,7 +169,7 @@ export default async function DossierPage({ params }: Props) {
         ])}
       />
 
-      <PremiumBanner label="Enquête exclusive" subscribed={plus} />
+      <PremiumBanner label="Enquête exclusive" subscribed={plus} dossierId={dossier.publicId} />
 
       <header className="mb-8">
         {/* Même en-tête que les articles : surtitre, titre, chapô, signature. */}
@@ -211,40 +212,37 @@ export default async function DossierPage({ params }: Props) {
         </figure>
       ) : null}
 
-      <DossierToc content={dossier.content} linked={!locked} />
+      {locked ? null : <DossierToc content={dossier.content} />}
 
       {locked ? (
         <div>
           <CountView event="enq-vue" />
-          {crawler ? (
-            <ArticleBody content={teaser} showNewsletterCta={false} />
-          ) : (
-            /* Aperçu : seul ce début est envoyé au navigateur, il s'estompe vers l'appel à s'abonner. */
-            <div className="relative max-h-[30rem] overflow-hidden">
-              <ArticleBody content={teaser} showNewsletterCta={false} />
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-b from-transparent to-paper" />
-            </div>
-          )}
+          {/* Aperçu lisible en entier : seul ce début est envoyé au navigateur. */}
+          <ArticleBody content={teaser} showNewsletterCta={false} />
+          <DossierRemaining content={dossier.content} />
           <div className={PAYWALL_CLASS}>
             {crawler && rest ? (
               <ArticleBody content={rest} showNewsletterCta={false} />
             ) : null}
             <div
-              className={`relative z-10 ${crawler ? "mt-10" : "-mt-6"} rounded-lg border border-accent/45 bg-ink px-5 py-8 text-center text-paper shadow-[var(--shadow-soft)] sm:px-10`}
+              className={`relative z-10 ${crawler ? "mt-10" : ""} rounded-lg border border-accent/45 bg-ink px-5 py-8 text-center text-paper shadow-[var(--shadow-soft)] sm:px-10`}
             >
               <p className="section-kicker justify-center text-accent">
                 La suite est réservée aux abonnés
               </p>
               <p className="font-headline mx-auto mt-3 max-w-lg text-2xl leading-tight font-bold sm:text-3xl">
-                Lisez l&apos;enquête en entier avec le Rempart+
+                {hook ?? "Lisez l'enquête en entier avec le Rempart+"}
               </p>
               <p className="mx-auto mt-3 max-w-md text-sm text-white/75">
-                4,90&nbsp;€ par mois, sans engagement. Toutes nos enquêtes et le
-                Brief approfondi chaque matin.
+                {hook ? "La réponse est dans l'enquête. " : null}4,90&nbsp;€ par mois,
+                sans engagement : toutes nos enquêtes et le Brief approfondi
+                chaque matin.
               </p>
               <div className="mt-6 flex justify-center">
-                <PlusSubscribeButton />
+                <PlusSubscribeButton dossierId={dossier.publicId} />
               </div>
+              {/* Juste sous le bouton : compte ceux qui l'ont eu sous les yeux. */}
+              <CountSeen event="enq-encadre" />
               <p className="mt-5 text-sm text-white/70">
                 Déjà abonné ?{" "}
                 <Link
@@ -283,8 +281,35 @@ function chapters(content: string): string[] {
     .filter((t) => t && !/^sources?$/i.test(t));
 }
 
-/** Sommaire : liens vers les chapitres pour les abonnés, simple liste sinon (la suite n'est pas envoyée). */
-function DossierToc({ content, linked }: { content: string; linked: boolean }) {
+/** Chapitres listés avant l'encadré d'abonnement : au-delà, la liste repousserait le bouton. */
+const REMAINING_MAX = 6;
+
+/** Ce que l'aperçu ne montre pas : simple liste, collée à l'encadré (la suite n'est pas envoyée). */
+function DossierRemaining({ content }: { content: string }) {
+  const items = chapters(content);
+  if (items.length < 3) return null;
+  const more = items.length - REMAINING_MAX;
+  return (
+    <div className="dossier-toc dossier-toc-rest">
+      <p className="dossier-toc-label">Ce qu&apos;il vous reste à lire</p>
+      <ol>
+        {items.slice(0, REMAINING_MAX).map((title) => (
+          <li key={title}>
+            <span className="font-headline font-semibold">{title}</span>
+          </li>
+        ))}
+      </ol>
+      {more > 0 ? (
+        <p className="mt-2 mb-0 text-sm text-muted">
+          Et {more} autre{more > 1 ? "s" : ""} partie{more > 1 ? "s" : ""}.
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+/** Sommaire des abonnés : liens vers les chapitres. */
+function DossierToc({ content }: { content: string }) {
   const items = chapters(content);
   if (items.length < 3) return null;
   return (
@@ -293,7 +318,7 @@ function DossierToc({ content, linked }: { content: string; linked: boolean }) {
       <ol>
         {items.map((title) => (
           <li key={title}>
-            {linked ? <a href={`#${headingId(title)}`}>{title}</a> : <span className="font-headline font-semibold">{title}</span>}
+            <a href={`#${headingId(title)}`}>{title}</a>
           </li>
         ))}
       </ol>

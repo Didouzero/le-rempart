@@ -146,6 +146,17 @@ export async function getDossierCoverAlt(dossierId: string): Promise<string | nu
   return row?.value || null;
 }
 
+/** Question d'accroche de l'encadré d'abonnement, propre à chaque enquête (ligne « RELANCE : »). */
+export async function saveDossierHook(dossierId: string, hook: string): Promise<void> {
+  const key = `dossier:hook:${dossierId}`;
+  await prisma.appSetting.upsert({ where: { key }, create: { key, value: hook }, update: { value: hook } });
+}
+
+export async function getDossierHook(dossierId: string): Promise<string | null> {
+  const row = await prisma.appSetting.findUnique({ where: { key: `dossier:hook:${dossierId}` } });
+  return row?.value?.trim() || null;
+}
+
 export async function clearInvestigationSession(): Promise<void> {
   await prisma.appSetting.delete({ where: { key: KEY } }).catch(() => {});
 }

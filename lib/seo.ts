@@ -330,6 +330,11 @@ export function dossierPath(publicId: number): string {
   return `/dossiers/${publicId}`;
 }
 
+/** Page d'abonnement ; avec une enquête, elle rappelle ce que le lecteur voulait lire. */
+export function subscribePath(dossierId?: number): string {
+  return dossierId ? `/s-abonner?enquete=${dossierId}` : "/s-abonner";
+}
+
 export function breadcrumbJsonLd(
   items: Array<{ name: string; path: string }>,
 ) {

@@ -358,9 +358,9 @@ export const CONSENT_EVENTS = [
 export const THEME_EVENTS = ["theme-light", "theme-dark"] as const;
 /**
  * Parcours Rempart+ (depuis le 22/12/2026), hors abonnés : clic sur l'encadré d'enquête d'un article
- * ou de l'accueil, enquête ouverte, page d'abonnement vue, paiement commencé.
+ * ou de l'accueil, enquête ouverte, bouton de l'encadré vu à l'écran (depuis le 23/12/2026), page d'abonnement vue, paiement commencé.
  */
-export const PLUS_EVENTS = ["enq-article", "enq-accueil", "enq-vue", "abo-vue", "abo-paiement"] as const;
+export const PLUS_EVENTS = ["enq-article", "enq-accueil", "enq-vue", "enq-encadre", "abo-vue", "abo-paiement"] as const;
 /** Bandeau mi-article : affiché, puis champ e-mail touché ; comptés aussi par accroche (lib/nudge-pitch.ts). */
 export const NUDGE_VARIANTS = ["affaire", "personne", "rubrique"] as const;
 export const AUDIENCE_EVENTS = ["nl-banner", "nl-champ", ...PLUS_EVENTS, ...THEME_EVENTS, ...CONSENT_EVENTS] as const;

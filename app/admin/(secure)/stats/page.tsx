@@ -327,6 +327,7 @@ export default async function AdminStatsPage() {
     { label: "Encadré cliqué dans un article", value: step("enq-article") },
     { label: "Encadré cliqué sur l'accueil", value: step("enq-accueil") },
     { label: "Enquête ouverte (non-abonnés)", value: step("enq-vue") },
+    { label: "Bouton « S'abonner » de l'enquête vu", value: step("enq-encadre") },
     { label: "Page d'abonnement vue", value: step("abo-vue") },
     { label: "Paiement commencé", value: step("abo-paiement") },
     { label: "Nouveaux abonnés", value: paying28 },

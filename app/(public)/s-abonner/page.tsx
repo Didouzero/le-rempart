@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { CountView } from "@/components/PlusTracking";
 import { RempartPlusOffer } from "@/components/RempartPlusOffer";
 import { hasActiveRempartPlus } from "@/lib/membership";
+import { prisma, withDbTimeout } from "@/lib/prisma";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -14,8 +15,19 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 type Props = {
-  searchParams: Promise<{ success?: string; canceled?: string }>;
+  searchParams: Promise<{ success?: string; canceled?: string; enquete?: string }>;
 };
+
+/** Enquête que le lecteur voulait lire (?enquete=19), rappelée en tête de page. */
+async function wantedDossier(param: string | undefined) {
+  if (!param || !/^\d{1,5}$/.test(param)) return null;
+  return withDbTimeout(
+    prisma.specialDossier.findFirst({
+      where: { publicId: Number(param), publishedAt: { not: null } },
+      select: { publicId: true, title: true },
+    }),
+  ).catch(() => null);
+}
 
 export default async function SabonnerPage({ searchParams }: Props) {
   const params = await searchParams;
@@ -25,7 +37,7 @@ export default async function SabonnerPage({ searchParams }: Props) {
       : params.canceled === "1"
         ? ("canceled" as const)
         : null;
-  const alreadyPlus = await hasActiveRempartPlus();
+  const [alreadyPlus, dossier] = await Promise.all([hasActiveRempartPlus(), wantedDossier(params.enquete)]);
 
   return (
     <div className="animate-fade-up">
@@ -35,6 +47,8 @@ export default async function SabonnerPage({ searchParams }: Props) {
         status={status}
         showHowItWorks
         titleAs="h1"
+        joinOnTop
+        dossier={dossier}
       />
     </div>
   );

@@ -28,6 +28,10 @@ type RempartPlusOfferProps = {
   status?: "success" | "canceled" | null;
   showHowItWorks?: boolean;
   titleAs?: "h1" | "h2";
+  /** Page d'abonnement : champ e-mail dès le haut, au lieu du panneau en bas de page. */
+  joinOnTop?: boolean;
+  /** Enquête d'où vient le lecteur, rappelée en tête. */
+  dossier?: { publicId: number; title: string } | null;
 };
 
 export function RempartPlusOffer({
@@ -35,6 +39,8 @@ export function RempartPlusOffer({
   status = null,
   showHowItWorks = true,
   titleAs = "h1",
+  joinOnTop = false,
+  dossier = null,
 }: RempartPlusOfferProps) {
   const Title = titleAs;
   return (
@@ -55,12 +61,17 @@ export function RempartPlusOffer({
             Le Rempart+
           </p>
           <Title className="font-headline mt-3 max-w-3xl text-[2.1rem] leading-[1.08] sm:text-5xl md:text-[3.4rem]">
-            L&apos;information que les autres n&apos;ont pas.
+            {dossier ? "Lisez la suite de l'enquête." : "L'information que les autres n'ont pas."}
           </Title>
+          {dossier ? (
+            <p className="font-headline mt-5 max-w-2xl border-l-2 border-accent pl-4 text-lg leading-snug sm:text-xl">
+              {dossier.title}
+            </p>
+          ) : null}
           <p className="mt-5 max-w-2xl text-base text-white/80 sm:text-lg">
-            Pour le prix d’un café, levez le rideau sur nos enquêtes, nos
-            dossiers privés et nos révélations documentées, et recevez
-            l&apos;actualité détaillée chaque matin.
+            {dossier
+              ? "Votre abonnement ouvre cette enquête, toutes les autres et le Brief approfondi chaque matin."
+              : "Pour le prix d’un café, levez le rideau sur nos enquêtes, nos dossiers privés et nos révélations documentées, et recevez l'actualité détaillée chaque matin."}
           </p>
           <div className="mt-8 flex flex-wrap items-end gap-4">
             <p className="font-display text-5xl leading-none tracking-[0.04em] text-accent">
@@ -70,7 +81,16 @@ export function RempartPlusOffer({
               / mois · sans engagement · résiliable en ligne à tout moment
             </p>
           </div>
-          {alreadyPlus ? null : (
+          {alreadyPlus ? null : joinOnTop ? (
+            <div id="rejoindre" className="max-w-md scroll-mt-24">
+              <RempartPlusCheckout
+              configured={isStripeConfigured()}
+              publishableKey={getStripePublishableKey()}
+              status={status}
+              dossierId={dossier?.publicId}
+            />
+            </div>
+          ) : (
             <HideForPlus>
             <a
               href="#rejoindre"
@@ -126,7 +146,7 @@ export function RempartPlusOffer({
         ))}
       </section>
 
-      <section className="mt-12 grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
+      <section className={`mt-12 grid gap-8 lg:items-start ${joinOnTop ? "" : "lg:grid-cols-[1.1fr_0.9fr]"}`}>
         <div>
           <p className="section-kicker">Pourquoi s’abonner</p>
           <h3 className="font-headline mt-2 text-3xl leading-tight sm:text-4xl">
@@ -154,6 +174,7 @@ export function RempartPlusOffer({
           </p>
         </div>
 
+        {joinOnTop ? null : (
         <div
           id="rejoindre"
           className="night-panel scroll-mt-24 rounded-lg border border-ink bg-ink p-6 text-paper sm:p-8"
@@ -172,6 +193,7 @@ export function RempartPlusOffer({
             status={status}
           />
         </div>
+        )}
       </section>
 
       {showHowItWorks ? (

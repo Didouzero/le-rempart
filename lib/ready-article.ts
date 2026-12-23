@@ -5,6 +5,7 @@
  * CHAPO : …
  * A LIRE AUSSI : 123, 456      (facultatif)
  * SUJETS : Emmanuel Grégoire (personne), OQTF (sujet)      (facultatif)
+ * RELANCE : la question de l'encadré d'abonnement      (enquêtes seulement)
  * FLASH :
  * …
  * ARTICLE :
@@ -31,6 +32,8 @@ export type ReadyArticle = {
   readAlsoIds: number[];
   /** Sujets donnés par le rédacteur (pages /sujets). */
   tags: ProposedTag[];
+  /** Enquête : question posée au lecteur au moment de la coupure. */
+  hook?: string;
 };
 
 export function looksLikeReadyArticle(text: string): boolean {
@@ -40,7 +43,7 @@ export function looksLikeReadyArticle(text: string): boolean {
 /** Lève une erreur explicite : un texte incomplet ne doit jamais partir en sujet chez Claude. */
 export function parseReadyArticle(text: string): ReadyArticle {
   const m = text.match(
-    /^\s*TITRE\s*:\s*(.+?)\s*\n+\s*CHAP[OÔ]\s*:\s*([\s\S]+?)\s*\n+(?:\s*A LIRE AUSSI\s*:\s*(.*?)\s*\n+)?(?:\s*SUJETS\s*:\s*(.*?)\s*\n+)?\s*FLASH\s*:\s*\n([\s\S]+?)\n+\s*ARTICLE\s*:\s*\n([\s\S]+)$/i,
+    /^\s*TITRE\s*:\s*(.+?)\s*\n+\s*CHAP[OÔ]\s*:\s*([\s\S]+?)\s*\n+(?:\s*A LIRE AUSSI\s*:\s*(.*?)\s*\n+)?(?:\s*SUJETS\s*:\s*(.*?)\s*\n+)?(?:\s*RELANCE\s*:\s*(.*?)\s*\n+)?\s*FLASH\s*:\s*\n([\s\S]+?)\n+\s*ARTICLE\s*:\s*\n([\s\S]+)$/i,
   );
   if (!m) {
     throw new Error(
@@ -52,8 +55,9 @@ export function parseReadyArticle(text: string): ReadyArticle {
     excerpt: m[2]!.trim(),
     readAlsoIds: (m[3] || "").match(/\d+/g)?.map(Number).slice(0, 2) ?? [],
     tags: parseTagLine(m[4] || ""),
-    flash: m[5]!.trim(),
-    content: m[6]!.trim(),
+    hook: m[5]?.trim() || undefined,
+    flash: m[6]!.trim(),
+    content: m[7]!.trim(),
   };
 }
 
@@ -85,6 +89,8 @@ export function finishReadyInvestigation(ready: ReadyArticle) {
       `l'enquête fait ${words} mots, ${ARTICLE_LENGTH.investigationHardMaxWords} au plus : resserre (viser ${ARTICLE_LENGTH.investigationTargetMin} à ${ARTICLE_LENGTH.investigationTargetMax})`,
     );
   }
+  if (!ready.hook) issues.push("il manque la ligne « RELANCE : » (la question de l'encadré d'abonnement), après SUJETS");
+  else if (ready.hook.length > 110) issues.push(`la RELANCE fait ${ready.hook.length} caractères, 110 au plus`);
   const sub = (done.finished.content.match(/^### /gm) || []).length;
   if (sub > 4) issues.push(`${sub} sous-intertitres ###, 4 au plus : garde 5 à 6 parties ## qui portent chacune une révélation`);
   return { ...done, issues };

@@ -9,9 +9,11 @@ type Props = {
   configured: boolean;
   publishableKey: string | null;
   status: "success" | "canceled" | null;
+  /** Enquête à rappeler si le lecteur revient du paiement sans payer. */
+  dossierId?: number;
 };
 
-export function RempartPlusCheckout({ configured, status }: Props) {
+export function RempartPlusCheckout({ configured, status, dossierId }: Props) {
   const [email, setEmail] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -24,7 +26,7 @@ export function RempartPlusCheckout({ configured, status }: Props) {
       const res = await fetch("/api/subscribe/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, visit: readVisit() }),
+        body: JSON.stringify({ email, visit: readVisit(), dossierId }),
       });
       const data = (await res.json().catch(() => ({}))) as {
         url?: string;

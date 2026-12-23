@@ -10,6 +10,7 @@ import { publishXForPost } from "@/lib/x-post";
 import {
   saveDossierBrief,
   saveDossierCover,
+  saveDossierHook,
 } from "@/lib/investigation-draft";
 import { prepareSiteIllustration } from "@/lib/illustration";
 import { resolveRelevantCoverUrl } from "@/lib/openverse";
@@ -287,6 +288,7 @@ export async function publishReadyInvestigation(input: {
         console.error("sujets enquête", err),
       );
     }
+    if (ready.hook) await saveDossierHook(input.dossierId, ready.hook).catch((err) => console.error("relance enquête", err));
     await notify(`Enquête réécrite (même lien).\n${saved.title}\n${saved.url}`);
     return;
   }
@@ -305,6 +307,7 @@ export async function publishReadyInvestigation(input: {
   if (ready.tags.length) {
     await setDossierTags(saved.id, ready.tags).catch((err) => console.error("sujets enquête", err));
   }
+  if (ready.hook) await saveDossierHook(saved.id, ready.hook).catch((err) => console.error("relance enquête", err));
   await notify(`Enquête publiée (Rempart+).\n${saved.title}\n${saved.url}`);
   // Article gratuit tiré de l'enquête : Claude le rédige, l'éditeur décide (lib/gratuit.ts).
   await requestGratuit(saved.publicId).catch((err) => console.error("article gratuit", err));
