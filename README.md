@@ -1,12 +1,12 @@
 # Le Rempart
 
-Site d'actualité Next.js pour [le-rempart.org](https://le-rempart.org) : articles publics, admin protégé par mot de passe, génération d'articles via Kimi (Moonshot AI), Postgres + Prisma.
+Site d'actualité Next.js pour [le-rempart.org](https://le-rempart.org) : articles publics, admin protégé par mot de passe, articles rédigés par Claude sur le VPS et publiés par le bot Telegram, Postgres + Prisma.
 
 ## Stack
 
 - Next.js (App Router) + TypeScript + Tailwind CSS
-- Postgres (Vercel Postgres / Neon) + Prisma
-- Kimi (Moonshot AI, API compatible OpenAI) pour la rédaction assistée
+- Postgres sur le VPS (copie de secours chez Neon) + Prisma
+- Claude Code sur le VPS pour la rédaction (`../tools/claude-channel/README.md`)
 - Déploiement prévu sur Vercel
 
 ## Démarrage local
@@ -17,7 +17,7 @@ Site d'actualité Next.js pour [le-rempart.org](https://le-rempart.org) : articl
 cp .env.example .env
 ```
 
-2. Renseigner `DATABASE_URL`, `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET`, `MOONSHOT_API_KEY`.
+2. Renseigner `DATABASE_URL`, `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET`.
 
 3. Installer et migrer :
 
@@ -37,7 +37,6 @@ npm run dev
    - `DATABASE_URL`
    - `ADMIN_PASSWORD`
    - `ADMIN_SESSION_SECRET` (chaîne longue aléatoire)
-   - `MOONSHOT_API_KEY`
    - `NEXT_PUBLIC_ADSENSE_CLIENT` (plus tard, optionnel)
 4. Le script `build` exécute `prisma generate` puis `next build`. Après le premier déploiement, lancer les migrations :
 
@@ -52,9 +51,8 @@ npx prisma migrate deploy
 ## Flux admin
 
 1. Connexion avec le mot de passe partagé.
-2. **Nouvel article** : titre + texte source et/ou URL.
-3. **Générer avec Kimi** : article Markdown + chapô.
-4. Relire / éditer, puis **Enregistrer brouillon** ou **Publier**.
+2. **Nouvel article** : titre, chapô et article en Markdown.
+3. Relire / éditer, puis **Enregistrer brouillon** ou **Publier**.
 
 ## Bot Telegram
 
@@ -118,24 +116,8 @@ Le bot publie alors : créative + texte « ‼️🇫🇷 𝗙𝗟𝗔𝗦𝗛 �
 
 Le composant `AdSlot` n'affiche rien tant que `NEXT_PUBLIC_ADSENSE_CLIENT` n'est pas défini. Emplacements prévus : sous le header de l'accueil (`home-below-header`) et en bas d'article (`article-bottom`).
 
-## Veille + créatives auto
+## Tâches du matin
 
-Cron Vercel (`vercel.json`) appelle `/api/cron/veille` toutes les 2 h.
-
-1. Ajouter `CRON_SECRET` sur Vercel (et optionnellement `TELEGRAM_NOTIFY_CHAT_ID`).
-2. Redeploy.
-3. Test manuel :
-   ```bash
-   curl -X POST "https://www.le-rempart.org/api/cron/veille" \
-     -H "Authorization: Bearer $CRON_SECRET"
-   ```
-4. Preview DA (admin connecté) :
-   ```bash
-   curl -X POST "https://www.le-rempart.org/api/admin/creative/preview" \
-     -H "Content-Type: application/json" \
-     -b "le_rempart_admin=…" \
-     -d '{"title":"SUR RTL BRUNO LE MAIRE…","highlightWords":["BRUNO","MAIRE"]}' \
-     --output creative.png
-   ```
-
-Pipeline : RSS Google News → score Kimi → créative 1080×1440 → article + Facebook (+ notif Telegram).
+Vercel (`vercel.json`) appelle avec `CRON_SECRET` :
+- `/api/cron/newsletter` à 5 h UTC : newsletter, purge des créatives, rappel des enquêtes ;
+- `/api/cron/veille` à 6 h 05 UTC : newsletter de repli, abonnements Rempart+, rappel des enquêtes. Le nom vient de l'ancienne veille automatique, retirée le 23/12/2026.

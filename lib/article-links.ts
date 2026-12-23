@@ -5,7 +5,6 @@
  */
 
 import { articlePublicPath } from "@/lib/article-url";
-import { outletFromUrl } from "@/lib/flash-info";
 
 // L'adresse peut contenir une paire de parenthèses (ex. « …-(dont-une-peine)-… »).
 const MD_LINK = /\[([^\]\n]+)\]\(((?:[^()\s]|\([^()\s]*\))+)\)/g;
@@ -63,16 +62,6 @@ export function enforceLinks(markdown: string, policy: LinkPolicy): string {
   }));
 }
 
-export function countLinks(markdown: string): { external: number; internal: number } {
-  let external = 0;
-  let internal = 0;
-  for (const m of markdown.matchAll(MD_LINK)) {
-    if (internalId(m[2]!) !== null) internal += 1;
-    else if (/^https?:\/\//i.test(m[2]!)) external += 1;
-  }
-  return { external, internal };
-}
-
 /**
  * Applique une correction de texte sans toucher aux adresses des liens
  * (la typographie française casserait « https:// »).
@@ -97,26 +86,6 @@ function maskLinkTargets(markdown: string, fix: (text: string) => string): strin
 export function stripSourcesSection(markdown: string): string {
   const i = markdown.indexOf(`\n${SOURCES_HEADING}\n`);
   return i < 0 ? markdown.trimEnd() : markdown.slice(0, i).trimEnd();
-}
-
-/** Section finale listant les sources citées, une ligne par média. */
-export function sourcesSection(
-  sources: Array<{ url: string; title?: string }>,
-): string {
-  const seen = new Set<string>();
-  const lines: string[] = [];
-  for (const s of sources) {
-    if (seen.has(s.url)) continue;
-    seen.add(s.url);
-    const outlet = outletFromUrl(s.url) || s.url;
-    const title = (s.title || "").replace(/[[\]]/g, "").trim();
-    lines.push(
-      title && title !== outlet && title !== s.url
-        ? `- ${outlet} : [${title}](${s.url})`
-        : `- [${outlet}](${s.url})`,
-    );
-  }
-  return lines.length ? `${SOURCES_HEADING}\n\n${lines.join("\n")}` : "";
 }
 
 /** URLs externes citées dans le corps, dans l'ordre d'apparition. */

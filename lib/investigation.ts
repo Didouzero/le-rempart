@@ -7,7 +7,6 @@ import {
   publishFacebookStory,
 } from "@/lib/facebook";
 import { publishXForPost } from "@/lib/x-post";
-import { buildFlashInfoText } from "@/lib/flash-info";
 import {
   saveDossierBrief,
   saveDossierCover,
@@ -48,10 +47,9 @@ export async function publishInvestigationFacebook(input: {
   excerpt: string;
   content: string;
   articleUrl: string;
-  sourceText?: string;
   creative?: { buffer: Buffer; mime: string };
-  /** Flash déjà rédigé par Claude : pas de passage par Kimi. */
-  flash?: string;
+  /** Flash rédigé par Claude. */
+  flash: string;
   notify: (text: string) => Promise<void>;
 }): Promise<void> {
   const notify = input.notify;
@@ -69,15 +67,7 @@ export async function publishInvestigationFacebook(input: {
     "://www.le-rempart.org",
   );
 
-  if (!input.flash) await notify("Facebook : rédaction du flash…");
-  const flash = input.flash || await buildFlashInfoText({
-    title: input.title,
-    excerpt: input.excerpt,
-    sourceText: [input.sourceText, input.content].filter(Boolean).join("\n\n"),
-    articleUrl: articleWww,
-    onRetry: (n, reason) =>
-      notify(`Facebook : Kimi n’a pas fini (${reason}) — essai ${n}…`),
-  });
+  const { flash } = input;
 
   await notify("Facebook : publication du post…");
   try {

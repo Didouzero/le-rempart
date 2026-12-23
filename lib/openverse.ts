@@ -379,7 +379,7 @@ export async function resolveRelevantCoverUrl(input: {
   excerpt?: string;
 }): Promise<string | null> {
   const exclude = await recentlyUsedCoverUrls(40);
-  const queries = await suggestVisualSearchQueries({
+  const queries = suggestVisualSearchQueries({
     title: input.title,
     excerpt: input.excerpt,
   });

@@ -167,10 +167,10 @@ export async function fetchCreativeBackground(input: {
   visualQuery?: string;
 }): Promise<{ buffer: Buffer; sourceUrl: string | null }> {
   const thematic = fallbackVisualQueries(input.title);
-  const kimiQ = input.visualQuery?.trim();
-  // Kimi d'abord SEULEMENT si la requête colle au sujet (sinon textures / livres)
+  const askedQ = input.visualQuery?.trim();
+  // La requête demandée d'abord SEULEMENT si elle colle au sujet (sinon textures / livres)
   const queries = [
-    kimiQ && isVisualQueryCredible(kimiQ, input.title) ? kimiQ : null,
+    askedQ && isVisualQueryCredible(askedQ, input.title) ? askedQ : null,
     ...thematic,
   ].filter((q): q is string => Boolean(q && q.length >= 6));
 

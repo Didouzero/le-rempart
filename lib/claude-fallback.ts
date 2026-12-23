@@ -1,6 +1,7 @@
 /**
- * Secours Claude quand Kimi refuse un sujet (filtre de contenu chinois : Mao, Chine, etc.).
- * Actif seulement si ANTHROPIC_API_KEY est définie sur Vercel ; sinon le bot se comporte comme avant.
+ * Appel direct à l'API Claude depuis le site : sujets et « À lire aussi » laissés vides.
+ * Actif seulement si ANTHROPIC_API_KEY est définie sur Vercel. Ce n'est pas le cas : Claude
+ * rédige sur le VPS et donne lui-même ces éléments.
  */
 
 import Anthropic from "@anthropic-ai/sdk";
@@ -18,7 +19,7 @@ export function anthropic(): Anthropic {
   return (client ??= new Anthropic());
 }
 
-/** Message au format Kimi / OpenAI, tel que le bot le manipule. */
+/** Message au format OpenAI. */
 export type OpenAiStyleMessage = {
   role: "system" | "user" | "assistant" | "tool";
   content?: unknown;
@@ -28,7 +29,7 @@ export type OpenAiStyleMessage = {
   claudeContent?: unknown;
 };
 
-/** Les identifiants d'outil Kimi peuvent contenir « : », refusé par l'API Claude. */
+/** Un identifiant d'outil ne peut pas contenir « : » pour l'API Claude. */
 function toolId(id: string): string {
   return id.replace(/[^a-zA-Z0-9_-]/g, "_");
 }
@@ -60,7 +61,7 @@ function userBlocks(content: unknown): Anthropic.Beta.BetaContentBlockParam[] | 
   return blocks;
 }
 
-/** Convertit l'historique Kimi en requête Claude (système à part, résultats d'outil en tour « user »). */
+/** Convertit les messages en requête Claude (système à part, résultats d'outil en tour « user »). */
 function toClaude(messages: OpenAiStyleMessage[]): {
   system: string;
   messages: Anthropic.Beta.BetaMessageParam[];
@@ -130,60 +131,7 @@ function refusalError(response: Anthropic.Beta.BetaMessage): Error {
   );
 }
 
-/** Un tour de rédaction avec outils, au même format que les réponses Kimi. */
-export async function claudeChatTurn(input: {
-  messages: OpenAiStyleMessage[];
-  tools: Array<{
-    function: { name: string; description?: string; parameters: Record<string, unknown> };
-  }>;
-  allowTools: boolean;
-  timeoutMs: number;
-}): Promise<OpenAiStyleMessage> {
-  const { system, messages } = toClaude(input.messages);
-  const response = await anthropic().beta.messages.create(
-    {
-      model: CLAUDE_FALLBACK_MODEL,
-      max_tokens: 16000,
-      system,
-      messages,
-      // Toujours déclarés : l'historique peut contenir des appels d'outil.
-      tools: input.tools.map((t) => ({
-        name: t.function.name,
-        description: t.function.description,
-        input_schema: t.function.parameters as Anthropic.Beta.BetaTool.InputSchema,
-      })),
-      tool_choice: input.allowTools ? { type: "auto" } : { type: "none" },
-      output_config: { effort: "medium" },
-      betas: [FALLBACK_BETA],
-      fallbacks: "default",
-    },
-    { timeout: input.timeoutMs },
-  );
-  if (response.stop_reason === "refusal") throw refusalError(response);
-
-  const text = response.content
-    .filter((b): b is Anthropic.Beta.BetaTextBlock => b.type === "text")
-    .map((b) => b.text)
-    .join("")
-    .trim();
-  const calls = response.content.filter(
-    (b): b is Anthropic.Beta.BetaToolUseBlock => b.type === "tool_use",
-  );
-
-  return {
-    role: "assistant",
-    content: text,
-    ...(calls.length && {
-      tool_calls: calls.map((c) => ({
-        id: c.id,
-        function: { name: c.name, arguments: JSON.stringify(c.input) },
-      })),
-    }),
-    claudeContent: response.content,
-  };
-}
-
-/** Réponse texte simple (flash Facebook, titres…) quand Kimi a refusé. */
+/** Réponse texte simple. */
 export async function claudeText(input: {
   messages: OpenAiStyleMessage[];
   maxTokens?: number;
@@ -194,7 +142,7 @@ export async function claudeText(input: {
   const response = await anthropic().beta.messages.create(
     {
       model: CLAUDE_FALLBACK_MODEL,
-      // La réflexion compte dans max_tokens : marge au-dessus de la limite prévue pour Kimi.
+      // La réflexion compte dans max_tokens : marge au-dessus de la longueur attendue.
       max_tokens: Math.max((input.maxTokens ?? 1200) * 3, 4000),
       system,
       messages,

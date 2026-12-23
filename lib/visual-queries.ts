@@ -3,7 +3,6 @@
  * Objectif : scènes spécifiques, chocs, paysage — pas le même stock police/feu en boucle.
  */
 
-import { moonshotChat, kimiApiKey } from "@/lib/moonshot";
 
 export function isCrimeOrArrestTopic(title: string): boolean {
   const t = title
@@ -269,7 +268,7 @@ export function hitMatchesTopic(
 }
 
 /**
- * La visualQuery Kimi n'est crédible que si elle colle au sujet
+ * La visualQuery n'est crédible que si elle colle au sujet
  * (évite "paris texture book" pour une fusillade).
  */
 export function isVisualQueryCredible(query: string, title: string): boolean {
@@ -448,55 +447,7 @@ export function fallbackVisualQueries(title: string): string[] {
   );
 }
 
-const VISUAL_QUERY_SYSTEM = `Tu proposes des requêtes de recherche d'images pour la photo d'illustration d'un article de presse français (Le Rempart).
-Réponds UNIQUEMENT en JSON : {"queries":["...","..."]}
-Règles :
-- Exactement 5 requêtes en ANGLAIS, courtes (3 à 7 mots), comme si tu tapais dans Google Images.
-- Scènes RÉELLES photographiables, paysage / wide, choc visuel, bonne tension narrative.
-- Très SPÉCIFIQUES au titre (lieu, sujet, ambiance). Ex. campement + rats → "makeshift camp trash europe", pas "french police".
-- Quartiers pauvres / insalubre / Marseille → immeubles HLM sordides, pas un portrait ni un dessin.
-- INTERDIT : cartoon, drawing, illustration, map, abstract, book, texture, logo, clipart.
-- INTERDIT de recycler par défaut "french police" / "wildfire" sauf si le titre porte VRAIMENT sur une interpellation ou un incendie.
-- Pas de gore explicite (cadavre, pendaison) : privilégier l'atmosphère du lieu.`;
-
-/** Kimi génère des requêtes type Google Images, puis on complète avec les fallbacks. */
-export async function suggestVisualSearchQueries(input: {
-  title: string;
-  excerpt?: string;
-}): Promise<string[]> {
-  const title = (input.title || "").trim();
-  const excerpt = (input.excerpt || "").trim();
-  const fallbacks = fallbackVisualQueries(`${title} ${excerpt}`);
-
-  if (!kimiApiKey() || title.length < 8) {
-    return fallbacks;
-  }
-
-  try {
-    const raw = await moonshotChat({
-      model: process.env.KIMI_MODEL || "kimi-k3",
-      maxTokens: 220,
-      timeoutMs: 12_000,
-      reasoningEffort: "low",
-      messages: [
-        { role: "system", content: VISUAL_QUERY_SYSTEM },
-        {
-          role: "user",
-          content: `Titre : ${title.slice(0, 220)}\n${excerpt ? `Chapô : ${excerpt.slice(0, 280)}` : ""}\nDonne 5 requêtes images.`,
-        },
-      ],
-    });
-    const match = raw.match(/\{[\s\S]*\}/);
-    if (!match) return fallbacks;
-    const parsed = JSON.parse(match[0]) as { queries?: unknown };
-    const fromKimi = (Array.isArray(parsed.queries) ? parsed.queries : [])
-      .filter((q): q is string => typeof q === "string")
-      .map((q) => q.trim().slice(0, 80))
-      .filter((q) => isVisualQueryCredible(q, title));
-
-    return [...new Set([...fromKimi, ...fallbacks])].slice(0, 12);
-  } catch (err) {
-    console.error("suggestVisualSearchQueries kimi failed", err);
-    return fallbacks;
-  }
+/** Requêtes de recherche d'images tirées du titre et du chapô. */
+export function suggestVisualSearchQueries(input: { title: string; excerpt?: string }): string[] {
+  return fallbackVisualQueries(`${(input.title || "").trim()} ${(input.excerpt || "").trim()}`);
 }

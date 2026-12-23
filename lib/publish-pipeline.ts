@@ -1,4 +1,3 @@
-import { buildFlashInfoText } from "@/lib/flash-info";
 import {
   commentArticleLinkOnPost,
   formatFacebookError,
@@ -43,17 +42,11 @@ export type CreativePipelineResult = {
 export async function publishFacebookForArticle(input: {
   articleId: string;
   title: string;
-  /** Accroche Canva = thèse du flash (prioritaire sur le titre site). */
-  accroche?: string;
   excerpt: string;
   articleUrl: string;
   creative: { buffer: Buffer; mime: string };
-  /** Matière pour le flash Rempart (scrape / contenu article). */
-  sourceText?: string | null;
-  sourceUrl?: string | null;
-  researchNotes?: string | null;
-  /** Flash déjà rédigé (moteur brief) : on saute la rédaction. */
-  flash?: string;
+  /** Flash rédigé par Claude ou collé par l'éditeur. */
+  flash: string;
   /** false pour /fb_retry : le post X est déjà parti. */
   x?: boolean;
   notify: PipelineNotify;
@@ -70,17 +63,7 @@ export async function publishFacebookForArticle(input: {
     "://www.le-rempart.org",
   );
 
-  if (!input.flash) await input.notify("Facebook : recherche web + flash…");
-  const flash = input.flash || await buildFlashInfoText({
-    title: (input.accroche || input.title).trim(),
-    excerpt: input.excerpt,
-    sourceText: input.sourceText || undefined,
-    sourceUrl: input.sourceUrl || undefined,
-    articleUrl: articleWww,
-    researchNotes: input.researchNotes || undefined,
-    onRetry: (n, reason) =>
-      input.notify(`Facebook : Kimi n’a pas fini (${reason}) — essai ${n}…`),
-  });
+  const { flash } = input;
 
   await input.notify("Facebook : publication du post…");
 

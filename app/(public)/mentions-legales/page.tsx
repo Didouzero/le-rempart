@@ -67,7 +67,8 @@ export default function MentionsLegalesPage() {
         </li>
       </ul>
       <p>
-        La base de données est hébergée par Neon (PostgreSQL), aux États-Unis.
+        La base de données (PostgreSQL) est hébergée par OVHcloud, en France. Une
+        copie de sauvegarde quotidienne est conservée chez Neon, aux États-Unis.
       </p>
 
       <h2>3. Nature du Site</h2>
@@ -141,7 +142,7 @@ export default function MentionsLegalesPage() {
       </p>
 
       <p className="mt-10 text-sm text-muted">
-        Dernière mise à jour : 30 octobre 2026
+        Dernière mise à jour : 23 décembre 2026
       </p>
     </article>
   );

@@ -6,6 +6,9 @@
  * 2. créative     → elle remplace celle de l'article en base
  * 3. flash        → collé tel quel (post publié ou fichier .txt de l'article)
  *    → post Facebook + lien en commentaire + story + post X
+ *
+ * /fb_retry [numéro] : même chose sur Facebook seul, avec la créative déjà en base,
+ * gardée 24 h : le bot demande directement le flash.
  */
 
 import { articlePublicUrl, siteUrlBase } from "@/lib/article-url";
@@ -26,6 +29,8 @@ const TTL_MS = 2 * 60 * 60 * 1000;
 export type RepostSession = {
   publicId: number;
   step: "creative" | "flash";
+  /** /fb_retry : le post X est déjà parti. */
+  facebookOnly?: boolean;
   at: number;
 };
 
@@ -72,6 +77,35 @@ export async function startRepost(chatId: number, publicId: number): Promise<str
   if (!article) throw new Error(`Aucun article publié #${publicId}.`);
   await saveRepostSession(chatId, { publicId, step: "creative", at: Date.now() });
   return article.title;
+}
+
+/** /fb_retry : article demandé, sinon le dernier dont la créative est encore en base. */
+export async function startFacebookRetry(
+  chatId: number,
+  publicId?: number,
+): Promise<{ publicId: number; title: string }> {
+  if (!isFacebookConfigured()) {
+    throw new Error("Facebook non configuré (FACEBOOK_PAGE_ID + FACEBOOK_PAGE_ACCESS_TOKEN).");
+  }
+  const article = await prisma.article.findFirst({
+    where: { status: "published", coverImageData: { not: null }, ...(publicId ? { publicId } : {}) },
+    orderBy: { publishedAt: "desc" },
+    select: { publicId: true, title: true },
+  });
+  if (!article) {
+    throw new Error(
+      publicId
+        ? `L’article #${publicId} n’existe pas, ou sa créative n’est plus en base (gardée 24 h). Utilise /repost ${publicId} avec une nouvelle créative.`
+        : "Aucun article des dernières 24 h avec sa créative. Utilise /repost suivi du numéro de l’article.",
+    );
+  }
+  await saveRepostSession(chatId, {
+    publicId: article.publicId,
+    step: "flash",
+    facebookOnly: true,
+    at: Date.now(),
+  });
+  return article;
 }
 
 /** La nouvelle créative remplace celle de l'article (l'illustration du site ne change pas). */
@@ -132,7 +166,7 @@ export async function publishRepost(
       mime: article.coverImageMime || "image/jpeg",
     },
     flash,
-    x: true,
+    x: !session.facebookOnly,
     notify,
   });
 }

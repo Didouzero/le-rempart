@@ -19,7 +19,7 @@ import {
   flashLinkIssues,
   newsroomGaps,
   wrongWeekdays,
-} from "@/lib/brief-writer";
+} from "@/lib/text-checks";
 import { parseTagLine, type ProposedTag } from "@/lib/tag-parse";
 import { ARTICLE_LENGTH } from "@/lib/article-length";
 
@@ -37,7 +37,7 @@ export function looksLikeReadyArticle(text: string): boolean {
   return /^\s*TITRE\s*:/i.test(text);
 }
 
-/** Lève une erreur explicite : un texte incomplet ne doit jamais partir en sujet chez Kimi. */
+/** Lève une erreur explicite : un texte incomplet ne doit jamais partir en sujet chez Claude. */
 export function parseReadyArticle(text: string): ReadyArticle {
   const m = text.match(
     /^\s*TITRE\s*:\s*(.+?)\s*\n+\s*CHAP[OÔ]\s*:\s*([\s\S]+?)\s*\n+(?:\s*A LIRE AUSSI\s*:\s*(.*?)\s*\n+)?(?:\s*SUJETS\s*:\s*(.*?)\s*\n+)?\s*FLASH\s*:\s*\n([\s\S]+?)\n+\s*ARTICLE\s*:\s*\n([\s\S]+)$/i,

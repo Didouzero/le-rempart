@@ -17,7 +17,8 @@ export const HEARTBEAT_MAX_AGE_MS = 2 * 60 * 1000;
 /** Le canal écrit à ce seul compte. */
 const CLAUDE_EDITOR_CHAT = 788499709;
 
-export type ClaudeJobState = "kimi-offer" | "writing" | "ready" | "awaiting-media";
+/** « offline » : sujet reçu pendant que la session du VPS ne répondait pas. */
+export type ClaudeJobState = "offline" | "writing" | "ready" | "awaiting-media";
 
 export type ClaudeJob = {
   id: string;
@@ -48,7 +49,6 @@ export type ClaudeJobAction =
   | "publish"
   | "retouch"
   | "complement"
-  | "kimi"
   | "new-subject"
   | "not-ready"
   | "media"
@@ -62,10 +62,6 @@ export function isApproval(text: string): boolean {
   return /^ok[\s.!]*$/i.test(text.trim());
 }
 
-function asksKimi(text: string): boolean {
-  return /^kimi[\s.!]*$/i.test(text.trim());
-}
-
 /** Que faire d'un message de l'éditeur pendant qu'un article est en cours. */
 export function claudeJobAction(
   state: ClaudeJobState,
@@ -74,9 +70,7 @@ export function claudeJobAction(
 ): ClaudeJobAction {
   if (state === "awaiting-media") return "media";
   if (!text.trim() || text.trim().startsWith("/")) return "status";
-  // Accepté même VPS disponible : le battement ne dit pas si la session répond encore.
-  if (asksKimi(text)) return "kimi";
-  if (state === "kimi-offer") return "new-subject";
+  if (state === "offline") return "new-subject";
   if (state === "ready" && isApproval(text)) return "publish";
   if (state === "ready" && /^texte[\s.!]*$/i.test(text.trim())) return "show-text";
   if (state === "ready" && /^pas ok[\s.!]*$/i.test(text.trim())) return "refused";

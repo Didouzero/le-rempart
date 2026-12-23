@@ -291,7 +291,7 @@ export function extractHttpUrl(text: string): string | null {
   return match[0]!.replace(/[.,;:!?]+$/, "");
 }
 
-/** Texte hors URL dans le même message (directives de recherche pour Kimi). */
+/** Texte hors URL dans le même message (directives de recherche). */
 export function extractResearchNotes(text: string): string | null {
   const url = extractHttpUrl(text);
   let notes = text.trim();

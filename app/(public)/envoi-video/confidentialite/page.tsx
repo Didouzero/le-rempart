@@ -56,7 +56,8 @@ export default function EnvoiVideoConfidentialitePage() {
       <p>
         Pour Spittinfakt, les vidéos sont envoyées depuis Telegram. La clé
         d&apos;autorisation est chiffrée et conservée dans la base de données du
-        site (Neon), hébergé par Vercel.
+        site (OVHcloud, avec une copie de sauvegarde chez Neon), hébergé par
+        Vercel.
       </p>
       <p>
         Ces données ne sont ni vendues, ni cédées. En dehors de ces prestataires,
@@ -103,7 +104,7 @@ export default function EnvoiVideoConfidentialitePage() {
         <a href="mailto:contact@le-rempart.org">contact@le-rempart.org</a>
       </p>
       <p className="mt-10 text-sm text-muted">
-        Dernière mise à jour : 22 décembre 2026
+        Dernière mise à jour : 23 décembre 2026
       </p>
     </article>
   );

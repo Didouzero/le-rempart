@@ -32,11 +32,6 @@ import {
   downloadIllustration,
   preparedIllustrationWidth,
 } from "@/lib/illustration";
-import {
-  isKimiQuotaError,
-  KIMI_QUOTA_USER_MESSAGE,
-  KIMI_RETIRED_MESSAGE,
-} from "@/lib/moonshot";
 import { publishReadyInvestigation } from "@/lib/investigation";
 import { audienceSummary, lastDays } from "@/lib/audience";
 import { prisma } from "@/lib/prisma";
@@ -234,8 +229,8 @@ function commandsHelpText(): string {
     "",
     "── Autres ──",
     "/fb — tester la connexion Facebook",
-    "/fb_retry — republier le dernier article sur Facebook (dans les 24 h)",
-    "/fb_retry 69 — republier l’article #69 sur Facebook",
+    "/fb_retry — republier le dernier article sur Facebook seul, même créative (dans les 24 h), puis le flash collé tel quel",
+    "/fb_retry 69 — même chose pour l’article #69",
     "/repost 69 — republier l’article #69 sur Facebook et X avec une nouvelle créative, puis le flash collé tel quel",
     "/audience — lecteurs du site (aujourd’hui, hier, 7 jours) et provenance",
     "/id — afficher ton user id Telegram",
@@ -298,7 +293,7 @@ async function routeSubject(
     );
     return;
   }
-  await saveClaudeJob(newClaudeJob({ ...fields, state: "kimi-offer" }));
+  await saveClaudeJob(newClaudeJob({ ...fields, state: "offline" }));
   await telegramSendMessage(
     chatId,
     "La session Claude du VPS ne répond pas : Claude ne peut pas rédiger pour l’instant.\n\nRenvoie le sujet quand la session est relancée. /cancel pour abandonner.",
@@ -334,7 +329,7 @@ async function routeFlashSubject(
 }
 
 const CLAUDE_JOB_STATUS = {
-  "kimi-offer":
+  "offline":
     "Sujet en attente, la session Claude du VPS ne répondait pas. Renvoie le sujet pour réessayer, ou /cancel.",
   writing:
     "Claude rédige. Le texte arrivera ici. /cancel pour abandonner.",
@@ -361,15 +356,6 @@ async function handleClaudeJob(
   const online = await isMacOnline(chatId);
   const action = claudeJobAction(job.state, text, online);
   const enquete = job.kind === "enquete";
-
-  // Kimi est retiré : la demande reçoit une réponse, rien n'est confié à un autre modèle.
-  if (action === "kimi") {
-    await telegramSendMessage(
-      chatId,
-      `${KIMI_RETIRED_MESSAGE} /cancel pour abandonner.`,
-    );
-    return;
-  }
 
   if (action === "show-text") {
     for (const part of telegramChunks((job.text || "").trim())) {
@@ -523,7 +509,7 @@ async function handleClaudeJob(
 
   if (action === "new-subject" && draft) {
     if (text.trim().length < 10) {
-      await telegramSendMessage(chatId, CLAUDE_JOB_STATUS["kimi-offer"]);
+      await telegramSendMessage(chatId, CLAUDE_JOB_STATUS["offline"]);
       return;
     }
     await routeSubject(chatId, draft, text.trim());
@@ -931,13 +917,18 @@ async function processUpdate(update: TelegramUpdate): Promise<void> {
         Number.isFinite(maybeId) && maybeId > 0 ? Math.floor(maybeId) : undefined;
 
       try {
-        const { republishArticleToFacebook } = await import(
-          "@/lib/facebook-retry"
+        const { startFacebookRetry } = await import("@/lib/article-repost");
+        const article = await startFacebookRetry(chatId, publicId);
+        await telegramSendMessage(
+          chatId,
+          [
+            `Republication de l’article #${article.publicId} sur Facebook, avec la même créative :`,
+            article.title,
+            "",
+            "Colle le flash tel qu’il doit paraître (ou envoie le .txt de l’article) : il sera publié sans être réécrit.",
+            "/cancel pour annuler.",
+          ].join("\n"),
         );
-        await republishArticleToFacebook({
-          publicId,
-          notify: telegramNotifier(chatId),
-        });
       } catch (err) {
         await telegramSendMessage(
           chatId,
@@ -1078,7 +1069,7 @@ async function processUpdate(update: TelegramUpdate): Promise<void> {
       return;
     }
 
-    // ── /repost : nouvelle créative, puis flash collé tel quel ──
+    // ── /repost (nouvelle créative, puis flash) et /fb_retry (flash seul), collé tel quel ──
     {
       const { getRepostSession, publishRepost, setRepostCreative } = await import(
         "@/lib/article-repost"
@@ -1400,7 +1391,7 @@ async function processUpdate(update: TelegramUpdate): Promise<void> {
       const readyText = subjectDoc ? subjectDocText : text;
       if (looksLikeReadyArticle(readyText)) {
         const ready = parseReadyArticle(readyText);
-        await telegramSendMessage(chatId, "Texte prêt reçu. Je publie sans passer par Kimi.");
+        await telegramSendMessage(chatId, "Texte prêt reçu. Je publie tel quel.");
         if (claudeJob) await abandonClaudeJob(claudeJob);
         await deletePublishDraft(chatId);
         try {
@@ -1433,13 +1424,9 @@ async function processUpdate(update: TelegramUpdate): Promise<void> {
         raw,
       )
         ? "Timeout (opération trop longue). Renvoie le sujet une fois, sans spammer."
-        : /high risk|content_filter|Kimi a bloqué/i.test(raw)
-          ? "Kimi a bloqué ce sujet (filtre de contenu). Réessaie avec une autre source, ou reformule le titre."
-          : /22021|invalid byte sequence|UTF8/i.test(raw)
-            ? "La source n’est pas une page article (souvent un lien image). Envoie l’URL de l’article, pas le .jpg."
-            : isKimiQuotaError(raw)
-              ? KIMI_QUOTA_USER_MESSAGE
-              : raw;
+        : /22021|invalid byte sequence|UTF8/i.test(raw)
+          ? "La source n’est pas une page article (souvent un lien image). Envoie l’URL de l’article, pas le .jpg."
+          : raw;
       await telegramSendMessage(chatId, `Erreur : ${friendly}`);
     } catch {
       // ignore
@@ -1500,7 +1487,7 @@ export async function POST(request: NextRequest) {
   }
 
   if (claim === "db_down") {
-    // Neon/DB down ≠ doublon. 503 → Telegram garde l'update et retentera.
+    // Base indisponible ≠ doublon. 503 → Telegram garde l'update et retentera.
     console.error("telegram webhook: database unavailable, returning 503");
     return NextResponse.json(
       { ok: false, error: "database_unavailable" },

@@ -15,7 +15,7 @@ export function revalidateArticle(publicId: number | null | undefined) {
     }
     if (publicId) {
       notifyIndexNow([articlePublicPath(publicId)]);
-      // Sujets proposés par Kimi pour un article publié qui n'en a pas encore.
+      // Sujets proposés pour un article publié qui n'en a pas encore.
       scheduleArticleTagging(publicId);
     }
   } catch (err) {

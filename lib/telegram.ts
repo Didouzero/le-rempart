@@ -55,46 +55,6 @@ export async function telegramSendMessage(
   return { messageId: data.result?.message_id };
 }
 
-export async function telegramSendPhoto(
-  chatId: number,
-  image: Buffer,
-  caption?: string,
-  extra?: {
-    replyMarkup?: Record<string, unknown>;
-  },
-): Promise<{ messageId?: number }> {
-  if (!chatId) return {};
-  const token = getToken();
-  const form = new FormData();
-  form.append("chat_id", String(chatId));
-  form.append(
-    "photo",
-    new Blob([new Uint8Array(image)], { type: "image/png" }),
-    "creative.png",
-  );
-  if (caption) {
-    form.append("caption", caption.slice(0, 1000));
-  }
-  if (extra?.replyMarkup) {
-    form.append("reply_markup", JSON.stringify(extra.replyMarkup));
-  }
-
-  const res = await fetch(`${TELEGRAM_API}/bot${token}/sendPhoto`, {
-    method: "POST",
-    body: form,
-  });
-  const data = (await res.json()) as {
-    ok?: boolean;
-    description?: string;
-    result?: { message_id?: number };
-  };
-  if (!res.ok || !data.ok) {
-    console.error("telegramSendPhoto failed", data.description || res.status);
-    return {};
-  }
-  return { messageId: data.result?.message_id };
-}
-
 export async function telegramAnswerCallbackQuery(
   callbackQueryId: string,
   text?: string,

@@ -160,14 +160,17 @@ export default function ConfidentialitePage() {
       <p>Les données peuvent être traitées par :</p>
       <ul>
         <li>l&apos;hébergeur du Site (Vercel) ;</li>
-        <li>le prestataire de base de données (Neon) ;</li>
+        <li>
+          les prestataires de base de données : OVHcloud (serveur en France) et
+          Neon (copie de sauvegarde quotidienne) ;
+        </li>
         <li>
           des prestataires techniques : envoi d&apos;e-mails (Resend), paiement
           (Stripe), mesure d&apos;audience et publicité (Google) ;
         </li>
         <li>
           pour la rédaction interne uniquement : Telegram et des services
-          d&apos;intelligence artificielle (Moonshot AI, Anthropic), qui ne
+          d&apos;intelligence artificielle (Anthropic), qui ne
           reçoivent pas les données de nos lecteurs, hormis la raison de
           départ facultative citée au point 2 ;
         </li>
@@ -246,7 +249,7 @@ export default function ConfidentialitePage() {
       </p>
 
       <p className="mt-10 text-sm text-muted">
-        Dernière mise à jour : 30 octobre 2026
+        Dernière mise à jour : 23 décembre 2026
       </p>
     </article>
   );

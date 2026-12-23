@@ -10,6 +10,8 @@ import Module from "node:module";
 process.env.TELEGRAM_BOT_TOKEN = "faux";
 // Prisma charge le .env local : le vrai secret refuserait ces essais.
 process.env.TELEGRAM_WEBHOOK_SECRET = "";
+process.env.FACEBOOK_PAGE_ID = "1";
+process.env.FACEBOOK_PAGE_ACCESS_TOKEN = "faux";
 process.env.TELEGRAM_ALLOWED_USER_IDS = "788499709,555";
 process.env.DATABASE_URL = "postgresql://nulle-part/none";
 
@@ -45,6 +47,12 @@ const fakePrisma = {
     delete: async ({ where }: { where: { key: string } }) => settings.delete(where.key),
   },
   $transaction: (ops: Promise<unknown>[]) => Promise.all(ops),
+  article: {
+    findFirst: async ({ where }: { where: { publicId?: number } }) =>
+      where.publicId === 404
+        ? null
+        : { id: "a1", publicId: where.publicId ?? 700, title: "Titre en ligne", excerpt: "Chapô", coverImageData: Buffer.from("c"), coverImageMime: "image/png" },
+  },
   telegramUpdateLog: { create: async () => {} },
   publishDraft: {
     findUnique: async () => draft,
@@ -70,9 +78,9 @@ const fakePrisma = {
 };
 (globalThis as unknown as { prisma: unknown }).prisma = fakePrisma;
 
-const published: { kind: "ready" | "kimi" | "enquete" | "facebook"; input: Record<string, unknown> }[] = [];
+const published: { kind: "ready" | "enquete" | "facebook" | "repost"; input: Record<string, unknown> }[] = [];
 let failNextPublish = false;
-async function fakePublish(kind: "ready" | "kimi" | "enquete" | "facebook", input: Record<string, unknown>) {
+async function fakePublish(kind: "ready" | "enquete" | "facebook" | "repost", input: Record<string, unknown>) {
   if (failNextPublish) {
     failNextPublish = false;
     throw new Error("échec simulé");
@@ -87,7 +95,7 @@ const load = (Module as unknown as { _load: (r: string, ...a: unknown[]) => unkn
   if (request.endsWith("lib/publish-pipeline")) {
     return {
       publishReadyArticlePipeline: (i: Record<string, unknown>) => fakePublish("ready", i),
-      publishBriefPipeline: (i: Record<string, unknown>) => fakePublish("kimi", i),
+      publishFacebookForArticle: (i: Record<string, unknown>) => fakePublish("repost", i),
       publishFacebookOnlyPipeline: (i: Record<string, unknown>) => fakePublish("facebook", i),
       telegramNotifier: () => async () => {},
     };
@@ -254,17 +262,14 @@ const tests: [string, () => Promise<void>][] = [
     await text("ok");
     assert.equal(published.length, 1);
   }],
-  ["Mac indisponible : rien ne part, Kimi attend la confirmation", async () => {
+  ["VPS indisponible : rien ne part, le sujet est à renvoyer", async () => {
     macOff();
     await text(SUBJECT);
     assert.equal(inbox().length, 0);
     assert.equal(published.length, 0);
-    assert.equal(jobNow().state, "kimi-offer");
-    assert.match(sent.at(-1)!, /Le Mac n’est pas disponible/);
-    await text("kimi");
-    assert.equal(published[0]!.kind, "kimi");
-    assert.equal(published[0]!.input.brief, SUBJECT);
-    assert.equal(jobNow(), null);
+    assert.equal(jobNow().state, "offline");
+    assert.match(sent.at(-1)!, /session Claude du VPS ne répond pas/);
+    assert.ok(draft);
   }],
   ["battement vieux de plus de 2 minutes : Mac indisponible", async () => {
     settings.set("claude-channel-heartbeat", {
@@ -273,7 +278,7 @@ const tests: [string, () => Promise<void>][] = [
       updatedAt: new Date(),
     });
     await text(SUBJECT);
-    assert.equal(jobNow().state, "kimi-offer");
+    assert.equal(jobNow().state, "offline");
   }],
   ["sujet renvoyé quand le Mac revient : il part chez Claude", async () => {
     macOff();
@@ -295,13 +300,6 @@ const tests: [string, () => Promise<void>][] = [
     assert.equal(published.length, 0);
     await text("ok");
     assert.equal(published.length, 1);
-  }],
-  ["Claude muet malgré le battement : « kimi » reprend la main", async () => {
-    macOn();
-    await text(SUBJECT);
-    await text("kimi");
-    assert.equal(published[0]!.kind, "kimi");
-    assert.ok(inbox().some((k) => /abandon/.test(settings.get(k)!.value)));
   }],
   ["/cancel prévient Claude et retire tout", async () => {
     macOn();
@@ -347,7 +345,7 @@ const tests: [string, () => Promise<void>][] = [
     assert.equal(published.length, 0);
     assert.notEqual(jobNow(), null);
   }],
-  ["enquête : part chez Claude, rien de lancé chez Kimi, publiée au « ok » seulement", async () => {
+  ["enquête : part chez Claude, publiée au « ok » seulement", async () => {
     draft = null;
     macOn();
     await startEnquete();
@@ -355,7 +353,6 @@ const tests: [string, () => Promise<void>][] = [
     assert.ok(inbox().some((k) => /\[REMPART enquête/.test(settings.get(k)!.value)));
     assert.equal(published.length, 0);
     await text("ok");
-    await text("kimi");
     assert.equal(published.length, 0);
     assert.equal(jobNow().state, "writing");
     await clawSubmits();
@@ -412,7 +409,7 @@ const tests: [string, () => Promise<void>][] = [
     await text("ok");
     assert.equal(published.length, 1);
   }],
-  ["enquête VPS éteint : refusée sans Kimi, renvoyable au retour", async () => {
+  ["enquête VPS éteint : refusée, renvoyable au retour", async () => {
     draft = null;
     macOff();
     await startEnquete();
@@ -453,7 +450,7 @@ const tests: [string, () => Promise<void>][] = [
     assert.equal(published[0]!.kind, "ready");
     assert.equal((published[0]!.input.image as { buffer: Buffer }).buffer.length, 0);
   }],
-  ["/facebook : créative, sujet, flash, sans article ni Kimi", async () => {
+  ["/facebook : créative, sujet, flash, sans article", async () => {
     macOn();
     draft = null;
     await text("/facebook");
@@ -464,8 +461,6 @@ const tests: [string, () => Promise<void>][] = [
     await text(SUBJECT);
     assert.equal(jobNow().kind, "flash");
     assert.match(settings.get(inbox()[0]!)!.value, /\[REMPART flash /);
-    await text("kimi");
-    assert.match(sent.at(-1)!, /ne passe pas par Kimi/);
     await appSetting.updateMany({
       where: { key: "claude-article-job", value: settings.get("claude-article-job")!.value },
       data: { value: JSON.stringify({ ...jobNow(), state: "ready", text: "FLASH :\nUn flash." }) },
@@ -508,7 +503,7 @@ const tests: [string, () => Promise<void>][] = [
     assert.match(msg, /Article sur la subvention/);
     assert.match(msg, /voté la subvention le 3 novembre/);
   }],
-  ["/facebook sans VPS : rien en file, pas de Kimi", async () => {
+  ["/facebook sans VPS : rien en file", async () => {
     macOff();
     draft = null;
     await text("/facebook");
@@ -524,12 +519,36 @@ const tests: [string, () => Promise<void>][] = [
     assert.match(sent.at(-1)!, /Claude travaille déjà/);
     assert.equal(draft!.id, "d1");
   }],
-  ["un autre compte autorisé reste sur Kimi", async () => {
+  ["un autre compte autorisé ne passe pas par la session Claude", async () => {
     macOn();
     draft!.chatId = BigInt(555);
     await text(SUBJECT, 555);
     assert.equal(inbox().length, 0);
-    assert.equal(jobNow().state, "kimi-offer");
+    assert.equal(jobNow().state, "offline");
+  }],
+  ["/fb_retry : demande le flash, puis Facebook seul avec la créative en base", async () => {
+    draft = null;
+    await text("/fb_retry");
+    assert.equal(published.length, 0);
+    assert.match(sent.at(-1)!, /article #700[\s\S]*Colle le flash/);
+    await text("court");
+    assert.match(sent.at(-1)!, /J’attends le texte du flash/);
+    await text("Le député a retiré son amendement mardi, après trois heures de débat.");
+    assert.equal(published.length, 1);
+    assert.equal(published[0]!.kind, "repost");
+    assert.equal(published[0]!.input.x, false);
+    assert.match(String(published[0]!.input.flash), /Le député a retiré son amendement/);
+    await text("encore un message sans rapport avec le flash");
+    assert.equal(published.length, 1);
+  }],
+  ["/fb_retry sans créative en base : renvoie vers /repost ; /cancel abandonne", async () => {
+    draft = null;
+    await text("/fb_retry 404");
+    assert.match(sent.at(-1)!, /Utilise \/repost 404/);
+    await text("/fb_retry 69");
+    await text("/cancel");
+    assert.match(sent.at(-1)!, /Republication annulée/);
+    assert.equal(published.length, 0);
   }],
 ];
 
@@ -546,7 +565,7 @@ async function main() {
   assert.ok(withVideo.endsWith("un lien et video"), withVideo);
   assert.deepEqual(finishReadyFlash("FLASH :\nUn flash d'essai.").issues, []);
   assert.throws(() => finishReadyFlash("Sans repère"), /Flash incomplet/);
-  const { newsroomGaps } = await import("@/lib/brief-writer");
+  const { newsroomGaps } = await import("@/lib/text-checks");
   for (const t of [
     "Boulevard Voltaire a décrit une vidéo TikTok, que nous n'avons pas pu voir, sur le slogan.",
     "Nous n’avons pas trouvé de réaction du député à ce stade.",
@@ -560,10 +579,9 @@ async function main() {
   assert.deepEqual(newsroomGaps("Aucun compte n'a été publié depuis 2013, et le député n'a pas réagi."), []);
   assert.equal(claudeJobAction("ready", "/foo", true), "status");
   assert.equal(claudeJobAction("writing", "", true), "status");
-  assert.equal(claudeJobAction("ready", "Kimi.", true), "kimi");
   assert.equal(claudeJobAction("ready", "corrige", false), "mac-down");
   assert.equal(claudeJobAction("writing", "précision", true), "complement");
-  assert.equal(claudeJobAction("kimi-offer", "ok", true), "new-subject");
+  assert.equal(claudeJobAction("offline", "ok", true), "new-subject");
   assert.ok(isHeartbeatFresh(new Date(1000).toISOString(), 1000 + 119_000));
   assert.ok(!isHeartbeatFresh(new Date(1000).toISOString(), 1000 + 120_000));
   assert.ok(!isHeartbeatFresh(undefined));
