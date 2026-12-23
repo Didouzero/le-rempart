@@ -19,7 +19,7 @@ export function PaymentMethods() {
         {shown.map((m) => (
           <li
             key={m.name}
-            className={`m-0 flex aspect-[5/3] w-[calc((100%-2.5rem)/6)] items-center justify-center rounded-md ${m.box}`}
+            className={`m-0 flex aspect-[5/3] w-[12%] items-center justify-center rounded ${m.box}`}
           >
             <svg viewBox={m.viewBox} className={m.size} fill="currentColor">
               {m.path ? (
