@@ -313,14 +313,3 @@ export function pickLargestPhoto(
   const sorted = [...photos].sort((a, b) => b.width * b.height - a.width * a.height);
   return sorted[0].file_id;
 }
-
-export function veilleApprovalKeyboard(itemId: string) {
-  return {
-    inline_keyboard: [
-      [
-        { text: "✅ Publier", callback_data: `veille:ok:${itemId}` },
-        { text: "❌ Refuser", callback_data: `veille:no:${itemId}` },
-      ],
-    ],
-  };
-}

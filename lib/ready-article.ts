@@ -21,7 +21,7 @@ import {
   wrongWeekdays,
 } from "@/lib/brief-writer";
 import { parseTagLine, type ProposedTag } from "@/lib/tag-parse";
-import { ARTICLE_LENGTH } from "@/lib/writing/constraints";
+import { ARTICLE_LENGTH } from "@/lib/article-length";
 
 export type ReadyArticle = {
   title: string;

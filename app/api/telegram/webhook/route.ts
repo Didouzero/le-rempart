@@ -77,18 +77,14 @@ import {
   type TelegramUpdate,
 } from "@/lib/telegram";
 import { revalidateArticle } from "@/lib/revalidate-article";
-import {
-  handleVeilleApprovalCommand,
-  handleVeilleCallback,
-} from "@/lib/veille/approve";
 import { handlePisteCallback, handlePistePhoto } from "@/lib/pistes";
 import { handleGratuitCallback } from "@/lib/gratuit";
 
 export const runtime = "nodejs";
-// Recherche + rédaction Kimi (flash puis article) + Facebook : plusieurs minutes.
+// Publication sur le site, Facebook (post, commentaire, story) et X : plusieurs minutes.
 export const maxDuration = 800;
 
-/** Normalise `/veille_on@MonBot` → `/veille_on`. */
+/** Normalise `/enquete@MonBot` → `/enquete`. */
 function normalizeCommand(text: string): string {
   const words = text.trim().split(/\s+/);
   const raw = words[0] || "";
@@ -236,16 +232,6 @@ function commandsHelpText(): string {
     "/facebook — créative, puis sujet",
     "→ Claude rédige le flash et publie le post et la story, sans lien",
     "",
-    "── Veille auto ──",
-    "/veille_on — active l’agent (1 créneau/jour ~8h Paris, limite Hobby Vercel)",
-    "/veille_off — coupe l’agent (manuel seul)",
-    "/veille — statut (+ créative en attente si besoin)",
-    "",
-    "── Validation d’une créative auto ──",
-    "/veille_ok — publier la proposition en attente",
-    "/veille_non — refuser (nouvelle proposition, max 3/créneau)",
-    "Boutons ✅ / ❌ sous la photo = même effet",
-    "",
     "── Autres ──",
     "/fb — tester la connexion Facebook",
     "/fb_retry — republier le dernier article sur Facebook (dans les 24 h)",
@@ -264,9 +250,6 @@ function commandsHelpText(): string {
     "→ dossier payant + post FB (flash) + lien en commentaire épinglé",
     "/enquete_refaire — réécrire entièrement la dernière enquête (même lien, pas de FB)",
     "/enquete_cancel — abandonner",
-    "",
-    "Veille auto : 1×/jour vers 8h (heure FR) — plan Vercel Hobby.",
-    "Rien n’est publié en auto sans ton OK.",
   ].join("\n");
 }
 
@@ -622,7 +605,7 @@ async function claimUpdate(updateId: number): Promise<ClaimResult> {
 }
 
 async function processUpdate(update: TelegramUpdate): Promise<void> {
-  // Boutons inline ✅ / ❌ sur les créatives veille
+  // Boutons sous les messages du bot
   if (update.callback_query) {
     const cq = update.callback_query;
     if (cq.from?.is_bot) return;
@@ -694,10 +677,7 @@ async function processUpdate(update: TelegramUpdate): Promise<void> {
     }
     if (await handlePisteCallback(data, chatId, cq.id, cq.message?.message_id)) return;
     if (await handleGratuitCallback(data, chatId, cq.id, cq.message?.message_id)) return;
-    const handled = await handleVeilleCallback(data, chatId, cq.id);
-    if (!handled) {
-      await telegramAnswerCallbackQuery(cq.id);
-    }
+    await telegramAnswerCallbackQuery(cq.id);
     return;
   }
 
@@ -811,71 +791,6 @@ async function processUpdate(update: TelegramUpdate): Promise<void> {
         deleted || claudeJob
           ? "Brouillon annulé. Renvoie une créative quand tu veux."
           : "Aucun brouillon en attente.",
-      );
-      return;
-    }
-
-    if (
-      cmd === "/veille_off" ||
-      cmd === "/veille_on" ||
-      cmd === "/veille" ||
-      cmd === "/veille_status" ||
-      cmd === "/veille_ok" ||
-      cmd === "/veille_non"
-    ) {
-      if (!isTelegramUserAllowed(userId)) {
-        await telegramSendMessage(
-          chatId,
-          `Accès non autorisé.\nTon id : ${userId}`,
-        );
-        return;
-      }
-
-      if (await handleVeilleApprovalCommand(cmd, chatId)) {
-        return;
-      }
-
-      const {
-        isVeilleEnabled,
-        setVeilleEnabled,
-      } = await import("@/lib/veille/settings");
-
-      if (cmd === "/veille_off") {
-        await setVeilleEnabled(false);
-        await telegramSendMessage(
-          chatId,
-          [
-            "Veille : OFF.",
-            "L’agent auto est arrêté.",
-            "Tu peux toujours envoyer une créative manuelle (PNG/JPG).",
-          ].join("\n"),
-        );
-        return;
-      }
-      if (cmd === "/veille_on") {
-        await setVeilleEnabled(true);
-        await telegramSendMessage(
-          chatId,
-          [
-            "Veille : ON.",
-            "1 proposition/jour vers 8h (heure FR) — limite plan Hobby Vercel.",
-            "Chaque créative attend ton OK (/veille_ok) — max 3 essais si tu refuses.",
-            "Le manuel (créative, illustration, sujet) reste toujours possible.",
-          ].join("\n"),
-        );
-        return;
-      }
-      const on = await isVeilleEnabled();
-      const { getLatestPendingVeille } = await import("@/lib/veille/approve");
-      const pending = await getLatestPendingVeille();
-      const pendingLine = pending
-        ? `\n\n⏳ 1 créative en attente → /veille_ok ou /veille_non`
-        : "";
-      await telegramSendMessage(
-        chatId,
-        (on
-          ? "Statut veille : ON\n→ auto aux créneaux + validation\n→ manuel toujours OK"
-          : "Statut veille : OFF\n→ auto coupé\n→ manuel seul") + pendingLine,
       );
       return;
     }

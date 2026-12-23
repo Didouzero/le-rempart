@@ -6,18 +6,14 @@ import {
   publishFacebookFeedPost,
   publishFacebookStory,
 } from "@/lib/facebook";
-import { fetchSourceText } from "@/lib/fetch-source";
 import { publishXForPost } from "@/lib/x-post";
 import { buildFlashInfoText } from "@/lib/flash-info";
 import {
-  extractAllHttpUrls,
-  extractInvestigationFocus,
   saveDossierBrief,
   saveDossierCover,
 } from "@/lib/investigation-draft";
 import { prepareSiteIllustration } from "@/lib/illustration";
 import { resolveRelevantCoverUrl } from "@/lib/openverse";
-import { runEditorialPipeline } from "@/lib/pipeline/run-editorial-pipeline";
 import { requestGratuit } from "@/lib/gratuit";
 import { prisma } from "@/lib/prisma";
 import { finishReadyInvestigation, type ReadyArticle } from "@/lib/ready-article";
@@ -45,32 +41,6 @@ async function uniqueDossierSlug(title: string): Promise<string> {
     candidate = `${base}-${i}`;
     i += 1;
   }
-}
-
-export async function scrapeInvestigationSources(
-  urls: string[],
-  onProgress?: (msg: string) => void | Promise<void>,
-): Promise<{ primaryUrl: string; sourceText: string }> {
-  const unique = [...new Set(urls.map((u) => u.trim()).filter(Boolean))];
-  if (unique.length === 0) {
-    return { primaryUrl: "", sourceText: "" };
-  }
-  const chunks: string[] = [];
-  for (const url of unique.slice(0, 10)) {
-    await onProgress?.(`Lecture source : ${url.slice(0, 80)}`);
-    try {
-      const text = await fetchSourceText(url);
-      if ((text?.trim().length || 0) >= 80) {
-        chunks.push(`### SOURCE ${url}\n${text.slice(0, 8000)}`);
-      }
-    } catch (err) {
-      console.error("investigation scrape", url, err);
-    }
-  }
-  return {
-    primaryUrl: unique[0] || "",
-    sourceText: chunks.join("\n\n").slice(0, 28000),
-  };
 }
 
 export async function publishInvestigationFacebook(input: {
@@ -192,72 +162,6 @@ export async function publishInvestigationFacebook(input: {
   await publishXForPost({ text: flash, image: input.creative, notify });
 }
 
-export async function draftInvestigationArticle(input: {
-  prompt: string;
-  headline?: string;
-  notify?: (text: string) => Promise<void>;
-}): Promise<{
-  title: string;
-  excerpt: string;
-  content: string;
-  sourceText: string;
-}> {
-  const notify = input.notify || (async () => {});
-  const prompt = input.prompt.trim();
-  if (prompt.length < 40) {
-    throw new Error(
-      "Prompt trop court. Donne un brief complet : infos, liens, angle, directives de recherche.",
-    );
-  }
-
-  const { subject, queries } = extractInvestigationFocus(prompt, input.headline);
-  const urls = extractAllHttpUrls(prompt);
-
-  await notify(
-    `Sujet retenu : ${subject}\nEnquête Rempart+ (dossier payant, 2 000 à 2 500 mots, lisible en 10 minutes) : recherche solide, récit resserré.`,
-  );
-
-  const scraped = await scrapeInvestigationSources(urls.slice(0, 4), notify);
-  const briefSlice = prompt.slice(0, 60000);
-  const scrapeBudget = Math.max(0, 80000 - briefSlice.length);
-  const sourceText = [briefSlice, scraped.sourceText.slice(0, scrapeBudget)]
-    .filter(Boolean)
-    .join("\n\n");
-
-  const pipeline = await runEditorialPipeline(
-    {
-      title: subject,
-      caption: prompt.slice(0, 4000),
-      sourceUrl: scraped.primaryUrl || urls[0] || undefined,
-      extraSourceUrls: urls.slice(scraped.primaryUrl ? 1 : 0, 4),
-      sourceText,
-    },
-    {
-      maxResearchPasses: 1,
-      fast: true,
-      sourceFirst: false,
-      investigation: true,
-      extraQueries: queries.slice(0, 6),
-      editorialBrief: briefSlice,
-      researchTimeoutMs: 70_000,
-      writingTimeoutMs: 190_000,
-      onProgress: notify,
-    },
-  );
-
-  const article = pipeline.artifacts.article;
-  if (!article?.title || !article.content) {
-    throw new Error("La rédaction de l’enquête n’a rien produit.");
-  }
-
-  return {
-    title: article.title,
-    excerpt: article.excerpt,
-    content: article.content,
-    sourceText,
-  };
-}
-
 export async function persistRewrittenInvestigation(input: {
   dossierId: string;
   prompt: string;
@@ -360,40 +264,9 @@ export async function persistNewInvestigationDossier(input: {
   };
 }
 
-export async function rewriteInvestigation(input: {
-  dossierId: string;
-  prompt: string;
-  headline?: string;
-  notify?: (text: string) => Promise<void>;
-}): Promise<{ slug: string; title: string; url: string }> {
-  const notify = input.notify || (async () => {});
-  const existing = await prisma.specialDossier.findUnique({
-    where: { id: input.dossierId },
-  });
-  if (!existing) {
-    throw new Error("Enquête introuvable.");
-  }
-
-  const drafted = await draftInvestigationArticle({
-    prompt: input.prompt,
-    headline: input.headline || existing.title,
-    notify,
-  });
-
-  const saved = await persistRewrittenInvestigation({
-    dossierId: existing.id,
-    prompt: input.prompt,
-    title: drafted.title,
-    excerpt: drafted.excerpt,
-    content: drafted.content,
-  });
-  await notify(`Enquête réécrite (même lien).\n${saved.title}\n${saved.url}`);
-  return saved;
-}
-
 /**
- * Enquête rédigée par Claude et validée par l'éditeur : même enregistrement et même
- * envoi Facebook que le circuit Kimi, sans recherche ni rédaction sur Vercel.
+ * Enquête rédigée par Claude et validée par l'éditeur : enregistrement et envoi Facebook,
+ * sans recherche ni rédaction sur Vercel.
  */
 export async function publishReadyInvestigation(input: {
   ready: ReadyArticle;
@@ -449,39 +322,4 @@ export async function publishReadyInvestigation(input: {
     flash,
     notify,
   });
-}
-
-export async function publishInvestigation(input: {
-  prompt: string;
-  headline?: string;
-  creative?: { buffer: Buffer; mime: string };
-  notify?: (text: string) => Promise<void>;
-}): Promise<{ slug: string; title: string; url: string }> {
-  const notify = input.notify || (async () => {});
-  const drafted = await draftInvestigationArticle({
-    prompt: input.prompt,
-    headline: input.headline,
-    notify,
-  });
-
-  await notify("Illustration site…");
-  const saved = await persistNewInvestigationDossier({
-    prompt: input.prompt,
-    title: drafted.title,
-    excerpt: drafted.excerpt,
-    content: drafted.content,
-  });
-  await notify(`Enquête publiée (Rempart+).\n${saved.title}\n${saved.url}`);
-
-  await publishInvestigationFacebook({
-    title: drafted.title,
-    excerpt: drafted.excerpt,
-    content: drafted.content,
-    articleUrl: saved.url,
-    sourceText: drafted.sourceText,
-    creative: input.creative,
-    notify,
-  });
-
-  return saved;
 }

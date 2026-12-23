@@ -27,7 +27,6 @@ export function DossierEditor({ dossierId, initial }: DossierEditorProps) {
   const [published, setPublished] = useState(initial.published);
   const [brief, setBrief] = useState(initial.brief);
   const [saving, setSaving] = useState(false);
-  const [regenerating, setRegenerating] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
 
@@ -62,68 +61,6 @@ export function DossierEditor({ dossierId, initial }: DossierEditorProps) {
     }
   }
 
-  async function onRegenerate() {
-    if (
-      !window.confirm(
-        "Réécrire ENTIÈREMENT cette enquête (même lien) ? L’ancien texte sera remplacé. Recherche web réelle, sans limite de durée — tu peux laisser l’onglet ouvert.",
-      )
-    ) {
-      return;
-    }
-    if (brief.trim().length < 40) {
-      setError("Colle d’abord le prompt complet (celui du .txt) dans le champ Brief.");
-      return;
-    }
-    setRegenerating(true);
-    setError("");
-    setMessage("Régénération lancée (recherche web, sans limite de durée). Tu peux laisser l’onglet ouvert.");
-    try {
-      const response = await fetch(
-        `/api/admin/dossiers/${dossierId}/regenerate`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ prompt: brief }),
-        },
-      );
-      const data = await response.json();
-      if (!response.ok) {
-        throw new Error(data.error || "Régénération impossible");
-      }
-      const jobId = data.jobId as string;
-      const token = data.token as string;
-      if (!jobId || !token) {
-        throw new Error("Job de régénération non créé");
-      }
-      for (;;) {
-        await new Promise((r) => setTimeout(r, 8000));
-        const statusRes = await fetch(
-          `/api/jobs/investigation?id=${encodeURIComponent(jobId)}&token=${encodeURIComponent(token)}`,
-        );
-        const status = await statusRes.json();
-        if (!statusRes.ok) {
-          throw new Error(status.error || "Suivi impossible");
-        }
-        if (status.progress) {
-          setMessage(status.progress);
-        }
-        if (status.phase === "done") {
-          setMessage("Enquête réécrite. Relis avant de partager le lien.");
-          router.refresh();
-          return;
-        }
-        if (status.phase === "failed") {
-          throw new Error(status.error || "Régénération échouée");
-        }
-      }
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Erreur de régénération");
-      setMessage("");
-    } finally {
-      setRegenerating(false);
-    }
-  }
-
   async function onDelete() {
     if (!window.confirm("Supprimer définitivement cette enquête ?")) return;
     setSaving(true);
@@ -153,29 +90,13 @@ export function DossierEditor({ dossierId, initial }: DossierEditorProps) {
         </a>
       </p>
       <label className="block text-sm font-semibold">
-        Brief / prompt (pour régénérer)
+        Consigne de l’enquête (gardée pour mémoire)
         <textarea
           className="admin-input mt-2 min-h-40 font-mono text-[0.9rem] leading-relaxed"
           value={brief}
           onChange={(e) => setBrief(e.target.value)}
-          placeholder="Colle ici le prompt complet (.txt) si tu veux faire réécrire l’enquête par Kimi."
         />
       </label>
-      <button
-        type="button"
-        className="admin-btn admin-btn-secondary"
-        disabled={regenerating || saving || brief.trim().length < 40}
-        onClick={onRegenerate}
-      >
-        {regenerating
-          ? "Régénération… tu peux laisser l’onglet ouvert"
-          : "Réécrire entièrement avec Kimi"}
-      </button>
-      <p className="text-xs text-muted">
-        Même URL publique. Pas de nouveau post Facebook. Recherche web réelle,
-        sans limite de durée — jamais une rédaction à partir du seul brief.
-        Cible : 4000 mots.
-      </p>
       <label className="block text-sm font-semibold">
         Titre
         <input
@@ -245,7 +166,7 @@ export function DossierEditor({ dossierId, initial }: DossierEditorProps) {
         <button
           type="button"
           className="admin-btn"
-          disabled={saving || regenerating || !title.trim() || !content.trim() || !excerpt.trim()}
+          disabled={saving || !title.trim() || !content.trim() || !excerpt.trim()}
           onClick={onSave}
         >
           {saving ? "Enregistrement…" : "Enregistrer"}
@@ -253,7 +174,7 @@ export function DossierEditor({ dossierId, initial }: DossierEditorProps) {
         <button
           type="button"
           className="admin-btn admin-btn-secondary ml-auto border-red-800 text-red-800"
-          disabled={saving || regenerating}
+          disabled={saving}
           onClick={onDelete}
         >
           Supprimer

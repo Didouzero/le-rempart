@@ -33,18 +33,6 @@ export async function GET(req: NextRequest) {
     console.error("newsletter cron: rappel enquête", err);
   }
 
-  try {
-    const { resumeStuckInvestigationJobs } = await import(
-      "@/lib/investigation-job"
-    );
-    const resumed = await resumeStuckInvestigationJobs();
-    if (resumed > 0) {
-      console.info("newsletter cron: enquêtes relancées", resumed);
-    }
-  } catch (err) {
-    console.error("newsletter cron: reprise enquêtes", err);
-  }
-
   // Claude choisit et rédige sur le VPS ; sans lui, les chapôs du site partent (lib/newsletter-job.ts).
   const result = await startNewsletterJob();
   return NextResponse.json(result);

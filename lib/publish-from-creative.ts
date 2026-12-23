@@ -1,16 +1,13 @@
 import { allocateNextAuthorName } from "@/lib/authors";
 import { articlePublicUrl, siteUrlBase } from "@/lib/article-url";
 import { classifyArticleCategory, type ArticleCategory } from "@/lib/categories";
-import { fetchSourceText } from "@/lib/fetch-source";
 import { prepareSiteIllustration } from "@/lib/illustration";
 import { resolveRelevantCoverUrl } from "@/lib/openverse";
 import { prisma } from "@/lib/prisma";
 import { absoluteUrl } from "@/lib/seo";
 import { slugify } from "@/lib/slug";
 import { withTimeout } from "@/lib/with-timeout";
-import { writeArticleSimple } from "@/lib/write-simple";
 import { utf8Text, utf8TextOrNull, isPostgresUtf8Error } from "@/lib/utf8";
-import { createHash } from "crypto";
 import { revalidateArticle } from "@/lib/revalidate-article";
 
 async function makeUniqueSlug(title: string) {
@@ -81,139 +78,6 @@ export type SavedArticle = {
   coverImageUrl: string | null;
   creative?: { buffer: Buffer; mime: string };
 };
-
-export async function publishArticleFromCreative(input: {
-  caption?: string;
-  sourceUrl?: string;
-  sourceTitle?: string;
-  headline?: string;
-  /** Directives de recherche / angle (« trouve des sources qui… »). */
-  researchNotes?: string;
-  /** URL illustration fournie par l'utilisateur (prioritaire). */
-  coverImageUrl?: string;
-  /** Fichier illustration Telegram (alternative à l’URL). */
-  coverImage?: { buffer: Buffer; mime: string };
-  image?: { buffer: Buffer; mime: string };
-  notify?: (text: string) => Promise<void>;
-  requireSource?: boolean;
-}): Promise<SavedArticle> {
-  const caption = input.caption?.trim() || "Actualité du jour";
-  const sourceUrl = input.sourceUrl?.trim() || undefined;
-  const notify = input.notify || (async () => {});
-  const requireSource = input.requireSource ?? Boolean(sourceUrl);
-
-  const creativeTitle = (
-    input.headline?.trim() ||
-    input.sourceTitle?.trim() ||
-    caption
-  ).slice(0, 500);
-
-  if (requireSource && !sourceUrl) {
-    throw new Error(
-      "Lien source obligatoire. Envoie l’URL de l’article de référence.",
-    );
-  }
-
-  let scrapedText: string | undefined;
-  if (sourceUrl) {
-    await notify("Lecture de la page source…");
-    try {
-      scrapedText = await fetchSourceText(sourceUrl);
-    } catch (err) {
-      const reason = err instanceof Error ? err.message : "échec scrape";
-      throw new Error(
-        `Impossible de lire le lien source (${reason}). Renvoie une autre URL, ou vérifie que la page n’est pas derrière un paywall / anti-bot.`,
-      );
-    }
-    if ((scrapedText?.trim().length || 0) < 80) {
-      throw new Error(
-        "La page source ne contient presque pas de texte exploitable. Renvoie une autre URL.",
-      );
-    }
-  }
-
-  const recent = await prisma.article.findFirst({
-    where: {
-      OR: [
-        sourceUrl ? { sourceUrl } : undefined,
-        { sourceText: caption },
-      ].filter(Boolean) as Array<{ sourceUrl?: string; sourceText?: string }>,
-      createdAt: { gte: new Date(Date.now() - 6 * 60 * 60 * 1000) },
-    },
-    orderBy: { createdAt: "desc" },
-  });
-  if (recent) {
-    return {
-      id: recent.id,
-      publicId: recent.publicId,
-      slug: recent.slug,
-      title: recent.title,
-      excerpt: recent.excerpt,
-      content: recent.content,
-      sourceText: recent.sourceText,
-      sourceUrl: recent.sourceUrl,
-      url: articlePublicUrl(recent.publicId, siteUrl()),
-      coverImageUrl: recent.coverImageUrl,
-      creative: input.image
-        ? {
-            buffer: input.image.buffer,
-            mime: detectImageMime(input.image.buffer, input.image.mime),
-          }
-        : undefined,
-    };
-  }
-
-  const lockKey = `publish:lock:${createHash("sha1")
-    .update((sourceUrl || creativeTitle).toLowerCase())
-    .digest("hex")
-    .slice(0, 16)}`;
-  const lockExisting = await prisma.appSetting.findUnique({
-    where: { key: lockKey },
-  });
-  if (lockExisting) {
-    const started = Number(lockExisting.value) || 0;
-    if (Date.now() - started < 8 * 60 * 1000) {
-      throw new Error(
-        "Publication déjà en cours pour cette source (renvoi Telegram ignoré).",
-      );
-    }
-  }
-  await prisma.appSetting.upsert({
-    where: { key: lockKey },
-    create: { key: lockKey, value: String(Date.now()) },
-    update: { value: String(Date.now()) },
-  });
-
-  let generated: { title: string; excerpt: string; content: string };
-
-  try {
-    if (!sourceUrl || !scrapedText) {
-      throw new Error(
-        "Publication manuelle : lien source + texte scrapé requis.",
-      );
-    }
-
-    generated = await writeArticleSimple({
-      creativeTitle,
-      sourceUrl,
-      sourceText: scrapedText,
-      researchNotes: input.researchNotes?.trim() || undefined,
-      onProgress: (msg) => notify(msg),
-    });
-  } finally {
-    await prisma.appSetting.delete({ where: { key: lockKey } }).catch(() => {});
-  }
-
-  return saveGeneratedArticle({
-    generated,
-    sourceText: scrapedText?.slice(0, 12000) || caption,
-    sourceUrl,
-    coverImageUrl: input.coverImageUrl,
-    coverImage: input.coverImage,
-    image: input.image,
-    notify,
-  });
-}
 
 /** Enregistre un article déjà rédigé : illustration, slug, catégorie, auteur. */
 export async function saveGeneratedArticle(input: {

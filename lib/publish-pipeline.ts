@@ -8,10 +8,9 @@ import {
   publishFacebookStory,
   FacebookGraphError,
 } from "@/lib/facebook";
-import { researchAndWrite } from "@/lib/brief-writer";
 import {
-  publishArticleFromCreative,
   saveGeneratedArticle,
+  type SavedArticle,
 } from "@/lib/publish-from-creative";
 import type { ArticleCategory } from "@/lib/categories";
 import { purgeOldCreatives } from "@/lib/creatives-retention";
@@ -25,14 +24,14 @@ import {
   type ReadyArticle,
 } from "@/lib/ready-article";
 import { chooseReadAlso } from "@/lib/read-also";
-import { findLinkableArticles, findReadAlso } from "@/lib/related-articles";
+import { findReadAlso } from "@/lib/related-articles";
 import { telegramSendMessage } from "@/lib/telegram";
 import { publishXForPost } from "@/lib/x-post";
 
 export type PipelineNotify = (text: string) => Promise<void>;
 
 export type CreativePipelineResult = {
-  article: Awaited<ReturnType<typeof publishArticleFromCreative>>;
+  article: SavedArticle;
   facebook: {
     postId?: string;
     storyId?: string | null;
@@ -200,212 +199,8 @@ export async function publishFacebookForArticle(input: {
 }
 
 /**
- * Pipeline partagé : article site + Facebook (post, commentaire lien, story).
- * Flux manuel Telegram : sourceUrl obligatoire (créative → lien).
- */
-export async function publishCreativePipeline(input: {
-  caption: string;
-  image: { buffer: Buffer; mime: string };
-  /** URL source — obligatoire pour le flux manuel. */
-  sourceUrl?: string;
-  sourceTitle?: string;
-  headline?: string;
-  /** Directives « trouve des sources qui disent que… » (Telegram). */
-  researchNotes?: string;
-  /** URL illustration site (fournie après la créative). */
-  coverImageUrl?: string;
-  /** Fichier illustration Telegram (alternative à l’URL). */
-  coverImage?: { buffer: Buffer; mime: string };
-  requireSource?: boolean;
-  notify?: PipelineNotify;
-}): Promise<CreativePipelineResult> {
-  const notify = input.notify || (async () => {});
-  const requireSource = input.requireSource ?? Boolean(input.sourceUrl);
-  const accroche = (input.headline || input.caption || "").trim();
-
-  await notify(
-    input.sourceUrl
-      ? input.researchNotes?.trim()
-        ? "Notes reçues + source + recherche web + rédaction…\n(environ 40–70 s)"
-        : "Lecture source + recherche web (sens de l’accroche) + rédaction…\n(environ 30–60 s)"
-      : "Rédaction…",
-  );
-  const article = await publishArticleFromCreative({
-    caption: input.caption,
-    sourceUrl: input.sourceUrl,
-    sourceTitle: input.sourceTitle,
-    headline: input.headline,
-    researchNotes: input.researchNotes,
-    coverImageUrl: input.coverImageUrl,
-    coverImage: input.coverImage,
-    image: input.image,
-    requireSource,
-    notify,
-  });
-
-  const coverLine = article.coverImageUrl
-    ? input.coverImage
-      ? "Illustration site : fichier enregistré."
-      : input.coverImageUrl?.trim()
-        ? "Illustration site : URL enregistrée."
-        : "Illustration site : photo web trouvée."
-    : "Illustration site : aucune photo web trouvée.";
-
-  await notify(
-    ["Article publié.", "", article.title, article.url, "", coverLine].join(
-      "\n",
-    ),
-  );
-
-  const facebook: CreativePipelineResult["facebook"] = {};
-
-  if (!isFacebookConfigured()) {
-    await notify("Facebook : non configuré (FACEBOOK_PAGE_ID + TOKEN).");
-    facebook.error = "non configuré";
-    return { article, facebook };
-  }
-
-  if (!article.creative) {
-    await notify("Facebook : pas de créative à envoyer (image manquante).");
-    facebook.error = "pas de créative";
-    return { article, facebook };
-  }
-
-  // Excerpt + article d'abord : sourceText scrapé est souvent un mur cookies.
-  const flashCorpus = [article.excerpt, article.content, article.sourceText]
-      .filter(Boolean)
-      .join("\n\n")
-      .slice(0, 8000);
-
-  const fb = await publishFacebookForArticle({
-    articleId: article.id,
-    title: article.title,
-    accroche: accroche || article.title,
-    excerpt: article.excerpt,
-    articleUrl: article.url,
-    creative: article.creative,
-    sourceText: flashCorpus,
-    sourceUrl: article.sourceUrl,
-    researchNotes: input.researchNotes,
-    notify,
-  });
-
-  return { article, facebook: fb };
-}
-
-/**
- * Flux manuel Telegram : créative + illustration + brief libre de l'éditeur.
- * Kimi cherche lui-même ses sources, rédige le flash puis l'article (moteur Flambeau),
- * et tout est publié directement : article site, post Facebook, lien épinglé, story.
- */
-export async function publishBriefPipeline(input: {
-  headline: string;
-  brief: string;
-  image: { buffer: Buffer; mime: string };
-  coverImageUrl?: string;
-  coverImage?: { buffer: Buffer; mime: string };
-  /** Légende de l'illustration (description et crédit). */
-  coverCaption?: string;
-  /** Rubrique choisie par l'éditeur dans le bot. */
-  category?: ArticleCategory;
-  notify?: PipelineNotify;
-}): Promise<CreativePipelineResult> {
-  const notify = input.notify || (async () => {});
-  // Chaque publication fait aussi le ménage des créatives de plus de 24 h.
-  await purgeOldCreatives().catch((err) => console.error("purge créatives", err));
-
-  const linkable = await findLinkableArticles({
-    text: `${input.headline} ${input.brief}`,
-  }).catch((err) => {
-    console.error("linkable articles skipped", err);
-    return [];
-  });
-
-  const research = await researchAndWrite({
-    headline: input.headline,
-    brief: input.brief,
-    creative: input.image.buffer.length ? input.image : undefined,
-    linkable,
-    onProgress: notify,
-    onSearch: (queries) =>
-      queries.length
-        ? notify(`🔎 ${queries.map((q) => `« ${q} »`).join(" · ")}`)
-        : undefined,
-  });
-
-  const sourceList = research.sources
-    .slice(0, 6)
-    .map((s) => `• ${s.title} (${hostOf(s.url)})`)
-    .join("\n");
-  await notify(
-    [`📝 Flash et article rédigés.`, sourceList && `📚 Sources :\n${sourceList}`]
-      .filter(Boolean)
-      .join("\n\n"),
-  );
-  if (research.warnings.length) {
-    await notify(
-      ["⚠️ À vérifier après publication :", ...research.warnings.map((w) => `• ${w}`)].join("\n"),
-    );
-  }
-
-  // Encadré « À lire aussi » : présélection par noms propres, choix final par Opus.
-  const readAlso = await findReadAlso({
-    title: research.article.title,
-    excerpt: research.article.excerpt,
-    excludePublicIds: linkedArticleIds(research.article.content),
-    take: 8,
-  })
-    .then((candidates) => chooseReadAlso(research.article, candidates))
-    .catch((err) => {
-      console.error("à lire aussi ignoré", err);
-      return [];
-    });
-
-  const article = await saveGeneratedArticle({
-    generated: {
-      ...research.article,
-      content: insertReadAlso(research.article.content, readAlso),
-    },
-    sourceText: research.matter,
-    sourceUrl: research.sources[0]?.url,
-    coverImageUrl: input.coverImageUrl,
-    coverImage: input.coverImage,
-    coverCaption: input.coverCaption,
-    category: input.category,
-    image: input.image,
-    notify,
-  });
-
-  await notify(["Article publié.", "", article.title, article.url].join("\n"));
-
-  if (!input.image.buffer.length) {
-    await notify("Site seul : rien n’est envoyé sur Facebook.");
-    return { article, facebook: {} };
-  }
-  if (!isFacebookConfigured()) {
-    await notify("Facebook : non configuré (FACEBOOK_PAGE_ID + TOKEN).");
-    return { article, facebook: { error: "non configuré" } };
-  }
-  if (!article.creative) {
-    await notify("Facebook : pas de créative à envoyer (image manquante).");
-    return { article, facebook: { error: "pas de créative" } };
-  }
-
-  const facebook = await publishFacebookForArticle({
-    articleId: article.id,
-    title: article.title,
-    excerpt: article.excerpt,
-    articleUrl: article.url,
-    creative: article.creative,
-    flash: research.flash,
-    notify,
-  });
-  return { article, facebook };
-}
-
-/**
  * Article déjà rédigé par l'éditeur : mêmes vérifications de forme, même enregistrement
- * et même envoi Facebook que le flux habituel, sans recherche ni rédaction par Kimi.
+ * et même envoi Facebook, sans recherche ni rédaction sur Vercel.
  */
 export async function publishReadyArticlePipeline(input: {
   ready: ReadyArticle;
@@ -426,7 +221,7 @@ export async function publishReadyArticlePipeline(input: {
   await purgeOldCreatives().catch((err) => console.error("purge créatives", err));
 
   // Encadré « À lire aussi » : choix du rédacteur, sinon même choix automatique
-  // que le circuit Kimi (présélection par noms propres, tri final par Opus).
+  // (présélection par noms propres, tri final par Opus).
   const readAlso = ready.readAlsoIds.length
     ? await prisma.article.findMany({
         where: { publicId: { in: ready.readAlsoIds }, status: "published" },
@@ -524,14 +319,6 @@ export async function publishFacebookOnlyPipeline(input: {
   } catch (err) {
     console.error(err);
     await input.notify(`❌ Story Facebook : échec\n${formatFacebookError(err)}`);
-  }
-}
-
-function hostOf(url: string): string {
-  try {
-    return new URL(url).hostname.replace(/^www\./, "");
-  } catch {
-    return url;
   }
 }
 

@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from "next/server";
-import { runVeilleCycle } from "@/lib/veille/run";
 
 export const runtime = "nodejs";
 export const maxDuration = 300;
@@ -13,6 +12,10 @@ function authorize(request: NextRequest): boolean {
   return q === secret;
 }
 
+/**
+ * Tâche du matin. Le nom vient de l'ancienne veille, retirée le 23/12/2026 : il reste la
+ * newsletter de repli, les abonnements Rempart+ et le rappel des enquêtes.
+ */
 async function handle(request: NextRequest) {
   if (!authorize(request)) {
     return NextResponse.json({ error: "Non autorisé" }, { status: 401 });
@@ -45,50 +48,7 @@ async function handle(request: NextRequest) {
     console.error("veille cron: rappel enquête", err);
   }
 
-  try {
-    const { resumeStuckInvestigationJobs } = await import(
-      "@/lib/investigation-job"
-    );
-    const resumed = await resumeStuckInvestigationJobs();
-    if (resumed > 0) console.info("veille cron: enquêtes relancées", resumed);
-  } catch (err) {
-    console.error("veille cron: reprise enquêtes", err);
-  }
-
-  // force=1 : saute seulement le check horaire (jamais la validation Telegram)
-  const force =
-    request.nextUrl.searchParams.get("force") === "1" ||
-    request.nextUrl.searchParams.get("force") === "true";
-
-  try {
-    const result = await runVeilleCycle({ force });
-    // Garde-fou : le cron ne doit JAMAIS publier directement
-    if (
-      result.ok &&
-      result.message === "Publié" &&
-      !result.pendingId
-    ) {
-      console.error("CRON SAFETY: unexpected direct publish blocked path", result);
-      return NextResponse.json(
-        {
-          ok: false,
-          message:
-            "Sécurité : publication directe interdite. Validation Telegram obligatoire.",
-        },
-        { status: 500 },
-      );
-    }
-    return NextResponse.json(result);
-  } catch (err) {
-    console.error("cron veille failed", err);
-    return NextResponse.json(
-      {
-        ok: false,
-        message: err instanceof Error ? err.message : "échec",
-      },
-      { status: 500 },
-    );
-  }
+  return NextResponse.json({ ok: true });
 }
 
 export async function GET(request: NextRequest) {
