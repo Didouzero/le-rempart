@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { saveDossierBrief } from "@/lib/investigation-draft";
 import { prisma } from "@/lib/prisma";
+import { revalidateInvestigations } from "@/lib/revalidate-article";
 import { slugify } from "@/lib/slug";
 
 type Params = { params: Promise<{ id: string }> };
@@ -86,6 +87,7 @@ export async function PATCH(request: Request, { params }: Params) {
       }
     }
 
+    revalidateInvestigations();
     return NextResponse.json(dossier);
   } catch (err) {
     console.error(err);

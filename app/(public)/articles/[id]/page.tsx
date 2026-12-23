@@ -202,7 +202,7 @@ export default async function ArticlePage({ params }: Props) {
   const affaire = affaireForArticle(article.publicId);
   const promo = affaire || /\/dossiers\/\d+/.test(article.content)
     ? null
-    : await dossierForArticle(article.id).catch(() => null);
+    : await dossierForArticle(article.id, article.publicId).catch(() => null);
 
   const url = articlePublicUrl(article.publicId);
   const section = categoryLabel(article.category);

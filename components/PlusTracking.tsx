@@ -18,8 +18,12 @@ export function CountView({ event }: { event: AudienceEvent }) {
   return null;
 }
 
-/** Lien dont les clics sont comptés, jamais pour un abonné. */
-export function CountedLink({ event, ...props }: ComponentProps<typeof Link> & { event: AudienceEvent }) {
+/** Lien dont les clics sont comptés, jamais pour un abonné. dossierId : compte aussi l'enquête cliquée. */
+export function CountedLink({
+  event,
+  dossierId,
+  ...props
+}: ComponentProps<typeof Link> & { event: AudienceEvent; dossierId?: number }) {
   const { plus } = usePlusStatus();
-  return <Link {...props} onClick={() => (plus ? undefined : countEvent(event))} />;
+  return <Link {...props} onClick={() => (plus ? undefined : countEvent(event, dossierId))} />;
 }

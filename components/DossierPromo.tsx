@@ -20,6 +20,7 @@ export function DossierPromo({
     <aside aria-label={kicker} data-enquete-promo className={large ? undefined : "max-w-[42rem]"}>
       <CountedLink
         event={event}
+        dossierId={dossier.publicId}
         href={dossierPath(dossier.publicId)}
         className={`group block rounded-lg border border-accent/45 bg-card/55 text-ink no-underline shadow-[var(--shadow-soft)] transition hover:border-accent hover:no-underline ${
           large ? "p-4 sm:p-5 lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-center lg:gap-8" : "p-4 sm:grid sm:grid-cols-[14rem_minmax(0,1fr)] sm:items-center sm:gap-5"

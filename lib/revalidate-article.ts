@@ -22,3 +22,14 @@ export function revalidateArticle(publicId: number | null | undefined) {
     console.warn("revalidateArticle", err);
   }
 }
+
+/** Rafraîchit l'accueil (encadré « La dernière enquête ») après parution ou correction d'une enquête. */
+export function revalidateInvestigations() {
+  try {
+    revalidatePath("/");
+    revalidatePath("/rubriques/enquetes");
+    revalidatePath("/sitemap.xml");
+  } catch (err) {
+    console.warn("revalidateInvestigations", err);
+  }
+}

@@ -306,6 +306,22 @@ export default async function AdminStatsPage() {
   const days8 = new Set(lastDays(8));
   const conv7 = conv28.filter((d) => week7.has(d.day));
   const step = (name: string) => conv28.reduce((a, d) => a + (d.events[name] ?? 0), 0);
+  // Clics sur l'encadré de fin d'article, enquête par enquête (comptés depuis le 23/12/2026).
+  const boxClicks = new Map<number, number>();
+  for (const d of conv28) {
+    for (const [name, value] of Object.entries(d.events)) {
+      const id = /^enq-article-(\d+)$/.exec(name)?.[1];
+      if (id) boxClicks.set(Number(id), (boxClicks.get(Number(id)) ?? 0) + value);
+    }
+  }
+  const boxTitles = boxClicks.size
+    ? await prisma.specialDossier
+        .findMany({ where: { publicId: { in: [...boxClicks.keys()] } }, select: { publicId: true, title: true } })
+        .catch(() => [])
+    : [];
+  const boxRows = [...boxClicks]
+    .map(([id, value]) => ({ id, value, title: boxTitles.find((t) => t.publicId === id)?.title ?? `Enquête ${id}` }))
+    .sort((a, b) => b.value - a.value);
   const plusSteps = [
     { label: "Encadré cliqué dans un article", value: step("enq-article") },
     { label: "Encadré cliqué sur l'accueil", value: step("enq-accueil") },
@@ -827,6 +843,19 @@ export default async function AdminStatsPage() {
               </div>
             ))}
           </dl>
+          {boxRows.length ? (
+            <div className="mt-5 border-t border-line pt-4 text-sm">
+              <p className="text-xs uppercase tracking-[0.1em] text-muted">Encadré en fin d&apos;article : clics par enquête</p>
+              <ul className="mt-2 space-y-1.5">
+                {boxRows.map((r) => (
+                  <li key={r.id} className="flex justify-between gap-4">
+                    <span>{r.title}</span>
+                    <span className="font-display">{n(r.value)}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
         </Card>
         <div className="grid gap-4 lg:grid-cols-2">
           <Card title="Bandeau à mi-article" note="7 derniers jours complets. Affiché au plus une fois par mois et par lecteur.">

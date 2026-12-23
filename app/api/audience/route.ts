@@ -20,11 +20,12 @@ export async function POST(req: Request) {
     return new NextResponse(null, { status: 204 });
   }
   const body = (await req.json().catch(() => null)) as
-    | { n?: unknown; r?: unknown; u?: unknown; e?: unknown; p?: unknown; s?: unknown; d?: unknown }
+    | { n?: unknown; r?: unknown; u?: unknown; e?: unknown; p?: unknown; s?: unknown; d?: unknown; i?: unknown }
     | null;
   if (typeof body?.e === "string") {
     if ((AUDIENCE_EVENTS as readonly string[]).includes(body.e)) {
-      await recordEvent(body.e as AudienceEvent).catch((err) => console.error("audience event", err));
+      const dossierId = Number.isInteger(body.i) && Number(body.i) > 0 && Number(body.i) < 10_000 ? Number(body.i) : undefined;
+      await recordEvent(body.e as AudienceEvent, dossierId).catch((err) => console.error("audience event", err));
     }
     return new NextResponse(null, { status: 204 });
   }

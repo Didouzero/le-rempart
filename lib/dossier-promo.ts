@@ -16,17 +16,22 @@ export async function latestDossier(): Promise<PromoDossier | null> {
   );
 }
 
+/** Enquêtes réparties entre les articles qui n'en ont aucune sur leur sujet. */
+const ROTATION = 5;
+
 /** Une personne en commun rapproche plus qu'un thème ; un lieu seul ne rapproche pas. */
 const WEIGHT: Record<string, number> = { personne: 3, organisation: 1, sujet: 1, lieu: 0 };
 /** Une seule institution en commun (Conseil de Paris, Assemblée…) ne fait pas un même sujet. */
 const MIN_SCORE = 2;
 
 /**
- * Enquête à proposer sous un article : celle qui partage ses sujets, à défaut la dernière parue.
- * À égalité, la plus récente.
+ * Enquête à proposer sous un article : celle qui partage ses sujets (à égalité, la plus récente).
+ * À défaut, une des dernières parues, selon le numéro de l'article : deux articles qui se suivent
+ * n'affichent pas la même, et chacun garde la sienne jusqu'à la prochaine parution.
  */
 export async function dossierForArticle(
   articleId: string,
+  articlePublicId: number,
 ): Promise<{ dossier: PromoDossier; sameTopic: boolean } | null> {
   const tags = await withDbTimeout(prisma.articleTag.findMany({ where: { articleId }, select: { tagId: true } }));
   const shared = tags.length
@@ -46,6 +51,13 @@ export async function dossierForArticle(
   }
   const best = [...scores.values()].filter((s) => s.score >= MIN_SCORE).sort((a, b) => b.score - a.score || b.at - a.at)[0];
   if (best) return { dossier: best.dossier, sameTopic: true };
-  const latest = await latestDossier();
-  return latest ? { dossier: latest, sameTopic: false } : null;
+  const recent = await withDbTimeout(
+    prisma.specialDossier.findMany({
+      where: { publishedAt: { not: null } },
+      orderBy: { publishedAt: "desc" },
+      take: ROTATION,
+      select,
+    }),
+  );
+  return recent.length ? { dossier: recent[articlePublicId % recent.length], sameTopic: false } : null;
 }

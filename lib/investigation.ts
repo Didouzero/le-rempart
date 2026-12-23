@@ -19,6 +19,7 @@ import { finishReadyInvestigation, type ReadyArticle } from "@/lib/ready-article
 import { absoluteUrl, dossierPath } from "@/lib/seo";
 import { notifyIndexNow } from "@/lib/indexnow";
 import { setDossierTags } from "@/lib/tags";
+import { revalidateInvestigations } from "@/lib/revalidate-article";
 import { slugify } from "@/lib/slug";
 import { telegramDownloadFile } from "@/lib/telegram";
 import { utf8Text, utf8TextOrNull } from "@/lib/utf8";
@@ -183,6 +184,7 @@ export async function persistRewrittenInvestigation(input: {
     },
   });
   await saveDossierBrief(existing.id, input.prompt);
+  revalidateInvestigations();
 
   return {
     slug: existing.slug,
@@ -244,6 +246,7 @@ export async function persistNewInvestigationDossier(input: {
     });
   }
 
+  revalidateInvestigations();
   notifyIndexNow([dossierPath(created.publicId), "/rubriques/enquetes"]);
   return {
     id: created.id,

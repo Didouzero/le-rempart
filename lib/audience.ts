@@ -364,8 +364,11 @@ export const PLUS_EVENTS = ["enq-article", "enq-accueil", "enq-vue", "abo-vue", 
 export const AUDIENCE_EVENTS = ["nl-banner", ...PLUS_EVENTS, ...THEME_EVENTS, ...CONSENT_EVENTS] as const;
 export type AudienceEvent = (typeof AUDIENCE_EVENTS)[number];
 
-export async function recordEvent(name: AudienceEvent): Promise<void> {
-  await bump([`${PREFIX}${parisDay()}:ev:${name}`]);
+/** Encadrés d'enquête : le clic est compté en tout, puis enquête par enquête (« enq-article-18 »). */
+export async function recordEvent(name: AudienceEvent, dossierId?: number): Promise<void> {
+  const key = `${PREFIX}${parisDay()}:ev:${name}`;
+  const perDossier = dossierId && (name === "enq-article" || name === "enq-accueil");
+  await bump(perDossier ? [key, `${key}-${dossierId}`] : [key]);
 }
 
 /** Une inscription à la newsletter (nouvelle ou réinscription), par emplacement. */

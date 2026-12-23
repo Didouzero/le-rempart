@@ -4,7 +4,7 @@ import type { AudienceEvent } from "@/lib/audience";
 export const SKIP_KEY = "rempart-ne-pas-compter";
 
 /** Compte un événement (totaux par jour, rien sur le visiteur). keepalive : survit au changement de page. */
-export function countEvent(name: AudienceEvent): void {
+export function countEvent(name: AudienceEvent, dossierId?: number): void {
   try {
     if (localStorage.getItem(SKIP_KEY) === "1") return;
   } catch {}
@@ -12,6 +12,6 @@ export function countEvent(name: AudienceEvent): void {
     method: "POST",
     keepalive: true,
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ e: name }),
+    body: JSON.stringify({ e: name, i: dossierId }),
   }).catch(() => {});
 }
