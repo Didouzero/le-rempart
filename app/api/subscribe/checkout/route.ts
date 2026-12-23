@@ -58,7 +58,7 @@ export async function POST(req: Request) {
       locale: "fr",
       branding_settings: CHECKOUT_BRANDING,
       // Retirés à la demande de l'éditeur (Stripe refuse « link » dans cette liste : il se masque à part).
-      excluded_payment_method_types: ["amazon_pay"],
+      excluded_payment_method_types: ["amazon_pay", "satispay"],
       wallet_options: { link: { display: "never" } },
       line_items: priceId
         ? [{ price: priceId, quantity: 1 }]
