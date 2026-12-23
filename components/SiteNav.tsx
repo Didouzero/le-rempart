@@ -1,12 +1,12 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ARTICLE_CATEGORIES, CATEGORY_META, PREMIUM_CATEGORY } from "@/lib/categories";
+import { BrandWordmark } from "@/components/BrandWordmark";
 import { CrownIcon } from "@/components/BrandIcons";
 import { HideForPlus } from "@/components/PlusProvider";
 import { ArrowRightIcon } from "@/components/ArrowRightIcon";
@@ -29,19 +29,6 @@ const rubriqueLinks = [
 function isActive(pathname: string, href: string): boolean {
   if (href === "/") return pathname === "/";
   return pathname === href || pathname.startsWith(`${href}/`);
-}
-
-function BrandWordmark({ className = "" }: { className?: string }) {
-  return (
-    <Image
-      src="/logo-wordmark.png"
-      alt="Le Rempart"
-      width={791}
-      height={127}
-      className={`h-auto ${className}`}
-      priority
-    />
-  );
 }
 
 function UserIcon({ className = "h-5 w-5" }: { className?: string }) {
@@ -178,7 +165,7 @@ function DesktopBar({ searchOpen, onToggleSearch }: { searchOpen: boolean; onTog
         className="flex shrink-0 flex-col items-center no-underline hover:no-underline"
         aria-label="Le Rempart, accueil"
       >
-        <BrandWordmark className="w-[10.25rem]" />
+        <BrandWordmark priority className="w-[10.25rem]" />
         <span className="font-tagline mt-1 pl-[0.2em] text-[0.62rem] tracking-[0.2em] text-white/75">
           Le média de droite assumé
         </span>
@@ -276,7 +263,7 @@ function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => void })
         }`}
       >
         <div className="mb-8 flex items-center justify-between gap-3">
-          <BrandWordmark className="w-[9rem]" />
+          <BrandWordmark priority className="w-[9rem]" />
           <button
             type="button"
             tabIndex={open ? 0 : -1}
@@ -380,7 +367,7 @@ export function SiteNav() {
 
       <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-2 px-3 min-[400px]:px-4 lg:hidden">
         <Link href="/" className="inline-flex shrink-0 items-center no-underline hover:no-underline" aria-label="Le Rempart, accueil">
-          <BrandWordmark className="w-[6.6rem] min-[400px]:w-[7.25rem]" />
+          <BrandWordmark priority className="w-[6.6rem] min-[400px]:w-[7.25rem]" />
         </Link>
         {/* Recherche, mode jour/nuit et compte dans la barre : icônes de 32 px pour tenir dès 360 px. */}
         <div className="flex items-center gap-0.5 [&_.icon-bare]:h-8 [&_.icon-bare]:w-8">

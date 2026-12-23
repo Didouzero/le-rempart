@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { FooterLinks } from "@/components/FooterLinks";
 import { HideForPlus } from "@/components/PlusProvider";
+import { BrandWordmark } from "@/components/BrandWordmark";
 import { CrownCircleIcon } from "@/components/BrandIcons";
 import { GooglePreferredSource } from "@/components/GooglePreferredSource";
 import { FooterNewsletter } from "@/components/FooterNewsletter";
@@ -46,13 +46,7 @@ export function SiteFooter() {
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           {/* Logo et slogan de même largeur, centrés l'un sous l'autre (comme dans l'en-tête). */}
           <div className="inline-flex w-fit flex-col items-center">
-            <Image
-              src="/logo-wordmark.png"
-              alt="Le Rempart"
-              width={791}
-              height={127}
-              className="h-auto w-[10.5rem] sm:w-[12.2rem]"
-            />
+            <BrandWordmark className="w-[10.5rem] sm:w-[12.2rem]" />
             <p className="font-tagline mt-2 pl-[0.2em] text-[0.6rem] tracking-[0.2em] text-white/80 sm:text-[0.7rem]">
               Le média de droite assumé
             </p>
