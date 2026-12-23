@@ -3,6 +3,19 @@ import { CandidateFace } from "@/components/presidentielle/CandidatePhoto";
 import { candidatePath, deName } from "@/lib/presidentielle/election";
 import { ficheFor } from "@/lib/presidentielle/roster";
 
+/** Fiches programme des candidats cités par ces sujets, ceux du titre d'abord. */
+export function candidateFiches(slugs: string[], title = "", max = 2) {
+  const rank = (name: string) => {
+    const i = title.indexOf(name.split(" ").slice(-1)[0]);
+    return i < 0 ? Number.MAX_SAFE_INTEGER : i;
+  };
+  return [...new Set(slugs)]
+    .map((s) => ficheFor(s))
+    .filter((f): f is NonNullable<typeof f> => Boolean(f))
+    .sort((a, b) => rank(a.name) - rank(b.name))
+    .slice(0, max);
+}
+
 /**
  * Renvoi vers la fiche programme d'un candidat, sous un article ou sur la page d'un sujet qui le
  * concerne : chaque article sur un candidat mène à son programme (et lui donne du poids auprès
@@ -18,15 +31,7 @@ export function CandidateProgramLinks({
   /** Titre de l'article : les candidats qui y sont nommés passent en premier, dans l'ordre du titre. */
   title?: string;
 }) {
-  const rank = (name: string) => {
-    const i = title.indexOf(name.split(" ").slice(-1)[0]);
-    return i < 0 ? Number.MAX_SAFE_INTEGER : i;
-  };
-  const fiches = [...new Set(slugs)]
-    .map((s) => ficheFor(s))
-    .filter((f): f is NonNullable<typeof f> => Boolean(f))
-    .sort((a, b) => rank(a.name) - rank(b.name))
-    .slice(0, max);
+  const fiches = candidateFiches(slugs, title, max);
   if (!fiches.length) return null;
 
   return (

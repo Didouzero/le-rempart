@@ -13,16 +13,19 @@ type RelatedArticlesProps = {
   articles: RelatedArticleItem[];
   kicker?: string;
   title?: string;
+  /** Dans la colonne de lecture : la marge vient du conteneur. */
+  inColumn?: boolean;
 };
 
 export function RelatedArticles({
   articles,
   title = "Dans l'actualité également",
+  inColumn = false,
 }: RelatedArticlesProps) {
   if (articles.length === 0) return null;
 
   return (
-    <section className="mt-14 border-t border-rule pt-8" aria-labelledby="related-heading">
+    <section className={inColumn ? "border-t border-rule pt-6" : "mt-14 border-t border-rule pt-8"} aria-labelledby="related-heading">
       <h2 id="related-heading" className="font-display text-[1.15rem] tracking-[0.08em]">
         {title}
       </h2>

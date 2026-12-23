@@ -3,6 +3,8 @@ import { cache } from "react";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { AffaireBox } from "@/components/AffaireBox";
+import { affaireForArticle } from "@/lib/affaires";
+import { NewsletterSignup } from "@/components/NewsletterSignup";
 import { ArticleBody } from "@/components/ArticleBody";
 import { Caption, captionText } from "@/components/CoverCaption";
 import { CoverImg } from "@/components/CoverImg";
@@ -11,9 +13,7 @@ import { DossierPromo } from "@/components/DossierPromo";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { ArticleViewBeacon } from "@/components/ArticleViewBeacon";
 import { NewsletterNudge } from "@/components/NewsletterNudge";
-import { ShareButtons } from "@/components/ShareButtons";
-import { GooglePreferredSource } from "@/components/GooglePreferredSource";
-import { AuthorBox, Byline, readingMinutesOf, TagChips, wasUpdated } from "@/components/ArticleMeta";
+import { ArticleEndMeta, Byline, readingMinutesOf, wasUpdated } from "@/components/ArticleMeta";
 import { articleAuthorName, SITE_AUTHOR } from "@/lib/authors";
 import { articlePublicPath, articlePublicUrl } from "@/lib/article-url";
 import {
@@ -34,7 +34,6 @@ import {
 } from "@/lib/seo";
 import { hostedIllustrationSize } from "@/lib/illustration-size";
 import { articleTags, tagPath, type TagWithCount } from "@/lib/tags";
-import { CandidateProgramLinks } from "@/components/presidentielle/CandidateProgramLinks";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -199,8 +198,9 @@ export default async function ArticlePage({ params }: Props) {
     tags = [];
   }
 
-  // Un article gratuit tiré d'une enquête la cite déjà : pas de second encadré.
-  const promo = /\/dossiers\/\d+/.test(article.content)
+  // Un seul encadré : l'affaire suivie d'abord. Un article qui cite déjà une enquête n'en montre pas.
+  const affaire = affaireForArticle(article.publicId);
+  const promo = affaire || /\/dossiers\/\d+/.test(article.content)
     ? null
     : await dossierForArticle(article.id).catch(() => null);
 
@@ -297,37 +297,26 @@ export default async function ArticlePage({ params }: Props) {
 
         {/* Plus de colonnes de pub autour du texte : la lecture d'abord. */}
         <div className="article-dropcap">
-          <ArticleBody
-            content={article.content}
-            showNewsletterCta
-          />
+          <ArticleBody content={article.content} showNewsletterCta={false} />
         </div>
-        <footer className="mt-12 space-y-8">
-          <AffaireBox publicId={article.publicId} />
-          {promo ? (
+        {/* Fin d'article : un seul encadré, les articles à lire ensuite, la newsletter, puis le reste en petit. */}
+        <footer className="mt-10 max-w-[42rem] space-y-10">
+          {affaire ? (
+            <AffaireBox publicId={article.publicId} />
+          ) : promo ? (
             <DossierPromo
               dossier={promo.dossier}
               kicker={promo.sameTopic ? "Notre enquête sur le sujet · Rempart+" : "L'enquête du Rempart · Rempart+"}
               event="enq-article"
             />
           ) : null}
-          <CandidateProgramLinks slugs={tags.map((t) => t.slug)} title={article.title} />
-          <TagChips tags={tags} label="Sujets de l'article" />
-
-          <div className="space-y-4">
-            <ShareButtons url={url} title={article.title} />
-            <GooglePreferredSource />
-          </div>
-
-          {author === SITE_AUTHOR.name ? <AuthorBox /> : null}
+          <RelatedArticles articles={related} title="À lire ensuite" inColumn />
+          <NewsletterSignup source="article-end" />
+          <ArticleEndMeta tags={tags} title={article.title} url={url} showAuthor={author === SITE_AUTHOR.name} />
         </footer>
         <ArticleViewBeacon publicId={article.publicId} />
         <NewsletterNudge />
       </div>
-
-      {/* Nos articles d'abord, les contenus sponsorisés ensuite. */}
-      <RelatedArticles articles={related} />
-
     </article>
   );
 }

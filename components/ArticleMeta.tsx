@@ -6,6 +6,8 @@ import {
 } from "@/lib/format-published-at";
 import { ShareButtons } from "@/components/ShareButtons";
 import { SITE_AUTHOR } from "@/lib/authors";
+import { candidateFiches } from "@/components/presidentielle/CandidateProgramLinks";
+import { candidatePath, deName } from "@/lib/presidentielle/election";
 import { tagPath } from "@/lib/tags";
 
 /** « 23 novembre 2026 à 12h49 », dans une balise time lisible par les moteurs. */
@@ -132,7 +134,83 @@ export function TagChips({
   );
 }
 
-/** Encadré auteur de fin d'article et d'enquête. */
+const SMALL_CHIP =
+  "inline-flex items-center rounded-lg border border-rule bg-card/60 px-2.5 py-1 text-[0.84rem] text-ink no-underline transition hover:border-accent hover:text-gold hover:no-underline";
+const SMALL_LABEL = "font-display shrink-0 text-[0.76rem] tracking-[0.12em] text-gold sm:w-20";
+
+/**
+ * Fin d'article en petit : sujets (et programme des candidats cités), partage, auteur.
+ * Volontairement discret, pour laisser la place aux articles à lire ensuite (23/12/2026).
+ */
+export function ArticleEndMeta({
+  tags,
+  title,
+  url,
+  showAuthor,
+}: {
+  tags: { slug: string; name: string }[];
+  title: string;
+  url: string;
+  showAuthor: boolean;
+}) {
+  const fiches = candidateFiches(tags.map((t) => t.slug), title);
+  const row = "flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4";
+  return (
+    <div className="space-y-4 border-t border-rule pt-6">
+      {tags.length ? (
+        <nav aria-label="Sujets de l'article" className={row}>
+          <p className={SMALL_LABEL}>Sujets</p>
+          <ul className="flex list-none flex-wrap gap-2 p-0">
+            {fiches.map((f) => (
+              <li key={`p-${f.slug}`}>
+                <Link href={candidatePath(f.slug)} className={`${SMALL_CHIP} border-accent/45`}>
+                  Le programme {deName(f.name)}
+                </Link>
+              </li>
+            ))}
+            {tags.map((t) => (
+              <li key={t.slug}>
+                <Link href={tagPath(t.slug)} className={SMALL_CHIP}>
+                  {t.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ) : null}
+      <div className={row}>
+        <p className={SMALL_LABEL}>Partager</p>
+        <ShareButtons url={url} title={title} compact />
+      </div>
+      {showAuthor ? (
+        <div className={row}>
+          <p className={SMALL_LABEL}>L&apos;auteur</p>
+          <p className="flex items-center gap-3 text-[0.92rem] text-muted">
+            {SITE_AUTHOR.photo ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={SITE_AUTHOR.photo}
+                alt=""
+                width={36}
+                height={36}
+                loading="lazy"
+                className="h-9 w-9 shrink-0 rounded-full border border-accent/60 object-cover"
+              />
+            ) : null}
+            <span>
+              <strong className="text-ink">{SITE_AUTHOR.name}</strong>.{" "}
+              <Link href={`${SITE_AUTHOR.path}#ses-articles`} rel="author">
+                Tous ses articles
+              </Link>
+            </span>
+          </p>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+/** Encadré auteur de fin d'enquête. */
 export function AuthorBox() {
   return (
     <aside
