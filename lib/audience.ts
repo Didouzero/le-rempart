@@ -123,6 +123,8 @@ export function landingKey(pathname: string): string | null {
   if (art) return `a${art[1]}`;
   const dos = path.match(/^\/dossiers\/(\d{1,6})$/);
   if (dos) return `d${dos[1]}`;
+  const aff = path.match(/^\/affaires\/([a-z0-9-]{1,60})$/);
+  if (aff) return `af/${aff[1]}`;
   if (path === "/presidentielle-2027") return "p";
   const pres = path.match(/^\/presidentielle-2027\/((?:programmes\/)?[a-z0-9-]{1,60})$/);
   if (pres) return `p/${pres[1]}`;

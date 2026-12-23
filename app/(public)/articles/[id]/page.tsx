@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { cache } from "react";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
+import { AffaireBox } from "@/components/AffaireBox";
 import { ArticleBody } from "@/components/ArticleBody";
 import { Caption, captionText } from "@/components/CoverCaption";
 import { CoverImg } from "@/components/CoverImg";
@@ -302,6 +303,7 @@ export default async function ArticlePage({ params }: Props) {
           />
         </div>
         <footer className="mt-12 space-y-8">
+          <AffaireBox publicId={article.publicId} />
           {promo ? (
             <DossierPromo
               dossier={promo.dossier}
