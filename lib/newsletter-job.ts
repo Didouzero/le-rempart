@@ -23,6 +23,7 @@ import {
   type BriefItem,
   type ClaudeBriefPoint,
 } from "@/lib/newsletter-brief";
+import { refreshLapsedMembership } from "@/lib/membership-sync";
 import { prisma } from "@/lib/prisma";
 import { getAdminTelegramChatId, telegramSendMessage } from "@/lib/telegram";
 
@@ -229,6 +230,18 @@ export async function sendNewsletterJob(
   }
   const subjectFree = `Le Rempart — L'actu en 10 points (${job.dateLabel})`;
   const subjectPlus = `Le Rempart+ — L'actu en 10 points (${job.dateLabel})`;
+
+  // Échéance passée sans nouvelle de Stripe : relue avant de choisir la version envoyée.
+  const lapsed = await prisma.membership.findMany({
+    where: {
+      status: { in: ["active", "past_due"] },
+      stripeSubscriptionId: { not: null },
+      currentPeriodEnd: { lte: new Date() },
+    },
+    select: { email: true, stripeSubscriptionId: true },
+    take: 200,
+  });
+  await Promise.all(lapsed.map((m) => refreshLapsedMembership(m.email, m.stripeSubscriptionId)));
 
   const plusMembers = await prisma.membership.findMany({
     where: {

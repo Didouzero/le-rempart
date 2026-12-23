@@ -2,6 +2,7 @@ import { createHmac, timingSafeEqual } from "crypto";
 import { cookies } from "next/headers";
 import type { NextResponse } from "next/server";
 import { isAdminLoggedIn } from "@/lib/auth";
+import { refreshLapsedMembership } from "@/lib/membership-sync";
 import { PLUS_HINT_COOKIE, plusHintCookieOptions } from "@/lib/plus-hint";
 import { prisma } from "@/lib/prisma";
 
@@ -68,14 +69,15 @@ export async function getPlusEmail(): Promise<string | null> {
 
 export async function isActiveMembership(email: string): Promise<boolean> {
   try {
+    const normalized = email.trim().toLowerCase();
     const row = await prisma.membership.findUnique({
-      where: { email: email.trim().toLowerCase() },
-      select: { status: true, currentPeriodEnd: true },
+      where: { email: normalized },
+      select: { status: true, currentPeriodEnd: true, stripeSubscriptionId: true },
     });
     if (!row) return false;
     if (row.status !== "active" && row.status !== "past_due") return false;
     if (row.currentPeriodEnd && row.currentPeriodEnd.getTime() < Date.now()) {
-      return false;
+      return await refreshLapsedMembership(normalized, row.stripeSubscriptionId);
     }
     return true;
   } catch {

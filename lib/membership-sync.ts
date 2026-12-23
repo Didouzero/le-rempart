@@ -1,6 +1,7 @@
 /**
  * État des abonnements Rempart+ tenu à jour depuis Stripe : statut, client, fin de période.
- * Le webhook Stripe le fait en temps réel ; le cron quotidien repasse sur tous les
+ * Le webhook Stripe le fait en temps réel ; à l'échéance, `refreshLapsedMembership` relit
+ * l'abonnement avant de fermer l'accès ; le cron quotidien repasse sur tous les
  * abonnements, pour qu'une résiliation ou un impayé soit pris en compte même si un
  * webhook se perd (28/11 et 2/12/2026 : aucun webhook reçu, fiches restées « actives »
  * sans fin de période).
@@ -58,6 +59,33 @@ export async function upsertMembershipFromSubscription(
     where: { email },
     data: { ...fields, ...(existing.originSource ? {} : origin) },
   });
+}
+
+/**
+ * Période terminée d'après le site : Stripe dit si l'abonnement a été renouvelé, au cas où
+ * son webhook se serait perdu. La fiche est mise à jour dans les deux sens : un abonné
+ * résilié passe en « canceled » et n'est plus relu ensuite.
+ * Stripe injoignable : false, l'accès reste fermé jusqu'à la visite suivante.
+ */
+export async function refreshLapsedMembership(
+  email: string,
+  stripeSubscriptionId: string | null,
+): Promise<boolean> {
+  if (!stripeSubscriptionId || !isStripeConfigured()) return false;
+  try {
+    const sub = await getStripe().subscriptions.retrieve(
+      stripeSubscriptionId,
+      {},
+      { timeout: 5000, maxNetworkRetries: 1 },
+    );
+    await upsertMembershipFromSubscription(sub, email);
+    const status = statusOf(sub);
+    const end = subscriptionPeriodEnd(sub);
+    return (status === "active" || status === "past_due") && end !== null && end.getTime() > Date.now();
+  } catch (err) {
+    console.error("membership refresh", stripeSubscriptionId, err);
+    return false;
+  }
 }
 
 /** Repasse sur tous les abonnements connus de Stripe. */
