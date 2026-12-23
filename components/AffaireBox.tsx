@@ -10,7 +10,7 @@ export function AffaireBox({ publicId }: { publicId: number }) {
   return (
     <aside
       aria-label="Suivre l'affaire"
-      className="rounded-lg border border-accent/45 bg-card/55 p-4 shadow-[var(--shadow-soft)] sm:p-5"
+      className="max-w-[42rem] rounded-lg border border-accent/45 bg-card/55 p-4 shadow-[var(--shadow-soft)] sm:p-5"
     >
       <p className="font-display text-[0.8rem] tracking-[0.12em] text-gold">Suivre l&apos;affaire</p>
       <p className="font-headline mt-2 text-[1.15rem] leading-[1.25] font-bold">
