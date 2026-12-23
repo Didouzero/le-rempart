@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { FormEvent, useState } from "react";
+import { PaymentMethods } from "@/components/PaymentMethods";
 import { readVisit } from "@/components/VisitTracker";
 import { countEvent } from "@/lib/audience-client";
 
@@ -95,6 +96,7 @@ export function RempartPlusCheckout({ configured, status, dossierId }: Props) {
           </Link>
           .
         </p>
+        <PaymentMethods />
         {error ? (
           <p className="text-sm text-red-300" role="alert">
             {error}
