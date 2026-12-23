@@ -17,16 +17,16 @@ export function DossierPromo({
   large?: boolean;
 }) {
   return (
-    <aside aria-label={kicker} data-enquete-promo>
+    <aside aria-label={kicker} data-enquete-promo className={large ? undefined : "max-w-[42rem]"}>
       <CountedLink
         event={event}
         href={dossierPath(dossier.publicId)}
-        className={`group block overflow-hidden rounded-lg border border-accent/45 bg-card/55 text-ink no-underline shadow-[var(--shadow-soft)] transition hover:border-accent hover:no-underline ${
-          large ? "lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-center" : "sm:grid sm:grid-cols-[14rem_minmax(0,1fr)] sm:items-center"
+        className={`group block rounded-lg border border-accent/45 bg-card/55 text-ink no-underline shadow-[var(--shadow-soft)] transition hover:border-accent hover:no-underline ${
+          large ? "p-4 sm:p-5 lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-center lg:gap-8" : "p-4 sm:grid sm:grid-cols-[14rem_minmax(0,1fr)] sm:items-center sm:gap-5"
         }`}
       >
         {dossier.coverImageUrl ? (
-          <div className="relative aspect-[16/9] w-full overflow-hidden">
+          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl">
             <CoverImg
               url={dossier.coverImageUrl}
               alt=""
@@ -35,7 +35,7 @@ export function DossierPromo({
             />
           </div>
         ) : null}
-        <div className={large ? "p-5 sm:p-7" : "p-4 sm:p-5"}>
+        <div className={large ? "mt-5 lg:mt-0" : "mt-4 sm:mt-0"}>
           <p className="font-display flex items-center gap-2 text-[0.8rem] tracking-[0.12em] text-gold">
             <CrownIcon className="h-4 w-4 shrink-0" />
             {kicker}
