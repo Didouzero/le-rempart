@@ -54,7 +54,6 @@ export async function POST(req: Request) {
       customer_email: email,
       success_url: `${absoluteUrl("/api/subscribe/activate")}?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${absoluteUrl("/s-abonner")}?canceled=1${parsed.data.dossierId ? `&enquete=${parsed.data.dossierId}` : ""}`,
-      allow_promotion_codes: true,
       locale: "fr",
       branding_settings: CHECKOUT_BRANDING,
       // Retirés à la demande de l'éditeur (Stripe refuse « link » dans cette liste : il se masque à part).
