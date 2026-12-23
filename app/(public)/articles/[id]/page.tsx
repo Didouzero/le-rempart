@@ -252,7 +252,8 @@ export default async function ArticlePage({ params }: Props) {
 
       {/* Colonne de lecture centrée : fil d'Ariane, titre, photo et texte alignés. */}
       <div className="mx-auto max-w-[44rem]">
-        <header className="mb-8">
+        {/* Repères fixes (article-*) : les zones sans pub réglées dans AdSense s'y accrochent, ne pas les renommer. */}
+        <header id="article-tete" className="mb-8">
           {/* La rubrique une seule fois, en surtitre ; la date est dans la signature. */}
           <p className="section-kicker">
             <span className="live-dot" aria-hidden />
@@ -263,7 +264,7 @@ export default async function ArticlePage({ params }: Props) {
               {section}
             </Link>
           </p>
-          <h1 className="font-headline mt-4 text-[1.9rem] leading-[1.1] sm:text-[2.35rem] md:text-[2.75rem]">
+          <h1 id="article-titre" className="font-headline mt-4 text-[1.9rem] leading-[1.1] sm:text-[2.35rem] md:text-[2.75rem]">
             {article.title}
           </h1>
           <p className="article-standfirst mt-5">{article.excerpt}</p>
@@ -303,11 +304,11 @@ export default async function ArticlePage({ params }: Props) {
         ) : null}
 
         {/* Plus de colonnes de pub autour du texte : la lecture d'abord. */}
-        <div className="article-dropcap">
+        <div id="article-texte" className="article-dropcap">
           <ArticleBody content={content} showNewsletterCta={false} />
         </div>
         {/* Fin d'article : un seul encadré, les articles à lire ensuite, la newsletter, puis le reste en petit. */}
-        <footer className="mt-10 max-w-[42rem] space-y-10">
+        <footer id="article-fin" className="mt-10 max-w-[42rem] space-y-10">
           {origin ? (
             <DossierPromo dossier={origin} kicker="L'enquête complète · Rempart+" event="enq-article" />
           ) : affaire ? (
