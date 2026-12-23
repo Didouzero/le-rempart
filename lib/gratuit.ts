@@ -213,13 +213,41 @@ export async function publishDueGratuits(input: { dryRun?: boolean; now?: Date }
   return report;
 }
 
+/**
+ * Prévient l'éditeur, en réessayant si Telegram ne répond pas. N'échoue jamais : un message
+ * perdu ne dit rien de la publication (faux échec du 23/12/2026).
+ */
+async function tellEditor(text: string, extra?: Record<string, unknown>): Promise<void> {
+  const chat = getAdminTelegramChatId();
+  if (!chat) return;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      await telegramSendMessage(chat, text, extra);
+      return;
+    } catch (err) {
+      console.error(`article gratuit, message Telegram, essai ${attempt}`, err);
+      if (attempt < 3) await new Promise((r) => setTimeout(r, attempt * 2000));
+    }
+  }
+}
+
+/** Article déjà enregistré sous ce titre ces derniers jours. */
+async function findCopy(title: string): Promise<number | null> {
+  const copy = await prisma.article.findFirst({
+    where: { title, publishedAt: { gte: new Date(Date.now() - COPY_WINDOW_MS) } },
+    select: { publicId: true },
+  });
+  return copy?.publicId ?? null;
+}
+
 async function publishOne(row: Row, dryRun: boolean): Promise<string> {
   const { item } = row;
-  const chat = getAdminTelegramChatId();
   const started: Gratuit = { ...item, status: "publishing", startedAt: new Date().toISOString() };
   const claimed: Row = { item: started, raw: JSON.stringify(started) };
   if (!dryRun && !(await replace(row, started))) return `${item.dossier} : déjà pris en charge`;
 
+  let url: string;
+  let title = item.title;
   try {
     const dossier = await prisma.specialDossier.findFirst({
       where: { publicId: item.dossier, publishedAt: { not: null } },
@@ -230,19 +258,18 @@ async function publishOne(row: Row, dryRun: boolean): Promise<string> {
     const { finished, issues } = finishReadyArticle(ready);
     if (issues.length) throw new Error(issues.join(" ; "));
 
+    title = finished.title;
+
     // Reprise après une coupure : l'article a pu être enregistré juste avant.
-    const copy = await prisma.article.findFirst({
-      where: { title: finished.title, publishedAt: { gte: new Date(Date.now() - COPY_WINDOW_MS) } },
-      select: { publicId: true },
-    });
+    const copy = await findCopy(title);
     const own = await getOwnPhoto(item.dossier);
     const cover = own?.cover ?? (await getDossierCover(dossier.id));
     const coverCaption = own?.caption ?? ((await getDossierCoverAlt(dossier.id)) || item.caption);
     if (!cover && !dossier.coverImageUrl) throw new Error("l'enquête n'a pas de photo");
     if (dryRun) return `${item.dossier} : prêt, « ${finished.title} », photo ${cover ? "enregistrée" : "par adresse"}, légende « ${coverCaption ?? ""} »`;
 
-    const url = copy?.publicId
-      ? articlePublicUrl(copy.publicId)
+    url = copy
+      ? articlePublicUrl(copy)
       : (
           await publishReadyArticlePipeline({
             ready,
@@ -255,21 +282,23 @@ async function publishOne(row: Row, dryRun: boolean): Promise<string> {
             category: item.category && isArticleCategory(item.category) ? item.category : undefined,
           })
         ).article.url;
-    await replace(claimed, { ...started, status: "published", url });
-    if (chat) await telegramSendMessage(chat, `✅ Article gratuit publié sur le site : ${finished.title}\n${url}`);
-    return `${item.dossier} : publié, ${url}`;
   } catch (err) {
     const reason = err instanceof Error ? err.message : String(err);
     if (dryRun) return `${item.dossier} : refusé, ${reason}`;
     console.error("article gratuit", item.dossier, err);
-    await replace(claimed, { ...started, status: "pending", publishAt: undefined, startedAt: undefined });
-    if (chat) {
-      await telegramSendMessage(
-        chat,
-        `❌ Article gratuit non publié : ${item.title}\n${reason}\n\nTu peux le reprogrammer.`,
-        { reply_markup: gratuitKeyboard(item.dossier, "pending") },
-      );
+    // Panne survenue après l'enregistrement : l'article est en ligne, ce n'est pas un échec.
+    const saved = await findCopy(title);
+    if (!saved) {
+      await replace(claimed, { ...started, status: "pending", publishAt: undefined, startedAt: undefined });
+      await tellEditor(`❌ Article gratuit non publié : ${item.title}\n${reason}\n\nTu peux le reprogrammer.`, {
+        reply_markup: gratuitKeyboard(item.dossier, "pending"),
+      });
+      return `${item.dossier} : échec, ${reason}`;
     }
-    return `${item.dossier} : échec, ${reason}`;
+    url = articlePublicUrl(saved);
   }
+
+  await replace(claimed, { ...started, status: "published", url });
+  await tellEditor(`✅ Article gratuit publié sur le site : ${title}\n${url}`);
+  return `${item.dossier} : publié, ${url}`;
 }

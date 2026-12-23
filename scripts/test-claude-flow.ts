@@ -41,15 +41,26 @@ const appSetting = {
     return { count: 1 };
   },
 };
+/** Article gratuit déjà enregistré, vu par la recherche par titre. */
+let savedCopy: { publicId: number } | null = null;
+/** Nombre d'envois Telegram à faire échouer. */
+let telegramDown = 0;
 const fakePrisma = {
+  specialDossier: {
+    findFirst: async () => ({ id: "d10", publicId: 10, title: "Enquête d'essai", coverImageUrl: null }),
+  },
   appSetting: {
     ...appSetting,
+    findMany: async ({ where }: { where: { key: { startsWith: string } } }) =>
+      [...settings.values()].filter((row) => row.key.startsWith(where.key.startsWith)),
     delete: async ({ where }: { where: { key: string } }) => settings.delete(where.key),
   },
   $transaction: (ops: Promise<unknown>[]) => Promise.all(ops),
   article: {
-    findFirst: async ({ where }: { where: { publicId?: number } }) =>
-      where.publicId === 404
+    findFirst: async ({ where }: { where: { publicId?: number; title?: string } }) =>
+      where.title !== undefined
+        ? savedCopy
+        : where.publicId === 404
         ? null
         : { id: "a1", publicId: where.publicId ?? 700, title: "Titre en ligne", excerpt: "Chapô", coverImageData: Buffer.from("c"), coverImageMime: "image/png" },
   },
@@ -86,7 +97,7 @@ async function fakePublish(kind: "ready" | "enquete" | "facebook" | "repost", in
     throw new Error("échec simulé");
   }
   published.push({ kind, input });
-  return {};
+  return { article: { url: "https://www.le-rempart.org/articles/900" } };
 }
 
 const load = (Module as unknown as { _load: (r: string, ...a: unknown[]) => unknown })._load;
@@ -118,6 +129,10 @@ globalThis.fetch = (async (url: string, init?: { body?: string }) => {
     return new Response(JSON.stringify({ ok: true, result: { file_path: "a.txt" } }));
   }
   if (String(url).includes("/file/")) return new Response(fileBody);
+  if (telegramDown > 0) {
+    telegramDown--;
+    throw new TypeError("fetch failed");
+  }
   sent.push(String(JSON.parse(init?.body || "{}").text));
   return new Response(JSON.stringify({ ok: true }));
 }) as typeof fetch;
@@ -153,7 +168,38 @@ function reset() {
   fileBody = READY;
   sent.length = 0;
   published.length = 0;
+  savedCopy = null;
+  telegramDown = 0;
   freshDraft();
+}
+
+/** Texte assez long, avec deux intertitres, pour passer les contrôles d'un article. */
+const PARAGRAPH = Array(3)
+  .fill(Array(3).fill("Le conducteur règle son trajet sur internet ou chez un buraliste de sa commune.").join(" "))
+  .join("\n\n");
+const LONG_READY = READY.replace(
+  "Corps d'essai.",
+  [PARAGRAPH, "## Combien coûte le trajet ?", PARAGRAPH, "## Comment payer ?", PARAGRAPH].join("\n\n"),
+);
+
+/** Article gratuit programmé dont l'heure est passée, puis passage du cron. */
+async function runGratuit() {
+  settings.set("gratuit-photo:10", {
+    key: "gratuit-photo:10",
+    value: JSON.stringify({ mime: "image/png", data: Buffer.from("p").toString("base64"), caption: "Légende" }),
+    updatedAt: new Date(),
+  });
+  settings.set("gratuit:10", {
+    key: "gratuit:10",
+    value: JSON.stringify({
+      dossier: 10, title: "Titre gratuit", text: LONG_READY, status: "scheduled",
+      createdAt: "2026-12-22T10:00:00Z", publishAt: "2026-12-23T10:00:00Z",
+    }),
+    updatedAt: new Date(),
+  });
+  const { publishDueGratuits } = await import("@/lib/gratuit");
+  const report = await publishDueGratuits();
+  return { report: report.join(), status: JSON.parse(settings.get("gratuit:10")!.value).status as string };
 }
 
 const macOn = () =>
@@ -198,6 +244,36 @@ async function startEnquete() {
 const photo = (id: string) => say({ photo: [{ file_id: id, width: 10, height: 10 }] });
 
 const tests: [string, () => Promise<void>][] = [
+  ["article gratuit : publié, Telegram en panne une fois, confirmation renvoyée", async () => {
+    telegramDown = 1;
+    const { report, status } = await runGratuit();
+    assert.equal(status, "published");
+    assert.match(report, /publié, /);
+    assert.equal(published.length, 1);
+    assert.equal(sent.length, 1);
+    assert.match(sent[0]!, /^✅/);
+  }],
+  ["article gratuit : Telegram en panne tout du long, aucun faux échec", async () => {
+    telegramDown = 99;
+    const { report, status } = await runGratuit();
+    assert.equal(status, "published");
+    assert.match(report, /publié, /);
+    assert.equal(sent.length, 0);
+  }],
+  ["article gratuit : vraie panne de publication, échec annoncé et article à reprogrammer", async () => {
+    failNextPublish = true;
+    const { report, status } = await runGratuit();
+    assert.equal(status, "pending");
+    assert.match(report, /échec, échec simulé/);
+    assert.match(sent.at(-1)!, /^❌[^]*Tu peux le reprogrammer/);
+  }],
+  ["article gratuit : article déjà enregistré, ni doublon ni faux échec", async () => {
+    savedCopy = { publicId: 901 };
+    const { status } = await runGratuit();
+    assert.equal(status, "published");
+    assert.equal(published.length, 0);
+    assert.match(sent.at(-1)!, /^✅[^]*articles\/901/);
+  }],
   ["Mac disponible : sujet en file, brouillon gardé, rien de publié", async () => {
     macOn();
     await text(SUBJECT);
