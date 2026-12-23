@@ -244,6 +244,14 @@ async function startEnquete() {
 const photo = (id: string) => say({ photo: [{ file_id: id, width: 10, height: 10 }] });
 
 const tests: [string, () => Promise<void>][] = [
+  ["article gratuit : l'encadré final mène à son enquête, les autres articles restent entiers", async () => {
+    const { dossierBox, splitDossierBox } = await import("@/lib/dossier-box");
+    const box = dossierBox({ publicId: 10, title: "Djebbari [et] la Sanef, l'enquête" });
+    assert.deepEqual(splitDossierBox(`Corps.\n\n${box}`), { body: "Corps.", dossierId: 10 });
+    assert.equal(splitDossierBox(`Corps.\n\n${box.replace("[!encadre]", "[ ! encadre]")}\n`)?.dossierId, 10);
+    assert.equal(splitDossierBox(`${box}\n\nSuite du texte.`), null);
+    assert.equal(splitDossierBox("Corps, avec [une enquête](https://www.le-rempart.org/dossiers/12)."), null);
+  }],
   ["article gratuit : publié, Telegram en panne une fois, confirmation renvoyée", async () => {
     telegramDown = 1;
     const { report, status } = await runGratuit();

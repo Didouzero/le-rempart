@@ -16,6 +16,11 @@ export async function latestDossier(): Promise<PromoDossier | null> {
   );
 }
 
+/** Enquête d'origine d'un article gratuit, si elle est toujours en ligne. */
+export async function dossierByPublicId(publicId: number): Promise<PromoDossier | null> {
+  return withDbTimeout(prisma.specialDossier.findFirst({ where: { publicId, publishedAt: { not: null } }, select }));
+}
+
 /** Enquêtes réparties entre les articles qui n'en ont aucune sur leur sujet. */
 const ROTATION = 5;
 

@@ -22,7 +22,8 @@ import {
   type ArticleCategory,
 } from "@/lib/categories";
 import { prisma, withDbTimeout } from "@/lib/prisma";
-import { dossierForArticle } from "@/lib/dossier-promo";
+import { splitDossierBox } from "@/lib/dossier-box";
+import { dossierByPublicId, dossierForArticle } from "@/lib/dossier-promo";
 import { findRelatedArticles } from "@/lib/related-articles";
 import {
   absoluteUrl,
@@ -198,9 +199,15 @@ export default async function ArticlePage({ params }: Props) {
     tags = [];
   }
 
-  // Un seul encadré : l'affaire suivie d'abord. Un article qui cite déjà une enquête n'en montre pas.
-  const affaire = affaireForArticle(article.publicId);
-  const promo = affaire || /\/dossiers\/\d+/.test(article.content)
+  // Article gratuit : l'enquête dont il est tiré, à la place de l'encadré en texte enregistré avec lui.
+  const box = splitDossierBox(article.content);
+  const origin = box ? await dossierByPublicId(box.dossierId).catch(() => null) : null;
+  const content = box && origin ? box.body : article.content;
+
+  // Un seul encadré : l'enquête d'origine, sinon l'affaire suivie. Un article qui cite déjà une
+  // enquête n'en montre pas d'autre.
+  const affaire = origin ? null : affaireForArticle(article.publicId);
+  const promo = origin || affaire || /\/dossiers\/\d+/.test(article.content)
     ? null
     : await dossierForArticle(article.id, article.publicId).catch(() => null);
 
@@ -211,7 +218,7 @@ export default async function ArticlePage({ params }: Props) {
   const imageSize = hostedIllustrationSize(article.coverImageUrl, article.id);
   // Temps de lecture (230 mots par minute) et date de mise à jour, affichée
   // seulement pour une vraie correction, au moins une heure après la publication.
-  const readingMinutes = readingMinutesOf(article.content);
+  const readingMinutes = readingMinutesOf(content);
   const updated = wasUpdated(article.publishedAt, article.updatedAt);
 
   return (
@@ -297,11 +304,13 @@ export default async function ArticlePage({ params }: Props) {
 
         {/* Plus de colonnes de pub autour du texte : la lecture d'abord. */}
         <div className="article-dropcap">
-          <ArticleBody content={article.content} showNewsletterCta={false} />
+          <ArticleBody content={content} showNewsletterCta={false} />
         </div>
         {/* Fin d'article : un seul encadré, les articles à lire ensuite, la newsletter, puis le reste en petit. */}
         <footer className="mt-10 max-w-[42rem] space-y-10">
-          {affaire ? (
+          {origin ? (
+            <DossierPromo dossier={origin} kicker="L'enquête complète · Rempart+" event="enq-article" />
+          ) : affaire ? (
             <AffaireBox publicId={article.publicId} />
           ) : promo ? (
             <DossierPromo

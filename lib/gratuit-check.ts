@@ -3,6 +3,7 @@
  * titre différent, pour que les deux pages ne se disputent pas la même recherche Google.
  * Fonctions sans effet de bord, appelées par scripts/check-free-article.ts sur le VPS.
  */
+import { dossierBox } from "@/lib/dossier-box";
 import { finishReadyArticle, type ReadyArticle } from "@/lib/ready-article";
 
 export const FREE_MIN_WORDS = 350;
@@ -66,15 +67,6 @@ export function titleOverlap(a: string, b: string): number {
   const theirs = strong(b);
   if (!mine.size) return 0;
   return [...mine].filter((w) => theirs.has(w)).length / mine.size;
-}
-
-/** Encadré ajouté par le site à la fin de l'article : le rédacteur ne l'écrit pas. */
-export function dossierBox(dossier: { publicId: number; title: string }): string {
-  const title = dossier.title.replace(/[[\]]/g, "");
-  return [
-    "> [!encadre] L'enquête complète",
-    `> Ce fait est tiré d'une enquête du Rempart, réservée aux abonnés Rempart+ : [${title}](https://www.le-rempart.org/dossiers/${dossier.publicId}).`,
-  ].join("\n");
 }
 
 export function withDossierBox(ready: ReadyArticle, dossier: { publicId: number; title: string }): ReadyArticle {
