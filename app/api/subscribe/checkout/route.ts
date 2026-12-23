@@ -7,6 +7,17 @@ import { originMetadata, visitOrigin } from "@/lib/visit-origin";
 
 export const runtime = "nodejs";
 
+/** Page de paiement Stripe aux couleurs du site : fond noir, bouton orange, même police. */
+const CHECKOUT_BRANDING = {
+  display_name: "Le Rempart",
+  background_color: "#0a0a0a",
+  button_color: "#ffbd59",
+  border_style: "rounded" as const,
+  font_family: "source_sans_pro" as const,
+  logo: { type: "url" as const, url: absoluteUrl("/logo-wordmark.png") },
+  icon: { type: "url" as const, url: absoluteUrl("/icons/icon-512.png") },
+};
+
 const bodySchema = z.object({
   email: z.string().email().max(200),
   dossierId: z.number().int().positive().max(99999).optional(),
@@ -44,6 +55,11 @@ export async function POST(req: Request) {
       success_url: `${absoluteUrl("/api/subscribe/activate")}?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${absoluteUrl("/s-abonner")}?canceled=1${parsed.data.dossierId ? `&enquete=${parsed.data.dossierId}` : ""}`,
       allow_promotion_codes: true,
+      locale: "fr",
+      branding_settings: CHECKOUT_BRANDING,
+      // Retirés à la demande de l'éditeur (Stripe refuse « link » dans cette liste : il se masque à part).
+      excluded_payment_method_types: ["amazon_pay"],
+      wallet_options: { link: { display: "never" } },
       line_items: priceId
         ? [{ price: priceId, quantity: 1 }]
         : [
