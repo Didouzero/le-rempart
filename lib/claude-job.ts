@@ -134,6 +134,8 @@ export function newArticleMessage(
     "Sujet donné par l'éditeur :",
     job.subject,
     "",
+    // La session du VPS reste ouverte des jours : sans ce rappel, elle suivrait la version déjà lue.
+    "Relis d'abord la partie « Mode Telegram » de .claude/skills/rediger-article/SKILL.md et fais le contrôle de doublon de l'étape 1 avant de lancer la rédaction.",
     "Applique le mode Telegram de la méthode rediger-article.",
   ].join("\n");
 }
