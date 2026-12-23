@@ -6,6 +6,19 @@ export type { Affaire } from "./types";
 /** Affaires suivies. Une nouvelle affaire : un fichier ici, une ligne dans cette liste. */
 export const AFFAIRES: Affaire[] = [VALENTIN_REY];
 
+/** Toutes les affaires, la dernière mise à jour en premier. */
+export function affairesByUpdate(): Affaire[] {
+  return [...AFFAIRES].sort((a, b) => b.updatedOn.localeCompare(a.updatedOn));
+}
+
+/** Affaires ouvertes ayant bougé depuis moins de `days` jours (accueil). */
+export function recentAffaires(days = 30, limit = 2): Affaire[] {
+  const since = new Date(Date.now() - days * 86_400_000).toISOString().slice(0, 10);
+  return affairesByUpdate()
+    .filter((a) => !a.closed && a.updatedOn >= since)
+    .slice(0, limit);
+}
+
 export function affairePath(slug: string): string {
   return `/affaires/${slug}`;
 }

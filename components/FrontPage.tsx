@@ -5,6 +5,7 @@ import { ElectionHero } from "@/components/presidentielle/ElectionHero";
 import { JsonLd } from "@/components/JsonLd";
 import { PublishedAt } from "@/components/PublishedAt";
 import { RempartPlusOffer } from "@/components/RempartPlusOffer";
+import { affairePath, recentAffaires } from "@/lib/affaires";
 import { publishedArticleWhere } from "@/lib/article-list";
 import { articlePublicPath } from "@/lib/article-url";
 import {
@@ -126,22 +127,30 @@ function Lead({ item }: { item: Item }) {
   );
 }
 
-/** Bande « Les sujets du moment » : les sujets les plus traités de la semaine. */
+/** Bande « Les sujets du moment » : affaires suivies récentes, puis sujets les plus traités de la semaine. */
 function TrendingBar({ tags }: { tags: Array<{ slug: string; name: string }> }) {
-  if (tags.length < 3) return null;
+  const affaires = recentAffaires();
+  const names = new Set(affaires.map((a) => a.name.toLowerCase()));
+  const chips = [
+    ...affaires.map((a) => ({ href: affairePath(a.slug), label: `Affaire ${a.name}` })),
+    ...tags
+      .filter((t) => !names.has(t.name.toLowerCase()))
+      .map((t) => ({ href: tagPath(t.slug), label: t.name.charAt(0).toUpperCase() + t.name.slice(1) })),
+  ];
+  if (chips.length < 3) return null;
   return (
     <nav aria-label="Les sujets du moment" className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
       <span className="font-display shrink-0 text-[0.8rem] tracking-[0.14em] text-gold">
         Les sujets du moment
       </span>
       <ul className="no-scrollbar flex w-full min-w-0 flex-1 list-none gap-2 overflow-x-auto p-0 [mask-image:linear-gradient(90deg,#000_88%,transparent)]">
-        {tags.map((t) => (
-          <li key={t.slug} className="shrink-0">
+        {chips.map((c) => (
+          <li key={c.href} className="shrink-0">
             <Link
-              href={tagPath(t.slug)}
+              href={c.href}
               className="inline-flex items-center rounded-lg border border-rule bg-card/60 px-3 py-1 text-[0.88rem] text-ink no-underline transition hover:border-accent hover:text-gold hover:no-underline"
             >
-              {t.name.charAt(0).toUpperCase() + t.name.slice(1)}
+              {c.label}
             </Link>
           </li>
         ))}

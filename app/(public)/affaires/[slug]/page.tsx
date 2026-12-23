@@ -94,13 +94,14 @@ export default async function AffairePage({ params }: Props) {
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Dernières news", path: "/" },
+          { name: "Affaires suivies", path: "/affaires" },
           { name: `Affaire ${a.name}`, path: affairePath(a.slug) },
         ])}
       />
 
       <header className="mb-8">
         <nav aria-label="Fil d'Ariane" className="mb-4 text-sm text-muted">
-          <Link href="/">Dernières news</Link> › Affaire {a.name}
+          <Link href="/">Dernières news</Link> › <Link href="/affaires">Affaires suivies</Link> › Affaire {a.name}
         </nav>
         <p className="section-kicker">
           <span className="live-dot" aria-hidden />

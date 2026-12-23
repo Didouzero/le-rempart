@@ -5,7 +5,7 @@ import {
   CATEGORY_META,
   type ArticleCategory,
 } from "@/lib/categories";
-import { AFFAIRES, affairePath } from "@/lib/affaires";
+import { AFFAIRES, affairePath, affairesByUpdate } from "@/lib/affaires";
 import { prisma, withDbTimeout } from "@/lib/prisma";
 import { dossierPath } from "@/lib/seo";
 import { prismaTagSitemapRows } from "@/lib/tags";
@@ -156,12 +156,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
   ];
 
-  const affaireEntries: MetadataRoute.Sitemap = AFFAIRES.map((a) => ({
+  const affaireEntries: MetadataRoute.Sitemap = [
+    {
+      url: `${base}/affaires`,
+      lastModified: new Date(`${affairesByUpdate()[0]?.updatedOn ?? "2026-12-23"}T12:00:00Z`),
+      changeFrequency: "weekly",
+      priority: 0.6,
+    },
+    ...AFFAIRES.map((a) => ({
     url: `${base}${affairePath(a.slug)}`,
     lastModified: new Date(`${a.updatedOn}T12:00:00Z`),
-    changeFrequency: "weekly",
+    changeFrequency: "weekly" as const,
     priority: 0.8,
-  }));
+    })),
+  ];
 
   return [...staticPages, ...electionEntries, ...affaireEntries, ...articleEntries, ...dossierEntries, ...tagEntries];
 }
