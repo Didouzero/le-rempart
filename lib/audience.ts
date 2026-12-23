@@ -361,14 +361,21 @@ export const THEME_EVENTS = ["theme-light", "theme-dark"] as const;
  * ou de l'accueil, enquête ouverte, page d'abonnement vue, paiement commencé.
  */
 export const PLUS_EVENTS = ["enq-article", "enq-accueil", "enq-vue", "abo-vue", "abo-paiement"] as const;
-export const AUDIENCE_EVENTS = ["nl-banner", ...PLUS_EVENTS, ...THEME_EVENTS, ...CONSENT_EVENTS] as const;
+/** Bandeau mi-article : affiché, puis champ e-mail touché ; comptés aussi par accroche (lib/nudge-pitch.ts). */
+export const NUDGE_VARIANTS = ["affaire", "personne", "rubrique"] as const;
+export const AUDIENCE_EVENTS = ["nl-banner", "nl-champ", ...PLUS_EVENTS, ...THEME_EVENTS, ...CONSENT_EVENTS] as const;
 export type AudienceEvent = (typeof AUDIENCE_EVENTS)[number];
 
 /** Encadrés d'enquête : le clic est compté en tout, puis enquête par enquête (« enq-article-18 »). */
-export async function recordEvent(name: AudienceEvent, dossierId?: number): Promise<void> {
+export async function recordEvent(
+  name: AudienceEvent,
+  dossierId?: number,
+  variant?: (typeof NUDGE_VARIANTS)[number],
+): Promise<void> {
   const key = `${PREFIX}${parisDay()}:ev:${name}`;
   const perDossier = dossierId && (name === "enq-article" || name === "enq-accueil");
-  await bump(perDossier ? [key, `${key}-${dossierId}`] : [key]);
+  const detail = perDossier ? dossierId : name.startsWith("nl-") ? variant : undefined;
+  await bump(detail ? [key, `${key}-${detail}`] : [key]);
 }
 
 /** Une inscription à la newsletter (nouvelle ou réinscription), par emplacement. */
@@ -387,7 +394,9 @@ export async function conversionCounts(
   });
   const map = new Map(days.map((day) => [day, { day, events: {} as Record<string, number>, signups: {} as Record<string, number> }]));
   for (const { key, value } of rows) {
-    const [, day, kind, name] = key.split(":");
+    const [, day, kind, rawName] = key.split(":");
+    // Le bandeau mi-article est compté par accroche (« article-banner-personne ») : une seule ligne ici.
+    const name = rawName.startsWith("article-banner-") ? "article-banner" : rawName;
     const slot = map.get(day);
     if (!slot) continue;
     const bucket = kind === "ev" ? slot.events : slot.signups;

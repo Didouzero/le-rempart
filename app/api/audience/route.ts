@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import {
   AUDIENCE_EVENTS,
+  NUDGE_VARIANTS,
   classifySource,
   isAudienceSource,
   landingKey,
@@ -20,12 +21,13 @@ export async function POST(req: Request) {
     return new NextResponse(null, { status: 204 });
   }
   const body = (await req.json().catch(() => null)) as
-    | { n?: unknown; r?: unknown; u?: unknown; e?: unknown; p?: unknown; s?: unknown; d?: unknown; i?: unknown }
+    | { n?: unknown; r?: unknown; u?: unknown; e?: unknown; p?: unknown; s?: unknown; d?: unknown; i?: unknown; v?: unknown }
     | null;
   if (typeof body?.e === "string") {
     if ((AUDIENCE_EVENTS as readonly string[]).includes(body.e)) {
       const dossierId = Number.isInteger(body.i) && Number(body.i) > 0 && Number(body.i) < 10_000 ? Number(body.i) : undefined;
-      await recordEvent(body.e as AudienceEvent, dossierId).catch((err) => console.error("audience event", err));
+      const variant = NUDGE_VARIANTS.find((v) => v === body.v);
+      await recordEvent(body.e as AudienceEvent, dossierId, variant).catch((err) => console.error("audience event", err));
     }
     return new NextResponse(null, { status: 204 });
   }

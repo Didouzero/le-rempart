@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { FormEvent, useEffect, useRef, useState } from "react";
+import type { NudgePitch } from "@/lib/nudge-pitch";
 
 /**
  * Bandeau discret d'inscription à la newsletter : il glisse en bas de l'écran quand le
@@ -12,7 +13,8 @@ import { FormEvent, useEffect, useRef, useState } from "react";
  * Seule une date est gardée dans le navigateur (localStorage), rien n'est envoyé.
  */
 // « -2 » : les lecteurs qui ont eu le bandeau recouvert par la pub le revoient une fois.
-const SEEN_KEY = "rempart-nl-nudge-2";
+// « -3 » : texte lié à l'article depuis le 23/12/2026 (0 inscription sur 3 300 affichages avant).
+const SEEN_KEY = "rempart-nl-nudge-3";
 const SUBSCRIBED_KEY = "rempart-nl";
 const COOLDOWN_MS = 30 * 86_400_000;
 
@@ -28,7 +30,21 @@ function canShow(): boolean {
 
 type TcfApi = (cmd: string, version: number, cb: (data: { eventStatus?: string } | null, ok: boolean) => void) => void;
 
-export function NewsletterNudge({ target = ".article-dropcap" }: { target?: string }) {
+function count(event: string, variant: NudgePitch["variant"]) {
+  try {
+    if (localStorage.getItem("rempart-ne-pas-compter") === "1") return;
+  } catch {}
+  fetch("/api/audience", {
+    method: "POST",
+    keepalive: true,
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ e: event, v: variant }),
+  }).catch(() => {});
+}
+
+export function NewsletterNudge({ pitch, target = ".article-dropcap" }: { pitch: NudgePitch; target?: string }) {
+  const { headline, variant } = pitch;
+  const touched = useRef(false);
   const [open, setOpen] = useState(false);
   const [closing, setClosing] = useState(false);
   const [email, setEmail] = useState("");
@@ -85,12 +101,7 @@ export function NewsletterNudge({ target = ".article-dropcap" }: { target?: stri
       try {
         localStorage.setItem(SEEN_KEY, String(Date.now()));
       } catch {}
-      fetch("/api/audience", {
-        method: "POST",
-        keepalive: true,
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ e: "nl-banner" }),
-      }).catch(() => {});
+      count("nl-banner", variant);
       window.removeEventListener("scroll", onScroll);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -118,7 +129,7 @@ export function NewsletterNudge({ target = ".article-dropcap" }: { target?: stri
       window.removeEventListener("scroll", onScroll);
       io?.disconnect();
     };
-  }, [target]);
+  }, [target, variant]);
 
   function close() {
     setClosing(true);
@@ -133,7 +144,7 @@ export function NewsletterNudge({ target = ".article-dropcap" }: { target?: stri
       const res = await fetch("/api/newsletter/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, source: "article-banner" }),
+        body: JSON.stringify({ email, source: `article-banner-${variant}` }),
       });
       const data = (await res.json().catch(() => ({}))) as { error?: string };
       if (!res.ok) {
@@ -180,11 +191,9 @@ export function NewsletterNudge({ target = ".article-dropcap" }: { target?: stri
           </p>
         ) : (
           <>
-            <p className="pr-8 font-display text-[0.85rem] tracking-[0.16em] text-accent">
-              L&apos;actu en 10 points, chaque matin
-            </p>
+            <p className="font-headline pr-8 text-[1.1rem] font-bold leading-[1.25] text-white">{headline}</p>
             <p className="mt-1 pr-6 text-sm leading-snug text-white/80">
-              Gratuit, dans votre boîte à 7 heures.
+              Nos articles et l&apos;essentiel de l&apos;actu en 10 points, à 7 heures dans votre boîte mail. Gratuit.
             </p>
             <form onSubmit={onSubmit} className="mt-2.5 flex gap-2">
               <label className="sr-only" htmlFor="nl-nudge">
@@ -196,6 +205,11 @@ export function NewsletterNudge({ target = ".article-dropcap" }: { target?: stri
                 required
                 autoComplete="email"
                 value={email}
+                onFocus={() => {
+                  if (touched.current) return;
+                  touched.current = true;
+                  count("nl-champ", variant);
+                }}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="votre@email.fr"
                 className="min-w-0 flex-1 rounded-lg border border-white/20 bg-paper px-3 py-2.5 text-base text-ink outline-none placeholder:text-muted/70 focus:border-accent"

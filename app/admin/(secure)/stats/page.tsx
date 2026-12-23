@@ -293,7 +293,8 @@ export default async function AdminStatsPage() {
   for (const sub of recentSubs) {
     const slot = subsByDay.get(parisDay(sub.createdAt));
     if (!slot) continue;
-    const key = SIGNUP_LABEL[sub.source] ? sub.source : "autre";
+    const source = sub.source?.startsWith("article-banner-") ? "article-banner" : (sub.source ?? "");
+    const key = SIGNUP_LABEL[source] ? source : "autre";
     slot[key] = (slot[key] ?? 0) + 1;
   }
   const week7 = new Set(lastDays(7, 1));

@@ -33,6 +33,7 @@ import {
   SITE_OG_IMAGE,
   SITE_NAME,
 } from "@/lib/seo";
+import { nudgePitch } from "@/lib/nudge-pitch";
 import { hostedIllustrationSize } from "@/lib/illustration-size";
 import { articleTags, tagPath, type TagWithCount } from "@/lib/tags";
 
@@ -325,7 +326,9 @@ export default async function ArticlePage({ params }: Props) {
           <ArticleEndMeta tags={tags} title={article.title} url={url} showAuthor={author === SITE_AUTHOR.name} />
         </footer>
         <ArticleViewBeacon publicId={article.publicId} />
-        <NewsletterNudge />
+        <NewsletterNudge
+          pitch={nudgePitch({ title: article.title, category: article.category, tags, affaire: affaireForArticle(article.publicId)?.affaire })}
+        />
       </div>
     </article>
   );
