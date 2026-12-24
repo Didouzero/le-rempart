@@ -50,7 +50,8 @@ export default function CgvPage() {
       <h2>3. Prix et paiement</h2>
       <p>
         L&apos;abonnement coûte <strong>4,90&nbsp;€ par mois</strong>, toutes
-        taxes comprises. Le paiement s&apos;effectue par carte via Stripe, notre
+        taxes comprises. Le paiement s&apos;effectue par carte, Apple Pay, Google
+        Pay, PayPal ou Klarna, selon votre appareil, via Stripe, notre
         prestataire de paiement. Nous n&apos;avons pas accès à vos numéros de
         carte.
       </p>
@@ -110,7 +111,7 @@ export default function CgvPage() {
       </p>
 
       <p className="mt-10 text-sm text-muted">
-        Dernière mise à jour : 30 octobre 2026
+        Dernière mise à jour : 24 décembre 2026
       </p>
     </article>
   );

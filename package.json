@@ -19,7 +19,7 @@
     "@stripe/react-stripe-js": "^6.8.0",
     "@stripe/stripe-js": "^9.12.1",
     "@vercel/functions": "^3.9.6",
-    "next": "^15.4.2",
+    "next": "^15.5.31",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "react-markdown": "^10.1.0",
@@ -37,7 +37,7 @@
     "@types/react-dom": "^19",
     "@types/sharp": "^0.31.1",
     "eslint": "^9",
-    "eslint-config-next": "^15.4.2",
+    "eslint-config-next": "^15.5.31",
     "prisma": "^6.12.0",
     "tailwindcss": "^4",
     "typescript": "^5"
