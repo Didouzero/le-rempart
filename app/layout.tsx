@@ -1,4 +1,3 @@
-import { Barlow_Condensed, Source_Sans_3, Source_Serif_4 } from "next/font/google";
 import type { Metadata } from "next";
 import Script from "next/script";
 import { VisitTracker } from "@/components/VisitTracker";
@@ -16,33 +15,21 @@ import { CONSENT_DEFAULT_SCRIPT } from "@/lib/consent";
 import { PLUS_INIT_SCRIPT } from "@/lib/plus-hint";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import { rssAlternateTypes } from "@/lib/rss-links";
+import "./fonts.css";
 import "./globals.css";
 
 const GA_MEASUREMENT_ID =
   process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() || "G-KBPQRRFPDC";
 
-// Libellés, navigation, rubriques : condensée en capitales, chargée par le site
-// (Impact n'existe pas sur Android).
-const barlowCondensed = Barlow_Condensed({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-condensed",
-  display: "swap",
-});
-
-// Titres d'articles : serif de presse, en minuscules.
-const sourceSerif = Source_Serif_4({
-  subsets: ["latin"],
-  weight: ["600", "700"],
-  variable: "--font-serif",
-  display: "swap",
-});
-
-const sourceSans = Source_Sans_3({
-  subsets: ["latin"],
-  variable: "--font-source",
-  display: "swap",
-});
+// Polices visibles dès l'ouverture (jeu latin), chargées en priorité. Le reste est
+// déclaré dans fonts.css et ne se charge que si un caractère le demande.
+const PRELOADED_FONTS = [
+  "source-sans-3-latin-v1",
+  "source-serif-4-latin-v1",
+  "barlow-condensed-500-latin-v1",
+  "barlow-condensed-600-latin-v1",
+  "barlow-condensed-700-latin-v1",
+];
 
 export const metadata: Metadata = {
   title: {
@@ -115,13 +102,22 @@ export default function RootLayout({
   return (
     <html
       lang="fr"
-      className={`${sourceSans.variable} ${barlowCondensed.variable} ${sourceSerif.variable}`}
       // Mode nuit par défaut, sur tous les appareils ; THEME_INIT_SCRIPT applique
       // le choix mémorisé avant l'hydratation.
       data-theme="dark"
       suppressHydrationWarning
     >
       <head>
+        {PRELOADED_FONTS.map((name) => (
+          <link
+            key={name}
+            rel="preload"
+            href={`/fonts/site/${name}.woff2`}
+            as="font"
+            type="font/woff2"
+            crossOrigin="anonymous"
+          />
+        ))}
         {/* Thème clair / sombre appliqué avant l'affichage : pas de flash blanc. */}
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         {/* Abonné Rempart+ reconnu avant l'affichage : pas de bouton « S'abonner » furtif. */}
