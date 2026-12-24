@@ -71,6 +71,15 @@ export default async function ElectionPage() {
       {/* Ouverture : le compte à rebours et les visages, tout de suite. */}
       <ElectionHero />
 
+      {/* Les dates en une phrase autonome : c'est ce que citent les moteurs et les IA. */}
+      <p className="mt-6 max-w-3xl leading-relaxed">
+        Le premier tour de l&apos;élection présidentielle de 2027 a lieu le dimanche{" "}
+        <time dateTime={ELECTION.firstRound}>{longDate(ELECTION.firstRound)}</time> et le second tour le dimanche{" "}
+        <time dateTime={ELECTION.secondRound}>{longDate(ELECTION.secondRound)}</time>. L&apos;Élysée a avancé le scrutin
+        d&apos;une semaine le 23 décembre 2026. Chaque candidat doit réunir 500 parrainages d&apos;élus avant le{" "}
+        <time dateTime={ELECTION.sponsorshipDeadline}>{longDate(ELECTION.sponsorshipDeadline)}</time> à 18 heures.
+      </p>
+
       {themes.length ? (
         <section className="pt-10" aria-labelledby="comparer">
           <h2 id="comparer" className="font-headline text-[1.7rem] sm:text-[2rem]">
