@@ -4,7 +4,7 @@ import { CategoryTiles } from "@/components/CategoryTiles";
 import { FrontPage } from "@/components/FrontPage";
 import { JsonLd } from "@/components/JsonLd";
 import { Pagination } from "@/components/Pagination";
-import { RempartPlusOffer } from "@/components/RempartPlusOffer";
+import { RempartPlusCard } from "@/components/RempartPlusCard";
 import { ARTICLE_PAGE_SIZE, publishedArticleWhere } from "@/lib/article-list";
 import { prisma, withDbTimeout } from "@/lib/prisma";
 import { websiteJsonLd } from "@/lib/seo";
@@ -138,14 +138,7 @@ export async function HomeFeed({
 
       <CategoryTiles />
 
-      <section className="mt-14 animate-fade-up" aria-label="Le Rempart+">
-        <p className="section-kicker mb-2">
-          <span className="live-dot" aria-hidden />
-          Le Rempart+
-        </p>
-        <div className="gold-rule mb-6 max-w-[12rem]" />
-        <RempartPlusOffer showHowItWorks={false} titleAs="h2" />
-      </section>
+      <RempartPlusCard />
     </div>
   );
 }

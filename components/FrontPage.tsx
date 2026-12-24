@@ -4,7 +4,7 @@ import { CoverImg } from "@/components/CoverImg";
 import { ElectionHero } from "@/components/presidentielle/ElectionHero";
 import { JsonLd } from "@/components/JsonLd";
 import { PublishedAt } from "@/components/PublishedAt";
-import { RempartPlusOffer } from "@/components/RempartPlusOffer";
+import { RempartPlusCard } from "@/components/RempartPlusCard";
 import { affairePath, recentAffaires } from "@/lib/affaires";
 import { publishedArticleWhere } from "@/lib/article-list";
 import { articlePublicPath } from "@/lib/article-url";
@@ -414,14 +414,7 @@ export async function FrontPage() {
           </section>
         ))}
 
-      <section className="mt-14" aria-label="Le Rempart+">
-        <p className="section-kicker mb-2">
-          <span className="live-dot" aria-hidden />
-          Le Rempart+
-        </p>
-        <div className="gold-rule mb-6 max-w-[12rem]" />
-        <RempartPlusOffer showHowItWorks={false} titleAs="h2" />
-      </section>
+      <RempartPlusCard />
     </div>
   );
 }

@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { HideForPlus, ShowForPlus } from "@/components/PlusProvider";
 import { RempartPlusCheckout } from "@/components/RempartPlusCheckout";
 import { getStripePublishableKey, isStripeConfigured } from "@/lib/stripe";
 
@@ -23,26 +22,18 @@ const PERKS = [
 ] as const;
 
 type RempartPlusOfferProps = {
-  /** Omis sur les pages en cache : le statut est lu côté navigateur. */
-  alreadyPlus?: boolean;
+  alreadyPlus: boolean;
   status?: "success" | "canceled" | null;
-  showHowItWorks?: boolean;
-  titleAs?: "h1" | "h2";
-  /** Page d'abonnement : champ e-mail dès le haut, au lieu du panneau en bas de page. */
-  joinOnTop?: boolean;
   /** Enquête d'où vient le lecteur, rappelée en tête. */
   dossier?: { publicId: number; title: string } | null;
 };
 
+/** Page d'abonnement : l'offre complète, avec le champ e-mail dès le haut. */
 export function RempartPlusOffer({
   alreadyPlus,
   status = null,
-  showHowItWorks = true,
-  titleAs = "h1",
-  joinOnTop = false,
   dossier = null,
 }: RempartPlusOfferProps) {
-  const Title = titleAs;
   return (
     <div>
       <section className="relative overflow-hidden rounded-lg bg-ink px-5 py-12 text-paper shadow-[var(--shadow-soft)] sm:px-10 sm:py-16">
@@ -52,7 +43,7 @@ export function RempartPlusOffer({
           fill
           sizes="(min-width: 1024px) 72rem, 100vw"
           className="object-cover object-[center_35%]"
-          priority={titleAs === "h1"}
+          priority
         />
         <div className="pointer-events-none absolute inset-0 bg-black/76" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/55 via-black/20 to-black/35" />
@@ -60,9 +51,9 @@ export function RempartPlusOffer({
           <p className="font-display text-[0.95rem] tracking-[0.16em] text-accent">
             Le Rempart+
           </p>
-          <Title className="font-headline mt-3 max-w-3xl text-[2.1rem] leading-[1.08] sm:text-5xl md:text-[3.4rem]">
+          <h1 className="font-headline mt-3 max-w-3xl text-[2.1rem] leading-[1.08] sm:text-5xl md:text-[3.4rem]">
             {dossier ? "Lisez la suite de l'enquête." : "L'information que les autres n'ont pas."}
-          </Title>
+          </h1>
           {dossier ? (
             <p className="font-headline mt-5 max-w-2xl border-l-2 border-accent pl-4 text-lg leading-snug sm:text-xl">
               {dossier.title}
@@ -81,7 +72,7 @@ export function RempartPlusOffer({
               / mois · sans engagement · résiliable en ligne à tout moment
             </p>
           </div>
-          {alreadyPlus ? null : joinOnTop ? (
+          {alreadyPlus ? null : (
             <div id="rejoindre" className="max-w-md scroll-mt-24">
               <RempartPlusCheckout
               configured={isStripeConfigured()}
@@ -90,33 +81,11 @@ export function RempartPlusOffer({
               dossierId={dossier?.publicId}
             />
             </div>
-          ) : (
-            <HideForPlus>
-            <a
-              href="#rejoindre"
-              className="font-display mt-7 inline-flex items-center rounded-lg bg-accent px-6 py-3 text-[1rem] tracking-[0.07em] text-ink no-underline hover:bg-accent-deep hover:no-underline"
-            >
-              Je m&apos;abonne
-            </a>
-            </HideForPlus>
           )}
         </div>
       </section>
 
-      {alreadyPlus === undefined ? (
-        <ShowForPlus>
-          <p className="mt-8 rounded-lg border border-accent/50 bg-accent/15 px-5 py-4 text-ink">
-            Vous êtes déjà connecté en Rempart+.{" "}
-            <Link
-              href="/rubriques/enquetes"
-              className="underline decoration-accent"
-            >
-              Accéder aux enquêtes
-            </Link>
-            .
-          </p>
-        </ShowForPlus>
-      ) : alreadyPlus ? (
+      {alreadyPlus ? (
         <p className="mt-8 rounded-lg border border-accent/50 bg-accent/15 px-5 py-4 text-ink">
           Vous êtes déjà connecté en Rempart+.{" "}
           <Link
@@ -146,7 +115,7 @@ export function RempartPlusOffer({
         ))}
       </section>
 
-      <section className={`mt-12 grid gap-8 lg:items-start ${joinOnTop ? "" : "lg:grid-cols-[1.1fr_0.9fr]"}`}>
+      <section className="mt-12">
         <div>
           <p className="section-kicker">Pourquoi s’abonner</p>
           <h3 className="font-headline mt-2 text-3xl leading-tight sm:text-4xl">
@@ -173,31 +142,8 @@ export function RempartPlusOffer({
             — pas de mot de passe à retenir.
           </p>
         </div>
-
-        {joinOnTop ? null : (
-        <div
-          id="rejoindre"
-          className="night-panel scroll-mt-24 rounded-lg border border-ink bg-ink p-6 text-paper sm:p-8"
-        >
-          <p className="font-display text-[1.05rem] tracking-[0.18em] text-accent">
-            Rejoindre le Rempart+
-          </p>
-          <p className="mt-2 text-white/80">
-            Entrez l’e-mail qui servira de clé d’accès. Après le paiement, vous
-            êtes connecté tout de suite — et vous pourrez revenir quand vous
-            voulez via un lien envoyé dans votre boîte.
-          </p>
-          <RempartPlusCheckout
-            configured={isStripeConfigured()}
-            publishableKey={getStripePublishableKey()}
-            status={status}
-          />
-        </div>
-        )}
       </section>
 
-      {showHowItWorks ? (
-        <>
           <section className="mt-14 border-t border-ink/15 pt-10">
             <h3 className="font-headline text-2xl leading-tight">
               Que se passe-t-il après mon abonnement ?
@@ -249,8 +195,6 @@ export function RempartPlusOffer({
               reste ouvert jusqu&apos;à la fin de la période déjà payée.
             </p>
           </section>
-        </>
-      ) : null}
     </div>
   );
 }

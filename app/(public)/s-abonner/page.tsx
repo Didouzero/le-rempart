@@ -45,9 +45,6 @@ export default async function SabonnerPage({ searchParams }: Props) {
       <RempartPlusOffer
         alreadyPlus={alreadyPlus}
         status={status}
-        showHowItWorks
-        titleAs="h1"
-        joinOnTop
         dossier={dossier}
       />
     </div>
