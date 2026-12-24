@@ -69,7 +69,7 @@ export function RempartPlusOffer({
               4,90&nbsp;€
             </p>
             <p className="pb-1 text-sm text-white/70">
-              / mois · sans engagement · résiliable en ligne à tout moment
+              / mois · sans publicité · sans engagement · résiliable en ligne à tout moment
             </p>
           </div>
           {alreadyPlus ? null : (
