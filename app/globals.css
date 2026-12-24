@@ -1643,3 +1643,12 @@ html {
 :root:not([data-theme="light"]) .border-red-800 {
   border-color: #f87171;
 }
+
+/* Rempart+ : data-plus est posé sur <html> avant l'affichage (PLUS_INIT_SCRIPT). */
+.plus-hide {
+  display: contents;
+}
+:root[data-plus] .plus-hide,
+:root:not([data-plus]) .plus-show {
+  display: none;
+}

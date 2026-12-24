@@ -13,6 +13,7 @@ import {
 } from "@/lib/seo";
 import { SITE_AUTHOR } from "@/lib/authors";
 import { CONSENT_DEFAULT_SCRIPT } from "@/lib/consent";
+import { PLUS_INIT_SCRIPT } from "@/lib/plus-hint";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import { rssAlternateTypes } from "@/lib/rss-links";
 import "./globals.css";
@@ -123,6 +124,8 @@ export default function RootLayout({
       <head>
         {/* Thème clair / sombre appliqué avant l'affichage : pas de flash blanc. */}
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        {/* Abonné Rempart+ reconnu avant l'affichage : pas de bouton « S'abonner » furtif. */}
+        <script dangerouslySetInnerHTML={{ __html: PLUS_INIT_SCRIPT }} />
         {/* Consentement refusé par défaut, avant GA4 (Consent Mode v2). */}
         <script dangerouslySetInnerHTML={{ __html: CONSENT_DEFAULT_SCRIPT }} />
       </head>

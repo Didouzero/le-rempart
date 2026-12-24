@@ -5,6 +5,12 @@
  */
 export const PLUS_HINT_COOKIE = "rempart_plus_hint";
 
+/**
+ * Exécuté dans le <head> avant l'affichage : un abonné ne voit pas passer « S'abonner »
+ * pendant que son statut est vérifié. Simple affichage : l'accès se décide sur le serveur.
+ */
+export const PLUS_INIT_SCRIPT = `(function(){try{if(/(^|; )${PLUS_HINT_COOKIE}=[^;]/.test(document.cookie))document.documentElement.setAttribute('data-plus','');}catch(e){}})();`;
+
 export function plusHintCookieOptions(maxAgeSeconds: number) {
   return {
     httpOnly: false,

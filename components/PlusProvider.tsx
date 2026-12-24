@@ -57,6 +57,11 @@ export function PlusProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  // L'attribut posé avant l'affichage (PLUS_INIT_SCRIPT) suit ensuite le statut vérifié.
+  useEffect(() => {
+    if (state.ready) document.documentElement.toggleAttribute("data-plus", state.plus);
+  }, [state]);
+
   return <PlusContext.Provider value={state}>{children}</PlusContext.Provider>;
 }
 
@@ -71,7 +76,7 @@ export function usePlusStatus(): { plus: boolean; ready: boolean } {
 
 /** Masqué pour les abonnés Rempart+ (pubs, appels à s'abonner). */
 export function HideForPlus({ children }: { children: ReactNode }) {
-  return usePlus() ? null : <>{children}</>;
+  return usePlus() ? null : <span className="plus-hide">{children}</span>;
 }
 
 /** Visible seulement pour les abonnés Rempart+. */
