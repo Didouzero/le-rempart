@@ -4,6 +4,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { ArticleBody, headingId } from "@/components/ArticleBody";
 import { Caption, captionText } from "@/components/CoverCaption";
 import { CoverImg } from "@/components/CoverImg";
+import { DossierMotion } from "@/components/DossierMotion";
 import { JsonLd } from "@/components/JsonLd";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
 import { CountSeen, CountView } from "@/components/PlusTracking";
@@ -142,6 +143,7 @@ export default async function DossierPage({ params }: Props) {
 
   return (
     <article className="dossier-page animate-fade-up mx-auto max-w-[44rem]">
+      {locked ? null : <DossierMotion />}
       <JsonLd
         data={newsArticleJsonLd({
           title: dossier.title,

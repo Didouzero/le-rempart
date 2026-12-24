@@ -300,6 +300,27 @@ function ChartFigure({ block }: { block: string }) {
   );
 }
 
+/**
+ * Chiffre choc : « > [!chiffre] 67,9 M€ » puis « > ce qu'il représente ». Dans une enquête,
+ * il défile jusqu'à sa valeur (DossierMotion) ; les lecteurs d'écran lisent la valeur finale.
+ */
+const FIGURE_BLOCK = /^>\s*\[\s*!\s*chiffre\s*\]\s*(.*)$/i;
+
+function KeyFigure({ block }: { block: string }) {
+  const lines = block.split("\n");
+  const value = lines[0]!.match(FIGURE_BLOCK)?.[1]?.trim() || "";
+  const text = lines.slice(1).map((l) => l.replace(/^>\s?/, "").trim()).filter(Boolean).join(" ");
+  return (
+    <aside className="prose-figure-key" aria-label="Chiffre clé">
+      <p className="prose-figure-value">
+        <span className="sr-only">{value}</span>
+        <span aria-hidden data-figure={value}>{value}</span>
+      </p>
+      {text ? <MarkdownChunk source={text} /> : null}
+    </aside>
+  );
+}
+
 /** Paragraphe « **À lire aussi :** [titre](/articles/12) · [titre](/articles/34) ». */
 const READ_ALSO_BLOCK = /^\*\*À lire aussi\s*:\*\*(.+)$/;
 
@@ -327,11 +348,12 @@ function ProseBlock({ source }: { source: string }) {
   if (!source.trim()) return null;
   // Le paragraphe « À lire aussi » devient un encadré ; le reste est du Markdown.
   const blocks = source.split(/\n{2,}/);
-  const parts: Array<{ md?: string; readAlso?: string; box?: string; chart?: string }> = [];
+  const parts: Array<{ md?: string; readAlso?: string; box?: string; chart?: string; figure?: string }> = [];
   for (const block of blocks) {
     const m = block.trim().match(READ_ALSO_BLOCK);
     if (m) parts.push({ readAlso: m[1]! });
     else if (CHART_BLOCK.test(block.trim().split("\n")[0]!)) parts.push({ chart: block.trim() });
+    else if (FIGURE_BLOCK.test(block.trim().split("\n")[0]!)) parts.push({ figure: block.trim() });
     else if (BOX_BLOCK.test(block.trim().split("\n")[0]!)) parts.push({ box: block.trim() });
     else if (parts.length && parts[parts.length - 1]!.md !== undefined)
       parts[parts.length - 1]!.md += `\n\n${block}`;
@@ -344,6 +366,8 @@ function ProseBlock({ source }: { source: string }) {
           <ReadAlsoBox key={i} line={part.readAlso} />
         ) : part.chart !== undefined ? (
           <ChartFigure key={i} block={part.chart} />
+        ) : part.figure !== undefined ? (
+          <KeyFigure key={i} block={part.figure} />
         ) : part.box !== undefined ? (
           <BoxAside key={i} block={part.box} />
         ) : (

@@ -200,8 +200,8 @@ export function articleIssues(a: { title: string; excerpt: string; content: stri
     0,
     ...a.content
       .split(/\n{2,}/)
-      // Titres, tableaux et encadrés ne sont pas des paragraphes.
-      .filter((p) => !/^(#|\||>\s*\[\s*!\s*encadre\s*\])/i.test(p.trim()))
+      // Titres, tableaux, encadrés, graphiques et chiffres clés ne sont pas des paragraphes.
+      .filter((p) => !/^(#|\||>\s*\[\s*!\s*(encadre|graphique|chiffre)\s*\])/i.test(p.trim()))
       .map(countWords),
   );
   if (longest > PARAGRAPH_MAX_WORDS) {

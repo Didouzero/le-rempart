@@ -1065,15 +1065,19 @@ a:hover .media-frame::after {
   color: var(--gold);
 }
 .prose-article .prose-chart-bars {
+  /* Colonnes communes à toutes les lignes : les barres partent du même point. */
+  display: grid;
+  grid-template-columns: minmax(3.5rem, max-content) 1fr minmax(3.5rem, max-content);
+  column-gap: 0.75rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .prose-article .prose-chart-bars li {
   display: grid;
-  grid-template-columns: minmax(3.5rem, max-content) 1fr minmax(3.5rem, max-content);
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
   align-items: center;
-  gap: 0.75rem;
   margin: 0 0 0.6rem;
   padding: 0;
   font-size: 0.95rem;
@@ -1106,6 +1110,78 @@ a:hover .media-frame::after {
   margin: 0.6rem 0 0;
   font-size: 0.8rem;
   color: var(--muted);
+}
+
+/* Chiffre choc « > [!chiffre] 67,9 M€ ». */
+.prose-article .prose-figure-key {
+  margin: 2.75rem 0;
+  padding: 1.6rem 0;
+  border-block: 1px solid var(--rule);
+  text-align: center;
+}
+.prose-article .prose-figure-key p {
+  max-width: 30rem;
+  margin: 0.6rem auto 0;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.prose-article .prose-figure-key .prose-figure-value {
+  margin-top: 0;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 14vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--gold);
+}
+
+/* Enquêtes : graphique qui se dessine et barre de lecture (DossierMotion). */
+.dossier-page .prose-chart-bar {
+  clip-path: inset(0 0 0 0 round 999px);
+  transition: clip-path 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.dossier-page .prose-chart-value {
+  transition: opacity 0.5s ease 0.35s;
+}
+.dossier-page .prose-chart-bars li:nth-child(n + 2) :is(.prose-chart-bar, .prose-chart-value) {
+  transition-delay: 0.14s;
+}
+.dossier-page .prose-chart-bars li:nth-child(n + 3) :is(.prose-chart-bar, .prose-chart-value) {
+  transition-delay: 0.28s;
+}
+.dossier-page .prose-chart-bars li:nth-child(n + 4) :is(.prose-chart-bar, .prose-chart-value) {
+  transition-delay: 0.42s;
+}
+.dossier-page .prose-chart-bars li:nth-child(n + 5) :is(.prose-chart-bar, .prose-chart-value) {
+  transition-delay: 0.56s;
+}
+@media screen {
+  .dossier-page .motion-wait :is(.prose-chart-bar, .prose-chart-value) {
+    transition: none;
+  }
+  .dossier-page .motion-wait .prose-chart-bar {
+    clip-path: inset(0 100% 0 0 round 999px);
+  }
+  .dossier-page .motion-wait .prose-chart-value {
+    opacity: 0;
+  }
+}
+.dossier-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 60;
+  height: 3px;
+  background: #ffbd59;
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+@media print {
+  .dossier-progress {
+    display: none;
+  }
 }
 
 /* Encadré « > [!encadre] Titre ». */
