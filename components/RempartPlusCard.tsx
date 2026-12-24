@@ -25,7 +25,7 @@ export function RempartPlusCard() {
             L&apos;information que les autres n&apos;ont pas.
           </h2>
           <p className="mt-4 max-w-2xl text-base text-white/80 sm:text-lg">
-            Deux enquêtes exclusives par semaine et le Brief approfondi chaque matin.
+            Deux enquêtes exclusives par semaine, le Brief approfondi chaque matin et aucune publicité.
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-5">
             <Link
