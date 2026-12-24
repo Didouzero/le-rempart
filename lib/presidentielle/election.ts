@@ -8,7 +8,7 @@ export const ELECTION = {
   /** Sixième vendredi avant le premier tour, à 18 heures (loi du 6 novembre 1962, art. 3). */
   sponsorshipDeadline: "2027-03-05",
   /** Date à laquelle la liste des candidats a été relue. */
-  rosterCheckedOn: "2026-12-20",
+  rosterCheckedOn: "2026-12-24",
 } as const;
 
 export function candidatePath(slug: string): string {

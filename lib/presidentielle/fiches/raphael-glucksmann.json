@@ -128,6 +128,12 @@
           "url": "https://fr.euronews.com/2026/12/06/presidentielle-2027-raphael-glucksmann-joue-gros-pour-son-premier-grand-meeting"
         },
         {
+          "title": "Pacte Dutreil révisé",
+          "text": "Réviser le pacte Dutreil, qui exonère de droits 75 % de la valeur d'une entreprise familiale lors de sa transmission.",
+          "source": "LCP, 21 décembre 2026 (débat du 23 septembre 2026)",
+          "url": "https://lcp.fr/actualites/faut-il-davantage-taxer-les-grandes-fortunes-et-les-heritages-ce-qu-en-pensent-les"
+        },
+        {
           "title": "Contribution exceptionnelle sur les grandes fortunes",
           "text": "Un prélèvement de 5 % sur les patrimoines de plus de 100 millions d'euros, pendant un an, pour alimenter un fonds climat : 50 milliards d'euros attendus.",
           "source": "Public Sénat, 9 novembre 2026",
@@ -246,6 +252,12 @@
           "url": "https://www.rtbf.be/article/campagne-pour-la-presidentielle-en-france-si-la-france-tombe-en-2027-alors-l-europe-tombera-affirme-raphael-glucksmann-a-son-premier-meeting-11826094"
         },
         {
+          "title": "Une « loi Florange 2 »",
+          "text": "Obliger les groupes qui ont reçu des aides publiques à les rembourser s'ils délocalisent ou ne tiennent pas leurs engagements, et porter l'industrie de 10 % à 12 % du PIB. Annoncé à Florange le 17 décembre 2026.",
+          "source": "Tout-Metz, 17 décembre 2026 (recoupé par Le Courrier des Stratèges)",
+          "url": "https://tout-metz.com/raphael-glucksmann-florange-arcelormittal-cfdt-loi-florange-2-2026-451152"
+        },
+        {
           "title": "Plan industriel adossé à la commande publique",
           "text": "Soutien à la production nationale de batteries et plan négocié avec les constructeurs, adossé à la commande publique, pour les pompes à chaleur, la mobilité électrique et la décarbonation de l'industrie.",
           "source": "Livret « Révolution écologique », 9 novembre 2026, p. 15",
@@ -270,7 +282,7 @@
           "url": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf"
         }
       ],
-      "reading": "Le candidat assure que « chaque mesure » sera financée et que la dette sera stabilisée en 2032, mais n'a publié ni coût global ni trajectoire de déficit ; le programme complet est renvoyé à janvier 2027. L'« état d'urgence industrielle », annoncé dès juin 2026, n'a toujours ni contenu juridique ni budget, et le livret à 2,5 % au plafond doublé a un coût non chiffré pour les banques et l'État."
+      "reading": "Le candidat assure que « chaque mesure » sera financée et que la dette sera stabilisée en 2032, mais n'a publié ni coût global ni trajectoire de déficit ; le programme complet est renvoyé à janvier 2027. L'« état d'urgence industrielle », annoncé dès juin 2026, n'a toujours ni contenu juridique ni budget, la « loi Florange 2 » n'a pas de texte publié, et le livret à 2,5 % au plafond doublé a un coût non chiffré pour les banques et l'État."
     },
     "retraites": {
       "measures": [
@@ -281,13 +293,19 @@
           "url": "https://lcp.fr/actualites/glucksmann-face-a-royal-divisions-sur-lfi-lycees-ce-qu-il-faut-retenir-du-dernier-debat"
         },
         {
+          "title": "Les retraités aisés mis à contribution",
+          "text": "Faire contribuer « à la solidarité nationale » les retraités les plus aisés, qu'il juge « privilégiés par le pacte fiscal ». Ni seuil de revenu ni montant annoncés.",
+          "source": "LCP, 20 décembre 2026 (meeting du 6 décembre 2026)",
+          "url": "https://lcp.fr/actualites/faut-il-faire-payer-davantage-les-retraites-les-plus-aises-ce-qu-en-pensent-les"
+        },
+        {
           "title": "Départ selon l'espérance de vie en bonne santé",
           "text": "Les carrières hachées et les métiers pénibles partiraient plus tôt ; ceux qui vivent plus longtemps en bonne santé « devront partir plus tard ».",
           "source": "Public Sénat, 24 août 2026",
           "url": "https://www.publicsenat.fr/actualites/politique/fiscalite-ecole-immigration-ce-que-propose-raphael-glucksmann"
         }
       ],
-      "reading": "En juin 2025, il voulait permettre aux travailleurs « cassés » de partir à 60 ans ; le 24 août 2026, il prévenait que certains devraient partir plus tard ; le 4 octobre, il s'engageait à revenir à 62 ans en excluant 60 ans. Ni le coût du retour à 62 ans ni l'articulation avec un âge modulé selon l'espérance de vie en bonne santé ne sont chiffrés."
+      "reading": "En juin 2025, il voulait permettre aux travailleurs « cassés » de partir à 60 ans ; le 24 août 2026, il prévenait que certains devraient partir plus tard ; le 4 octobre, il s'engageait à revenir à 62 ans en excluant 60 ans. Ni le coût du retour à 62 ans, ni l'effort demandé aux retraités aisés, ni l'articulation avec un âge modulé selon l'espérance de vie en bonne santé ne sont chiffrés."
     },
     "education": {
       "measures": [
@@ -367,10 +385,28 @@
     "justice": {
       "measures": [
         {
+          "title": "Proportionnelle avant toute dissolution",
+          "text": "Faire voter la proportionnelle pour les législatives dès son élection, avant de dissoudre l'Assemblée ; si les parlementaires ne s'accordent pas, un référendum trancherait.",
+          "source": "Le Grand Continent, entretien du 18 décembre 2026",
+          "url": "https://legrandcontinent.eu/fr/2026/12/18/comment-raphael-glucksmann-veut-presider-la-france-entretien-exclusif/"
+        },
+        {
+          "title": "Fin du 49.3 et censure constructive",
+          "text": "Supprimer l'article 49.3, rendre obligatoire le vote de confiance à tout nouveau gouvernement et n'autoriser la censure que si une majorité de remplacement est proposée.",
+          "source": "Le Grand Continent, entretien du 18 décembre 2026",
+          "url": "https://legrandcontinent.eu/fr/2026/12/18/comment-raphael-glucksmann-veut-presider-la-france-entretien-exclusif/"
+        },
+        {
           "title": "Loi intégrale contre les violences sexuelles",
           "text": "Faire adopter la proposition de loi transpartisane « intégrale » contre les violences faites aux femmes et aux enfants.",
           "source": "LCP, 14 juin 2026",
           "url": "https://lcp.fr/actualites/gagner-en-2027-raphael-glucksmann-lance-sa-campagne-et-veut-ramener-la-gauche-au-pouvoir"
+        },
+        {
+          "title": "Conseil constitutionnel : nominations revues",
+          "text": "Le président du Conseil constitutionnel serait élu par ses pairs, et non plus nommé par le chef de l'État ; les nominations devraient être approuvées par une majorité de parlementaires.",
+          "source": "Le Grand Continent, entretien du 18 décembre 2026",
+          "url": "https://legrandcontinent.eu/fr/2026/12/18/comment-raphael-glucksmann-veut-presider-la-france-entretien-exclusif/"
         },
         {
           "title": "Crimes de haine en eurocrimes",
@@ -379,7 +415,7 @@
           "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-puissante-de-raphael-glucksmann/"
         }
       ],
-      "reading": "Ses propositions portent sur les violences sexuelles et les discriminations, pas sur la réponse pénale : rien à ce stade sur les prisons, l'échelle des peines ou les délais de jugement."
+      "reading": "Ses propositions portent sur les institutions, les violences sexuelles et les discriminations, pas sur la réponse pénale : rien à ce stade sur les prisons, l'échelle des peines ou les délais de jugement. La proportionnelle relève d'une loi ordinaire, mais supprimer le 49.3 et créer une censure constructive exigent une révision de la Constitution, donc l'accord du Sénat ou un référendum."
     }
   },
   "stances": [
@@ -491,7 +527,19 @@
     {
       "label": "LCP, meeting d'Aubervilliers, 14 juin 2026",
       "url": "https://lcp.fr/actualites/gagner-en-2027-raphael-glucksmann-lance-sa-campagne-et-veut-ramener-la-gauche-au-pouvoir"
+    },
+    {
+      "label": "Le Grand Continent, entretien (18 décembre 2026)",
+      "url": "https://legrandcontinent.eu/fr/2026/12/18/comment-raphael-glucksmann-veut-presider-la-france-entretien-exclusif/"
+    },
+    {
+      "label": "Tout-Metz, déplacement à Florange (17 décembre 2026)",
+      "url": "https://tout-metz.com/raphael-glucksmann-florange-arcelormittal-cfdt-loi-florange-2-2026-451152"
+    },
+    {
+      "label": "LCP, retraités aisés (20 décembre 2026)",
+      "url": "https://lcp.fr/actualites/faut-il-faire-payer-davantage-les-retraites-les-plus-aises-ce-qu-en-pensent-les"
     }
   ],
-  "updatedAt": "2026-12-12"
+  "updatedAt": "2026-12-24"
 }

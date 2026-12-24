@@ -93,6 +93,12 @@
           "url": "https://lcp.fr/actualites/info-lcp-les-textes-que-le-rassemblement-national-defendra-a-l-assemblee-lors-de-sa"
         },
         {
+          "title": "Une frégate entre Mayotte et Anjouan",
+          "text": "Déployer une frégate de la Marine nationale, avec radars, drones et embarcations rapides, contre les arrivées depuis les Comores, et bloquer les aides publiques versées à ce pays.",
+          "source": "AFP via Boursorama, meeting de Bouéni, 13 décembre 2026",
+          "url": "https://www.boursorama.com/actualite-economique/actualites/a-mayotte-le-pen-multiplie-les-promesses-et-met-un-coup-de-pression-a-macron-1f88d0314ec6a3e4622624201ae8dece"
+        },
+        {
           "title": "Aide aux clandestins pénalisée",
           "text": "Fin de l'exemption au nom de la « fraternité » : toute aide à l'entrée, au séjour ou au travail irréguliers pourrait être réprimée.",
           "source": "Proposition de loi constitutionnelle n° 2120 « Citoyenneté-Identité-Immigration », Marine Le Pen, 25 janvier 2024",
@@ -288,6 +294,12 @@
           "url": "https://lcp.fr/actualites/reserver-les-logements-hlm-aux-francais-la-proposition-de-marine-le-pen-provoque-une"
         },
         {
+          "title": "Loi-programme de douze ans pour les Outre-mer",
+          "text": "Une loi-programme sur douze ans et 10 % d'effort de l'État en plus, soit près de 3 milliards d'euros supplémentaires d'ici 2032, avec un ministère d'État réunissant les Outre-mer et la mer.",
+          "source": "Outremers360, conférence de presse du 27 novembre 2026 (recoupé par Mayotte Hebdo)",
+          "url": "https://outremers360.com/bassin-atlantique-appli/presidentielle-2027-marine-le-pen-presente-son-projet-pour-les-outre-mer-structure-autour-de-la-vie-chere-de-la-securite-et-de-la-souverainete-maritime"
+        },
+        {
           "title": "Fonds souverain",
           "text": "Créer un fonds souverain au service des entreprises françaises et réduire « drastiquement » les normes.",
           "source": "Discours d'Orléans, 25 octobre 2026",
@@ -323,10 +335,28 @@
           "url": "https://www.connaissancedesenergies.org/afp/impots-logement-smic-ce-quil-faut-retenir-du-debat-entre-candidats-a-la-presidentielle-261116"
         },
         {
+          "title": "Maison familiale hors droits de succession",
+          "text": "Exclure la résidence principale de l'assiette des droits de succession jusqu'à 850 000 euros ; en 2022, elle proposait un seuil de 300 000 euros.",
+          "source": "LCP, 21 décembre 2026",
+          "url": "https://lcp.fr/actualites/faut-il-davantage-taxer-les-grandes-fortunes-et-les-heritages-ce-qu-en-pensent-les"
+        },
+        {
+          "title": "Impôt sur la fortune financière",
+          "text": "Remplacer l'impôt sur la fortune immobilière par un impôt sur la fortune financière, dont tout le patrimoine immobilier serait exclu.",
+          "source": "LCP, 21 décembre 2026",
+          "url": "https://lcp.fr/actualites/faut-il-davantage-taxer-les-grandes-fortunes-et-les-heritages-ce-qu-en-pensent-les"
+        },
+        {
           "title": "Suppression de plus de 120 taxes",
           "text": "Supprimer plus de 120 petites taxes jugées inutiles et reprendre en main les taxes affectées.",
           "source": "Acteurs publics, contre-budget, octobre 2026",
           "url": "https://acteurspublics.fr/articles/la-reforme-de-letat-et-des-collectivites-au-coeur-des-economies-programmees-par-le-rn/"
+        },
+        {
+          "title": "Octroi de mer recentré",
+          "text": "Limiter l'octroi de mer aux produits importés qui concurrencent directement les productions locales, en compensant intégralement les pertes des collectivités ultramarines, estimées à 1,8 milliard d'euros.",
+          "source": "Mayotte Hebdo, programme Outre-mer du 27 novembre 2026",
+          "url": "https://www.mayottehebdo.com/actualite/politique/presidentielle-2027-marine-le-pen-devoile-ses-priorites-pour-les-outre-mer-et-mayotte/"
         },
         {
           "title": "Part fiscale pleine dès deux enfants",
@@ -374,6 +404,12 @@
           "text": "Supprimer les contraintes liées au diagnostic de performance énergétique pour les logements.",
           "source": "LCP, discours d'Hénin-Beaumont, 13 septembre 2026",
           "url": "https://lcp.fr/actualites/reserver-les-logements-hlm-aux-francais-la-proposition-de-marine-le-pen-provoque-une"
+        },
+        {
+          "title": "Un « plan clim » sur dix ans",
+          "text": "Faciliter l'équipement des particuliers et des bâtiments publics en climatiseurs, avec des prêts à taux zéro et des investissements massifs ; le RN l'a défendu pendant la canicule de l'été 2026.",
+          "source": "LCP, 22 décembre 2026",
+          "url": "https://lcp.fr/actualites/faut-il-climatiser-massivement-la-france-ce-qu-en-pensent-les-candidats-a-la"
         },
         {
           "title": "Abrogation des zones à faibles émissions",
@@ -683,7 +719,23 @@
     {
       "label": "Planète Grandes Écoles, chiffrage de l'Institut de l'Entreprise (8 octobre 2026)",
       "url": "https://www.planetegrandesecoles.com/budget-marine-le-pen-2027-mesures-contre-budget-rn"
+    },
+    {
+      "label": "LCP, grandes fortunes et héritages (21 décembre 2026)",
+      "url": "https://lcp.fr/actualites/faut-il-davantage-taxer-les-grandes-fortunes-et-les-heritages-ce-qu-en-pensent-les"
+    },
+    {
+      "label": "LCP, climatisation (22 décembre 2026)",
+      "url": "https://lcp.fr/actualites/faut-il-climatiser-massivement-la-france-ce-qu-en-pensent-les-candidats-a-la"
+    },
+    {
+      "label": "Outremers360, programme Outre-mer (27 novembre 2026)",
+      "url": "https://outremers360.com/bassin-atlantique-appli/presidentielle-2027-marine-le-pen-presente-son-projet-pour-les-outre-mer-structure-autour-de-la-vie-chere-de-la-securite-et-de-la-souverainete-maritime"
+    },
+    {
+      "label": "AFP, meeting de Bouéni (13 décembre 2026)",
+      "url": "https://www.boursorama.com/actualite-economique/actualites/a-mayotte-le-pen-multiplie-les-promesses-et-met-un-coup-de-pression-a-macron-1f88d0314ec6a3e4622624201ae8dece"
     }
   ],
-  "updatedAt": "2026-12-12"
+  "updatedAt": "2026-12-24"
 }

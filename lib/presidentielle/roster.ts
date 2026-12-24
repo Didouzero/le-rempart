@@ -35,6 +35,7 @@ export const ROSTER: RosterEntry[] = [
   { slug: "nicolas-dupont-aignan", name: "Nicolas Dupont-Aignan", party: "Debout la France", family: "Droite souverainiste", status: "Candidat déclaré", main: false },
   { slug: "florian-philippot", name: "Florian Philippot", party: "Les Patriotes", family: "Souverainiste", status: "Candidat déclaré", main: false },
   { slug: "francois-asselineau", name: "François Asselineau", party: "Union populaire républicaine", family: "Souverainiste", status: "Candidat déclaré", main: false },
+  { slug: "gilles-platret", name: "Gilles Platret", party: "Divers droite", family: "Droite", status: "Candidat déclaré", main: false },
   { slug: "olivier-becht", name: "Olivier Becht", party: "Divers centre", family: "Centre", status: "Candidat déclaré", main: false },
   { slug: "natacha-polony", name: "Natacha Polony", party: "Sans étiquette", family: "Divers", status: "Candidate déclarée", main: false },
   { slug: "teddy-riner", name: "Teddy Riner", party: "Sans étiquette", family: "Divers", status: "Candidat déclaré", main: false },
