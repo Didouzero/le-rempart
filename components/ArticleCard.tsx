@@ -7,6 +7,7 @@ import {
   type ArticleCategory,
 } from "@/lib/categories";
 import { PublishedAt } from "@/components/PublishedAt";
+import { keepNumbers } from "@/lib/nbsp";
 
 type ArticleCardProps = {
   id?: string;
@@ -80,7 +81,7 @@ export function ArticleCard({
           </div>
           <h2 className="font-headline mt-3 text-2xl leading-[1.12] sm:text-3xl md:text-4xl">
             <Link href={href} className="no-underline hover:text-gold hover:no-underline">
-              {title}
+              {keepNumbers(title)}
             </Link>
           </h2>
           <p className="mt-3 line-clamp-3 max-w-3xl text-base leading-relaxed text-muted sm:text-[1.05rem]">{excerpt}</p>
@@ -117,7 +118,7 @@ export function ArticleCard({
         </div>
         <h2 className="font-headline mt-1 text-[1.05rem] leading-[1.25] sm:mt-2 sm:text-[1.4rem] sm:leading-[1.2]">
           <Link href={href} className="no-underline hover:text-gold hover:no-underline">
-            {title}
+            {keepNumbers(title)}
           </Link>
         </h2>
         <div className="hidden sm:block">

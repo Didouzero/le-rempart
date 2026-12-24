@@ -3,6 +3,8 @@ import { DossierPromo } from "@/components/DossierPromo";
 import { CoverImg } from "@/components/CoverImg";
 import { ElectionHero } from "@/components/presidentielle/ElectionHero";
 import { JsonLd } from "@/components/JsonLd";
+import { NewsletterSignup } from "@/components/NewsletterSignup";
+import { HideForPlus } from "@/components/PlusProvider";
 import { PublishedAt } from "@/components/PublishedAt";
 import { RempartPlusCard } from "@/components/RempartPlusCard";
 import { affairePath, recentAffaires } from "@/lib/affaires";
@@ -21,6 +23,7 @@ import { mostReadPublicIds } from "@/lib/article-views";
 import { prisma, withDbTimeout } from "@/lib/prisma";
 import { websiteJsonLd } from "@/lib/seo";
 import { tagPath, trendingTags } from "@/lib/tags";
+import { keepNumbers } from "@/lib/nbsp";
 
 const select = {
   id: true,
@@ -119,10 +122,10 @@ function Lead({ item }: { item: Item }) {
       </div>
       <h2 className="font-headline mt-2 text-[1.75rem] leading-[1.12] sm:text-[2.25rem] lg:text-[2.6rem]">
         <Link href={articlePublicPath(item.publicId)} className="no-underline hover:text-gold hover:no-underline">
-          {item.title}
+          {keepNumbers(item.title)}
         </Link>
       </h2>
-      <p className="mt-3 max-w-3xl text-[1.05rem] leading-relaxed text-muted">{item.excerpt}</p>
+      <p className="mt-3 max-w-3xl text-[1.05rem] leading-relaxed text-muted">{keepNumbers(item.excerpt)}</p>
     </article>
   );
 }
@@ -167,7 +170,7 @@ function SmallCard({ item }: { item: Item }) {
         <Kicker category={item.category} />
         <h3 className="font-headline mt-1 text-[1rem] leading-[1.25] sm:text-[1.1rem]">
           <Link href={articlePublicPath(item.publicId)} className="no-underline hover:text-gold hover:no-underline">
-            {item.title}
+            {keepNumbers(item.title)}
           </Link>
         </h3>
       </div>
@@ -177,7 +180,7 @@ function SmallCard({ item }: { item: Item }) {
 
 function LiveColumn({ items, mostRead }: { items: Item[]; mostRead: Item[] }) {
   return (
-    <aside aria-labelledby="en-continu" className="lg:self-start">
+    <aside aria-labelledby="en-continu" className="lg:col-start-2 lg:row-start-1 lg:self-start">
       <div className="flex items-center gap-2 border-b-2 border-accent pb-2">
         <span className="live-dot" aria-hidden />
         <h2 id="en-continu" className="font-display text-[1.05rem] tracking-[0.1em]">
@@ -195,7 +198,7 @@ function LiveColumn({ items, mostRead }: { items: Item[]; mostRead: Item[] }) {
                 href={articlePublicPath(item.publicId)}
                 className="block text-[0.98rem] font-semibold leading-snug text-ink no-underline hover:text-gold hover:no-underline"
               >
-                {item.title}
+                {keepNumbers(item.title)}
               </Link>
               <span className="font-display mt-1 block text-[0.7rem] tracking-[0.1em] text-muted">
                 {categoryLabel(item.category)}
@@ -221,7 +224,7 @@ function LiveColumn({ items, mostRead }: { items: Item[]; mostRead: Item[] }) {
                   href={articlePublicPath(item.publicId)}
                   className="font-headline text-[1rem] leading-[1.28] text-ink no-underline hover:text-gold hover:no-underline"
                 >
-                  {item.title}
+                  {keepNumbers(item.title)}
                 </Link>
               </li>
             ))}
@@ -260,10 +263,10 @@ function SectionFeature({ items }: { items: Item[] }) {
         <Media item={lead} sizes="(min-width: 1024px) 36rem, 100vw" />
         <h3 className="font-headline mt-3 text-[1.35rem] leading-[1.2] sm:text-[1.5rem]">
           <Link href={articlePublicPath(lead.publicId)} className="no-underline hover:text-gold hover:no-underline">
-            {lead.title}
+            {keepNumbers(lead.title)}
           </Link>
         </h3>
-        <p className="mt-2 line-clamp-2 text-[0.98rem] leading-snug text-muted">{lead.excerpt}</p>
+        <p className="mt-2 line-clamp-2 text-[0.98rem] leading-snug text-muted">{keepNumbers(lead.excerpt)}</p>
       </article>
       <ul className="divide-y divide-rule border-t border-rule lg:border-t-0">
         {rest.map((item) => (
@@ -272,10 +275,10 @@ function SectionFeature({ items }: { items: Item[] }) {
             <div className="min-w-0">
               <h3 className="font-headline text-[1rem] leading-[1.28]">
                 <Link href={articlePublicPath(item.publicId)} className="no-underline hover:text-gold hover:no-underline">
-                  {item.title}
+                  {keepNumbers(item.title)}
                 </Link>
               </h3>
-              <p className="mt-1 hidden text-[0.88rem] leading-snug text-muted lg:line-clamp-2">{item.excerpt}</p>
+              <p className="mt-1 hidden text-[0.88rem] leading-snug text-muted lg:line-clamp-2">{keepNumbers(item.excerpt)}</p>
             </div>
           </li>
         ))}
@@ -293,7 +296,7 @@ function SectionList({ items }: { items: Item[] }) {
           <span className="text-[0.78rem] font-semibold tabular-nums text-gold">{liveStamp(item.publishedAt)}</span>
           <h3 className="font-headline mt-0.5 text-[1.05rem] leading-[1.28]">
             <Link href={articlePublicPath(item.publicId)} className="no-underline hover:text-gold hover:no-underline">
-              {item.title}
+              {keepNumbers(item.title)}
             </Link>
           </h3>
         </li>
@@ -386,6 +389,13 @@ export async function FrontPage() {
               </div>
             ) : null}
           </div>
+          {/* Sur téléphone, l'enquête passe avant « En continu » ; sur ordinateur, elle reste sous la grille. */}
+          {dossier ? (
+            <section className="lg:col-span-2" aria-label="Enquêtes">
+              <SectionHead title="Enquêtes" href="/rubriques/enquetes" />
+              <DossierPromo dossier={dossier} kicker="La dernière enquête · Rempart+" event="enq-accueil" large />
+            </section>
+          ) : null}
           <LiveColumn
             items={latest.slice(1 + SECONDARY_COUNT, 1 + SECONDARY_COUNT + LIVE_COUNT)}
             mostRead={mostRead}
@@ -393,12 +403,11 @@ export async function FrontPage() {
         </div>
       )}
 
-      {dossier ? (
-        <section className="mt-12" aria-label="Enquêtes">
-          <SectionHead title="Enquêtes" href="/rubriques/enquetes" />
-          <DossierPromo dossier={dossier} kicker="La dernière enquête · Rempart+" event="enq-accueil" large />
-        </section>
-      ) : null}
+      <HideForPlus>
+        <div className="night-panel mt-12 overflow-hidden rounded-lg border border-accent/45">
+          <NewsletterSignup source="accueil" variant="footer" />
+        </div>
+      </HideForPlus>
 
       {/* Présidentielle 2027 : l'accès à l'espace candidats, sous l'actualité du jour. */}
       <div className="mt-12">

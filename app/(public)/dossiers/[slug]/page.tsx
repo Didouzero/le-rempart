@@ -32,6 +32,7 @@ import {
 } from "@/lib/seo";
 import { splitTeaser } from "@/lib/teaser";
 import { dossierTags, tagPath, type TagWithCount } from "@/lib/tags";
+import { keepNumbers } from "@/lib/nbsp";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -188,7 +189,7 @@ export default async function DossierPage({ params }: Props) {
           </Link>
         </p>
         <h1 className="font-headline mt-4 text-[1.9rem] leading-[1.1] sm:text-[2.35rem] md:text-[2.75rem]">
-          {dossier.title}
+          {keepNumbers(dossier.title)}
         </h1>
         <p className="article-standfirst mt-5">{dossier.excerpt}</p>
         <Byline

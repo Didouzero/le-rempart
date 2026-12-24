@@ -3,6 +3,7 @@ import { CoverImg } from "@/components/CoverImg";
 import { CountedLink } from "@/components/PlusTracking";
 import type { PromoDossier } from "@/lib/dossier-promo";
 import { dossierPath } from "@/lib/seo";
+import { keepNumbers } from "@/lib/nbsp";
 
 /** Encadré « L'enquête du Rempart » : fin d'article, ou dernière enquête sur l'accueil (large). */
 export function DossierPromo({
@@ -46,9 +47,9 @@ export function DossierPromo({
               large ? "text-[1.45rem] leading-[1.18] sm:text-[1.8rem]" : "text-[1.15rem] leading-[1.25]"
             }`}
           >
-            {dossier.title}
+            {keepNumbers(dossier.title)}
           </p>
-          {large ? <p className="mt-3 line-clamp-3 text-[0.98rem] leading-snug text-muted">{dossier.excerpt}</p> : null}
+          {large ? <p className="mt-3 line-clamp-3 text-[0.98rem] leading-snug text-muted">{keepNumbers(dossier.excerpt)}</p> : null}
           <p className="font-display mt-3 text-[0.85rem] tracking-[0.08em] text-gold">Lire l&apos;enquête →</p>
         </div>
       </CountedLink>

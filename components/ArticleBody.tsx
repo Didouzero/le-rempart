@@ -2,6 +2,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import type { ReactNode } from "react";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
+import { keepNumbers } from "@/lib/nbsp";
 
 type ArticleBodyProps = {
   content: string;
@@ -228,7 +229,7 @@ const mdComponents = {
 function MarkdownChunk({ source }: { source: string }) {
   return (
     <ReactMarkdown remarkPlugins={[remarkGfm]} components={mdComponents}>
-      {escapeCensoredWords(source)}
+      {escapeCensoredWords(keepNumbers(source))}
     </ReactMarkdown>
   );
 }

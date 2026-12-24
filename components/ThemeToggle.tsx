@@ -69,7 +69,16 @@ function SunIcon() {
 }
 
 /** Bascule clair / sombre ; le choix est mémorisé sur l'appareil. */
-export function ThemeToggle({ className = "" }: { className?: string }) {
+export function ThemeToggle({
+  className = "",
+  withLabel = false,
+  tabIndex,
+}: {
+  className?: string;
+  /** Icône suivie du texte (menu mobile). */
+  withLabel?: boolean;
+  tabIndex?: number;
+}) {
   const [theme, setTheme] = useState<Theme | null>(null);
 
   useEffect(() => {
@@ -148,9 +157,14 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
     <button
       type="button"
       onClick={toggle}
+      tabIndex={tabIndex}
       aria-label={label}
       title={label}
-      className={`icon-bare inline-flex items-center justify-center p-2 text-white/80 transition-colors duration-300 hover:text-accent ${className}`}
+      className={
+        withLabel
+          ? className
+          : `icon-bare inline-flex items-center justify-center p-2 text-white/80 transition-colors duration-300 hover:text-accent ${className}`
+      }
     >
       {/* Avant hydratation, la lune : le bouton garde sa place sans clignoter. */}
       {theme === "dark" ? (
@@ -162,6 +176,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
           <MoonIcon />
         </span>
       )}
+      {withLabel ? (theme === "dark" ? "Mode clair" : "Mode nuit") : null}
     </button>
   );
 }

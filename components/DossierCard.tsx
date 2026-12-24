@@ -3,6 +3,7 @@ import { CrownIcon } from "@/components/BrandIcons";
 import { CoverImg } from "@/components/CoverImg";
 import { PublishedAt } from "@/components/PublishedAt";
 import { dossierPath } from "@/lib/seo";
+import { keepNumbers } from "@/lib/nbsp";
 
 export type DossierTeaser = {
   /** 0 pour un encart « à venir », sans page. */
@@ -93,7 +94,7 @@ export function DossierCard({
               href={href}
               className="no-underline hover:text-gold hover:no-underline"
             >
-              {dossier.title}
+              {keepNumbers(dossier.title)}
             </Link>
           </h2>
           <p className="mt-4 max-w-3xl text-base text-ink sm:text-lg">
@@ -113,7 +114,7 @@ export function DossierCard({
         <Cover src={dossier.coverImageUrl} title={dossier.title} />
         <div className="mt-3">{meta}</div>
         <h2 className="font-headline mt-2 text-xl leading-[1.15] sm:text-2xl">
-          {dossier.title}
+          {keepNumbers(dossier.title)}
         </h2>
         <p className="mt-3 line-clamp-3 text-base text-ink">
           {dossier.excerpt}

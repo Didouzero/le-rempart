@@ -37,6 +37,7 @@ import {
 import { nudgePitch } from "@/lib/nudge-pitch";
 import { hostedIllustrationSize } from "@/lib/illustration-size";
 import { articleTags, tagPath, type TagWithCount } from "@/lib/tags";
+import { keepNumbers } from "@/lib/nbsp";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -267,9 +268,9 @@ export default async function ArticlePage({ params }: Props) {
             </Link>
           </p>
           <h1 id="article-titre" className="font-headline mt-4 text-[1.9rem] leading-[1.1] sm:text-[2.35rem] md:text-[2.75rem]">
-            {article.title}
+            {keepNumbers(article.title)}
           </h1>
-          <p className="article-standfirst mt-5">{article.excerpt}</p>
+          <p className="article-standfirst mt-5">{keepNumbers(article.excerpt)}</p>
 
           <Byline
             author={author}

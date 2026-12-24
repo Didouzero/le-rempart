@@ -148,8 +148,8 @@ function SubscribeButton({ small = false }: { small?: boolean }) {
       }`}
     >
       <CrownIcon className={small ? "h-3.5 w-3.5" : "h-4 w-4"} />
-      {/* Sur les plus petits écrans, la couronne seule : la place va aux icônes de la barre. */}
-      <span className={small ? "max-[389px]:sr-only" : undefined}>S&apos;abonner</span>
+      {/* La couronne seule uniquement sous 340 px. */}
+      <span className={small ? "max-[339px]:sr-only" : undefined}>S&apos;abonner</span>
     </Link>
   );
 }
@@ -303,6 +303,11 @@ function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => void })
           >
             Contact
           </Link>
+          <ThemeToggle
+            withLabel
+            tabIndex={open ? 0 : -1}
+            className="font-display flex items-center gap-2.5 py-3.5 text-left text-[1rem] tracking-[0.07em] text-white/60 transition-colors hover:text-accent"
+          />
         </nav>
 
         <div className="mt-auto flex flex-col gap-3 pt-8">
@@ -369,13 +374,12 @@ export function SiteNav() {
         <Link href="/" className="inline-flex shrink-0 items-center no-underline hover:no-underline" aria-label="Le Rempart, accueil">
           <BrandWordmark priority className="w-[6.6rem] min-[400px]:w-[7.25rem]" />
         </Link>
-        {/* Recherche, mode jour/nuit et compte dans la barre : icônes de 32 px pour tenir dès 360 px. */}
+        {/* Recherche et compte dans la barre, mode jour/nuit dans le menu : « S'abonner » reste lisible dès 340 px. */}
         <div className="flex items-center gap-0.5 [&_.icon-bare]:h-8 [&_.icon-bare]:w-8">
           <HideForPlus>
             <SubscribeButton small />
           </HideForPlus>
           <SearchButton open={searchOpen} onToggle={() => setSearchOpen((v) => !v)} />
-          <ThemeToggle />
           <AccountLink />
           <button
             type="button"

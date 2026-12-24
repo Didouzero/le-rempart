@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CoverImg } from "@/components/CoverImg";
 import { articlePublicPath } from "@/lib/article-url";
+import { keepNumbers } from "@/lib/nbsp";
 
 export type RelatedArticleItem = {
   publicId: number;
@@ -55,7 +56,7 @@ export function RelatedArticles({
                   <div className="aspect-[16/9] w-full rounded-[var(--radius)] bg-ink/10" />
                 )}
                 <h3 className="font-headline text-[1rem] leading-[1.28] text-ink transition-colors group-hover:text-gold sm:mt-3 sm:text-[1.1rem]">
-                  {item.title}
+                  {keepNumbers(item.title)}
                 </h3>
               </Link>
             </li>
