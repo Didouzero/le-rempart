@@ -144,12 +144,11 @@ function SubscribeButton({ small = false }: { small?: boolean }) {
     <Link
       href="/s-abonner"
       className={`font-display inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-accent text-ink no-underline transition hover:bg-accent-deep hover:no-underline ${
-        small ? "px-2.5 py-1.5 text-[0.8rem] tracking-[0.06em]" : "px-3.5 py-2 text-[0.92rem] tracking-[0.07em]"
+        small ? "px-2.5 py-1.5 text-[0.8rem] tracking-[0.06em] max-[349px]:gap-1 max-[349px]:px-2 max-[349px]:tracking-[0.02em]" : "px-3.5 py-2 text-[0.92rem] tracking-[0.07em]"
       }`}
     >
       <CrownIcon className={small ? "h-3.5 w-3.5" : "h-4 w-4"} />
-      {/* La couronne seule uniquement sous 340 px. */}
-      <span className={small ? "max-[339px]:sr-only" : undefined}>S&apos;abonner</span>
+      <span className="whitespace-nowrap">S&apos;abonner</span>
     </Link>
   );
 }
@@ -258,8 +257,9 @@ function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => void })
         onClick={onClose}
       />
       <div
-        className={`absolute inset-y-0 right-0 flex w-[min(100%,22rem)] flex-col bg-ink px-6 py-7 shadow-[-12px_0_40px_rgba(0,0,0,0.55)] transition-transform duration-300 ease-out ${
-          open ? "translate-x-0" : "translate-x-full"
+        // L'ombre seulement menu ouvert : fermé, elle débordait sur le bord droit de la page.
+        className={`absolute inset-y-0 right-0 flex w-[min(100%,22rem)] flex-col bg-ink px-6 py-7 transition-[transform,box-shadow] duration-300 ease-out ${
+          open ? "translate-x-0 shadow-[-12px_0_40px_rgba(0,0,0,0.55)]" : "translate-x-full"
         }`}
       >
         <div className="mb-8 flex items-center justify-between gap-3">
@@ -372,15 +372,18 @@ export function SiteNav() {
 
       <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-2 px-3 min-[400px]:px-4 lg:hidden">
         <Link href="/" className="inline-flex shrink-0 items-center no-underline hover:no-underline" aria-label="Le Rempart, accueil">
-          <BrandWordmark priority className="w-[6.6rem] min-[400px]:w-[7.25rem]" />
+          <BrandWordmark priority className="w-[5.6rem] min-[350px]:w-[6.6rem] min-[400px]:w-[7.25rem]" />
         </Link>
-        {/* Recherche et compte dans la barre, mode jour/nuit dans le menu : « S'abonner » reste lisible dès 340 px. */}
+        {/* Recherche et compte dans la barre, mode jour/nuit dans le menu : « S'abonner » s'affiche en entier dès 280 px. */}
         <div className="flex items-center gap-0.5 [&_.icon-bare]:h-8 [&_.icon-bare]:w-8">
           <HideForPlus>
             <SubscribeButton small />
           </HideForPlus>
           <SearchButton open={searchOpen} onToggle={() => setSearchOpen((v) => !v)} />
-          <AccountLink />
+          {/* Sous 320 px (téléphones pliants fermés), le compte reste dans le menu. */}
+          <span className="inline-flex max-[319px]:hidden">
+            <AccountLink />
+          </span>
           <button
             type="button"
             className="icon-bare inline-flex items-center justify-center p-1.5 text-white transition-colors hover:text-accent"
