@@ -24,6 +24,11 @@ function autolinkBareUrls(markdown: string): string {
   );
 }
 
+/** Mot censuré (« p*te », « M*R*H ») : une étoile entre deux lettres n'est pas de l'italique. */
+function escapeCensoredWords(markdown: string): string {
+  return markdown.replace(/(?<=\p{L})\*(?=\p{L})/gu, "\\*");
+}
+
 /** URL YouTube/Vimeo/X seule sur une ligne → marqueur [video](url) pour embed. */
 function markStandaloneVideos(markdown: string): string {
   return markdown.replace(
@@ -138,8 +143,9 @@ function VideoEmbed({
   title: string;
   provider: EmbedInfo["provider"];
 }) {
+  // <span> et non <div> : le lecteur est rendu dans un <p>, où un <div> casse l'hydratation.
   return (
-    <div
+    <span
       className={
         provider === "x" ? "video-embed video-embed--x" : "video-embed"
       }
@@ -152,7 +158,7 @@ function VideoEmbed({
         loading="lazy"
         referrerPolicy="strict-origin-when-cross-origin"
       />
-    </div>
+    </span>
   );
 }
 
@@ -222,7 +228,7 @@ const mdComponents = {
 function MarkdownChunk({ source }: { source: string }) {
   return (
     <ReactMarkdown remarkPlugins={[remarkGfm]} components={mdComponents}>
-      {source}
+      {escapeCensoredWords(source)}
     </ReactMarkdown>
   );
 }
