@@ -10,6 +10,7 @@ import { Caption, captionText } from "@/components/CoverCaption";
 import { CoverImg } from "@/components/CoverImg";
 import { JsonLd } from "@/components/JsonLd";
 import { DossierPromo } from "@/components/DossierPromo";
+import { ReadingBar } from "@/components/ReadingBar";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { ArticleViewBeacon } from "@/components/ArticleViewBeacon";
 import { NewsletterNudge } from "@/components/NewsletterNudge";
@@ -325,6 +326,7 @@ export default async function ArticlePage({ params }: Props) {
           <NewsletterSignup source="article-end" />
           <ArticleEndMeta tags={tags} title={article.title} url={url} showAuthor={author === SITE_AUTHOR.name} />
         </footer>
+        <ReadingBar start="#article-tete" end="#article-fin" />
         <ArticleViewBeacon publicId={article.publicId} />
         <NewsletterNudge
           pitch={nudgePitch({ title: article.title, category: article.category, tags, affaire: affaireForArticle(article.publicId)?.affaire })}

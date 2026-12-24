@@ -1137,7 +1137,7 @@ a:hover .media-frame::after {
   color: var(--gold);
 }
 
-/* Enquêtes : graphique qui se dessine et barre de lecture (DossierMotion). */
+/* Enquêtes : graphique qui se dessine (DossierMotion). */
 .dossier-page .prose-chart-bar {
   clip-path: inset(0 0 0 0 round 999px);
   transition: clip-path 1s cubic-bezier(0.22, 1, 0.36, 1);
@@ -1168,7 +1168,8 @@ a:hover .media-frame::after {
     opacity: 0;
   }
 }
-.dossier-progress {
+/* Barre de lecture des articles et des enquêtes (ReadingBar). */
+.reading-bar {
   position: fixed;
   inset: 0 0 auto;
   z-index: 60;
@@ -1179,7 +1180,7 @@ a:hover .media-frame::after {
   pointer-events: none;
 }
 @media print {
-  .dossier-progress {
+  .reading-bar {
     display: none;
   }
 }

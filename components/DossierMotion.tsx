@@ -35,7 +35,7 @@ function runCount(el: HTMLElement) {
 }
 
 /**
- * Mouvement des enquêtes, et d'elles seules : barre de lecture, graphiques qui se dessinent,
+ * Mouvement des enquêtes, et d'elles seules : graphiques qui se dessinent,
  * chiffre choc qui défile, une fois, à leur arrivée à l'écran. La page est complète sans ce
  * code : seuls les éléments encore hors de l'écran sont mis en attente.
  */
@@ -45,28 +45,6 @@ export function DossierMotion() {
   useEffect(() => {
     const page = anchor.current?.closest<HTMLElement>(".dossier-page");
     if (!page) return;
-    // Posée sur <body> : dans la page, elle passerait sous l'en-tête collant.
-    const bar = document.createElement("div");
-    bar.className = "dossier-progress";
-    bar.setAttribute("aria-hidden", "true");
-    document.body.append(bar);
-    const end = page.querySelector<HTMLElement>(":scope > footer");
-
-    let frame = 0;
-    const draw = () => {
-      frame = 0;
-      const top = page.getBoundingClientRect().top + window.scrollY;
-      const bottom = (end ?? page).getBoundingClientRect()[end ? "top" : "bottom"] + window.scrollY;
-      const length = bottom - top - window.innerHeight;
-      const done = length > 0 ? Math.min(1, Math.max(0, (window.scrollY - top) / length)) : 0;
-      bar.style.transform = `scaleX(${done})`;
-    };
-    const onScroll = () => {
-      frame ||= requestAnimationFrame(draw);
-    };
-    draw();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
 
     const stops: Array<() => void> = [];
     const waiting = window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -94,9 +72,6 @@ export function DossierMotion() {
     }
 
     return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      cancelAnimationFrame(frame);
       observer.disconnect();
       stops.forEach((stop) => stop());
       for (const el of waiting) {
@@ -104,7 +79,6 @@ export function DossierMotion() {
         const figure = el.querySelector<HTMLElement>("[data-figure]");
         if (figure) figure.textContent = figure.dataset.figure ?? "";
       }
-      bar.remove();
     };
   }, []);
 
