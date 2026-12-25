@@ -78,6 +78,9 @@ export default async function ElectionPage() {
         <time dateTime={ELECTION.secondRound}>{longDate(ELECTION.secondRound)}</time>. L&apos;Élysée a avancé le scrutin
         d&apos;une semaine le 23 décembre 2026. Chaque candidat doit réunir 500 parrainages d&apos;élus avant le{" "}
         <time dateTime={ELECTION.sponsorshipDeadline}>{longDate(ELECTION.sponsorshipDeadline)}</time> à 18 heures.
+        L&apos;État rembourse ensuite une partie des{" "}
+        <Link href="/articles/681">frais de campagne des candidats à la présidentielle</Link> : au plus 800&nbsp;423 euros
+        jusqu&apos;à 5&nbsp;% des voix, 8 millions au-dessus et 10,69 millions pour un finaliste.
       </p>
 
       {themes.length ? (
